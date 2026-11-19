@@ -60,6 +60,7 @@ _block
 			write("ACE Merge Completed")
 		_endproc
 
+    ## Open the application with all the datasets as "DM Top"
 	_local set_alternative_db <<
 		_proc@set_alternative_db()
 			_try
