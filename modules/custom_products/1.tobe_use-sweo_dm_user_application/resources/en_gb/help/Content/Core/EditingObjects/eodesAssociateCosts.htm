@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Editing objects" data-mc-conditions="Electric.EODesign" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Associating costs with an object</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+	<param name="ALink Name" value="Associating costs with an object">
+</object>
+-->
+                        <h1>Associating costs with an object</h1>
+                        <p>You can use the <b>Costs</b> tab in the <b>Editor</b> to associate cost objects (COs), that is, compatible units (CUs) or macro assemblies (MAs) with the current object.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Adding a cost object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To add a CO to an object:</p>
+                                <ol>
+                                    <li value="1">In the object editor, on the <b>Costs</b> tab, <a targets="add" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="add"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />click Add CO to Selected Object</a><img src="../../Icons/buttonCUAdd.gif" />.</li>
+                                    <div class="exp_toggler" style="display: none;" data-mc-target-name="add">
+                                        <li class="continuation">Alternatively, right-click in the <b>Costs</b> tab, then click <b>Add CO</b> on the shortcut menu.</li>
+                                    </div>
+                                    <li class="continuation">The <b>CO Selector</b> is displayed, listing the COs that can be associated with the selected object.</li>
+                                    <li value="1">In the <b>CO Selector</b>, select a CO from the list.</li>
+                                    <li class="continuation">The <b>Attributes</b> check box is selected (by default) so that only COs matching the attributes of the object are displayed.</li>
+                                    <li value="2">Enter the cost overrides for the CO if required:</li>
+                                    <ul>
+                                        <li><b>Qnty</b> is the quantity for this instance of the CO. By default this is one. </li>
+                                        <li><b>Len +</b> is an adjustment to the length of a linear object. </li>
+                                        <li><b>Cost x</b> is a cost multiplier for this instance of the CO. </li>
+                                        <li><b>Cost +</b> is a final cost adjustment. This is used for both linear and non-linear items. </li>
+                                    </ul>
+                                    <li value="3">Click <b>OK</b>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- end of Adding a cost object -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Replacing a cost object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To replace a CO for an object:</p>
+                                <ol>
+                                    <li value="1">In the <b>Costs</b> tab, select the CO that you want to replace.</li>
+                                    <li value="2"><a targets="updateSelectedCO" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="updateSelectedCO"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Click <b>Update selected CO</b><img src="../../Icons/buttonCUUpdate.gif" /></a>.</li>
+                                    <div class="exp_toggler" style="display: none;" data-mc-target-name="updateSelectedCO">
+                                        <li class="continuation">Alternatively, right-click in the <b>Costs</b> tab, then click <b>Update CO</b> on the shortcut menu. </li>
+                                    </div>
+                                    <li class="continuation">The <b>CO Selector</b> is displayed, listing the COs that can be associated with the selected object.</li>
+                                    <li value="1">In the <b>CO Selector</b>, select the required CO.</li>
+                                    <li value="2">Enter the cost overrides for the CO if required, then click <b>OK</b>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- end of Replacing a cost object -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Removing a cost object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To remove a CO from an object:</p>
+                                <ol>
+                                    <li value="1">In the <b>Costs</b> tab of the editor, select the CO that you want to remove.</li>
+                                    <li value="2">Click <b>Remove selected CO</b><img src="../../Icons/buttonCUDelete.gif" />.</li>
+                                    <li class="continuation">Alternatively, right-click in the <b>Costs</b> tab, then click <b>Remove CO</b> on the shortcut menu</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- end of Removing a cost object -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Validating COs for an object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To validate a CO for an object, checking that the object's attribute values match those of the CO:</p>
+                                <ol>
+                                    <li value="1">In the <b>Costs</b> tab,  select the CO that you want to validate.</li>
+                                    <li value="2"><a targets="validateAllCos" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="validateAllCos"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Click <b>Validate All COs for selected Object</b></a>
+                                        <img src="../../Icons/buttonCUValidate.gif" />.</li>
+                                    <div class="exp_toggler" style="display: none;" data-mc-target-name="validateAllCos">
+                                        <li class="continuation">Alternatively, right-click in the <b>Costs</b> tab, then click <b>Validate COs</b> on the shortcut menu</li>
+                                    </div>
+                                    <li class="continuation">A message informs you if there is a mismatch or invalid deletion. Validated COs are displayed in the CO list with a green tick against them.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- end of Validating COs -->
+                        <!--
+<object width="0" height="0" id="ALink1" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Selecting and organising COs">
+</object>
+--> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

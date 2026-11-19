@@ -1,0 +1,146 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_consumer_mapping_tool_framework
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines the Consumer Mapping Tool GUI framework, including common actions (Help, Quit), status message handling, and basic window lifecycle control for the mapping tool interface.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_consumer_mapping_tool_framework)
+$
+_pragma(classify_level=basic, usage={GED,mapping_tool})
+def_slotted_exemplar(:ged_consumer_mapping_tool_framework,
+		    {
+			    
+		    },
+	             :gui_framework)  
+
+
+#================================================================================
+#
+#   D E F I N E   S L O T   A C C E S S 
+#
+
+#================================================================================
+#
+#   D E F I N E   S H A R E D   C O N S T A N T S
+#
+#--------------------------------------------------------------------------------
+#  < Action definitions >  ==> (Only for SWAF)
+#  < Producer Data types >  ==> (Only for SWAF)
+#  < Consumer Data types >  ==> (Only for SWAF)
+#  < General constants like Help-ids etc. >
+#--------------------------------------------------------------------------------
+_pragma(classify_level=basic, usage={GED,mapping_tool})
+##
+## Action Definitions
+## ------------------
+##
+## Help: Activates help for the GUI framework and its plugins
+##		Toolbar - Image button item
+##		Menubar - Menu button item
+##              Dialog  - Button item
+## Exit: Closes the GUI
+##		Toolbar - Image button item
+##		Menubar - Menu button item
+##		Dialog  - Button item
+##
+ged_consumer_mapping_tool_framework.define_shared_constant(
+	:action_definitions,
+	keyed_set.new_with(
+		# displays the help file 
+		sw_action_def.new(
+			:help,
+			:action_message, :|help_wanted()|,
+			:image, { :help, ged_consumer_mapping_tool.module_name },
+			:enabled?, _true ,	
+			:help_id, ged_consumer_mapping_tool_framework.help_id),
+
+		sw_action_def.new(
+			# quits the framework	
+			:quit,
+			:dialog_control,:button_item,
+			:action_message, :|close()|,
+			:image, { :quit, ged_consumer_mapping_tool.module_name } ,
+			:enabled?, _true ,
+			:help_id, ged_consumer_mapping_tool_framework.help_id)),
+	:public )
+$
+
+#--------------------------------------------------------------------------------
+#
+#   D E F I N E   L O C A L   M E T H O D S
+#
+
+_pragma(classify_level=basic, usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_framework.set_status_info( a_string )
+	## 
+	## Description: sets A_STRING to either status bar or label item 
+	## 
+	## Parameters : A_STRING is a string  
+	## 
+	## Returns    : <Nothing> 
+	## 
+
+	# Send a notification with the keys :text and :label. If the
+	# controls exist on the GUI. They get updated
+	# :text - relates to the status bar
+	_self.changed(
+		:status_info,
+		:text,
+		a_string )
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_framework.close()
+	##
+	##
+		_super.close()
+_endmethod
+$
+_pragma(classify_level=restricted, topic={GED,mapping_tool})
+_method ged_consumer_mapping_tool_framework.help_wanted()
+	## 
+	##
+	#Fixme: Needs to be implemented if required.
+	(data_files,data_list) << sw_module_manager.module(_self.module_name).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name="consumer_mapping_tool.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		system.do_command( write_string("cmd /c Start ",mp_path) )	
+	_when error
+		_self.show_message(_self.message(:error_file))
+	_endtry
+	
+	
+_endmethod
+$
+

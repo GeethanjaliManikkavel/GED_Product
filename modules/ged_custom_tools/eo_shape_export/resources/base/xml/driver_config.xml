@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <driver_config>
+  <moreinfo xlink:type="simple" xlink:href="https://gdal.org/drivers/vector/">GDAL</moreinfo>
+  <formats>
+	<format name="shp" driver_name="ESRI Shapefile" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="kml" driver_name="KML" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="gml" driver_name="GML" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="geojson" driver_name="GeoJSON" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="tab" driver_name="MapInfo File" type="gis">
+		<dataset_creation FORMAT="TAB" SPATIAL_INDEX_MODE="OPTIMIZED"></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="mif" driver_name="MapInfo File" type="gis">
+		<dataset_creation FORMAT="MIF" SPATIAL_INDEX_MODE="OPTIMIZED"></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="gpx" driver_name="GPX" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="jml" driver_name="JML" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="fgb" driver_name="FlatGeobuf" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+		<format name="dxf" driver_name="DXF" type="cad">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="csv" driver_name="CSV" type="text">
+		<dataset_creation></dataset_creation>
+		<layer_creation SEPARATOR="SEMICOLON"></layer_creation>
+	</format>
+	<format name="xlsx" driver_name="XLSX" type="text">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="gpkg" driver_name="GPKG" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="kmz" driver_name="LIBKML" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="db" driver_name="SQLite" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+	<format name="gdb" driver_name="FileGDB" type="gis">
+		<dataset_creation></dataset_creation>
+		<layer_creation></layer_creation>
+	</format>
+  </formats>
+ </driver_config>

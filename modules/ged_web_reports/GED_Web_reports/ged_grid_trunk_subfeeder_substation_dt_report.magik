@@ -1,0 +1,341 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+def_slotted_exemplar(:ged_grid_trunk_subfeeder_substation_dt_report,{},{ :engine_model })
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.new()
+	## 
+	## 
+	>>_clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.init()
+	## 
+	## 
+	>>_self 
+_endmethod
+$
+
+
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.feeder_details()
+	## 
+	## 
+
+
+	_protect 
+		_try _with cond
+			_dynamic !print_float_precision!
+			!print_float_precision!<<10
+
+			write("ged_grid_trunk_subfeeder_substation_dt_report")
+			
+			write("+++ Start Time +++",date_time.now())
+
+			report_name1 << "Grid-Trunk-Subfeeder-Substation-DT-Report" + ".csv"
+			
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\grid_trunk_feeder_substation_dt_report")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\grid_trunk_feeder_substation_dt_report")
+			_endif
+			
+			lstrm1<<external_text_output_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\grid_trunk_feeder_substation_dt_report\"+report_name1)
+			lstrm1.write("Grid Name",",","Trunk Feeder",",","Sub Feeder",",","Feeder Zone",",","Substation",",","Substation Zone",",","DT Name",",","District Code",",","Source Id",",","Location",",","Location Description",",","Life Cycle Status",",","DT Capacity",",","DT Usage",",","DT No",",","DT GIS ID",",","DT Zone No")
+			lstrm1.newline()
+
+
+			sub_coll <<gis_program_manager.databases[:electric].collection(:sub_substation)
+			all_grids<<sub_coll.select(predicate.eq(:class,"Transmission/Transmission"))
+			
+			_for i_grid _over all_grids.elements()
+			_loop
+				
+				
+				_self.get_hv_feeders(i_grid,lstrm1)
+			_endloop
+		_when error
+			lstrm1.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		lstrm1.close()		
+	_endprotect 
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod
+$
+
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.get_hv_feeders(i_grid,lstrm1)
+	## 
+	## 
+	hypernodes << i_grid.owned_world_geometries().rwo_set().cs_get_unique_rwo_type(:eo_network_hypernode)
+	write("+++  +++",hypernodes)
+	
+	_for onehypern  _over hypernodes.elements()
+	_loop
+		pins <<onehypern.pin2
+		_if pins _isnt _unset
+		_then 
+			geom<<pins.all_connected_geometry()
+			_for onegeo _over geom.elements()
+			_loop
+				object<<onegeo.rwo
+				
+				_if object.source_collection.name = :eo_cable_segment_inst _orif object.source_collection.name = :eo_wire_segment_inst
+				_then 
+					_local gridname,trunkfeeder,subfeeder,feederzone
+					gridname << i_grid.name.default("--").write_string.substitute_string(",","|") 
+					trunkfeeder<< object.name.default("--").write_string.substitute_string(",","|")
+					circuit<<object.get_circuits().an_element()
+					_self.get_substations_for_this_feeder(circuit,lstrm1,gridname,trunkfeeder)
+					
+				_endif 
+			_endloop
+		_endif  
+	_endloop 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.get_substations_for_this_feeder(circuit,lstrm1,gridname,trunkfeeder)
+	## 
+	##
+
+	_if circuit _isnt _unset
+	_then
+		
+			dowstream_circuit <<circuit.downstream_circuits
+		_for l_circuit _over dowstream_circuit.elements()
+		_loop
+
+			
+			_self.dt_details(l_circuit,lstrm1,gridname,trunkfeeder)
+
+
+			_endloop 
+		
+		
+	
+	_else
+		lstrm1.write(gridname,",",trunkfeeder,",","No Circuits")
+		lstrm1.newline()
+	_endif 
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.dt_details(l_circuit,lstrm1,gridname,trunkfeeder)
+	## 
+	##
+	ev << gis_program_manager.databases[:electric]
+	xfrmrs_coll << ev.collection(:eo_power_xfrmr_inst)
+	dts<<xfrmrs_coll.select(predicate.eq(:id,l_circuit.circuit_id.as_number()))
+
+	_for dtrans _over dts.elements()
+	_loop 
+		dt_name << dtrans.name.default("--").write_string.substitute_string(",","|") 
+		dt_no << dtrans.gp_dt_no.default("--").write_string 
+		dt_usage << dtrans.gp_usage.default("--").write_string.substitute_string(",","|") 
+		dt_gis_id << dtrans.id.default("--").write_string
+		dt_zone << dtrans.gp_sub_division_number.default("--").write_string
+                dt_dist_cod <<dtrans.gp_division_number.default("--").write_string.substitute_string(",","|")
+		dt_source_id <<dtrans.source_id.default("--").write_string.substitute_string(",","|")
+		dt_loc <<dtrans.gp_locality_name.write_string.substitute_string(",","|")
+		dt_loc_dis <<dtrans.location_description.default("--").write_string.substitute_string(",","|")
+		dt_st << dtrans.status.default("--").write_string.substitute_string(",","|")
+	
+
+			(subfeeder,feederzone) << _self.hv_details(dtrans)
+		dt_asset <<dtrans.existing_assets.an_element()
+
+		
+		dt_capacity_value << "--"
+		_if dt_asset _isnt _unset
+		_then
+			dt_capacity<<dt_asset.rated_apparent_power
+			_if dt_capacity _isnt _unset 
+			_then
+				dt_capacity_value << dt_capacity.value.write_string + "kVA"
+			_endif 
+		_endif
+
+		
+
+		sub_name << dtrans.alias.default("--").write_string
+
+		_if sub_name="" _orif sub_name _is _unset _orif sub_name=" " _orif sub_name="unset"
+		_then
+		
+	sub_station << l_circuit.originating_substations.an_element()
+
+		_if sub_station _isnt  _unset
+		_then
+
+			sub_name << sub_station.name.default("--").write_string.substitute_string(",","|")
+		        sub_zone << sub_station.gp_sub_division_number.default("--")
+			
+		_else
+
+			sub_name << "No originating substations for circuit with ID-"+l_circuit.id.write_string
+		        sub_zone << "No originating substations for circuit with ID-"+l_circuit.id.write_string
+
+		_endif
+		_else
+				sub_coll <<gis_program_manager.databases[:electric].collection(:sub_substation)
+				sub_sta << sub_coll.select(predicate.eq(:name,sub_name)).an_element()
+				_if sub_sta _isnt _unset
+				_then 
+				sub_zone << sub_sta.gp_sub_division_number.default("--")
+				_else
+				sub_zone << "No substation with name "+sub_name.write_string.substitute_string(",","|") 	
+				_endif 
+
+		_endif 
+
+	 sub_name << sub_name.default("--").write_string.substitute_string(",","|")
+
+	 
+	
+		lstrm1.write(gridname,",",trunkfeeder,",",subfeeder,",",feederzone,",",sub_name,",",sub_zone,",",dt_name,",",dt_dist_cod,",",dt_source_id,",",dt_loc,",",dt_loc_dis,",",dt_st,",",dt_capacity_value,",",dt_usage,",",dt_no,",",dt_gis_id,",",dt_zone)
+		lstrm1.newline()
+	
+	
+			
+	_endloop  
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_grid_trunk_subfeeder_substation_dt_report.hv_details(asset)
+
+	stop_preds << equality_hash_table.new_with(:eo_cable_segment_inst,{predicate},:eo_wire_segment_inst,{predicate.ne(:ged_conductor_type,"Jumper")})
+
+	
+	asset_location << asset.source_location
+	
+
+	_if asset_location _isnt _unset
+	_then
+		start_node << asset.source_location.node
+
+                nfw << eo_trace_engine.new()
+
+                a_state << property_list.new()
+
+                a_state[:phasing] << "RYB"
+
+                a_state[:direction] << :upstream
+
+                a_state[:network_state] << :current
+
+                nfw.notify_others << _false 
+
+                nfw.parameters[:mounting] << :all
+
+                nfw.parameters[:network_state] << :current
+
+                nfw.parameters[:obey_normal_status?] << _true
+
+                nfw.parameters[:nominal_voltage] << :all
+
+                nfw.parameters[:work_order_number] << :all 
+
+                nfw.parameters[:state] << a_state
+
+                nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+
+                nfw.parameters[:via_node_rwo?] << _false
+
+                nfw.parameters[:phasing] << "RYB"
+
+                nfw.parameters[:network_id ] << :all
+
+                nfw.parameters[:interest_range] << 100
+
+                nfw.parameters[:manifolds] << {:elec_dist_primary}
+
+                a_state[:manifolds] << {:elec_dist_primary}
+
+                nfw.parameters[:start_node] << start_node
+
+                nfw.parameters[:stop_predicates] << stop_preds
+
+                nfw.parameters[:direction] << :downstream
+
+                nfw.launch_trace()
+
+                iso_eqpts_set << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+
+                jumper_check << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_wire_segment_inst)).an_element()
+
+                _if jumper_check _isnt _unset
+
+                _then
+			_if (hv_sub_feeder << jumper_check.line_segments().an_element()) _isnt _unset
+
+			_then
+
+				hv_sub_feeder_name << hv_sub_feeder.alias.default("--").write_string.substitute_string(",","|")
+				hv_zone << hv_sub_feeder.gp_sub_division_number.default("--")
+
+			_endif 
+
+                _else
+			_for a_geom _over iso_eqpts_set.elements()
+
+			_loop
+
+				_for i_asset _over a_geom.connector.first_node.top_level_geoms()
+
+				_loop
+
+					rec << i_asset.rwo
+				
+					_if  rec.source_collection.name = :eo_cable_segment_inst _orif rec.source_collection.name = :eo_wire_segment_inst
+
+					_then
+
+						_if rec.route.last_node=a_geom.connector.first_node
+						_then 
+						
+							hv_sub_feeder_name << rec.alias.default("--").write_string.substitute_string(",","|")
+							hv_zone << rec.gp_sub_division_number.default("--")
+
+						_endif 
+
+					_endif 
+
+				_endloop
+
+				
+
+			_endloop 
+
+                _endif 
+
+	_else 
+		hv_sub_feeder_name <<  "No source location for transformer with ID-"+asset.id.write_string
+		hv_zone <<  "No source location for transformer with ID-"+asset.id.write_string
+		
+
+	_endif 
+	
+
+	_return hv_sub_feeder_name,hv_zone
+
+_endmethod
+
+$
+
+

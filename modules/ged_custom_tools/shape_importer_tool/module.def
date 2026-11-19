@@ -1,0 +1,8 @@
+shape_file_importer 1
+
+description
+	This module is to read the hike GPS output shape file and impor the points as poles in the CGIS-PNI
+end
+
+requires
+end

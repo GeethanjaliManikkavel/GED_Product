@@ -1,0 +1,87 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_land_alternative_activation_plugin
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : For Handling Land Dataset through
+#                             User respective alternatives
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_land_alternative_activation_plugin)
+$
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_land_alternative_activation_plugin,
+	## 
+	## 
+	{
+	},
+	{:plugin})
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_alternative_activation_plugin.init( name, framework, _gather properties )
+	## 
+	## 
+
+	_super.init(name, framework, _scatter properties)
+	
+	>> _self 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_alternative_activation_plugin.init_actions()
+	##
+	## Description  :  This method will initiate actions
+	
+
+	_self.add_action(
+		sw_action.new(
+			:land_alternative_activate_dialog,
+			:engine,          _self,
+			:caption,         _self.message(:title),
+			:action_message,  :|land_alternative_activate_dialog()|))
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_alternative_activation_plugin.land_alternative_activate_dialog()
+	##              
+	## Description  : This method will activate the framework
+	
+	_if(l_fw << _self.get_dialog(:land_activation)) _is _unset 
+	_then
+		l_fw << ged_land_activation_framework.new(:ged_land_activation_tool,_self,
+							  :resource_module_name, _self.module_name,  
+							  :config_definition_file_name, "config.xml",
+							  :gui_definition_file_name, "gui.xml" ,
+							  :title, _self.message(:title),
+							  :maximizable?,_false,
+							  :minimizable?,_true,
+							  :resizable?,_false)
+		
+		_self.cache_dialog(:land_activation ,l_fw )
+	_endif	
+	l_fw.activate()
+	>> l_fw
+_endmethod
+$

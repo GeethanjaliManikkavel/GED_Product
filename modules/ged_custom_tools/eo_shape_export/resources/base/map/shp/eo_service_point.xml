@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="shp">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="status" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="network_ty" type="String"/>
+	<field internal_name="nominal_voltage_pp" external_name="Nominal Voltage (P-P)" out_name="nominal_vo" type="String"/>
+	<field internal_name="phasing" external_name="Phasing" out_name="phasing" type="String"/>
+	<field internal_name="phase_context" external_name="Phase Context" out_name="phase_con" type="String"/>
+	<field internal_name="remarks_id" external_name="Remarks ID" out_name="remarks_id" type="String"/>
+	<field internal_name="remarks_annotation_id" external_name="Remarks Annotation Id" out_name="rem_an" type="String"/>
+	<field internal_name="gp_town" external_name="Town" out_name="gp_town" type="String"/>
+	<field internal_name="gp_circle" external_name="Circle" out_name="gp_circle" type="String"/>
+	<field internal_name="gp_division_number" external_name="Division Number" out_name="gp_div_num" type="String"/>
+	<field internal_name="gp_sub_division_number" external_name="Sub Division Number" out_name="gp_sub_num" type="String"/>
+	<field internal_name="gp_division_name" external_name="Division Name" out_name="gp_div_nam" type="String"/>
+	<field internal_name="gp_sub_division_name" external_name="Sub Division Name" out_name="gp_sub_nam" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="circuit_id" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="alias" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+	<field internal_name="connection_type" external_name="Connection Type" out_name="connection" type="String"/>
+	<field internal_name="expected_count" external_name="Expected Count" out_name="expected_c" type="String"/>
+	<field internal_name="actual_count" external_name="Actual Count" out_name="actual_cou" type="String"/>
+	<field internal_name="default_class" external_name="Default Class" out_name="default_cl" type="String"/>
+	<field internal_name="critical_customers" external_name="Critical Customers" out_name="critical_c" type="String"/>
+	<field internal_name="usage" external_name="Usage" out_name="usage" type="String"/>
+	<field internal_name="gen_capacity" external_name="Generation Capacity" out_name="gen_capaci" type="String"/>
+	<field internal_name="max_gen_capacity" external_name="Max Generation Capacity" out_name="max_gen_ca" type="String"/>
+</schema>

@@ -1,0 +1,20 @@
+_pragma(classify_level=restricted)
+_method task_management_plugin.toggle_complete_state()
+	## 
+	## Change the complete state of the selected task i.e.
+	## - if it is incomplete - mark it as complete
+	## - if it is complete   - mark it as incomplete
+	##
+	a_task << _self.selection.an_element()
+	
+	_if a_task _is _unset
+	_then
+		_self.show_message("No task is selected. The selection was lost while processing. Please select the task again and retry.")
+		_return _false
+	_endif
+
+	a_task.processed? << _not a_task.processed?
+	
+	
+_endmethod
+$

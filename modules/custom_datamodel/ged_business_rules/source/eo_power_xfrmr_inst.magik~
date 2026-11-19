@@ -1,0 +1,185 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_power_xfrmr_inst
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : During insert and update
+# operation, the gp_na_flag field value is automatically set
+# based on condition
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.ged_naflag_insert_xfrmr()
+	## 
+	##
+	_self.gp_na_flag << "0"
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.ged_naflag_update_xfrmr()
+	## 
+	##
+	_if _self.gp_na_flag = "1" _then
+		_self.gp_na_flag << "2"
+	_else
+		_self.gp_na_flag << "0"
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={Transformer_Installation})
+_method eo_power_xfrmr_inst.br_validate_dt_code()
+	## Business Rule To validate Duplicate DT Number and DT Code
+	## 
+	
+	_if _not _self.all_worlds.empty?
+	_then
+		l_dt_code << _self.source_collection.select(predicate.eq(:gp_dt_code,_self.gp_dt_code) _and predicate.ne(:id,_self.id))
+
+		_if _not l_dt_code.empty?
+		_then
+			_self.handle_business_rule_error("DT Code Already Exists.....!!!")
+		_endif
+
+		l_dt_no << _self.source_collection.select(predicate.eq(:gp_dt_no,_self.gp_dt_no) _and predicate.ne(:id,_self.id))
+		_if _not l_dt_no.empty?
+		_then
+			_self.handle_business_rule_error("DT Number Already Exists.....!!!")
+		_endif
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={ckt_and_ckt_src_creation})
+_method eo_power_xfrmr_inst.ged_br_insert_ckt_and_ckt_src()
+	## Creating circuit & circuit source record when Transformer
+	## device type is a Distribution Transformer
+	l_ckt_merger << "-"
+	
+	# This BR should not be triggered for Template
+
+	_if _self.source_location _is _unset _andif
+	    _self.location _is _unset _andif
+	    _self.load_location _is _unset 
+	_then
+		_return 
+	_endif 
+	
+	_if (l_loc << _self.source_location) _isnt _unset _andif
+	    (l_owner<<l_loc.world.world_owner) _isnt _unset _andif 
+	    (l_owner.source_collection.name _is :cs_template _orif
+	     l_loc.world.universe_name = "internals")
+	_then
+		_return 
+	_endif
+
+	_if _self.device_type =  "Distribution Transformer" _andif _self.get_circuit_source() _is _unset
+	_then
+		#_if _self.circuit_id2 = ""
+		#_then
+			# If transformer has no Circuit Id
+			l_div_num << _self.gp_division_number+l_ckt_merger+_self.gp_sub_division_number
+			l_ckt << l_div_num+l_ckt_merger+_self.gp_dt_no+l_ckt_merger+_self.name
+
+			# Create Circuit record
+			_local l_cir_props << property_list.new_with(:circuit_id,l_ckt,
+								     :extent_buffer,unit_value.new(0.200,:m))
+
+			# Check the Circuit already exist
+			cir_coll << _self.source_view.collections[:eo_circuit]
+			check_cir << cir_coll.select(predicate.eq(:circuit_id,l_ckt)).an_element()
+			_if check_cir _is _unset
+			_then
+				# Insert Circuit record
+				l_lv_cir << record_transaction.new_insert(cir_coll,l_cir_props).run()
+			_endif
+
+			# Create Circuit Source record
+			l_cir_src_props << property_list.new_with( :location,_self.load_location,
+								   :eo_circuit,l_lv_cir,
+								   :asset,_self)
+
+			# Check Circuit Source already exist for the record
+			cir_src << _self.source_view.collections[:eo_circuit_source]
+			check_cir_src << cir_src.select(predicate.eq(:asset,_self)).an_element()
+			
+			_if check_cir_src _is _unset
+			_then
+				# Insert Circuit Source record
+				l_cir_src_rt << record_transaction.new_insert(cir_src,l_cir_src_props).run()		
+			_endif
+		#_endif
+	_elif _self.device_type =  "Distribution Transformer" _andif (ckt_src << _self.get_circuit_source()) _isnt _unset _andif
+	      ckt_src.location _is _unset 
+	_then
+		l_ckt_src_loc << record_transaction.new_update(ckt_src,property_list.new_with(:location,_self.load_location))
+		l_ckt_src_loc.run()
+	_endif 	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={ckt_and_ckt_src_creation})
+_method eo_power_xfrmr_exi_phase.ged_br_update_ckt_and_ckt_src()
+	## Creating circuit & circuit source record
+	##
+	_self.installation().ged_br_insert_ckt_and_ckt_src()
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={ckt_and_ckt_src_creation})
+_method eo_power_xfrmr_inst.ged_br_pre_del_ckt_and_ckt_src()
+	## Delete the LT circuit source and LT Circuit when the DT is deleted
+	## 
+	# Created by Suresh Babu, RPS
+	
+	_if (_self.device_type = "Distribution Transformer" _andif _self.get_circuit_source() _isnt _unset _andif _self.circuit_id2 _isnt _unset)
+	_then
+		ckt << _self.get_circuit_source().eo_circuit
+		
+		#FIXME Deleting the circuit
+		ckt_del << record_transaction.new_delete(ckt).run()
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={ckt_and_ckt_src_creation})
+_method eo_power_xfrmr_inst.ged_br_post_update_del_ckt_and_ckt_src()
+	## Delete the LT circuit source and LT Circuit when the DT
+	## status updated to "Removed or "Abandoned""
+	##
+	# Created by Suresh Babu, RPS
+
+	_if _self.device_type = "Distribution Transformer" _andif (_self.status = "Removed" _or _self.status = "Abandoned") _andif _self.get_circuit_source() _isnt _unset _andif _self.circuit_id2 _isnt _unset
+	_then
+		ckt << _self.get_circuit_source().eo_circuit
+		
+		#FIXME Deleting the circuit
+		ckt_del << record_transaction.new_delete(ckt).run()
+	_endif
+	
+_endmethod
+$

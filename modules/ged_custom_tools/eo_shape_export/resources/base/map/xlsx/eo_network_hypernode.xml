@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="xlsx">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="Network Type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="Lifecycle Status" type="String"/>
+	<field internal_name="style" external_name="Style" out_name="Style" type="String"/>
+	<field internal_name="annotation_type" external_name="Annotation Type" out_name="Annotation Type" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+</schema>

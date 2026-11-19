@@ -1,0 +1,296 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>3-Winding Transformer Existing Phase</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>3-Winding Transformer Existing Phase</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_3w_power_xfrmr_exi_phase</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_3w_power_xfrmr_exi_phase</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Primary Phase </td>
+ <td>
+<a href="eo_phase.html">
+Enumerator: eo_phase<br/>
+</a>
+Domains: 143
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: phase<br/>
+ </td>
+	<td>The name of the electrical phase to which this Unit object is attached. In North America, this is usually A, B or C. Elsewhere it may be different.</td> </tr>
+	<tr class="dd_phys_field" > <td> Secondary Phase </td>
+ <td>
+<a href="eo_phase.html">
+Enumerator: eo_phase<br/>
+</a>
+Domains: 143
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: Unknown<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: secondary_phase<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tertiary Phase </td>
+ <td>
+<a href="eo_phase.html">
+Enumerator: eo_phase<br/>
+</a>
+Domains: 143
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: Unknown<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: tertiary_phase<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Installed </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: date_installed<br/>
+ </td>
+	<td>The date at which this specific asset was installed at this specific location</td> </tr>
+	<tr class="dd_join_field"style="font-weight:bold;" > <td> 
+<a href="eo_3w_power_xfrmr_inst.html">
+Installation
+</a>
+</td> <td>
+<a href="eo_3w_power_xfrmr_inst.html#alias_description">
+Join Aspect: alias_description<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(eo_3w_power_xfrmr_inst.existing_phases)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: installation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="font-weight:bold;" > <td> 
+<a href="eo_3w_power_xfrmr.html">
+Asset
+</a>
+</td> <td>
+<a href="eo_3w_power_xfrmr.html#alias_description">
+Join Aspect: alias_description<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_3w_power_xfrmr.html">
+3-Winding Transformer
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(eo_3w_power_xfrmr.existing_phases)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: asset<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Secondary Centre Tap Grounded? </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: secondary_centre_tapped<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Tertiary Centre Tap Grounded? </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: tertiary_centre_tapped<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Abandoned </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: abandoned<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Normally Energised </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: True<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: normally_energised<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date In Service </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: date_in_service<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Equipment ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: equipment_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Installation ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: installation_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Phase Context </td>
+ <td>
+<a href="eo_phase_context.html">
+Enumerator: eo_phase_context<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: phase_context<br/>
+ </td>
+	<td>Future field for support of multiple phase conventions.</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

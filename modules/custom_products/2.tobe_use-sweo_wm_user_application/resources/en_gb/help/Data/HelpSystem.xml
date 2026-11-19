@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WebHelpSystem DefaultUrl="Content/ElectricOffice/About/WorkingWithElectricOffice.htm" Toc="Data/Tocs/EOUser.js" Index="Data/Index.js" Concepts="Data/Concepts.js" SearchDatabase="Data/Search.js" Alias="Data/Alias.xml" Synonyms="Data/Synonyms.xml" PathToScriptsFolder="Resources/Scripts/" SkinName="sw53gevhelp_elec_main" SkinID="sw53gevhelp_elec_main" Multilingual="false" Skins="sw53gevhelp_elec_main" BuildTime="23/09/2025 02:59:03" BuildVersion="16.2.7685.28170" TargetType="WebHelp2" SkinTemplateFolder="Skin/" InPreviewMode="false" TopNavTocPath="true" MoveOutputContentToRoot="false" ReplaceReservedCharacters="false" MakeFileLowerCase="false" UseCustomTopicFileExtension="false" PreventExternalUrls="true" EnableResponsiveOutput="true" IncludeGlossarySearchResults="true" ResultsPerPage="12" xml:lang="en-gb" LanguageName="English" SearchEngine="MadCapSearch" IncludeCSHRuntime="false" DebugMode="false" ShowMadCapBacklink="false">
+    <CatapultSkin Version="3" SkinType="WebHelp2" Comment="HTML5 Default Tripane skin" Anchors="Width,Height" Width="800" Height="600" Top="0" Left="0" Bottom="0" Right="0" Tabs="TOC" DefaultTab="TOC" UseBrowserDefaultSize="True" UseDefaultBrowserSetup="True" EnableResponsiveOutput="True" AutoSyncTOC="true" Title="[%=Skin.Caption%]" Name="sw53gevhelp_elec_main" SkinID="sw53gevhelp_elec_main" SkinClass="_Skins_sw53gev_sw53gevhelp_elec_main" HideNavOnStartup="False" LogoUrl="">
+        <WebHelpOptions NavigationPaneWidth="320" />
+        <Toolbar EnableCustomLayout="true" Buttons="Print|ExpandAll|RemoveHighlight|Filler|PreviousTopic|NextTopic">
+            <Script>$('&lt;link&gt;')
+	.appendTo($('head'))
+	.attr({type: 'text/css', rel: 'stylesheet'})
+	.attr('href', 'Content/Resources/Stylesheets/skin/sw53gevhelp_skin.css');
+
+$('&lt;link&gt;')
+	.appendTo($('head'))
+	.attr({type: 'text/css', rel: 'stylesheet'})
+	.attr('href', 'content/resources/stylesheets/skin/sw53gevhelp_skin.css');
+
+$(document).ready(function(){
+	$("#header&gt;a").after('&lt;div id="header-title"&gt;&lt;p id="product-header-title"&gt;&lt;/p&gt;&lt;p id="product-header-version"&gt;Version 5.3.6&lt;/p&gt;&lt;/div&gt;');
+	$("#product-header-title").text(document.title);
+});
+
+$(document).ready(function(){
+	$("#responsiveHeader&gt;a").after('&lt;div id="responsive-header-title"&gt;&lt;p id="product-resp-title"&gt;&lt;/p&gt;&lt;p id="product-resp-version"&gt;Version 5.3.6&lt;/p&gt;&lt;/div&gt;');
+	$("#product-resp-title").text(document.title);
+});</Script>
+        </Toolbar>
+    </CatapultSkin>
+</WebHelpSystem>

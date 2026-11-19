@@ -1,0 +1,6 @@
+#% text_encoding = iso8859_1
+
+:external_name	 GED Isolating equipment installation with existing status
+:no_connect_pin	 No 'Connector' & 'Pin1' Geometry
+:no_connect	 No 'Connector' Geometry
+:no_pin		 No 'Pin1' Geometry 

@@ -1,0 +1,10 @@
+swo_pole_highlight_plugin	410
+
+description
+	Plugin to display the Pole Highlight
+end
+
+requires
+	swaf_topology_editors
+end
+

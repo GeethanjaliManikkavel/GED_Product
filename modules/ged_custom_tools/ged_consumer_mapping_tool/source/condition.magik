@@ -1,0 +1,51 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : :ged_consumer_mapping
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines user error conditions for the mapping tool to handle missing inputs, readonly view access, and application startup validation.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_consumer_mapping_tool)
+$
+_pragma(classify_level=basic, usage={GED,mapping_tool})
+#This condition is raised when the view is readonly
+condition.define_condition(:map_tool_view_readonly,
+	:user_error,
+	{:view_dataset} )
+$
+#This condition is raised when the view is readonly
+condition.define_condition(:map_tool_xml_file_not_entered,
+	:user_error,
+	{:view_dataset} )
+$
+condition.define_condition(:map_tool_log_dir_not_entered,
+	:user_error,
+	{:view_dataset} )
+$
+
+condition.define_condition(:map_tool_application_not_started,
+	:user_error,{} )
+$
+condition.define_condition(:map_tool_view_read,
+	  :user_error,
+	  {:view_dataset})

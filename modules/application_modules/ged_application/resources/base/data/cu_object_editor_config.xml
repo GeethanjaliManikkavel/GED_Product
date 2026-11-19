@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!-- this file configures the plugins that are available to the object_editor -->
+<config base="sweo_base_user_application.cu_object_editor_config">
+    <plugins>
+	<plugin name="eo_cu_lister" class_name="dmo_cu_lister_plugin">
+	    <properties>
+		<property name="displayed_cu_fields"
+			  value="{:cu_code,:cu_description,:quantity,:point_number,:override_unit_multiplier,:override_adder,:modified?,:valid??}" 
+			  /> 
+		<property name="report_failed_cu_validation_only?" value="_false" />
+	    </properties>
+	</plugin>
+	</plugins>
+</config>
+

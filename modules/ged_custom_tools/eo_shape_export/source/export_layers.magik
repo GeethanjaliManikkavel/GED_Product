@@ -1,0 +1,876 @@
+#% text_encoding = iso8859_1
+#
+#							       
+#  Created by RPC Aravindh.G
+#  --------------------------------------------------------------------
+#							       
+# ************************************************************************************************************
+_package sw
+$
+remex(:export_layers)
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+def_slotted_exemplar(:export_layers,
+	{
+		{:coordinate_system_name, _unset},
+		{:exp_collections, _unset, :writable},
+		{:gdal_exp,_unset,:writable},
+		{:json_enc,_unset,:writable}
+	},
+	{})
+$
+
+
+export_layers.define_shared_constant( :default_target_coordinate_system_name,"EPSG:4326", _false )#"EPSG:32643", _false )
+$
+
+
+export_layers.define_shared_variable( :is_text_format, _false, :public)
+$
+
+
+export_layers.define_shared_variable( :do_commit_after, 500, :public)
+$
+
+export_layers.define_shared_variable( :driver_configuration,_unset,:public)
+$
+
+export_layers.define_shared_variable( :export_configuration,_unset,:public)
+$	
+
+export_layers.define_shared_variable( :field_mapping,_unset,:public)
+$	
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.coordinate_system_name
+	## 
+	## 
+
+	>> _if .coordinate_system_name _is _unset
+	   _then
+		   >> _self.default_target_coordinate_system_name
+	   _else
+		   >> .coordinate_system_name
+	   _endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.coordinate_system_name << cs_name
+	## 
+	## 
+
+	.coordinate_system_name << cs_name
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.new()
+	## 
+	##create a new instance
+	##
+	
+	_return _clone.init()
+_endmethod 
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_private _method export_layers.init()
+	##
+	## Initialise and return self
+	##
+
+	.gdal_exp << gdal_exporter.new()
+	
+	.gdal_exp.verify_configuration()
+	
+	.gdal_exp.reinitialize_pubic_var()
+
+	.json_enc << json_encoder.new()
+	
+	_self.export_configuration << _self.load_export_configuration()
+	_self.driver_configuration << _self.load_driver_congiguration()
+	
+	_return  _self	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.module
+	## 
+	##Get the module name of the script / tool
+	l_mod << sw_module_manager.module(:eo_shape_export)
+	_return l_mod	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.module_directory
+	##
+	## Get the full directory path details of the self.
+	>> _self.module.safe_full_directory.substitute_string("/","\")	
+_endmethod
+$
+
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.data_directory
+	## 
+	## Get the data directory from self
+	>> _self.module_directory+"\resources\base\data\"	
+_endmethod
+$
+
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.xml_directory
+	## 
+	## Get the data directory from self
+	>> _self.module_directory+"\resources\base\xml\"	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.run_db_export(p_object,p_path,p_format,_optional filename,mode)#,dt)
+	## p_object - can be a RWO SET/Dataset :all - Migrate all records
+	## p_geom_field - Geometry Field used for Export
+	## p_path - Export Path
+	##
+	## filename(Optional) - File name will be collection External
+	## IF need to change that use this Params
+	
+	_local l_time_started << system.elapsed_seconds()
+	_if p_format _isnt _unset _andif _self.driver_configuration[p_format.as_symbol()] _isnt _unset 
+	_then
+		
+		_self.field_mapping <<  _self.load_mapping_files(p_format)
+		
+		_self.text_format?(p_format)
+
+		l_coll_to_exp << _self.get_appropriate_data(p_object)
+		clean_name << filename.write_string.substitute_string(" ","_")
+		l_path << p_path.write_string.substitute_string("\","//")+"//"+ clean_name+ "_" + mode + "_" + date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_") +"."+p_format
+		
+		_self.core_exp_layers(l_path,l_coll_to_exp,p_format)
+		
+	_endif
+
+	write("Total Time taken - ",system.elapsed_seconds()-l_time_started)
+
+	
+_endmethod
+$
+
+
+
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.text_format?(p_format)
+	## 
+	## 
+
+
+	_if _self.driver_configuration[p_format.as_symbol()][:type] = "text"
+	_then
+		_self.is_text_format << _true
+	_else
+		_self.is_text_format << _false
+	_endif
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.core_exp_layers(p_path,p_coll_to_exp,p_format)
+	## 
+	##
+
+	_try _with cond
+		_if (.gdal_exp.create_datastore(p_path,_self.driver_configuration[p_format.as_symbol()][:driver_name].write_string,_self.driver_configuration[p_format.as_symbol()][:dataset_creation]))
+		_then
+			write("Datastore Created - ",p_path)
+			_self.migrate_layer(p_coll_to_exp,p_format)
+			.gdal_exp.delete_datastore()
+			
+		_endif 
+	_when java_error
+		write(cond.report_contents_string)
+	_endtry
+
+	
+_endmethod
+$
+
+
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.migrate_layer(p_eq_set,p_format)
+	## 
+	##
+
+	_for i_coll_name,i_recs _over p_eq_set.fast_keys_and_elements()
+	_loop
+		l_full_coll << i_recs.all_collections().an_element()
+		l_layer_def << _self.get_layer_definition(i_coll_name)
+		l_geom_name << _self.export_configuration[i_coll_name]["geom"]
+		l_get_geom_tp << _self.get_geom_field(l_full_coll,l_geom_name.as_symbol())
+		l_epsg_code << _self.default_target_coordinate_system_name.numbers_and_strings[2]
+		l_layer_created? << .gdal_exp.create_layer_definition(i_coll_name,l_layer_def,l_get_geom_tp.lowercase,l_epsg_code,_self.driver_configuration[p_format.as_symbol()][:layer_creation])
+		_if l_layer_created?
+		_then
+			write("Layer Created - ",i_coll_name)
+			_self.export_collections(i_recs,l_geom_name,l_full_coll)
+			write("Export Completed")
+		_endif
+
+		
+		
+	_endloop
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.get_appropriate_data(p_object)
+	## 
+	##
+
+	##p_object can be a dataset,collection,rwo_set,geometry_set
+
+
+	l_coll_props << property_list.new()
+	
+	_if p_object.responds_to?(:collection|()|)
+	_then
+		_return _self.get_all_coll_in_ds(p_object)
+	_else
+		
+		_if p_object _is _unset _orif p_object.empty? 
+		_then
+
+			write("Object is empty or unset")
+			_return l_coll_props
+		_endif
+		
+		_if p_object.responds_to?(:|source_records_rwo_set()|)
+		_then
+			p_object << p_object.source_records_rwo_set()
+		_else
+			p_object << p_object
+		_endif
+		
+		all_collections << p_object.all_collections().as_sorted_collection(
+								     _proc(a, b) >> a.external_name _cf b.external_name _endproc )
+		
+		_for collection _over all_collections.fast_elements()
+		_loop
+			_local this_rwo_set << p_object.select( :collection, { collection.name } )
+
+			l_coll_props[collection.name] << this_rwo_set
+			
+		_endloop
+		
+		
+	_endif
+
+	_return l_coll_props
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.get_all_coll_in_ds(p_object)
+	## 
+	## 
+
+	l_coll_props << property_list.new()
+	
+	_for i_coll_name,i_conf _over  _self.export_configuration.fast_keys_and_elements()
+	_loop
+		_if (l_coll << p_object.collection(i_coll_name)) _isnt _unset 
+		_then
+			l_coll_props[i_coll_name] << l_coll
+		_endif
+	_endloop
+
+
+	_return l_coll_props
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.get_all_collections_set(p_rwo_set,p_coll_to_exp)
+	## 
+	## 
+	l_table_list  << p_rwo_set.homogeneous_sets(_true )
+	_for i_rwo_set _over l_table_list.fast_elements()
+	_loop
+
+		(has_geometry?,p_geom_field) << _self.check_geom(i_rwo_set.an_element())
+
+		_if has_geometry?
+		_then
+			p_coll_name << i_rwo_set.an_element().source_collection.name
+			p_ext_name << i_rwo_set.an_element().source_collection.external_name
+			
+			p_coll_to_exp[p_ext_name] << equality_property_list.new_with(p_coll_name.write_string+"|"+p_geom_field,i_rwo_set)
+			
+			
+		_endif
+		
+	_endloop
+
+	
+	_return p_coll_to_exp
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.get_all_collections_ds(p_ds,p_props)
+	## 
+	## 
+
+
+	_for p_coll _over  p_ds.user_tables()
+	_loop
+		(has_geometry?,p_geom_field) << _self.check_geom(p_coll.an_element())
+		_if has_geometry?
+		_then
+			p_props[p_coll.name.write_string+"|"+p_geom_field] << p_coll
+			
+		_endif
+
+		
+		
+	_endloop
+
+	_return p_props
+
+	
+_endmethod
+$
+
+
+
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.check_geom(p_rwo)
+	## 
+	##
+
+	_if p_rwo _isnt _unset 
+	_then
+
+		_if _not (p_rwo.is_kind_of?( eo_asset ) _orif p_rwo.is_kind_of?( cs_audit_history ))
+		_then
+			_if p_rwo.responds_to?( :|get_default_geometry_field_name()|)
+			_then
+				
+				_if (l_geom_fld << p_rwo.get_default_geometry_field_name()) _isnt _unset
+				_then
+					_if _not (p_rwo.field(l_geom_fld).geom_category _is :text)
+					_then 
+						_return _true,l_geom_fld
+					_endif 
+				_endif
+			_endif 
+		_endif
+		
+		
+	_endif
+
+	_return _false,_unset 
+	
+_endmethod
+$
+
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method export_layers.export_collections(p_coll,p_geom_field,p_full_coll)
+	## 
+	##
+
+	_dynamic !print_float_precision!
+	!print_float_precision! << 10
+
+	_local cnt << 0
+	_local l_geom_field << p_full_coll.field(p_geom_field.as_symbol())
+	_local l_coll_name << p_full_coll.name
+	_for i_rwo _over p_coll.fast_elements()
+	_loop
+		cnt << cnt +1
+
+		_if cnt _mod _self.do_commit_after _is 0
+		_then
+			write(cnt ," - Records Sent")
+			.gdal_exp.commit_layer()
+		_endif
+
+		
+		l_coll_props << _self.attr_json(i_rwo,l_coll_name)
+		l_json_encoder << .json_enc.generate_string(l_coll_props)	
+		l_geom  << _self.ret_wkt_geom(i_rwo ,l_geom_field)
+		#l_geom  << ""
+
+		_if l_geom <> "" _andif  l_geom _isnt _unset 
+		_then
+			_try _with cond
+				.gdal_exp.migrate_data(l_json_encoder,l_geom,_self.is_text_format)
+				
+			_when java_error
+				write(cond)
+			_endtry 
+			
+		_endif
+
+	_endloop
+
+	
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method export_layers.get_geom_field(p_coll,p_geom_field)
+	## 
+	##
+
+	
+	_if p_coll.field(p_geom_field).geom_type _is :point _orif p_coll.field(p_geom_field).geom_type _is :simple_point _orif p_coll.field(p_geom_field).geom_type _is :text
+	_then
+		_return "POINT"
+	_elif p_coll.field(p_geom_field).geom_type _is :chain _orif p_coll.field(p_geom_field).geom_type _is :simple_chain
+	_then
+		_return "LINE"
+	_elif p_coll.field(p_geom_field).geom_type _is :area _orif p_coll.field(p_geom_field).geom_type _is :simple_area
+	_then
+		_return "POLYGON"
+	_endif
+	
+_endmethod
+$
+
+
+_pragma(classify_level=restricted, topic={mobile_activity_generator})
+_method export_layers.attr_json( an_rwo ,p_coll_name)
+	##
+	## Return AN_RWO's attributes as json
+	##
+
+
+	_local l_ele_props << equality_property_list.new()
+
+	_for i_key,i_recs  _over _self.field_mapping[p_coll_name].fast_keys_and_elements()
+	_loop
+		l_ele_props[i_recs[:out_name].write_string] << write_string(an_rwo.perform(i_key).default(""))
+	_endloop
+	
+	_return l_ele_props
+	
+_endmethod
+$
+
+
+
+
+_pragma(classify_level=advanced, topic={dtech})
+_method export_layers.num_coords()
+	##
+	## Helper method that returns the number of coordinates in this
+	## sector_rope.
+	##
+	_local num_coords << 0
+
+	_for a_sector _over _self.sectors.fast_elements()
+	_loop
+		num_coords +<< a_sector.size
+	_endloop
+
+	_return num_coords
+_endmethod
+$
+
+
+
+_pragma(classify_level=advanced, topic={dtech})
+_method export_layers.get_layer_definition(p_coll_name)
+	## 
+	##
+
+	l_field_list << equality_property_list.new()
+	_for i_key,i_recs  _over _self.field_mapping[p_coll_name].fast_keys_and_elements()
+	_loop
+		l_field_list[i_recs[:out_name].write_string] << i_recs[:type].lowercase
+	_endloop
+	
+	_return .json_enc.generate_string(l_field_list)
+
+	
+_endmethod
+$
+
+
+_pragma(classify_level=restricted, topic={mobile_activity_generator})
+_method export_layers.ret_wkt_geom( an_rwo, _optional geom_field )
+	##
+	## Return AN_RWO's geometry field GEOM_FIELD as json
+	##
+
+	_local source_cs << (source_view << an_rwo.source_collection.source_view).world.coordinate_system
+	_local target_cs << source_view.epsg_coordinate_system(_self.coordinate_system_name)
+	_local tx << transform.new_converting_cs_to_cs(source_cs, target_cs)
+	_local s << internal_text_output_stream.new()
+
+	geom_field << geom_field.default( an_rwo.visible_geometry_fields.an_element() )
+	a_geom << an_rwo.perform( geom_field.name )
+	_if a_geom _isnt _unset
+	_then
+		_if geom_field.geom_type _is :point _orif geom_field.geom_type _is :simple_point
+		_then
+			
+			s.write("POINT (")
+			a_coord << tx.convert(a_geom.coordinate)
+			_if a_coord.has_z?
+			_then
+				s.write(a_coord.y, " ", a_coord.x, " ", a_coord.z)
+			_else
+				s.write(a_coord.y, " ", a_coord.x)
+			_endif
+			s.write(")")
+		_elif geom_field.geom_type _is :text
+		_then
+			
+			s.write("POINT (")
+			a_coord << tx.convert(a_geom.first_coord)
+
+			_if a_coord.has_z?
+			_then
+				s.write(a_coord.y, " ", a_coord.x, " ", a_coord.z)
+			_else
+				s.write(a_coord.y, " ", a_coord.x)
+			_endif
+			s.write(")")
+		_elif geom_field.geom_type _is :chain _orif geom_field.geom_type _is :simple_chain
+		_then
+			
+			s.write("LINESTRING (")
+			sr << a_geom.sectors
+			total_coords << sr.num_coords()
+			coord_count << 0
+
+			_for a_sector _over sr.fast_elements()
+			_loop
+				_for co _over a_sector.fast_elements()
+				_loop
+					tx_coord << tx.convert(co)
+
+					_if tx_coord.has_z?
+					_then
+						s.write("", tx_coord.y, " ", tx_coord.x, " ", tx_coord.z, "")
+					_else
+						s.write("", tx_coord.y, " ", tx_coord.x, "")
+					_endif
+
+					coord_count +<< 1
+
+					_if coord_count < total_coords
+					_then
+						s.write(%,," ")
+					_endif
+				_endloop
+			_endloop
+			s.write(")")
+		_elif geom_field.geom_type _is :area _orif geom_field.geom_type _is :simple_area
+		_then
+			
+			s.write("POLYGON ((")
+			sr << a_geom.sectors
+			total_coords << sr.num_coords()
+			coord_count << 0
+
+			_for a_sector _over sr.fast_elements()
+			_loop
+				_for co _over a_sector.fast_elements()
+				_loop
+					tx_coord << tx.convert(co)
+
+					_if tx_coord.has_z?
+					_then
+						s.write("", tx_coord.y, " ", tx_coord.x, " ", tx_coord.z, "")
+					_else
+						s.write("", tx_coord.y, " ", tx_coord.x, "")
+					_endif
+
+					coord_count +<< 1
+
+					_if coord_count < total_coords
+					_then
+						s.write(%,," ")
+					_endif
+				_endloop
+			_endloop
+			s.write("))")
+		_endif
+	_else
+
+		_return ""
+	_endif
+
+	_return s.string
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={fme}, usage={export})
+_method export_layers.filter_results()
+	## 
+	## Fetches the results of the filters based on the
+	## configuration XML file
+	##
+	## Need to remove this method and rewamp it to export_config
+
+	_local p_xml_path << _self.xml_directory+"export_config.xml"
+
+	_local gpm << gis_program_manager
+	_local eq_props << equality_property_list.new()
+	
+	_local suc? << _false
+	_if (p_xml_path _isnt _unset) _andif system.file_exists?(p_xml_path)
+	_then
+		xml_config_doc << simple_xml.read_document_file(p_xml_path)
+
+		
+		_if ((tpel << xml_config_doc.top_element).xml_tag  _is :export_config)
+		_then
+			
+			
+			_for feature _over tpel.xml_elements.fast_elements()
+			_loop
+				_if (feature.xml_tag _is :feature_type)
+				_then
+
+					_local colds << feature.attribute(:dataset)
+					_local colnm << feature.attribute(:name)
+					_local geom << feature.attribute(:geom)
+
+					_local coll << gpm.databases[colds.as_symbol()].table_for_external_name(colnm)
+					_if coll _isnt _unset 
+					_then
+						eq_props[colnm] << equality_property_list.new_with(coll.name.write_string+"|"+geom,coll)
+						
+					_endif 
+				_endif 
+				
+			_endloop
+		_endif 
+
+	_endif
+
+	_return eq_props
+
+_endmethod 
+$
+
+
+
+
+_pragma(classify_level=basic, topic={fme}, usage={export})
+_method export_layers.load_driver_congiguration()
+	## 
+	##
+
+	_local l_driver_xml_path << _self.xml_directory+"driver_config.xml"
+	_local l_driver_config << property_list.new()
+
+	_global pp
+	pp<< l_driver_config
+	
+	_if l_driver_xml_path _isnt _unset _andif
+	    system.file_exists?(l_driver_xml_path)
+	_then
+		xml_config_doc << simple_xml.read_document_file(l_driver_xml_path)
+		
+		_if ((tpel << xml_config_doc.top_element).xml_tag  _is :driver_config)
+		_then
+			
+			
+			_for feature _over tpel.xml_elements.fast_elements()
+			_loop
+				_if (feature.xml_tag _is :formats)
+				_then
+
+					_for i_format _over feature.xml_elements.fast_elements()
+					_loop
+						
+						l_attributes << property_list.new()
+						_for i_attri _over i_format.xml_attributes()
+						_loop
+							l_attributes[i_attri.as_symbol()] << i_format.attribute(i_attri).write_string
+							
+						_endloop
+
+						
+						_for i_for_tags _over i_format.xml_elements.fast_elements()
+						_loop
+							
+							
+							l_tags << rope.new()
+							_for i_tag_atri _over i_for_tags.xml_attributes()
+							_loop	
+								l_tags.add_last(i_tag_atri.as_symbol()+"="+i_for_tags.attribute(i_tag_atri).write_string)
+							_endloop
+							
+							l_attributes[i_for_tags.xml_tag] << l_tags.join_as_strings("|")
+							
+							
+						_endloop
+						l_driver_config[i_format.attribute(:name).as_symbol()] << l_attributes
+						
+					_endloop 
+
+				_endif 
+				
+			_endloop
+		_endif 
+		
+		
+	_endif
+
+
+	_return l_driver_config
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={fme}, usage={export})
+_method export_layers.load_export_configuration()
+	## 
+	##
+
+	_local p_xml_path << _self.xml_directory+"export_config.xml"
+
+	_local gpm << gis_program_manager
+	_local eq_props << equality_property_list.new()
+	
+	_local suc? << _false
+	_if (p_xml_path _isnt _unset) _andif system.file_exists?(p_xml_path)
+	_then
+		xml_config_doc << simple_xml.read_document_file(p_xml_path)
+
+		
+		_if ((tpel << xml_config_doc.top_element).xml_tag  _is :export_config)
+		_then
+			
+			
+			_for feature _over tpel.xml_elements.fast_elements()
+			_loop
+				_if (feature.xml_tag _is :feature_type)
+				_then
+
+					l_attributes << equality_property_list.new()
+
+					_for i_attri _over feature.xml_attributes()
+					_loop
+						l_attributes[i_attri] << feature.attribute(i_attri).write_string
+						
+					_endloop
+
+					
+					eq_props[feature.attribute(:internal_name).as_symbol()] << l_attributes
+				_endif 
+				
+			_endloop
+		_endif 
+
+	_endif
+
+	_return eq_props
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={export_layers})
+_method export_layers.load_mapping_files(p_format)
+	## 
+	## 
+
+	_local l_map_folder << _self.module_directory+"\resources\base\map\"+p_format
+	_local l_field_coll_map << property_list.new()
+
+	_if system.file_exists?(l_map_folder)
+	_then
+
+		_protect	 
+
+			l_dir << directory_channel.new(l_map_folder, "*.xml") 
+
+			_loop 
+
+				_if ( a_filename << l_dir.get()) _is _unset  
+
+				_then  _leave  
+
+				_endif 
+
+
+				_local l_field_map << property_list.new()	
+				_local coll_name << a_filename.split_by(%.)[1]
+				_local l_file_path << l_map_folder+"\"+ a_filename
+
+				xml_config_doc << simple_xml.read_document_file(l_file_path)
+
+				
+				_if ((tpel << xml_config_doc.top_element).xml_tag  _is :schema)
+				_then
+					
+					
+					_for feature _over tpel.xml_elements.fast_elements()
+					_loop
+						_if (feature.xml_tag _is :field)
+						_then
+
+							_local l_fld_props_map << property_list.new()
+							_for i_attri _over feature.xml_attributes()
+							_loop
+								l_fld_props_map[i_attri.as_symbol()] << feature.attribute(i_attri).write_string
+								
+							_endloop
+
+							l_field_map[feature.attribute(:internal_name).as_symbol()] << l_fld_props_map
+						_endif 
+						
+					_endloop
+				_endif
+				
+
+				l_field_coll_map[coll_name.as_symbol()] << l_field_map
+
+			_endloop 			
+
+		_protection 
+
+			l_dir.close() 
+
+		_endprotect
+		
+	_endif
+
+	_return l_field_coll_map
+	
+_endmethod
+$

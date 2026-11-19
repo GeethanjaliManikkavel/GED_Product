@@ -1,0 +1,36 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : gp_circle_boundary
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Define gp_circle_boundary class.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:gp_circle_boundary)
+$
+
+def_slotted_exemplar(:gp_circle_boundary,
+	## 
+	## 
+	## 
+	{
+	},
+	:cs_rwo_record)
+
+$

@@ -1,0 +1,3 @@
+#ged_table_code_lookup
+swg_dsn_admin_engine_adds
+dm!gazetteer_adds

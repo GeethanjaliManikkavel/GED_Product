@@ -1,0 +1,92 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_service_point
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : During insert and update
+# operation, the gp_na_flag field value is automatically set
+# based on condition and The insert method creates a new service connection, while the update method synchronizes existing service connections with the latest premise ID.
+# for a service point.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+#_block
+#	ev << gis_program_manager.databases[:|electric|]
+#	sp << ev.collections[:eo_service_point]
+#	trans_rope << rope.new()
+#	_for a_sp _over sp.elements()
+#	_loop
+#		sc_coll << ev.collections[:eo_service_connection]
+#		prop << property_list.new_with(:premise_id    ,a_sp.source_id.write_string ,
+#					       :service_point ,a_sp,
+#					       :phasing       ,a_sp.phasing )
+#                trans_rope.add_last( record_transaction.new_insert(sc_coll,prop) )
+#		write("+++ adding a new dataset transaction +++")
+#		
+#	_endloop
+#	dt << dataset_transaction.new( trans_rope, "Inserting Service connections" )
+#
+#	dt.run()
+#_endblock
+#
+#$
+
+_pragma(classify_level=restricted)
+_method eo_service_point.br_ged_insert_service_connection()
+	## 
+	## Business Rule to insert the service Connection
+	sc_coll << _self.source_view.collections[:eo_service_connection]
+	prop << property_list.new_with(:premise_id    ,_self.source_id.write_string ,
+				       :service_point ,_self,
+				       :phasing       ,_self.phasing )
+	record_transaction.new_insert(sc_coll,prop).run()
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_point.br_ged_update_service_connection()
+	## 
+	##
+	_for a_serv_con _over _self.service_connections.elements()
+	_loop
+		prop << property_list.new_with(:premise_id, _self.source_id )
+		record_transaction.new_update(a_serv_con, prop).run()
+	_endloop
+_endmethod
+$
+_pragma(classify_level=restricted)
+_method eo_service_point.ged_naflag_insert_sp()
+	## 
+	##
+	_self.gp_na_flag << "0"
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_point.ged_naflag_update_sp()
+	## 
+	##
+	_if _self.gp_na_flag = "1" _then
+		_self.gp_na_flag << "2"
+	_else
+		_self.gp_na_flag << "0"
+	_endif 
+	
+_endmethod
+$
+

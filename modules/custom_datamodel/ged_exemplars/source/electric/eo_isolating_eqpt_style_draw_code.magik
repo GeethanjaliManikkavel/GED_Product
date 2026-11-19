@@ -1,0 +1,216 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_isolating_eqpt_inst
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Draws isolating equipment symbols
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+##=====================================================
+##         Method : draw_ed_fuse
+##=====================================================
+
+# need to compare this file with file with same name from ged_custom_styles module
+_method eo_isolating_eqpt_inst.draw_fuse( a_canvas, a_chain, a_rwo_style, draw?)
+	write("+++eo_isolating_eqpt_inst.draw_isolating_eqpt(   +++")
+
+
+
+	sec << a_chain.sectors.first
+	p1 << a_chain.sectors.first_coord #sec[1]
+	pn << a_chain.sectors.last_coord #sec[2]
+
+	ang << p1.angle_to(pn)
+	d << p1.distance_to( pn )
+	p2 << p1 + coordinate( d*0.2, 0)
+	
+	p4 << p1 + coordinate( d*0.8, 0)
+	p3 << (p2 + p4) * 0.5
+	p5 << (p2 + p3) * 0.5
+	p6 << (p3 + p4) * 0.5
+	p7 <<p1+coordinate(d*1,0)
+	
+	l1 << sector.new_with( p1, p2)
+	l2 <<  sector.new_with( p4, p7)
+	a1 << arc.new(p2,p5,p3)
+	a2 << arc.new(p4,p6,p3)
+	
+	#txfm << transform.new().translate( -p1.x, -p1.y).translate(p1.x,p1.y)
+	txfm << transform.new().translate( -p1.x, -p1.y).rotate( ang ).translate( p1.x, p1.y)
+	ls << a_rwo_style.actual_line_style
+	_if draw?
+	_then
+		
+		a1.transform(txfm).draw_on( a_canvas, ls )
+		a2.transform(txfm).draw_on( a_canvas, ls )
+		l1.transform( txfm ).draw_on( a_canvas,ls )
+		l2.transform( txfm ).draw_on( a_canvas,ls )
+		
+	_else 
+		a1.transform(txfm).undraw_on( a_canvas, ls )
+		a2.transform(txfm).undraw_on( a_canvas, ls )
+		l1.transform( txfm ).undraw_on( a_canvas,ls )
+		l2.transform( txfm ).undraw_on( a_canvas,ls )
+	_endif
+	
+
+	
+_endmethod
+#============================================================
+#	Method : style_data_for_app_type
+#============================================================
+
+_pragma(classify_level=basic,topic={ed_fuse_symbol},usage={internal})
+_method eo_isolating_eqpt_inst.style_data_for_app_type( app_type )
+
+	write("+++  +++",app_type)
+	
+	# Tells the style editor that a custom draw_flag method is available
+	# 	_if app_type _is :location _then
+	_return hash_table.new_with( :draw_method, :draw_isolating_eqpt|()| )
+	#	_endif
+_endmethod
+$
+#---------------------------------------------------------------------->
+
+
+_pragma(classify_level=basic,topic={ed_fuse_symbol},usage={internal})
+_method eo_isolating_eqpt_inst.draw_isolating_eqpt ( a_canvas, a_chain, a_rwo_style, draw?)
+	## 
+	## 
+
+	_if a_chain.rwo.device_type = "Fuse"
+	_then
+		_self.draw_fuse( a_canvas, a_chain, a_rwo_style, draw?)
+	_elif a_chain.rwo.device_type = "Circuit Breaker"
+	_then
+		_self.draw_circuitbreaker(a_canvas, a_chain, a_rwo_style, draw?)
+	_elif a_chain.rwo.device_type = "Isolator"
+	_then
+		_self.draw_isolator( a_canvas, a_chain, a_rwo_style, draw?)
+	_endif
+_endmethod
+$
+
+_method eo_isolating_eqpt_inst.draw_isolator( a_canvas, a_chain, a_rwo_style, draw?)
+
+	sec << a_chain.sectors.first
+	p1 << a_chain.sectors.first_coord #sec[1]
+	pn << a_chain.sectors.last_coord #sec[2]
+	
+	ang << p1.angle_to(pn)
+
+	d << p1.distance_to( pn )
+	p2 << p1 + coordinate( d*0.3, 0)
+	p3 << p2 + coordinate(d*0.3,d*0.2)
+	p4 << p3 +coordinate(0,-d*0.20)
+	p5 <<p1+coordinate(d*1,0)
+	txfm << transform.new().translate( -p1.x, -p1.y).rotate( ang ).translate( p1.x, p1.y)
+
+	ls << a_rwo_style.actual_line_style
+	state << _self.normal_status
+	open? << (state="Open")
+	
+	_if open?
+	_then
+		l1 << sector.new_with( p1, p2)
+		l2 <<  sector.new_with( p2, p3)
+		l3 << sector.new_with( p3, p3)
+		l4 <<sector.new_with( p4, p5)
+	_else 
+		l1 << sector.new_with( p1, p2)
+		l2 <<  sector.new_with( p2, p3)
+		l3 << sector.new_with( p3, p4)
+		l4 <<sector.new_with( p4, p5)
+	_endif 
+	
+	_if draw?
+	_then 
+		l1.transform( txfm ).draw_on( a_canvas)
+		l2.transform( txfm ).draw_on( a_canvas)
+		l3.transform( txfm ).draw_on( a_canvas)
+		l4.transform( txfm ).draw_on( a_canvas)
+	_else
+		l1.transform( txfm ).undraw_on( a_canvas)
+		l2.transform( txfm ).undraw_on( a_canvas)
+		l3.transform( txfm ).undraw_on( a_canvas)
+		l4.transform( txfm ).undraw_on( a_canvas)
+	_endif
+	
+_endmethod
+$
+_method eo_isolating_eqpt_inst.draw_circuitbreaker(a_canvas, a_chain, a_rwo_style, draw?)
+	
+	state << _self.normal_status
+	open? << (state="Open")
+	_if open? _then
+		fs << _self.clear_fill_style
+	_else
+		fs << _self.solid_fill_style
+	_endif
+	
+	sec << a_chain.sectors.first
+	p1 << a_chain.sectors.first_coord #sec[1]
+	pn << a_chain.sectors.last_coord #sec[2]
+	p2 << p1 +coordinate( p1.distance_to(pn), 0)
+	
+	p3 << p1+0.33*(p2-p1)
+	p4 << p2+0.33*(p1-p2)
+
+	ang << p1.angle_to(pn)
+
+	dd << p3.distance_to(p4)
+	
+	p5 << p3+coordinate( 0,dd*0.5)
+	p6 << p4+coordinate( 0,dd*0.5)
+	p7 << p4-coordinate( 0,dd*0.5)
+	p8 << p3-coordinate( 0,dd*0.5)
+	
+	s1 << sector.new_with( p1,p3 )
+	s2 << sector.new_with( p2,p4 )
+	s3 << sector.new_with( p5,p6,p7,p8,p5 )
+	txfm << transform.new().translate( -p1.x, -p1.y).rotate( ang ).translate(p1.x,p1.y)
+	
+	ls << a_rwo_style.actual_line_style
+	_if draw?
+	_then 
+		s1.transform(txfm).draw_on( a_canvas,ls)
+		s2.transform(txfm).draw_on( a_canvas,ls)
+		s3.transform(txfm).fill_on( a_canvas,fs)
+		s3.transform(txfm).draw_on( a_canvas,ls)
+	_else 
+		s1.transform(txfm).undraw_on( a_canvas,ls)
+		s2.transform(txfm).undraw_on( a_canvas,ls)
+		s3.transform(txfm).unfill_on( a_canvas,fs)
+		s3.transform(txfm).undraw_on( a_canvas,ls)
+	_endif
+
+_endmethod
+
+$
+#=========
+eo_isolating_eqpt_inst.define_shared_constant( :solid_fill_style, fill_style.new_solid( colour.called(:black)), _false)
+$
+eo_isolating_eqpt_inst.define_shared_constant( :clear_fill_style, fill_style.new_solid( colour.called(:white)), _false)
+
+$

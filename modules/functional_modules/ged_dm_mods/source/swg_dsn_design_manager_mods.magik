@@ -1,0 +1,607 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : swg_dsn_design_manager
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : To remove the 'Change Driver'
+# field on the design creation dialog, and manage the column
+# display inthe design browser without showing the 'change_driver'
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_DM_DIR\design_manager\modules\swg_dsn_manager_base\source\editors\swg_dsn_design_manager.magik
+
+_package sw
+$
+
+_pragma(classify_level=basic, topic={swg_design}, usage={redefinable}) 
+## A vector of field names on the swg_dsn_scheme table that will be presented
+## for a create scheme operation.  Note: at a minimum, the :name field must be included.
+swg_dsn_design_manager.define_shared_constant( :scheme_create_fields,
+	{:name}, 
+#	{:name, :change_driver}, 
+	_false) 
+$ 
+
+_pragma(classify_level=basic, topic={swg_design}, usage={redefinable}) 
+## A vector of field names on the swg_dsn_build_phase 
+## table that will be presented for a create build_phase operation. 
+## Note: at a minimum, the :name field must be included. 
+swg_dsn_design_manager.define_shared_constant( :build_phase_create_fields, 
+#	{:name, :change_driver, :comment},
+	{:name, :comment}, 	
+	_false) 
+$ 
+
+_pragma(classify_level=basic, topic={swg_design}, usage={redefinable}) 
+## Vector of field names to display.  Each item is a 
+## minimum two-element vector 
+##  - table name ( :project, :scheme, :build_phase or :design )
+##               ( :design will first try build_phase and then scheme )
+##  - field name ( may be a field name or a method name )
+##  - display width (optional) - defaults to field width
+swg_dsn_design_manager.define_shared_constant( :field_names_for_display, 
+	{
+		{:project,     :name,                 32}, 
+		{:scheme,      :fully_qualified_name, 32},
+#		{:scheme,      :set,                  32},
+		{:build_phase, :name,                 32}, 
+		{:design,      :status,               20}, 
+#		{:design,      :change_driver,        20}, 
+		{:project,     :job_title,            32},  
+		{:scheme,      :owner,                20}, 
+		{:scheme,      :geaendert_am,         12},
+		{:scheme,      :som_files,            20}
+	}, 
+	_false) 
+$ 
+
+_pragma(classify_level=restricted, topic={error_handling}, usage={subclassable}) 
+_method swg_dsn_design_manager.swg_dsn_scheme_out_of_date_handler 
+	
+	## Returns the procedure for handling the 
+	## swg_dsn_scheme_out_of_date warning condition, which prompts 
+	## the user to either confirm the merge is to be perfomred now 
+	## or later. 
+	## 
+	## Returns the result of calling _SELF.SHOW_QUESTION(), 
+	## displaying the condition message as the prompt along with 
+	## buttons labelled "Refresh Now" and "Refresh Later" to allow 
+	## the user to decide on whether to perform a scheme merge now 
+	## and cancel the operation (_TRUE returned) or to continue the 
+	## operation and perform a scheme merge at a later point in 
+	## time (_FALSE returned). 
+	
+	_local me << _self
+#
+#	>> _proc @model_user_error_proc(a_cond)
+#		   _import me
+#		    mh << message_handler.new(:condition)
+#		   _return me.show_question(mh.human_string(:refresh_now),
+#					    mh.human_string(:refresh_later),
+#					    a_cond.report_contents_string)
+#	   _endproc
+
+	# Start Change for GED Upgrdae
+	_local me_app << _self.application # GED Upgrade - Added
+	
+	>> _proc @model_user_error_proc(a_cond)
+		   _import me
+		   _import me_app # GED Upgrade - Added
+		   
+		    mh << message_handler.new(:condition)
+
+		   # GED Upgrade - Changes Start - Added the condition to avoid the Refresh later, while opening the design from design manager for GED users.
+		    _local l_user_logins << {"GED_JOB"} # FIXME 
+		   _if me_app _is _unset _orif _not me_app.responds_to?(:application_name) 
+		   _then
+			   _return _true
+		   _elif me_app _isnt _unset _andif
+			 l_user_logins.eq_includes?(gis_program_manager.login_name)
+		   _then
+			   _return _true
+		   _elif  me_app _isnt _unset 
+		   _then
+			   #_return me.show_alert( a_cond.report_contents_string,mh.human_string(:refresh_now))
+			   _return me_app.show_alert( a_cond.report_contents_string,mh.human_string(:refresh_now))
+		   _endif
+		   
+		   # End Change
+		   
+		   _return me.show_question(mh.human_string(:refresh_now),
+					    mh.human_string(:refresh_later),
+					    a_cond.report_contents_string)
+	   _endproc
+_endmethod 
+$ 
+
+
+_pragma(classify_level=restricted, topic={swg_design})
+_private _method swg_dsn_design_manager.int!merge_scheme_complete(completion_data)
+	##
+	## Called from the methods add_scheme_to_design_set_complete(),
+	## merge_scheme_complete() and
+	## merge_and_post_scheme_complete(), after notification is
+	## received from the engine that a merge_scheme() process or a
+	## merge_and_post_scheme() process is complete, to perform the
+	## common post merge_scheme completion action required.
+	##
+	## COMPLETION_DATA is the list of parameters initially passed
+	## by _SELF to the engine for performing that method.
+	#
+	## ASSUMES: COMPLETION_DATA[:initiator] is _SELF
+	##
+
+	# Under normal conditions, this will be a property list with
+	# the results of the action.
+
+	msg_recv << completion_data[:message_receiver].default(_self)
+
+	_if completion_data[:result] _is _true
+	_then
+		# GED Upgrade - RPS, Changes to kill the merging progress dialog
+		_if completion_data[:progress_dialog] _isnt _unset
+		_then 
+			completion_data[:progress_dialog].close()
+			completion_data.remove_key(:progress_dialog)
+		_endif
+		#End Change
+		
+		msg_recv.show_message(_self.message(:process_complete))
+	_else
+
+
+		err_msg << completion_data[:error_reason]
+		_if err_msg.is_class_of?(symbol)
+		_then
+			err_msg << swg_dsn_engine.message(err_msg, err_msg)
+		_endif
+		_if err_msg _is _unset
+		_then
+			err_msg << _self.message(:unknown_error_reason)
+		_endif
+
+		# GED Upgrade - RPS, Changes to kill the merging progress dialog
+		_if completion_data[:progress_dialog] _isnt _unset
+		_then 
+			completion_data[:progress_dialog].close()
+			completion_data.remove_key(:progress_dialog)
+		_endif
+		#End Change
+		
+		err_cond << completion_data[:error_condition]
+		_if err_cond _isnt _unset _andif err_cond.name _is :rollforward_failed_due_to_continuous_design_update
+		_then
+			# This is a special error condition happens when rollfoward on
+			# design manager dataset run into recursion becuase of
+			# continuous update of the same project/design/phase from another user . So, the message
+			# doesnt require to prefix with  "Process is Failed"
+			msg_recv.show_message(err_msg)
+		_else
+			msg_recv.show_message(_self.message(:process_failed, _unset, err_msg))
+		_endif
+	_endif
+
+	_if (sch << completion_data[:scheme]) _isnt _unset
+	_then
+		all_updated_ids << equality_set.new_with(sch.id)
+		all_updated_ids.add(sch.project.id)
+	_endif
+	_if (upd_sch << completion_data[:updated_schemes]) _isnt _unset
+	_then
+		_for i _over upd_sch.fast_elements() _loop all_updated_ids.add(i.id) _endloop
+	_endif
+
+	_self.refresh_list_attributes(all_updated_ids)
+
+_endmethod
+$
+_pragma(classify_level=restricted, topic={swg_design})
+_method swg_dsn_design_manager.delete_scheme()
+	##
+	## Delete all selected schemes.
+	##
+
+	_dynamic !swg_dsn_display_orphan_projects?! << _true
+	_dynamic !swg_dsn_short_transaction_rollforward?! << _false
+
+	_local me         << _self
+	_local n_selected << 0
+	_local count      << 0
+
+	_if (sch_list << _self.selected_schemes).size = 0
+	_then
+		_self.user_error(:no_selected_schemes)
+	_endif
+
+	_if _self.warn_of_any_design_dependency_children(sch_list) _is _false
+	_then
+		_return _false
+	_endif
+
+	ae << swg_dsn_admin_engine
+	act_sch << ae.active_scheme
+
+	# Weed out any design that has been posted but not been deleted
+	# from the top design. In that case, remove it and its sub
+	# designs from the list. If the list becomes empty
+	# check_posted_sub_design() will call abort
+	sch_list_checked_for_posted << _self.check_posted_sub_design(sch_list)
+	_if sch_list_checked_for_posted.empty?
+	_then
+		!abort!()
+	_endif
+
+	# Get all schemes that are eligible for deletion.  Start by
+	# assuming that all selected schemes, and their children, are
+	# eligible for deletion.  If the authorisation is not
+	# sufficient to delete any scheme, then remove it (and its
+	# ancestors) from the list.  Note:
+	#  - the children are added initially, since they will be
+	#    cascade-deleted as part of the delete action.
+	#  - the ancestors are removed if disallowed, since their
+	#    cascase-delete must not initiate a delete of the
+	#    disallowed scheme.
+
+	all_sch << equality_set.new()
+	_for i _over sch_list_checked_for_posted.fast_elements()
+	_loop
+		all_sch.add_all(i.all_schemes_of_sub_tree())
+	_endloop
+
+	_if _self.question_alert(:yes, :no, :make_sure_to_delete_scheme) _is _false
+	_then
+		_return
+	_endif
+
+	# Weed out all candidates that cannot be deleted due to
+	# permission problems. if the list becomes empty
+	# check_permission() will call abort
+	tbd_sch << _self.check_permission_to_delete_schemes(all_sch)
+
+	_if act_sch _isnt _unset _andif
+	    tbd_sch.includes?(act_sch)
+	_then
+		# Confirm deleting the active scheme.
+		_if _not _self.question_alert(:continue, :cancel,
+					      :confirm_delete_active_scheme)
+		_then
+			_return
+		_endif
+		# Deactivate the scheme.  Just in case anything is updated,
+		# commit to avoid confusion - this doesn't matter that the
+		# user does not get a chance to confirm, since the design
+		# will get deleted anyway.
+		.grs.spatial_object_controller.commit()
+		_self.activate_design(_unset)
+	_endif
+
+	_if (dlb << .menu_items[:data_list_box]) _isnt _unset
+	_then
+		dlb.selection.select_clear()
+		.selected_hierarchy_record << _unset
+	_endif
+
+	_self.info_string << _self.message(:deleting_schemes)
+
+	# Adding all the dependent schemes to "to be deleted" scheme
+	# list
+	_for sch_hier _over .full_scheme_list.fast_elements()
+	_loop
+		dep_scheme << sch_hier[2]
+
+		_if dep_scheme.owning_build_phase _isnt _unset _andif
+		    tbd_sch.includes?(dep_scheme.owning_build_phase.scheme)
+		_then
+			tbd_sch.add(dep_scheme)
+		_endif
+	_endloop
+
+	ok? << _false
+	_protect
+		# Iteratively, have all picked out schemes deleted
+		n_selected << tbd_sch.size
+		count << 0
+
+		_for deletion_root _over tbd_sch.fast_elements()
+		_loop
+			count +<< 1
+			# Could be cascade-deleted already.
+			_if _not deletion_root.is_valid?
+			_then
+				_continue
+			_endif
+
+			# For a design that has been posted, it is essential that only
+			# its top scheme can be deleted, sub schemes are deleted during
+			# cascade deletion. The following code ensures the order of the
+			# deletion. If the design has not been posted, then the
+			# deletion will work as is, this is to ensure that for a
+			# statemodel that does not implement publish behaviour, there
+			# is no bahviour change in this method.
+			_if deletion_root.has_been_posted_to_design_top?() _andif
+			    deletion_root.parent _isnt _unset _andif
+			    tbd_sch.includes?(deletion_root.parent)
+			_then
+				_continue
+			_endif
+
+			#_self.info_string << _self.message(:deleting_scheme,_unset, "")
+			_self.info_string << _self.message(:deleting_scheme,_unset,deletion_root.name)
+
+			_catch @delete_scheme
+
+				# Handle related designs with unposted errors with "Yes", "No" options
+				# to delete or not, if the user selects "Yes" then the Related
+				# Design will be deleted, otherwise (if "No" is selected)
+				# skipped, and the system will contine with deleting any
+				# remaining schemes to be deleted.
+				_handling swg_dsn_confirm_delete_related_design_unposted_changes _with _self.swg_dsn_yes_no_prompter
+				_handling swg_dsn_cant_delete_related_design_unposted_changes _with _proc() _throw @delete_scheme _endproc
+
+				# Specific errors: Skip to the next root
+				_handling swg_dsn_not_authorised,
+				swg_dsn_scheme_occupied _with
+				_proc(cond)
+					_import me
+					me.show_message(cond.report_contents_string)
+					_throw @delete_scheme
+				_endproc
+
+				# Handle design system errors with the option to skip or cancel.
+				_handling swg_dsn_error _with
+				_proc(cond)
+					_import me, n_selected, count
+
+					_if count = n_selected
+					_then
+						me.show_message(cond.report_contents_string)
+						!abort!()
+					_elif me.show_question(me.message(:skip),
+							       me.message(:cancel),
+							       cond.report_contents_string)
+					_then
+						_throw @delete_scheme
+					_else
+						!abort!()
+					_endif
+				_endproc
+
+				# delete the schemes
+				n_deleted << ae.delete_scheme(deletion_root)
+
+			_endcatch
+		_endloop
+
+
+		ok? << _true
+
+	_protection
+		# Note that performing the rollforward() will result in a
+		# notification that detects the deleted objects and calls
+		# refresh_list_attributes() - so an explicit call is not
+		# required.
+		#_self.refresh_list_attributes()
+		ae.rollforward()
+		_if ok?
+		_then
+			_self.info_string << _self.message(:schemes_deleted)
+		_else
+			_self.info_string << ""
+		_endif
+
+		# Project and/or scheme editor may no longer contain
+		# valid data.  They should be closed in that case.
+		#_self.maintain_design_editors()
+	_endprotect
+	_self.post_delete_scheme()
+	_self.changed(:delete_scheme)
+
+	# GED Upgrade - RPS, Added to refresh the user application's gazetteer tree
+	# refresh while deleting the design from the design browser
+	_if !g_dm_gazetteer! _isnt _unset
+	_then
+		!g_dm_gazetteer!.run_query()
+	_endif
+	# End Change
+_endmethod
+$
+
+
+_pragma(classify_level=restricted, topic={swg_design})
+_private _method swg_dsn_design_manager.check_permission_to_delete_schemes(sch_list)
+	##
+	##
+
+	ae << swg_dsn_admin_engine
+	tbd_sch << equality_set.new_from(sch_list)
+	count << 0
+	n_selected << sch_list.size
+
+	#GED Upgrade , RPS , Get the project for deleting te parent
+	# project, if the the self design doesnt has any sibling designs for this parent
+	av << swg_dsn_admin_engine.get_admin_view()
+	l_prj << av.collections[:swg_dsn_project]
+	# END Change
+	
+	_for sch _over sch_list.fast_elements()
+	_loop
+		count+<<1
+		_if _not tbd_sch.includes?(sch)
+		_then
+			# Already removed from the list - disregard.
+			_continue
+		_endif
+
+		can_be_deleted? <<_self.check_scheme_delete_status(sch)
+
+		# GED upgrade - RPS  , A project should have atleast one design and
+		# user should not be able to delete the design if there is only
+		# one design in the project.
+		
+		_if _not _self.ged!owner?( sch) 
+		_then
+			_self.show_message("You are not the owner of this design. Only the owner of the design can delete the design.")
+			_return 
+		_endif
+
+		pred << predicate.eq(:name, sch.inf_project)
+		_if l_prj.select(pred).an_element().inf_schemes < 2
+		_then
+			str << "A project should have at least one design. Do you want to delete the project?"
+			
+			_if _self.show_question("Yes","No",str )
+			_then 
+				_self.delete_project()
+				_return
+			_endif
+			
+			# Below return is commented if the user wants to delete the
+			# design but keep the project.
+			
+			#_return
+		_endif
+		# END Change
+		
+		ok? << _false
+		# check the authorisation: if the user is not allowed to delete
+		# a scheme then he will be asked whether to skip the scheme or
+		# to cancel.
+
+		_if _not ae.permission_for?(:delete_scheme, sch)
+		_then
+			str << "".concatenation(_self.message(:no_authorisation), " ",
+						_self.message(:swg_dsn_action), " ",
+						swg_dsn_right.message(:delete_scheme),
+						_self.message(:swg_dsn_object), " ",
+						sch.name, ")")
+
+			_if count = n_selected
+			_then
+				_self.show_message(str)
+				!abort!()
+			_elif _not _self.show_question(_self.message(:skip),
+						       _self.message(:cancel),
+						       str)
+			_then
+				!abort!()
+			_endif
+
+			# User decided to skip the scheme; so remove all its ancestors
+			# from the candidate set, too. (We may not delete a scheme a
+			# descendent of which is not allowed to be deleted.)
+			tbd_sch.remove_all(sch.all_ancestor_schemes())
+		_endif
+	_endloop
+
+	_return tbd_sch
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={swg_design})
+_private _method swg_dsn_design_manager.int!delete_projects(del_prj_list, delete_with_schemes?)
+
+	## Actually do the work to delete a project and it's schemes.
+	_local me         << _self
+	_local n_selected << del_prj_list.size
+	_local count      << 0
+
+	_if (act_sch << swg_dsn_admin_engine.active_scheme) _isnt _unset
+	_then
+		act_prj << act_sch.project
+	_else
+		act_prj << _unset
+	_endif
+
+	ok? << _false
+	_self.info_string << _self.message(:deleting_projects)
+
+	_protect
+		_for prj _over del_prj_list.fast_elements()
+		_loop
+			count+<<1
+			_self.info_string << _self.message(:deleting_project,_unset,prj.name)
+
+			_if prj = act_prj
+			_then
+				# Deactivate the scheme.  Just in case anything is updated,
+				# commit to avoid confusion - this doesn't matter that the
+				# user does not get a chance to confirm, since the design
+				# will get deleted anyway.
+				.grs.spatial_object_controller.commit()
+				_self.activate_design(_unset)
+				act_prj << _unset
+			_endif
+
+			_catch @delete_project
+				# Handle related designs with unposted errors with "Yes", "No" options
+				# to delete or not, if the user selects "Yes" then the Related
+				# Design will be deleted, and the system will contine with
+				# deleting other designs in its project and its project. If the
+				# user selects "No" then the deletion of the RD, along with all
+				# other designs in its project and its project will be aborted
+				# but the system will continue with deleting all other projects
+				# selected for deletion.
+				_handling swg_dsn_confirm_delete_related_design_unposted_changes _with _self.swg_dsn_yes_no_prompter
+				_handling swg_dsn_cant_delete_related_design_unposted_changes _with _proc() _throw @delete_project _endproc
+
+				# Handle design system errors with the option to skip or cancel.
+				_handling swg_dsn_error _with
+				_proc(cond)
+					_import me, n_selected, count
+
+					_if count = n_selected
+					_then
+						me.show_message(cond.report_contents_string)
+						!abort!()
+					_elif me.show_question(me.message(:skip),
+							       me.message(:cancel),
+							       cond.report_contents_string)
+					_then
+						_throw @delete_project
+					_else
+						!abort!()
+					_endif
+				_endproc
+				swg_dsn_admin_engine.delete_project(prj, delete_with_schemes?)
+			_endcatch
+		_endloop
+
+		ok? << _true
+	_protection
+		# Rollfoward will refresh_list_attributes()
+		swg_dsn_admin_engine.rollforward()
+		_if ok?
+		_then
+			_self.info_string << _self.message(:projects_deleted)
+		_else
+			_self.info_string << ""
+		_endif
+	_endprotect
+
+	_self.changed(:delete_project)
+
+	# GED Upgrade - RPS, Added to refresh the user application's gazetteer tree
+	# refresh while deleting the project from the design browser
+	_if !g_dm_gazetteer! _isnt _unset
+	_then
+		!g_dm_gazetteer!.run_query()
+	_endif
+	# End Change
+_endmethod
+$

@@ -1,0 +1,8 @@
+<config>
+  <source name="design_changes" class="design_changes_schematic_source" identifier="eo_schematic_changes"/>
+  <source name="map_selection"  class="map_selection_schematic_source"/>
+  <source name="map_view" class="map_view_schematic_source"/>
+  <source name="select_circuits" class="select_circuits_schematic_source"/>
+  <source name="schematic_qm_flags" class="qm_flags_schematic_source"/>
+  <qm_activity name="eo_qm_schematics"/>
+</config>

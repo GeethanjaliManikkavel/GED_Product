@@ -1,0 +1,279 @@
+﻿/*<meta />*/
+/* Styles for notes with icon bubbles */
+/**************************************/
+:root
+{
+	--note-icon-size: 22px;
+	--note-icon-padding: 3px;
+}
+
+.note-info, .note-important, .note-tip, .note-caution, .note-warning, .note-announcement, .note-success
+{
+	background-color: var(--note-bgcol);
+	position: relative;
+	padding: 1rem;
+	margin-top: 1rem;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+p.note-info + p.note-info,
+p.note-important + p.note-important,
+p.note-tip + p.note-tip,
+p.note-caution + p.note-caution,
+p.note-warning + p.note-warning,
+p.note-announcement + p.note-announcement,
+p.note-success + p.note-success
+ /* for consecutive notes, give them a bit more space */
+{
+	margin-top: 1.25rem;
+}
+
+
+div.note-info p:first-child, 
+div.note-important-icon p:first-child,
+div.note-warning p:first-child, 
+div.note-tip p:first-child, 
+div.note-announcement p:first-child, 
+div.note-caution p:first-child, 
+div.note-success p:first-child
+/* remove extra space before the first paragraph in a note div */
+{
+	margin-top: 0;
+}
+
+div.note-info p:last-child, 
+div.note-important-icon p:last-child,
+div.note-warning p:last-child, 
+div.note-tip p:last-child, 
+div.note-announcement p:last-child, 
+div.note-caution p:last-child,
+div.note-success p:last-child
+/* remove extra space after the last paragraph in a note div */
+{
+	margin-bottom: 0;
+}
+
+div.note-info > ul, 
+div.note-important-icon > ul,
+div.note-warning > ul, 
+div.note-tip > ul, 
+div.note-announcement > ul, 
+div.note-caution > ul,
+div.note-success > ul,
+div.note-info > ol, 
+div.note-important-icon > ol,
+div.note-warning > ol, 
+div.note-tip > ol, 
+div.note-announcement > ol, 
+div.note-caution > ol,
+div.note-success > ol
+/* a bit of space if the div starts with a list */
+{
+	margin-top: 12px;
+}
+
+
+h2 + p.note-info, h2 + div.note-info,
+h2 + p.note-important, h2 + div.note-important,
+h2 + p.note-warning, h2 + div.note-warning,
+h2 + p.note-tip, h2 + div.note-tip,
+h2 + p.note-announcement, h2 + div.note-announcement,
+h2 + p.note-caution, h2 + div.note-caution
+/* add a little extra space after h2 */
+{
+	margin-top: 1.5rem;
+}
+
+h1 + p.note-info, h1 + div.note-info,
+h1 + p.note-important, h1 + div.note-important,
+h1 + p.note-warning, h1 + div.note-warning,
+h1 + p.note-tip, h1 + div.note-tip,
+h1 + p.note-announcement, h1 + div.note-announcement,
+h1 + p.note-caution, h1 + div.note-caution
+/* add a little extra space after h1 */
+{
+	margin-top: 2.25rem;
+}
+
+
+table + p.note-info, table + div.note-info,
+table + p.note-important, table + div.note-important,
+table + p.note-warning, table + div.note-warning,
+table + p.note-tip, table + div.note-tip,
+table + p.note-announcement, table + div.note-announcement,
+table + p.note-caution, table + div.note-caution
+/* add a little extra space after a table */
+{
+	margin-top: 2rem;
+}
+
+/* List item notes */
+
+
+li.note-info,
+li.note-important,
+li.note-warning,
+li.note-tip,
+li.note-announcement,
+li.note-caution
+{
+	display: block;
+	list-style-image: none;
+	list-style-type: none;
+}
+
+
+/*Information notes */
+
+.note-info::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	position: absolute;
+	padding: 14px 12px 12px 14px;
+	background-image: url('note_icons/info_white_24dp.svg');
+	background-color: var(--note-info);
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+/* Important notes */
+
+.note-important::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/priority_high_white_24dp.svg');
+	background-color: var(--note-important);
+	position: absolute;
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+
+/* Warning notes */
+
+.note-warning::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/emergency_home_white_24dp.svg');
+	background-color: var(--note-important);
+	position: absolute;
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+/* Tip notes */
+
+.note-tip::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/lightbulb_white_24dp.svg');
+	background-color: var(--note-tip);
+	position: absolute;
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+.note-success::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 3px;
+	background-position-y: 2px;
+	background-size: 21px;
+	position: absolute;
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/thumb_up_white_24dp.svg');
+	background-color: var(--note-tip);
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+/* Caution notes */
+
+.note-caution::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	position: absolute;
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/report_white_24dp.svg');
+	background-color: var(--note-caution);
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+/* Announcement notes */
+
+.note-announcement::before
+{
+	content: '';
+	background-repeat: no-repeat;
+	background-position-x: 2px;
+	background-position-y: 2px;
+	background-size: var(--note-icon-size);
+	position: absolute;
+	padding: 14px 12px 12px 14px;
+	background-image:url('note_icons/notifications_white_24dp.svg');
+	background-color: var(--note-caution);
+	line-height: 100%;
+	border-radius: 20%;
+	top: -13px;
+	left: -8px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}

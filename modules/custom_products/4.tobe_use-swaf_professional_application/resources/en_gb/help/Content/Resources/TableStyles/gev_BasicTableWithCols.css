@@ -1,0 +1,1451 @@
+/* MadCap Table Style: */
+
+/*<meta Version="9" />*/
+
+mcTableStyle
+{
+	name: gev_BasicTableWithCols;
+	border-collapse: collapse;
+	border-top-style: solid;
+	border-top-width: 1px;
+	border-top-color: #cccccc;
+	border-bottom-style: solid;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	max-id: 5;
+	cell-padding-left: 12px;
+	cell-padding-right: 12px;
+	cell-padding-top: 8px;
+	cell-padding-bottom: 8px;
+	mc-hide-bottom-ruling: false;
+	margin-left: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	margin-right: 2rem;
+	border-left-style: solid;
+	border-left-width: 1px;
+	border-left-color: #cccccc;
+	border-right-style: solid;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+}
+
+mcTableColumnStyle
+{
+	span: 1;
+	name: Column1;
+	id: 0;
+	vertical-align: top;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #cccccc;
+}
+
+mcTableColumnStyle
+{
+	span: 1;
+	id: 5;
+	name: Icon;
+	type: Manual;
+	text-align: center;
+	vertical-align: middle;
+}
+
+mcTableHeadStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 2px;
+	separator-color: #005e60;
+	name: Header1;
+	id: 2;
+	text-align: left;
+	vertical-align: bottom;
+	color: #005e60;
+	font-weight: 500;
+	background-color: #ffffff;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #cccccc;
+	name: Body1;
+	id: 1;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	id: 4;
+	name: Subsection_Header;
+	type: Manual;
+	color: #005e60;
+	vertical-align: middle;
+	cell-content-style-tag: p;
+	cell-padding-left: 12px;
+	cell-padding-right: 12px;
+	cell-padding-top: 8px;
+	cell-padding-bottom: 8px;
+	font-style: italic;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #005e60;
+}
+
+mcTableFootStyle
+{
+	span: 1;
+	separator-style: none;
+	separator-width: 1px;
+	separator-color: #000000;
+	name: Footer1;
+	id: 3;
+}
+
+
+/* Cell Styles: */
+ 
+.TableStyle-gev_BasicTableWithCols
+{
+	border-collapse: collapse;
+	mc-hide-bottom-ruling: false;
+	border-left-style: solid;
+	border-left-color: #cccccc;
+	border-left-width: 1px;
+	border-right-style: solid;
+	border-right-color: #cccccc;
+	border-right-width: 1px;
+	border-top-style: solid;
+	border-top-color: #cccccc;
+	border-top-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #cccccc;
+	border-bottom-width: 1px;
+	margin-left: 2rem;
+	margin-right: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	border-spacing: 0px 0px;
+}
+
+.TableStyle-gev_BasicTableWithCols-Column-Column1
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-Column-Icon
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-Head-Header1
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadI-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadI-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadE-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadE-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadF-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadF-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadH-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadH-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadD-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadD-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadC-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadC-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadB-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadB-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadA-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadA-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadG-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadG-Column1-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadI-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadI-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadE-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadE-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadF-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadF-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadH-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadH-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadD-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+	border-bottom-width: 2px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadD-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadC-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadC-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadB-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadB-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadA-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadA-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadG-Icon-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #005e60;
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+	background-color: #ffffff;
+}
+
+.TableStyle-gev_BasicTableWithCols-HeadG-Icon-Header1 p
+{
+	color: #005e60;
+	font-weight: 500;
+}
+
+.TableStyle-gev_BasicTableWithCols-Foot-Footer1
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootI-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootI-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootE-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootE-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootF-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootF-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootH-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootH-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootD-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootD-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootC-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootC-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootB-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootB-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootA-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootA-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootG-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootG-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootI-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootI-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootE-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootE-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootF-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootF-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootH-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootH-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootD-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootD-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootC-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootC-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootB-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootB-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootA-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootA-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-FootG-Icon-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-FootG-Icon-Footer1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-Body-Body1
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Icon-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Icon-Body1 p
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-Body-Subsection_Header
+{
+	
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-right-width: 1px;
+	border-right-color: #cccccc;
+	border-right-style: solid;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Column1-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Column1-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyI-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyE-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyF-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyH-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #005e60;
+	border-bottom-style: solid;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyD-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyC-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyB-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyA-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Icon-Subsection_Header
+{
+	color: #005e60;
+	font-style: italic;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.TableStyle-gev_BasicTableWithCols-BodyG-Icon-Subsection_Header p
+{
+	color: #005e60;
+	font-style: italic;
+}
+
+

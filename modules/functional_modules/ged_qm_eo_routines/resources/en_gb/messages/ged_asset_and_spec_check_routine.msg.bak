@@ -1,0 +1,5 @@
+#% text_encoding = iso8859_1
+
+:external_name			GED Asset and Spec check 
+:no_asset			This record does not have an Existing Assets field. Please insert their asset..
+:no_spec			This asset don't have spec. Please insert their specification...

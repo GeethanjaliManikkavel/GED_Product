@@ -1,0 +1,54 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_composite_switch
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Manages composite switch components and templates 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=restricted)
+_method eo_composite_switch.load_template(a_template)
+
+	_local source_view << _self.source_view
+
+	## GED update from 434 to 536
+	_if _self.extent _is _unset
+	_then
+		l_geom << _self.location
+		_if l_geom _is _unset #geometry is mandatory for composite switch
+		_then
+			condition.raise(:user_error , :string , "Set Location Geometry")
+			_return
+		_endif 
+		
+		l_from_b << a_template.internals_bounds
+		l_to_b << bounding_box.new_centred(l_geom.x, l_geom.y, l_from_b.width/0.7, l_from_b.height/2)
+	_else
+		
+		l_geom << _self.extent
+		l_to_b << l_geom.bounds
+	_endif
+	_self.do_load_template(a_template, geom, to_b)
+_endmethod
+$
+
+

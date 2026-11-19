@@ -1,0 +1,356 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Conduit Spec</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Conduit Spec</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_conduit_spec</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_conduit_spec</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field" > <td> Spec Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_name">
+Type: eo_spec_name <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: spec_name<br/>
+ </td>
+	<td>The name which uniquely identifies a particular specification in this specification table. If the same name is used in a different spec table, it may refer to something entirely different</td> </tr>
+	<tr class="dd_phys_field" > <td> Manufacturer </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_manufacturer">
+Type: eo_spec_manufacturer <br/>
+</a>
+Physical Type: :ds_char16canon(25) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 25<br/>
+Internal Name: manufacturer<br/>
+ </td>
+	<td>The name of the manufacturer of this asset or material</td> </tr>
+	<tr class="dd_phys_field" > <td> Manufacturer Code </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_manufacturer_code">
+Type: eo_manufacturer_code <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: manufacturer_code<br/>
+ </td>
+	<td>The manufacturer's code for the asset represented by this spec. Only used if the spec is specific to a particular manufacturer</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Conduit Type </td>
+ <td>
+<a href="eo_conduit_type.html">
+Enumerator: eo_conduit_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: conduit_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Circular </td>
+ <td>
+<a href="eo_yes_or_no_unk.html">
+Enumerator: eo_yes_or_no_unk<br/>
+</a>
+Domains: 3
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: is_circular<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> External Diameter </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: external_diameter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Internal Diameter </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: internal_diameter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> External Height </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: external_height<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Internal Height </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: internal_height<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> External Width </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: external_width<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Internal Width </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: internal_width<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Material </td>
+ <td>
+<a href="eo_conduit_material.html">
+Enumerator: eo_conduit_material<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: material<br/>
+ </td>
+	<td>The material from which the asset is made e.g Aluminium, Copper, etc</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Solid </td>
+ <td>
+<a href="eo_yes_or_no_unk.html">
+Enumerator: eo_yes_or_no_unk<br/>
+</a>
+Domains: 3
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: is_solid<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_conduit.html">
+Conduits
+</a>
+</td> <td>
+<a href="eo_conduit.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_conduit.html">
+Conduit
+</a>
+<br/>
+Intermediate Table: dd_table(int!eo_conduit_sp_eo_conduit)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_conduit.specification)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: conduits<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Description </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_description">
+Type: eo_spec_description <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: description<br/>
+ </td>
+	<td>Text on a spec record which clarifies the use or purpose of the object represented by that spec, where this is not obvious from the Spec Name assigned by the company</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Obsolete </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: obsolete<br/>
+ </td>
+	<td>If true, this spec cannot be used for new construction. It is only valid when updating the spec of assets already in the network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Real Spec </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: real_spec<br/>
+ </td>
+	<td>If True, this spec is a genuine one. If False, the spec was created by the system as a way to record incomplete physical or electrical properties of existing network objects</td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_conduit_sp_eo_conduit.html">
+dd!join6157
+</a>
+</td> <td>
+<a href="int!eo_conduit_sp_eo_conduit.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_conduit_sp_eo_conduit.html">
+int!eo_conduit_sp_eo_conduit
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_conduit_sp_eo_conduit.dd!join6157!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6157<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

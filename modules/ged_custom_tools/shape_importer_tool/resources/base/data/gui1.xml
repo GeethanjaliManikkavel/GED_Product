@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<gui>
+	<!-- MENUBAR -->
+	<!-- <menu name="menubar" type="menubar">
+	<submenu name="file" mnemonic_id="file_m">
+		<action name="mapping_items.exit" />	
+	</submenu>
+
+	<submenu name="actions" mnemonic_id="actions_m">
+	    <action name="mapping_items.apply"/>
+	</submenu> -->
+
+	<!-- <submenu name="help" mnemonic_id="help_m">
+		<action name="mapping_items.help" />	
+	</submenu> -->
+    <!-- </menu> -->
+
+    <!-- <toolbar name="actions">	 -->   
+	    <!-- <action name="mapping_items.exit" /> -->
+	    <!-- <action name="mapping_items.help" /> -->
+    <!-- </toolbar>  --> 
+    
+    <!-- <dock name="top">
+	<toolbar name="actions"/>
+    </dock> -->
+
+    <work_area>
+	<paned_window side_by_side="no" dynamic="no">
+	    <plugin plugin_name="mapping_items"/>
+	</paned_window>
+    </work_area>
+
+    <statusbar name="default">
+	<pane id="status" style="innie" width="3" springy="true"/>
+    </statusbar>
+	
+</gui>
+

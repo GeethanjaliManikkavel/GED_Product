@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="csv">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="device_type" external_name="Device Type" out_name="Device Type" type="String"/>
+	<field internal_name="protection_type" external_name="Protection Type" out_name="Protection Type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="Lifecycle Status" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="Network Type" type="String"/>
+	<field internal_name="nominal_voltage_pp" external_name="Nominal Voltage (P-P)" out_name="Nominal Voltage (P-P)" type="String"/>
+	<field internal_name="existing_phasing" external_name="Existing Phasing" out_name="Existing Phasing" type="String"/>
+	<field internal_name="future_phasing" external_name="Future Phasing" out_name="Future Phasing" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="Circuit ID" type="String"/>
+	<field internal_name="circuit_id2" external_name="Circuit ID2" out_name="Circuit ID2" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="Name" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="Alias" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="Mounting" type="String"/>
+	<field internal_name="scada_type" external_name="SCADA Type" out_name="SCADA Type" type="String"/>
+	<field internal_name="scada_control_id" external_name="SCADA Control ID" out_name="SCADA Control ID" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="Location Description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+	<field internal_name="source_data" external_name="Source Data" out_name="Source Data" type="String"/>
+</schema>

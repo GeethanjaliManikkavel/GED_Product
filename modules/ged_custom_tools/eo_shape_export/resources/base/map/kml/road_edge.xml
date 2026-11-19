@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="source_id" external_name="Source Id" out_name="source_id" type="String"/>
+	<field internal_name="gp_locality_name" external_name="Locality Name" out_name="gp_locality_name" type="String"/>
+	<field internal_name="gp_road_line" external_name="Road Line" out_name="gp_road_line" type="String"/>
+</schema>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="jml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="device_type" external_name="Device Type" out_name="device_type" type="String"/>
+	<field internal_name="measurement_type" external_name="Measurement Type" out_name="measurement_type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="status" type="String"/>
+	<field internal_name="source_network_type" external_name="Primary Network Type" out_name="source_network_type" type="String"/>
+	<field internal_name="source_nominal_voltage_pp" external_name="Primary Nominal Voltage" out_name="source_nominal_voltage_pp" type="String"/>
+	<field internal_name="load_network_type" external_name="Secondary Network Type" out_name="load_network_type" type="String"/>
+	<field internal_name="load_nominal_voltage_pp" external_name="Secondary Nominal Voltage" out_name="load_nominal_voltage_pp" type="String"/>
+	<field internal_name="tertiary_network_type" external_name="Tertiary Network Type" out_name="tertiary_network_type" type="String"/>
+	<field internal_name="tertiary_nominal_voltage_pp" external_name="Tertiary Nominal Voltage" out_name="tertiary_nominal_voltage_pp" type="String"/>
+	<field internal_name="existing_phasing" external_name="Existing Phasing" out_name="existing_phasing" type="String"/>
+	<field internal_name="future_phasing" external_name="Future Phasing" out_name="future_phasing" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="circuit_id" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="name" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="alias" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="mounting" type="String"/>
+	<field internal_name="scada_type" external_name="SCADA Type" out_name="scada_type" type="String"/>
+	<field internal_name="scada_control_id" external_name="SCADA Control ID" out_name="scada_control_id" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="location_description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+</schema>

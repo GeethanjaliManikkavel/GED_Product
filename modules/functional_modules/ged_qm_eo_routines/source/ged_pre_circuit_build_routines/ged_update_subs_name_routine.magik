@@ -1,0 +1,134 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_update_subs_name_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : GED Routine that update Substation Name,Alias in the internal of the substation
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level={basic},topic={ged})
+def_slotted_exemplar(:ged_update_subs_name_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level={basic},topic={ged})
+ged_update_subs_name_routine.define_shared_constant(
+	:re_runnabele?,
+	_false,
+	:public)
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_subs_name_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	_if a_record.source_collection.name = :sub_substation _andif
+	    a_record.owned_world_geometries().rwo_set().an_element() _isnt _unset 
+	_then
+		can_run_on? << _true
+	_endif
+
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_subs_name_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_subs_name_routine.run(a_record)
+	## 
+	## Args: a_record is substation 
+	## 
+	## 
+
+	_local l_name << a_record.name
+	_local transactions << rope.new()
+	_local int_recs << a_record.owned_world_geometries().rwo_set()
+
+	_for a_rec _over int_recs.fast_elements()
+	_loop
+		_if a_rec.has_field?(:gp_station_name) _andif
+		    a_rec.perform(:gp_station_name) <> l_name
+		_then
+			pv << property_list.new_with(:gp_station_name, l_name)
+			rt << record_transaction.new_update(a_rec , pv )
+			transactions.add(rt)
+		_endif
+
+		_if a_rec.has_field?(:alias) _andif
+		    a_rec.perform(:alias) <> l_name
+		_then
+			pv << property_list.new_with(:alias, l_name)
+			rt << record_transaction.new_update(a_rec , pv )
+			transactions.add(rt)
+		_endif
+
+		_if a_rec.has_field?(:existing_assets) _andif
+		    (a_asset << a_rec.existing_assets.an_element()) _isnt _unset 
+		_then
+			_if a_asset.has_field?(:gp_station_name) _andif
+			    a_asset.perform(:gp_station_name) <> l_name
+			_then
+				pv << property_list.new_with(:gp_station_name, l_name)
+				rt << record_transaction.new_update(a_asset , pv )
+				transactions.add(rt)
+			_endif
+
+			_if a_asset.has_field?(:alias) _andif
+			    a_asset.perform(:alias) <> l_name
+			_then
+				pv << property_list.new_with(:alias, l_name)
+				rt << record_transaction.new_update(a_asset , pv )
+				transactions.add(rt)
+			_endif
+		_endif
+	_endloop
+
+	#Run the Transactions
+	_if _not transactions.empty?
+	_then
+		res_dt << dataset_transaction.new(transactions)
+		res_dt.run()
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_subs_name_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

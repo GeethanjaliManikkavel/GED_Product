@@ -1,0 +1,453 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Measuring Equipment</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Measuring Equipment</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_measuring_eqpt</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_measuring_eqpt</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Device Type </td>
+ <td>
+<a href="eo_measuring_eqpt_device_type.html">
+Enumerator: eo_measuring_eqpt_device_type<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: device_type<br/>
+ </td>
+	<td>For a generic object, the specific type of that object modelled by this instance</td> </tr>
+	<tr class="dd_derived_field" > <td> Measurement Type </td>
+ <td>
+<a href="eo_measurement_type.html">
+Enumerator: eo_measurement_type<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: measurement_type<br/>
+ </td>
+	<td>Enumerated list, voltage or current measurement</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_current_transformer_spec.html">
+Specification
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_current_transformer_spec.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_current_transformer_spec.html">
+Current Transformer Spec
+</a>
+,
+<a href="eo_voltage_transformer_spec.html">
+Voltage Transformer Spec
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero8157)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_current_transformer_spec.equipment)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: specification<br/>
+ </td>
+	<td>Join to the record which defines the unchanging properties of this physical asset</td> </tr>
+	<tr class="dd_derived_field" > <td> Specification Description </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_description">
+Type: eo_spec_description <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: specification_description<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Manufactured </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: date_manufactured<br/>
+ </td>
+	<td>Date the asset was manufactured</td> </tr>
+	<tr class="dd_phys_field" > <td> Date Acquired </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: date_acquired<br/>
+ </td>
+	<td>Date the asset was acquired by the company that owns it</td> </tr>
+	<tr class="dd_phys_field" > <td> Alias </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_name">
+Type: eo_name <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: alias<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Asset ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_asset_id">
+Type: eo_asset_id <br/>
+</a>
+Physical Type: :ds_char16canon(36) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 36<br/>
+Internal Name: asset_id<br/>
+ </td>
+	<td>Unique ID assigned by the company that unambiguously identifies this specific asset, particularly across different IT systems</td> </tr>
+	<tr class="dd_phys_field" > <td> Manufacturer </td>
+ <td>
+<a href="eo_manufacturer.html">
+Enumerator: eo_manufacturer<br/>
+</a>
+Domains: 60
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: manufacturer<br/>
+ </td>
+	<td>The name of the manufacturer of this asset or material</td> </tr>
+	<tr class="dd_phys_field" > <td> Serial Number </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_serial_number">
+Type: eo_serial_number <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: serial_number<br/>
+ </td>
+	<td>The manufacturer's serial number marked on the asset's nameplate</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 120<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_exi_phase.html">
+Existing Phases
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_exi_phase.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_exi_phase.html">
+Measuring Equipment Existing Phase
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_exi_phase.asset)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: existing_phases<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_inst.html">
+Existing Installation
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(eo_measuring_eqpt_exi_phase)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_inst.existing_assets)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: existing_installation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_future_phase.html">
+Future Phases
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_future_phase.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_future_phase.html">
+Measuring Equipment Future Phase
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_future_phase.asset)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: future_phases<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_inst.html">
+Future Installation
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(eo_measuring_eqpt_future_phase)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_inst.future_assets)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: future_installation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_past_phase.html">
+Past Phases
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_past_phase.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_past_phase.html">
+Measuring Equipment Past Phase
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_past_phase.asset)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: past_phases<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_measuring_eqpt_inst.html">
+Past Installation
+</a>
+</td> <td>
+<a href="eo_measuring_eqpt_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(eo_measuring_eqpt_past_phase)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_measuring_eqpt_inst.past_assets)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: past_installation<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_source_data">
+Type: eo_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 6<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero8157.html">
+specification!int
+</a>
+</td> <td>
+<a href="int!hetero8157.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero8157.html">
+int!hetero8157
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero8157.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: specification!int<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

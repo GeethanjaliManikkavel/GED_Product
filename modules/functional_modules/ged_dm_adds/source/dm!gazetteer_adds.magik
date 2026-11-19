@@ -1,0 +1,50 @@
+#% text_encoding = iso8859_1
+_package sw 
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+# GED Upgrade - RPS , Added two additional actions for opening
+# & closing the selected design
+
+_pragma(classify_level=basic, topic={swg_design}, usage={redefinable})
+_method dm!gazetteer.ged!open_design()
+	##
+	## Goto the bounds of the current selection
+	##
+	_self.activate_scheme()
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={swg_design}, usage={redefinable})
+_method dm!gazetteer.ged!close_design()
+	##
+	## Goto the bounds of the current selection
+	##
+	
+	swg_dsn_admin_engine.activate_scheme(_unset)
+
+_endmethod
+$

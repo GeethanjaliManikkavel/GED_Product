@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<gui>
+    <work_area>
+	<paned_window side_by_side="yes" dynamic="no">
+	    <plugin plugin_name="land_activation" width="450" />
+	</paned_window>
+	
+    </work_area>
+	
+	<statusbar name="default">
+		<pane id="status" style="innie" width="250" springy="true"/>
+    </statusbar>
+</gui>

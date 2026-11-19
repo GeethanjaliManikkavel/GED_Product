@@ -1,0 +1,434 @@
+
+#% text_encoding=iso8859_1
+_package user
+$
+remex(:ged_dt_pole_consumer_report_engine)
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+def_slotted_exemplar(:ged_dt_pole_consumer_report_engine,{
+	               {:ed_view, _unset},
+		       {:lb_view, _unset},
+		       {:cis_view, _unset},
+		       {:list, _unset }
+		     },
+		     :engine_model)
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.new()
+	##
+	##
+	_return _self.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.init()
+	## 
+	##
+	_super.init()
+	
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	.lb_view << gis_program_manager.cached_dataset(:land)
+	
+	_return _self 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.get_cust_from_transformer(a_trans)
+	## 
+	##
+	
+	_if (rp_sp_list << a_trans.service_points) _isnt _unset
+	_then
+		_return rp_sp_list
+	_endif
+	
+	###	rp_sp_list << rope.new()
+	
+	#	_for a_service_point _over a_trans.service_points.fast_elements()
+	#	_loop
+	#		_if a_service_point.service_connections _is _unset _orif
+	#		    a_service_point.service_connections.an_element() _is _unset
+	#		_then
+	#			_continue
+	#		_endif
+	#
+	#		_for a_service_con _over a_service_point.service_connections.fast_elements()
+	#		_loop
+	#			_if a_service_con.customers().an_element() _isnt _unset _then
+	#				rp_cust_list.add({a_service_point, a_service_con, a_service_con.customers().an_element()})
+	#			_endif 
+	#		_endloop 
+	#	_endloop 
+	
+	#	_return rp_sp_list
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={tpddl_report_engine})
+_method ged_dt_pole_consumer_report_engine.generate_report()
+
+	write("ged_dt_pole_consumer_report_engine")
+	write("+++ Start Time +++",date_time.now())
+
+	division_coll << gis_program_manager.databases[:land].collection(:division_boundary)
+	
+	_for i_div _over division_coll.elements()
+	_loop		
+		_protect
+			_try _with cond	
+				_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\District_wise_consumer_report")
+				_then
+					system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\District_wise_consumer_report")
+				_endif
+				
+				s_file_name <<"\\gis-dev\Development\GED_Reports\GED_Reports\District_wise_consumer_report\"+i_div.gp_division_number+".csv"
+				.list  << external_text_output_stream.new(s_file_name)
+				.list.write("DT SUB DIVISION NO", ",", "DT NO", ",", "DT ID", ",", "DT CAPACITY", ",", "DT USAGE", ",",
+					    "DT COMMISSION DATE", ",", "DT STATUS", ",", "DT NAME", ",", "DT LOCATION", ",", "FUNCTIONAL LOCATION", ",", "SUBSTATION NAME", ",", "FEEDER IVR NO", ",", "FEEDER ID", ",",
+					    "FEEDER NAME", ",", "FEEDER TYPE", ",", 
+					    "INSTALLATION TYPE", ",", "FUSE ID", ",", "FUSE TYPE", ",", "POLE/FP_SP NO", ",", "SECOND POLE NO",
+					    ",", "THIRD POLE NO", ",", "FOURTH POLE NO", ",", "POLE/FP ID", ",", "POLE/FP", ",",
+					    "Pole Location", ",", "CID", ",", "INSTALLATION NO", ",", "CONTRACT ACCOUNT",
+					    ",", "CONSUMER SEGMENT", ",", "CONSUMER POLE FPSP NO")
+				.list.newline()
+				_self.run(i_div,s_file_name)
+			_when error
+				.list.write(cond.report_contents_string,%newline)
+			_endtry
+		_protection
+			.list.close()			
+		_endprotect		
+	_endloop
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod
+
+$
+
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.run(a_div_obj, report_path)
+	## 
+	##
+	
+	## Get all the consumer list available within the division.
+	
+	service_point_col << gis_program_manager.databases[:electric].collections[:eo_service_point]
+	service_connection_col << gis_program_manager.databases[:electric].collections[:eo_service_connection]
+	
+	## Get all the distribution transformers for the division.
+	
+	pwr_trans_inst_col << gis_program_manager.databases[:electric].collections[:eo_power_xfrmr_inst]
+	pred_2 << predicate.eq(:gp_division_number, a_div_obj.gp_division_number)
+	fetched_trans_in_div << pwr_trans_inst_col.select(pred_2)
+	
+	ht_div_wise_cust << hash_table.new()
+	
+	_for a_trans _over fetched_trans_in_div.fast_elements()
+	_loop
+		_if a_trans.device_type <> "Distribution Transformer" _then
+			_continue
+		_endif
+		
+		rp_sp << _self.get_cust_from_transformer(a_trans)
+		_if rp_sp.an_element() _is _unset _then _continue _endif
+		
+		ht_div_wise_cust[a_trans] << rp_sp
+	_endloop
+	_self.report(a_div_obj, ht_div_wise_cust, report_path)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.get_feeder(a_service_point)
+	## 
+	##
+	
+	a_srv_line << a_service_point.all_connected_like({eo_cable_segment_inst}).an_element()
+	_if a_srv_line _is _unset _then
+		_return
+	_endif
+
+	a_sv << {eo_cable_segment_inst, eo_wire_segment_inst,
+		 eo_isolating_eqpt_inst}
+	
+	a_obj_connected_to_service_line << a_srv_line.all_connected_like(a_sv).an_element()
+	
+	_return a_obj_connected_to_service_line
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.get_fuse(a_obj)
+	## 
+	##
+	
+	a_fuse << a_obj.all_connected_like({eo_isolating_eqpt_inst}).an_element()
+	_if a_fuse _isnt _unset _then 
+		_return a_fuse
+	_endif
+
+	s_circuit_id << a_obj.circuit_id
+	_if s_circuit_id.default("--").trim_spaces().size = 0 _then
+		_return
+	_endif
+
+	circuit_col << gis_program_manager.databases[:electric].collections[:eo_circuit]
+	pred_1 << predicate.eq(:circuit_id, s_circuit_id)
+	a_circuit << circuit_col.select(pred_1).an_element()
+	_if a_circuit _is _unset _then
+		_return
+	_endif
+	
+	pred_2 << predicate.eq(:rwo_type, :eo_isolating_eqpt_inst)
+	a_equip << a_circuit.equipment.select(pred_2).an_element()
+	_if a_equip _is _unset _then
+		_return
+	_endif
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.get_pole_or_fp(a_service_point)
+	## 
+	##
+	a_pole << gis_program_manager.databases[:electric].collections[:ed_pole].select(predicate.eq(:gp_dt_no,a_service_point.gp_dt_no) _and predicate.eq(:gp_source_pole_no,a_service_point.gp_spare_field1)).an_element()
+	_return  a_pole
+	#	_if (lines << a_service_point.line_segments()) _isnt _unset
+	#	_then
+	#		_if lines.an_element() _isnt _unset
+	#		_then
+	#			_if (strcts << lines.an_element().structures()) _isnt _unset
+	#			_then
+	#				_if (a_pole << strcts.an_element()) _isnt _unset
+	#				_then
+	#					_return  a_pole
+	#				_else
+	#					_return _unset
+	#				_endif 
+	#			_else
+	#				_return _unset
+	#			_endif 
+	#		_else
+	#			_return _unset 
+	#		_endif 
+	#	_else
+	#		_return _unset 
+	#	_endif 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={dt_pole_consumer_report})
+_method ged_dt_pole_consumer_report_engine.report(a_division, trans_wise_cust, report_path)
+	## 
+	##
+	
+	s_cur_date << date.now().write_string.substitute_string("/","_")
+	
+	eq_consumers_without_trace << equality_set.new()
+	
+	_for a_trans, rp_sv_consumer _over trans_wise_cust.fast_keys_and_elements()
+	_loop
+		s_dt_capacity << _unset
+		s_dt_commission_date << _unset
+		
+		_if a_trans.get_assets() _isnt _unset _andif
+		    a_trans.get_assets().an_element() _isnt _unset
+		_then
+			s_dt_commission_date << a_trans.get_assets().an_element().date_acquired
+			s_dt_commission_date << s_dt_commission_date.default("--").write_string
+			
+			a_dt_spec << a_trans.get_assets().an_element().specification
+			_if a_dt_spec _isnt _unset _then
+				s_dt_capacity << a_dt_spec.rated_apparent_power					
+				
+			_endif
+		_endif 
+		
+		_for a_sv _over rp_sv_consumer.fast_elements()
+		_loop
+			#				a_cust << a_sv[3]
+			
+			a_service_point << a_sv
+			#				a_service_connection << a_sv[2]
+			
+			a_obj << _self.get_feeder(a_service_point)
+			
+			s_feeder_ivr_no << _unset
+			s_feeder_id << _unset
+			s_feeder_name << _unset
+			s_feeder_type << _unset
+			s_feeder_inst_type << _unset
+			s_cb_id << _unset 
+			s_fuse_type << _unset
+			
+			_if a_obj _isnt _unset
+			_then
+				_if {:eo_wire_segment_inst, :eo_cable_segment_inst}.includes?(a_obj.rwo_type)
+				_then
+					s_feeder_ivr_no << a_obj.gp_ivr_no
+					s_feeder_id << a_obj.id
+					s_feeder_name << a_obj.name
+					s_feeder_type << a_obj.external_name
+					_if a_obj.rwo_type _is :eo_cable_segment_inst _then
+						s_feeder_inst_type << a_obj.mounting
+					_endif
+					
+					
+					a_fuse << _self.get_fuse(a_obj)
+				_else
+					_if a_obj.rwo_type _is :eo_isolating_eqpt_inst _then
+						a_fuse << a_obj
+					_endif 
+				_endif
+
+				
+			_endif
+			
+			
+			_if a_fuse _isnt _unset _then 
+				s_cb_id << a_obj.id
+				
+				_if a_fuse.get_assets() _isnt _unset _andif
+				    a_fuse.get_assets().an_element() _isnt _unset
+				_then
+					s_fuse_type << a_fuse.get_assets().an_element().gp_subtype
+				_endif 
+			_endif 
+			
+			a_pole << _self.get_pole_or_fp(a_service_point)
+			
+			s_pole_no_1 << _unset
+			s_pole_no_2 << _unset
+			s_pole_no_3 << _unset
+			s_pole_no_4 << _unset
+			s_pole_id << _unset
+			s_pole_type << _unset 
+
+			
+			_if a_pole _isnt _unset _andif  a_pole.rwo_type _is :ed_pole
+			_then
+				s_pole_no_1 << a_pole.number
+				#					_else
+				#						#NA
+				#						#s_pole_no_1 << a_pole.tp_pole_fp_sp_no
+				
+
+				s_pole_no_2 << a_pole.gp_second_pole_no
+				s_pole_no_3 << a_pole.gp_third_pole_no 
+				s_pole_no_4 << a_pole.gp_fourth_pole_no
+				s_pole_id << a_pole.id
+				s_pole_type << a_pole.external_name
+				
+				_if a_pole _isnt _unset _andif a_pole.location _isnt _unset 
+				_then
+					trans << transform.new_converting_cs_to_cs(a_pole.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+					secs << trans.convert(a_pole.location.coord)
+					a_pole_loc << secs.y.write_string + "|" + secs.x.write_string
+					
+				_endif
+				
+			_else
+				# it may be a cabinet
+				a_cab << gis_program_manager.databases[:electric].collections[:ed_cabinet].select(predicate.eq(:gp_dt_no,a_service_point.gp_dt_no) _and predicate.eq(:number,a_service_point.gp_spare_field1)).an_element()
+				_if a_cab _isnt _unset
+				_then
+					s_pole_id << a_cab.id
+					s_pole_type << a_cab.external_name
+					s_pole_no_1 << a_cab.number
+				_endif
+				_if a_cab _isnt _unset _andif a_cab.location _isnt _unset 
+				_then
+					trans << transform.new_converting_cs_to_cs(a_cab.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+					secs << trans.convert(a_cab.location.coord)
+					a_pole_loc << secs.y.write_string + "|" +  secs.x.write_string		
+				_endif
+			_endif
+			
+			
+			tr_div << a_trans.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+			tr_dt << a_trans.gp_dt_no.default("--").write_string.substitute_string(",","|")
+			tr_id << a_trans.id.default("--").write_string.substitute_string(",","|")
+			tr_cap << s_dt_capacity.default("--").write_string.substitute_string(",","|")
+			tr_usage << a_trans.gp_usage.default("--").write_string.substitute_string(",","|")
+			tr_comm << s_dt_commission_date.default("--").write_string.substitute_string(",","|")
+			tr_status << a_trans.status.default("--").write_string.substitute_string(",","|")
+			tr_name << a_trans.name.default("--").write_string.substitute_string(",","|")
+			tr_sfl << a_trans.gp_supr_functional_loc.default("--").write_string.substitute_string(",","|")
+			tr_alias << a_trans.gp_sub_station_name.default("--").write_string.substitute_string(",","|")
+
+			_if a_trans _isnt _unset _andif a_trans.location _isnt _unset 
+			_then
+				trans << transform.new_converting_cs_to_cs(a_trans.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+				secs << trans.convert(a_trans.location.coord)
+				a_trans_loc << secs.y.write_string + "|" + secs.x.write_string
+			_endif
+			
+			fed_ivr << s_feeder_ivr_no.default("--").write_string.substitute_string(",","|")
+			fed_id << s_feeder_id.default("--").write_string.substitute_string(",","|")
+			fed_name << s_feeder_name.default("--").write_string.substitute_string(",","|")
+			fed_type << s_feeder_type.default("--").write_string.substitute_string(",","|")
+			fed_inst << s_feeder_inst_type.default("--").write_string.substitute_string(",","|")
+			
+			a_cb << s_cb_id.default("--").write_string.substitute_string(",","|")
+			s_fus << s_fuse_type.default("--").write_string.substitute_string(",","|")
+			
+			pl_n1 << s_pole_no_1.default("--").write_string.substitute_string(",","|")
+			pl_n2 << s_pole_no_2.default("--").write_string.substitute_string(",","|")
+			pl_n3 << s_pole_no_3.default("--").write_string.substitute_string(",","|")
+			pl_n4 << s_pole_no_4.default("--").write_string.substitute_string(",","|")
+			pl_id << s_pole_id.default("--").write_string.substitute_string(",","|")
+			pl_type << s_pole_type.default("--").write_string.substitute_string(",","|")
+
+			_if (cust_list << a_service_point.customers()) _isnt _unset
+			_then
+				_if cust_list.an_element() _isnt _unset
+				_then
+					_for a_cust _over cust_list.fast_elements()
+					_loop
+						_if a_cust _isnt _unset
+						_then 
+							c_id << a_cust.gp_cid.default("--").write_string.substitute_string(",","|")
+							c_inst << a_cust.gp_inst_no.default("--").write_string.substitute_string(",","|")
+							c_cont << a_cust.gp_ca_no.default("--").write_string.substitute_string(",","|")
+							c_conseg << a_cust.gp_consumer_segment.default("--").write_string.substitute_string(",","|")
+							c_pol << a_cust.gp_pole_no.default("--").write_string.substitute_string(",","|")
+						_endif
+
+					
+						a_rep_sv << {tr_div,tr_dt,tr_id,tr_cap,tr_usage,tr_comm,tr_status,tr_name,a_trans_loc,tr_sfl,tr_alias,fed_ivr,fed_id,fed_name,fed_type,fed_inst,a_cb,s_fus,pl_n1,pl_n2,pl_n3,pl_n4,pl_id,pl_type,a_pole_loc,c_id,c_inst,c_cont,c_conseg,c_pol}
+						.list.write(a_rep_sv.join_as_strings(","),%newline)
+					_endloop 
+				_else
+					a_rep_sv << {tr_div,tr_dt,tr_id,tr_cap,tr_usage,tr_comm,tr_status,tr_name,a_trans_loc,tr_sfl,tr_alias,fed_ivr,fed_id,fed_name,fed_type,fed_inst,a_cb,s_fus,pl_n1,pl_n2,pl_n3,pl_n4,pl_id,pl_type,a_pole_loc,"--","--","--","--","--"}
+					.list.write(a_rep_sv.join_as_strings(","),%newline)
+				_endif 
+			_else
+				a_rep_sv << {tr_div,tr_dt,tr_id,tr_cap,tr_usage,tr_comm,tr_status,tr_name,a_trans_loc,tr_sfl,tr_alias,fed_ivr,fed_id,fed_name,fed_type,fed_inst,a_cb,s_fus,pl_n1,pl_n2,pl_n3,pl_n4,pl_id,pl_type,a_pole_loc,"--","--","--","--","--"}
+				.list.write(a_rep_sv.join_as_strings(","),%newline)
+			_endif 
+
+			#				_if a_cust _isnt _unset
+			#				_then 
+			#				c_id << a_cust.gp_cid.default("--").write_string.substitute_string(",","|")
+			#				c_inst << a_cust.gp_inst_no.default("--").write_string.substitute_string(",","|")
+			#				c_cont << a_cust.gp_ca_no.default("--").write_string.substitute_string(",","|")
+			#				c_conseg << a_cust.gp_consumer_segment.default("--").write_string.substitute_string(",","|")
+			#				c_pol << a_cust.gp_pole_no.default("--").write_string.substitute_string(",","|")
+			#				_endif
+			#				
+			#				a_rep_sv << {tr_div,tr_dt,tr_id,tr_cap,tr_usage,tr_comm,tr_status,tr_name,tr_sfl,tr_alias,fed_ivr,fed_id,fed_name,fed_type,fed_inst,a_cb,s_fus,pl_n1,pl_n2,pl_n3,pl_n4,pl_id,pl_type,c_id,c_inst,c_cont,c_conseg,c_pol}
+			#				
+			#				.list.write(a_rep_sv.join_as_strings(","),%newline)
+		_endloop 
+	_endloop
+	
+_endmethod
+$

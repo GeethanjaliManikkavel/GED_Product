@@ -1,0 +1,286 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : ged_land_activation_tool
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : For Handling Land Dataset through
+#                             User respective alternatives
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex( :ged_land_activation_tool )
+$
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_land_activation_tool,
+	## 
+	## 
+	## 
+	{
+		{ :gui_items,_unset },
+		{ :values,_unset }
+	},
+	{ :plugin })
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.new(name, framework)
+	## 
+	## Description   : Creating Instance
+	## Arguments     : <None>
+	## Returns       : Initialization method
+	##
+	
+	>>_clone.init(name, framework)
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.init(name, framework , _gather args)
+	## 
+	## Description   : Initializing the default values
+	## Arguments     : <None>
+	## Returns       : Returns _self
+	##
+
+	.gui_items << hash_table.new()
+	.values << property_list.new()
+	.values[:land_coll] << gis_program_manager.databases[:land]
+	.gui_items[:module_dir] << sw_module_manager.module(:ged_land_activation_tool).full_directory
+
+	_local l_pred << predicate.eq(:name,gis_program_manager.authorisation_view.current_username)
+	_local l_current_user << gis_program_manager.authorisation_view.all_users.select(l_pred).an_element()
+	.values[:alt_name] << l_current_user.fullname.split_by(" ")[1]
+	
+	_super.init(name, framework)
+	
+	>>_self
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.pre_activation()
+	## 
+	## 
+	_self.framework.update_statusbar(:status ,:text,_self.message(:ready))
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.build_gui( a_frame )
+	## 
+	## Description    : Build a GUI for Land Alternative Tool
+	##
+	## Arguments      
+	## <@a_frame>     : A GUI frame from parent class
+	## (GUI Frame)
+	##
+	## Returns        
+	## <@a_frame>     : A GUI frame with the required GUI elements
+	## (GUI Frame)
+	##
+
+	a_frame.top_frame.resize?<<_false 
+	a_frame.top_frame.allow_resize? << _false
+	a_frame.top_frame.maximizable? << _false
+	a_frame.top_frame.minimizable? << _false
+	a_frame.top_frame.resize_x? << _false
+	a_frame.top_frame.resize_y? << _false
+	a_frame.top_frame.resizable? << _false
+	a_frame.top_frame.title <<   _self.message(:title) 
+
+	rc1 << rowcol.new(a_frame,_unset,1,:pixel,:style,:top_level,:col_alignment,:fill,:row_alignment,:fill,:min_width,450)
+	.gui_items[:rc] << rowcol.new (rc1, 1, 4, :pixel, :style, :top_level,:col_alignment,:fill,:row_alignment,:fill)
+	
+	.gui_items[:go_to_alt] << button_item.new(.gui_items[:rc],_self.message(:go_to_alt),
+						  _self, :|open_land_alternative()|,
+						  :enabled? , _true ,
+						  :height,25,:width,70,
+						  :col_alignment,:centre,
+						  :row, 1, :col, 1)
+
+	.gui_items[:commit_alt] << button_item.new(.gui_items[:rc],_self.message(:commit_alt),
+						   _self, :|commit_land_alternative()|,
+						   :enabled? , _false ,
+						   :height,25,:width,70,
+						   :col_alignment,:centre,
+						   :row, 1, :col, 2)
+
+	.gui_items[:revert] << button_item.new(.gui_items[:rc],_self.message(:revert),
+						   _self, :|revert_land_changes()|,
+						   :enabled? , _false ,
+						   :height,25,:width,70,
+						   :col_alignment,:centre,
+						   :row, 1, :col, 3)
+	
+	.gui_items[:post_alt] << button_item.new(.gui_items[:rc],_self.message(:post_alt),
+						 _self, :|post_land_alternative()|,
+						 :enabled? , _false ,
+						 :height,25,:width,70,
+						 :col_alignment,:centre,
+						 :row, 1, :col, 4)
+	
+	_return  a_frame
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.open_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+
+	#_if swg_dsn_admin_engine.active_scheme _isnt _unset
+	#_then
+	#	swg_dsn_admin_engine.activate_scheme(_unset)
+	#_endif	
+
+	_self.get_alternative_details()
+
+	_local l_dt << date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
+	.values[:land_coll].checkpoint(write_string("BFR_MRGE_",l_dt))
+
+	.gui_items[:go_to_alt].enabled? << _false
+	.gui_items[:commit_alt].enabled? << _true
+	.gui_items[:revert].enabled? << _true
+	_self.framework.update_statusbar(:status ,:text,_self.message(:opened))
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.commit_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+	_if .values[:land_coll].has_uncommitted_changes?
+	_then
+		.values[:land_coll].commit()
+
+		.gui_items[:post_alt].enabled? << _true 
+		_self.framework.update_statusbar(:status ,:text,_self.message(:saved))
+	_else
+		_self.framework.update_statusbar(:status ,:text,_self.message(:no_changes))
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.revert_land_changes()
+	## 
+	## 
+	.values[:land_coll].rollback()
+	_self.framework.update_statusbar(:status ,:text,_self.message(:changes_are_reverted))
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.post_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+
+	_if .values[:land_coll].has_uncommitted_changes?
+	_then
+		_self.framework.update_statusbar(:status ,:text,_self.message(:uncommit_changes))
+	_else
+		_self.get_checkpoint_details()
+	
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+		
+		_self.framework.update_statusbar(:status ,:text,_self.message(:mgr_post_started))
+		.values[:land_coll].merge_and_post()
+		_self.framework.update_statusbar(:status ,:text,_self.message(:mgr_post_completed))
+		
+		.gui_items[:go_to_alt].enabled? << _false
+		.gui_items[:commit_alt].enabled? << _true
+		.gui_items[:post_alt].enabled? << _false
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.get_alternative_details()
+	## 
+	##
+	.values[:land_coll].go_to_alternative("|DM Top")
+	
+	_if .values[:land_coll].has_alternative?(.values[:alt_name])
+	_then
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+	_else
+		.values[:land_coll].create_alternative(.values[:alt_name])
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+	_endif
+
+	_if _not .values[:land_coll].writable?
+	_then
+		.values[:land_coll].switch(:write)
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.get_checkpoint_details()
+	## 
+	##
+	
+	.values[:land_coll].go_to_alternative("|DM Top")
+	_local l_dt << date.now().write_string.substitute_string("/","")
+	_local l_chk_pnt << write_string("BFR_POST_",.values[:alt_name],"_",l_dt,"_1")
+
+	_loop@find_checkpoint
+		_if .values[:land_coll].has_checkpoint?(l_chk_pnt)
+		_then
+			l_split << l_chk_pnt.split_by("_")
+			_local l_num << l_split.last.as_number()
+			
+			l_chk_pnt << write_string({l_split[1],l_split[2],l_split[3],l_split[4],l_num+1}.join_as_strings("_"))
+		_else
+			.values[:land_coll].checkpoint(l_chk_pnt)
+			_leave@find_checkpoint
+		_endif
+	_endloop
+	.values[:land_coll].checkpoint(l_chk_pnt)
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.check_status()
+	## 
+	##
+	>> .gui_items[:post_alt].enabled?
+_endmethod
+$

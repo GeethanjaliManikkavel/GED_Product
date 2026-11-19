@@ -1,0 +1,71 @@
+#% text_encoding = iso8859_1
+#################################################################################
+#
+#   Copyright (C) 2025-2026 by Redplanet Solutions., All Rights Reserved.
+#
+#           Developed For: GED
+#---------------------------------------------------------------------------------
+#
+# Name of the File    : ged_table_code_lookup.magik
+# Name of the Class   : 
+# Creation On         : 
+# Creator Name        : Suresh Babu, RPS
+# Description         : Create the Table code for new table
+# Modification Details
+# =================
+# Date                    Name                         Change description
+#
+#
+##################################################################################
+_package sw
+$
+_global ged_table_lookup_code << _proc @ged_table_lookup_code()
+				 ds << gis_program_manager.cached_dataset(:cs_config)
+
+				 l_coll_lst << property_list.new_with(
+						       "division_boundary",:land,
+						       "map_grid",:land,
+						       "town_boundary",:land,
+						       "footpath",:land,
+						       "forest",:land,
+						       "agricultural",:land,
+						       "road_centreline",:land,
+						       "water_bodies",:land,
+						       "sub_division_boundary",:land,
+						       "road_edge",:land,
+						       "rails",:land,
+						       "non_built_up",:land,
+						       "beach",:land,
+						       "state_boundary",:land,
+						       "circle_boundary",:land,
+						       "road_annotation",:land,
+						       "transportation_facilities",:land,
+						       "flyover",:land,
+						       "rail_annotation",:land,
+						       "building",:land,
+						       "built_up",:land,
+						       "green_area",:land,
+						       "ged_property",:land,
+						       "landmark",:land,
+						       "gp_taluka_boundary",:land,
+						       "gp_constituencies_boundary",:land,
+						       "gp_village_boundary",:land)
+
+						       tbl_code << 284
+
+						       ds.switch(:write)
+						       _for a_coll,a_ds _over l_coll_lst.fast_keys_and_elements()
+						       _loop
+							       l_coll << ds.collection(:cs_table_code_lookup)
+							       code_info << property_list.new_with(:dataset_name, a_ds.write_string,
+												   :object_name, a_coll, 
+												   :code,tbl_code)
+							       
+							       rt << record_transaction.new_insert(l_coll, code_info).run()
+							       tbl_code +<< 1
+							       write("SW Table code is Created for "+a_coll)
+						       _endloop
+						       ds.commit()
+						       ds.switch(:readonly)
+		       _endproc
+$

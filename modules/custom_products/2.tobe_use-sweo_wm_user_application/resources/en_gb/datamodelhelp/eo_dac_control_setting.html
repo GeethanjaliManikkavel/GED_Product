@@ -1,0 +1,294 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>DAC Control Setting</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>DAC Control Setting</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_dac_control_setting</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_dac_control_setting</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field" > <td> Control Setting Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_name">
+Type: eo_spec_name <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: control_setting_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Data Concentrator </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: data_concentrator<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Circuit Reconfiguration </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: circuit_reconfiguration<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Distribution Energy Management </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: distribution_energy_management<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Volt Var Control </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: volt_var_control<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Obsolete </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: obsolete<br/>
+ </td>
+	<td>If true, this spec cannot be used for new construction. It is only valid when updating the spec of assets already in the network</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_dac.html">
+Controllers
+</a>
+</td> <td>
+<a href="eo_dac.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_dac.html">
+Distribution Automation Controller
+</a>
+<br/>
+Intermediate Table: dd_table(int!eo_dac_contro_eo_dac)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_dac.control_setting)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: controllers<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 10 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_10<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 5 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_5<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 6 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_6<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 7 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_7<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 8 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_8<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Control Type 9 </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: control_type_9<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_dac_contro_eo_dac.html">
+dd!join14256
+</a>
+</td> <td>
+<a href="int!eo_dac_contro_eo_dac.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_dac_contro_eo_dac.html">
+int!eo_dac_contro_eo_dac
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_dac_contro_eo_dac.dd!join14256!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join14256<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

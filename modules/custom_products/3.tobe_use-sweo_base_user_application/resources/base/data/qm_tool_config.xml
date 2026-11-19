@@ -1,0 +1,8 @@
+<config>
+  <!-- The framework_data element is required to force the quality_check_tool to load 
+       default filters (as a result of P151672_1c.
+       This has been reported as a core bug.
+       When the core bug is resolved, this empty element can be removed -->
+    <framework_data>
+    </framework_data>
+</config>

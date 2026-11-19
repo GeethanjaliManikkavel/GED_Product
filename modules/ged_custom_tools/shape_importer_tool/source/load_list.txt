@@ -1,0 +1,10 @@
+imp_shapefile_engine
+shape_importer_engine
+shape_importer_gui_plugin
+shape_importer_framework
+shape_importer_activation_plugin
+mapping_framework
+mapping_gui_plugin
+mandatory_inputs_framework
+mandatory_inputs_gui_plugin
+# gui_framework_mod -- commented by RPC for SW5 upgrade

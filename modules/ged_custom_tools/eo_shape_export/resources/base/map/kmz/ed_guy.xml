@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kmz">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="status" external_name="Status" out_name="status" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="asset_id" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="date_installed" type="String"/>
+	<field internal_name="material" external_name="Material" out_name="material" type="String"/>
+	<field internal_name="length" external_name="Length" out_name="length" type="String"/>
+	<field internal_name="actual_length" external_name="Actual Length" out_name="actual_length" type="String"/>
+	<field internal_name="calculated_length" external_name="Calculated Length" out_name="calculated_length" type="String"/>
+	<field internal_name="type" external_name="Type" out_name="type" type="String"/>
+	<field internal_name="anchor_type" external_name="Anchor Type" out_name="anchor_type" type="String"/>
+	<field internal_name="span_guy_wire_size" external_name="Span Guy Wire Size" out_name="span_guy_wire_size" type="String"/>
+	<field internal_name="wire_quantity" external_name="Wire Quantity" out_name="wire_quantity" type="String"/>
+	<field internal_name="guy_quantity" external_name="Guy Quantity" out_name="guy_quantity" type="String"/>
+	<field internal_name="height_of_attachment" external_name="Height Of Attachment" out_name="height_of_attachment" type="String"/>
+	<field internal_name="angle_of_attachment" external_name="Angle Of Attachment" out_name="angle_of_attachment" type="String"/>
+	<field internal_name="boom_length" external_name="Boom Length" out_name="boom_length" type="String"/>
+	<field internal_name="direction" external_name="Direction" out_name="direction" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="location_description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+</schema>

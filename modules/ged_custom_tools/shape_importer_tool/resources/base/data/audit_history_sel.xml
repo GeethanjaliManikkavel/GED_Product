@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!-- PLEASE USE THE INLINE COMMENTS FOR BETTER CLARITY -->
+
+<for_allowing_data_to_audit_history>
+<audit_history>
+    	<group key = "audit_history" value = "Yes"/>
+</audit_history>
+</for_allowing_data_to_audit_history>

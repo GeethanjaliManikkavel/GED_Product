@@ -1,0 +1,50 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_for app_name _over { :task_management, :geojson_task_management, :case_swaf,
+		      :sweo_wm_user, :sweo_dm_user, :config }.fast_elements()
+_loop
+	# Silently remove some of the application definitions
+	_try
+		smallworld_product.remove_application_definition(app_name)
+	_when application_not_found
+	_endtry
+_endloop
+$
+
+#smallworld_product.register_application(:eo_web_tm_standalone_application,
+#					:application,
+#					:resource_module_name, :eo_web_tm_application,
+#					:config_definition_file_name, "standalone_config.xml",
+#					:gui_definition_file_name, "standalone_gui.xml",
+#					:html_help_file_name, "Default.htm",
+#					:html_help_resource_module_name, :task_management_application,
+#					:description, "Task Management",
+#					:external_name, "Task Management",
+#					:default_application_coordinate_system_name, :uk_british_national_grid,
+#					:application_coordinate_system_unit, :mm,
+#					:soc_name, :electric_dm,
+#					:ace_name, :|EO|
+#		   )
+#$
+
+smallworld_product.register_application(:ged_tm_integrated_application,
+					:application,
+					:resource_module_name, :ged_tm_application,
+					:config_definition_file_name, "integrated_config.xml",
+					:gui_definition_file_name, "integrated_gui.xml",
+					:html_help_file_name, "Default.htm",
+					:html_help_resource_module_name, :task_management_application,
+					:description, "GED Task Management Application for Redline Task",
+					:external_name, "GED Task Management User Application",
+					:default_application_coordinate_system_name, :polyconic_mm,
+					:application_coordinate_system_unit, :mm,
+					:soc_name, :electric_dm,
+					:ace_name, :|EO|
+		   )
+$
+
+# Register this as a known office application
+#gis_program_manager.known_office_applications[:electric].add(:sweo_wm_dm_user)
+#$

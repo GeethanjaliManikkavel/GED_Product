@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Layout Designer|Working with layout elements" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Inserting layout elements</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Inserting layout elements</h1>
+                        <p class="note-tip"> &#160;&#160;&#160;&#160;You can use the grid to help you position and align layout elements: see <a href="LayoutGrid.htm" class="MCXref xref">Using the layout grid</a>.</p>
+                        <p>Use the <b>Elements</b> toolbar to insert layout elements on the layout page.</p>
+                        <p data-mc-conditions="Base.CoreUser,Base.DMExtUser,Base.DMUser">
+                            <img src="images/LayoutElementsToolbarCore.png" />
+                        </p>
+                        <p>Use the <b>Shapes</b> toolbar to insert polygon and polyline shapes on a layout page.</p>
+                        <p>
+                            <img src="images/Toolbar_Shapes.gif" />
+                        </p>
+                        <p> Alternatively, the layout elements are available on the <b>Insert</b> menu: point to <b>Element</b> and then choose the layout element you want to use.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconIndex.gif" class="icon" /> Inserting a layout series index</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>layout series index</i> element to create an index of all the frames in a layout series. A layout series index is a specialised type of viewport which is automatically mapped to show a frame-by-frame view of an entire layout series or of part of the series when you generate a layout series document. See  <a href="SeriesIndex.htm" class="MCXref xref">Adding an index</a> to find out more about indexes.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Series Index</b><img src="../../Icons/buttonSeriesIndex.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the index boundary. </li>
+                                    <li value="3">Set any outline, fill and shadow formatting options you want for the index element—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="4">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                    <li value="5">Change the properties as required to set the name, view properties, frame and viewport displays in the Index—see <a href="SeriesIndex.htm" class="MCXref xref">Adding an index</a> to find out about the effect of changing index properties.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconViewport.gif" class="icon" /> Inserting a viewport</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>viewport</i> layout element to include a view of a map on a layout. See <a href="AboutViewports.htm" class="MCXref xref">About viewports</a> to find out more about viewports.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Viewport</b><img src="../../Icons/buttonViewport.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the viewport boundary. </li>
+                                    <li value="3">To change the viewport's properties, right-click then click <b>Properties</b> on the shortcut menu to display the property sheet. See  <a href="AboutViewports.htm" class="MCXref xref">About viewports</a> to find out about the effect of changing different viewport properties.</li>
+                                    <li value="4">To change the outline, fill and shadow formatting options for the element, see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                </ol>
+                                <p>See  <a href="MapViewport.htm" class="MCXref xref">Mapping a viewport</a> to find out how to map a viewport to an area of interest in the map view.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonMatchlinesElement.png" class="icon" /> Inserting Matchlines</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>matchlines</i> element to display how the viewports on other pages of layout series document align with the viewport on the current page. </p>
+                                <p>
+                                    <img src="images/Matchlines.png" />
+                                </p>
+                                <p>You should add the matchlines element <i>behind</i> the viewport on the master page of the layout series document and associate the matchline element with that viewport.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Matchlines</b><img src="../../Icons/buttonMatchlinesElement.png" class="icon" />.</li>
+                                    <li value="2">Drag on the master page to draw the matchlines boundary: this must be larger than the viewport.</li>
+                                    <li class="continuation">The matchline element should be behind the viewport, so if necessary you can send it to the back of the element stack: on the <b>Element</b> menu, point to <b>Order</b> and then choose <b>Send to Back</b> or <b>Send Backward</b> as necessary.</li>
+                                    <li value="3">If there is only one viewport on the page, the matchlines element is automatically associated with that viewport. </li>
+                                    <li class="continuation">If there is more than one viewport, you need to choose a parent viewport: in the matchlines property sheet, click in the value field of the  <b>Parent viewport</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> then select a viewport name from the list.</li>
+                                    <li value="4">Set any outline, fill and shadow formatting options you want— see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="5">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>. These apply to the annotations identifying the surrounding pages.</li>
+                                    <li value="6">To include disjoint viewports, set the <b>Disjoint Viewports</b> property to <i>Yes</i>. In this case, you can also set the size of the <b>Viewport Buffer</b>: matchlines are only created for viewports within this distance of each other.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/iconlegend.gif" class="icon" /> Inserting a legend</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>legend</i> to provide a graphical key to the objects displayed in a viewport. </p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Legend</b><img src="../../Icons/buttonLegend.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the legend boundary. </li>
+                                    <li value="3">Choose a viewport: in the Legend property sheet, click in the value field of the <b>Associated viewport</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select a viewport name.</li>
+                                    <li class="continuation"> If there is only one viewport on the page, it will be automatically selected; if the page contains more than one viewport, you need to choose one from the list. </li>
+                                    <li value="4">To create a custom legend, where the legend entries are controlled by a master legend definition, click in the value field of the <b>Use master legend</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select a master legend definition from the list.</li>
+                                    <li value="5">To create a generated legend, where the legend entries are generated from the associated mapped viewport:</li>
+                                    <ol>
+                                        <li class="letter" value="1">Click in the value field of the <b>Use master legend</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select &lt;None&gt;.</li>
+                                        <li class="letter" value="2">Select the geometry attributes you want to include in the legend:</li>
+                                        <ul>
+                                            <li>Include in the legend only object types which are visible in the viewport.</li>
+                                            <li class="continuation">A legend can be dynamic (listing only those object types that actually appear in the viewport) or static (listing all object types visible at the chosen display style in the map view, even if no objects of that type are visible within the viewport area).</li>
+                                            <ul>
+                                                <li>To create a dynamic legend, click in the value field of the <b>Dynamic</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b>.</li>
+                                                <li>To create a static legend, click in the value field of the <b>Dynamic</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>No</b>.</li>
+                                            </ul>
+                                            <li>Include objects in the legend from selected datasets or object classes.</li>
+                                            <li class="continuation">To include all object class geometries from all available datasets, click in the value field of the <b>Data group</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>&lt;all&gt;</b> from the list.</li>
+                                            <li class="continuation">To include only geometry from a specific dataset or object class, select the required value in the list, click a value. When you select a value other than <b>&lt;all&gt;</b> from this list, objects in all other datasets and object class groups will be excluded from the legend.</li>
+                                            <li>Include only objects of specific geometry types in the legend.</li>
+                                            <li class="continuation">Click in the value field of the property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b> or <b>No</b>.</li>
+                                            <ul>
+                                                <li><b>Include drafting?</b>: to include drafting geometries in the legend, select <b>Yes</b>; to exclude drafting geometries, select <b>No</b>.</li>
+                                                <li><b>Include raster?</b>: to include raster geometries in the legend, select <b>Yes</b>; to exclude raster geometries, select <b>No</b>.</li>
+                                                <li><b>Include tin?</b>: to include TIN (Triangular Irregulated Network) geometries in the legend, select <b>Yes</b>; to exclude TIN geometries, select <b>No</b>.</li>
+                                                <li><b>Include area geometry?</b>: to include area geometries in the legend, select <b>Yes</b>; to exclude area geometries, select <b>No</b>.</li>
+                                                <li><b>Include linear geometry?</b>: to include linear geometries in the legend, select <b>Yes</b>; to exclude linear geometries, select <b>No</b>.</li>
+                                                <li><b>Include point geometry?</b>: to include point geometries in the legend, select <b>Yes</b>; to exclude point geometries, select <b>No</b>.</li>
+                                                <li><b>Include text geometry?</b>: to include text geometries in the legend, select <b>Yes</b>; to exclude text geometries, select <b>No</b>.</li>
+                                            </ul>
+                                        </ul>
+                                        <li class="letter" value="3">To change the title of the legend, click in the value field of the <b>Title</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then enter a new title.</li>
+                                        <li class="letter" value="4">To change the number of columns used in the legend, click in the value field of the <b>Number of Columns</b> property, and then enter a number. When you enter a value of 0 (zero), the number of columns is automatically calculated.</li>
+                                        <li class="continuation">
+                                            <img src="images/legend_columns.gif" />
+                                        </li>
+                                    </ol>
+                                    <li value="6">To change the sample text string to be used for text geometries in the legend, click in the value field of the <b>Sample text string</b> property, and then enter a new string.</li>
+                                    <img src="images/legend_samplestring.gif" />
+                                    <li value="7">To change the orientation of sample line geometries in the legend, click in the value field of the <b>Diagonal line geometries</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then select <b>Yes</b> to orient line geometries diagonally or <b>No</b> to orient them horizontally.</li>
+                                    <img src="images/legend_diagonal.gif" />
+                                    <li value="8">To adjust the way that the legend boundary is drawn, click in the value field of the <b>Display full bounds</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b> to draw the legend boundary around the edge of the legend geometry as specified on the page or <b>No</b> to draw the legend boundary around just the space occupied by the legend contents.</li>
+                                    <img src="images/legend_bounds.gif" />
+                                    <li value="9">Set any outline, fill, shadow and text formatting options for the legend element— see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="10">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconViewInformation.gif" class="icon" /> Inserting view information</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>view information</i> layout element to include details about the map view shown in a viewport: its scale, projection and angle.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>View Information</b><img src="../../Icons/buttonViewInformation.gif" class="icon" />.</li>
+                                    <li class="continuation">Alternatively, on the <b>Insert</b> menu, point to <b>Element</b> and then click <b>View Information</b>.</li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">In the property sheet, click in the value field of the <b>View information type</b> property and then do one of the following:</li>
+                                    <ul>
+                                        <li>Click the arrow button <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then click the type option you want.</li>
+                                        <li>Type the option you want in the <b>View information type</b> box. You can type part of the option in this box and it will autocomplete. For example, typing "Sc" or just "s" will select the <i>Scale</i> type option.</li>
+                                    </ul>
+                                    <li value="4">Click in the value field of the <b>Associated viewport</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select a viewport. The view information text element will show view details for this viewport.</li>
+                                    <li value="5">To change the number of decimal places used for scale and angle values, click in the value field of the <b>Number of decimal places</b> property then enter the number of decimal places in the box.</li>
+                                    <li value="6">To include a label for the view property, click in the value field of the <b>Label</b> property then type a label in the box. For example: <i>Map Projection:</i>, <i>Scale:</i> or <i>View Angle:</i>.</li>
+                                    <li value="7">To change the outline, fill, shadow or text formatting options, see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="8">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconLayoutDetailArea.gif" class="icon" /> Inserting a layout detail area</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You place a layout detail area on the page to allow detail views of the objects shown in a viewport to be included in the layout. See <a href="DetailsAdding.htm" class="MCXref xref">Adding a layout detail area</a>.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Layout Detail Area</b><img src="../../Icons/buttonLayoutDetailArea.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the detail area boundary. </li>
+                                    <li value="3">Set any outline, fill and shadow formatting options you want for the element—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="4">To set up the tabular format of detail views within the layout detail area, adjust the <b>Number of rows</b>, <b>Number of columns</b>, <b>Allow best fit</b>, <b>Detail spacing</b> and  <b>Buffer around detail geometry</b> properties. See <a href="DetailsAdding.htm#rowsandcolumns" class="MCXref xref">
+Setting up the tabular format of the detail area contents</a>.</li>
+                                    <li value="5">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <h3>Generated text</h3>
+                        <p>You can add generated text to your layout document. This can be:</p>
+                        <ul>
+                            <li><i>Autotext</i>–automatically generated information about the document, such as the date generated, the page number and so on.</li>
+                            <li><i>Custom property text</i>–details that the user will provide when they create a document, such as the project name or customer name.</li>
+                            <li><i>Custom text</i>–details that will be calculated when the layout document is generated.  This depends on the actual plot content, such as the view scale. The available custom text options will depend on what has been configured for your application.</li>
+                        </ul>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconAutotext.gif" class="icon" /> Inserting autotext</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>An <i>autotext</i> layout element can include the current date and time, the name and path of the layout, the page number or the total number of pages in a layout, page size and orientation and your user name.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Autotext</b><img src="../../Icons/buttonAutotext.gif" class="icon" />. </li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">Choose the autotext type: in the Autotext property sheet, click in the value field for the <b>Autotext type</b> property, and then from the list, click a value.</li>
+                                    <ul>
+                                        <li><b>Date</b>: the current date, for example, 14/07/2003</li>
+                                        <li><b>Date and time</b>: the current date and time, for example, 14/07/2003 14:47:36</li>
+                                        <li><b>Filename</b>: the name of the layout file</li>
+                                        <li><b>Filename and path</b>: the name and path of the layout file</li>
+                                        <li><b>Number of pages</b>: the total number of pages in the layout</li>
+                                        <li><b>Page</b>: the number of the current page</li>
+                                        <li><b>Page orientation</b>: the orientation of the current page</li>
+                                        <li><b>Page size</b>: the size of the current page</li>
+                                        <li><b>Path</b>: the path of the layout file</li>
+                                        <li><b>Username</b>: your username</li>
+                                    </ul>
+                                    <li value="4">To add a label which will appear in front of the autotext value, click in the value field of the <b>Label</b> property, and then type the text you want. For example, <i>Date:</i>, <i>Pg</i>, <i>Printed</i>. You can also click the <b>Edit Text</b> button <img src="../../Icons/buttonDotDotDot.gif" class="icon" /> and enter text in the <b>Enter Value</b> box.</li>
+                                    <li value="5">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="6">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconCustomProperty.gif" class="icon" /> Inserting custom property text</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a layout document <i>custom property text</i> element to include information about the layout on a page, such as the date it was completed, its owner or status, a project name or client reference. You can include any of the layout document custom properties defined for the current layout on a layout page—see <a href="LayoutProperties.htm" class="MCXref xref">Viewing and setting layout properties</a> to find out how to set custom properties and create new ones.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Custom Property Text</b><img src="../../Icons/buttonCustomPropertyText.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">Choose a custom layout property: in the custom property text properties sheet, click in the <b>Custom property</b> value field, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select from the list of custom properties defined for the current layout. </li>
+                                    <li value="4">To include the label of the property, click in the <b>Show label</b> value field, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then from the list, click <b>Yes</b>.  To show only the property value but not the property name, click <b>No</b>.</li>
+                                    <li value="5">To hide the text when the corresponding custom property has no value set, click in the <b>Display when unset</b> value field, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then from the list, click <b>No</b>. </li>
+                                    <li class="continuation">
+                                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/customproperty_1.gif" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <p>The custom layout property <b>Project</b> has the value <i>MapME 2003</i>.</p>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/customproperty_2.gif" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <p>The custom layout property <b>Project</b> has no value; 
+	<b>Display when unset</b> is set to <b>Yes</b> in the element property sheet.</p>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/customproperty_3.gif" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <p>The custom layout property <b>Project</b> has no value; <b>Display when unset</b> is set to <b>No</b> in the element property sheet.</p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </li>
+                                    <li value="6">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="7">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>.</li>
+                                    <li value="8">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonCustomTextElement_20x20.png" class="icon" style="width: 20;height: 20;" /> Inserting Custom Text</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>custom text</i> layout element to include any text on the page that relates to the generated content.</p>
+                                <p class="note-info">The custom text options available depend on what custom text options have been configured for your application.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Custom Text</b> <img src="../../Icons/buttonCustomTextElement_20x20.png" class="icon" style="width: 20;height: 20;" />.</li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">In the property sheet, choose a <b>Category</b> and <b>Type</b> for the text item, and enter a <b>Value</b> if required. The Type and Value will depend on the Category, and all of these will depend on what has been configured for your application.</li>
+                                    <li value="4">If required, in the <b>Text</b> box enter any text that you want to precede the generated text.</li>
+                                    <li value="5">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="6">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view. </li>
+                                    <li class="continuation">Note that because custom text depends on the actual plot content, your custom text will only be populated when the document is generated.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <h3>More elements</h3>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconTextBox.gif" class="icon" /> Inserting a text box</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a text box to place text on a layout.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Text Box</b><img src="../../Icons/buttonTextBox.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">In the element text box property sheet, click in the value field of the <b>Text</b> property and enter the required text.</li>
+                                    <li value="4">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="5">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>.</li>
+                                    <li value="6">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonHyperlink.png" class="icon" /> Inserting a hyperlink</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can place hyperlinks on a layout. The hyperlink element is very similar to the text box element, but you can also specify a URL. When a user opens a PDF generated from this layout, they can click the hyperlink to go to the URL specified in the layout element. </p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Hyperlink</b> <img src="../../Icons/buttonHyperlink.png" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the outline of the text box. </li>
+                                    <li value="3">In the element hyperlink property sheet, click in the value field of the <b>Text</b> property and enter the required text for the hyperlink.</li>
+                                    <li value="4">Click in the value field of the <b>URL</b> property and enter the URL for the hyperlink.</li>
+                                    <li class="note-info">If you want to add a hyperlink that points directly to a file (rather than a website), for example to a file in a shared network folder, you must enter the URL in a specific format. To do this, open the file in a web browser, then copy and paste the URL from the web browser into the <b>URL</b> property field for the hyperlink element. The syntax for the path must be <span class="preform">file://&lt;path-to-file&gt;</span> to ensure that the path is recognised as a file path. An invalid path will be flagged by the PDF reader.</li>
+                                    <li value="5">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="6">Set any text formatting options you want—see <a href="ElementFormattingText.htm" class="MCXref xref">Formatting text</a>.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/iconbitmap.gif" class="icon" /> Inserting a bitmap</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>bitmap</i> drawing element to include a bitmap (raster) image in a layout. We recommend that you use PNG format.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Bitmap</b><img src="../../Icons/buttonBitmap.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the outline of the bitmap. </li>
+                                    <li value="3">Locate and select the bitmap file: in the Bitmap property sheet, click in the value field of the <b>File name</b> property, and then do one of the following:</li>
+                                    <ul>
+                                        <li>Enter the pathname of the bitmap file.</li>
+                                        <li>Click <img src="../../Icons/buttonDotDotDot.gif" class="icon" /> and browse to locate the file you want.</li>
+                                        <li>If you know the location of the bitmap within your product installation, enter the module name and file name in the format <i>&lt;module&gt;.&lt;file&gt;</i>. For example, if you have a bitmap <i>my_picture.png</i> in the module <i>ui_resources</i>, you can enter <i>ui_resources.my_picture</i>.</li>
+                                        <li class="continuation">The file extension <i>.png</i> is assumed unless you specify a different file extension.</li>
+                                    </ul>
+                                    <li value="4">To change the image orientation, use the <b>Flip</b> and <b>Mirror</b> properties:</li>
+                                    <ul>
+                                        <li>To reverse the image along its vertical axis, click in the value field of the <b>Flip</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b>.</li>
+                                        <li>To reverse the image along its horizontal axis, click in the value field of the <b>Mirror</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b>.</li>
+                                    </ul>
+                                    <li value="5">To ensure that the original aspect ratio of the image is maintained, use the <b>Fit</b> command:</li>
+                                    <ul>
+                                        <li>To keep the width and height of the image within the same aspect ratio as the original dimensions, click in the value field of the <b>Fit</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then select <b>No</b>.</li>
+                                        <li class="continuation">
+                                            <img src="images/BitmapFitNo.png" />
+                                        </li>
+                                        <li>To stretch the image horizontally or vertically to fit the boundary you have defined on the page, click in the value field of the <b>Fit</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then select <b>Yes</b>.</li>
+                                        <li class="continuation">
+                                            <img src="images/BitmapFitYes.png" />
+                                        </li>
+                                    </ul>
+                                    <li value="6">Set any border, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconSymbol.gif" class="icon" /> Inserting a symbol</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>symbol</i> element to include a symbol in a layout. </p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Symbol</b><img src="../../Icons/buttonSymbol.gif" class="icon" />.</li>
+                                    <li value="2">Drag to indicate the location and size of the symbol on the page. </li>
+                                    <li value="3">Choose a symbol: in the symbol property sheet, click in the value field of the <b>Symbol name</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> then select a value. You can also click <img src="../../Icons/buttonDotDotDot.gif" class="icon" /> to make a filtered choice.</li>
+                                    <li value="4">To change the colour of the symbol, click in the value field of the <b>Colour</b> property then do one of the following:</li>
+                                    <ul>
+                                        <li>Click the arrow button <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and then click the colour you want.</li>
+                                        <li>Enter red, green and blue colour values in the <b>Colour</b> box.</li>
+                                    </ul>
+                                    <li class="continuation">See  <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a> for more information about using the Colour Chooser and about entering RGB colour values. </li>
+                                    <li value="5">To change the angle of the symbol, click in the value field of the <b>Angle</b> property then enter an angle.</li>
+                                    <li value="6">To flip the symbol vertically, click in the value field of the <b>Flip</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b>.	</li>
+                                    <li value="7">To mirror the symbol horizontally, click in the value field of the <b>Mirror</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select <b>Yes</b>.</li>
+                                    <li value="8">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="9">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <h3>Scale bar and north arrow</h3>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconScaleBar.gif" class="icon" /> Inserting a scale bar</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a scale bar to show the scale of the view shown in a viewport. You can choose the units and the interval for the scale bar.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>Scale Bar</b><img src="../../Icons/buttonScaleBar.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the scale bar boundary. </li>
+                                    <li value="3">To choose a viewport: in the scale bar property sheet, click in the value field of the <b>Associated viewport</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> then from the list, select a viewport name.</li>
+                                    <li class="continuation"> If there is only one viewport on the page, it will be automatically selected; if the page contains more than one viewport, you need to choose one from the list. </li>
+                                    <li value="4">To change the interval used on the scale bar, click in the value field of the <b>Interval</b> property, then enter the new number.  </li>
+                                    <li class="continuation">These examples show the effect of different interval settings on a scale bar.</li>
+                                    <li class="continuation">
+                                        <table style="width: 80%;margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/scalebar_interval_5.gif" style="width: 663px;height: 87px;" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <li class="continuation">Interval=5</li>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/scalebar_interval_10.gif" style="width: 656px;height: 86px;" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <li class="continuation">Interval=10</li>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                                <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                    <img src="images/scalebar_interval_05.gif" style="width: 651px;height: 85px;" />
+                                                </td>
+                                                <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                    <li class="continuation">Interval=0.5</li>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </li>
+                                    <li class="continuation">If you specify an interval that is too small or too large to be shown on the scale bar, an appropriate default interval will be used instead. The size of the default interval depends on the scale in the viewport.</li>
+                                    <li value="5">To change the units to be displayed on the scale bar, click in the value field of the <b>Interval unit label</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> then from the list, select a value.</li>
+                                    <li class="continuation">
+                                        <img src="images/scalebar_intervalunit.gif" />
+                                    </li>
+                                    <li value="6">Set any outline, fill and shadow formatting options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="7">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                                <p class="note-info">In some projections and measurement systems, the scale bar may not accurately show true distances on the map.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconNorthArrow.gif" class="icon" /> Inserting a north arrow</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use a <i>north arrow</i> layout element to show the direction of grid north in the map in a viewport. You can choose from a range of different north arrow styles.</p>
+                                <ol>
+                                    <li value="1">On the <b>Elements</b> toolbar, click <b>North Arrow</b><img src="../../Icons/buttonNorthArrow.gif" class="icon" />.</li>
+                                    <li value="2">Drag on the page to draw the north arrow boundary. </li>
+                                    <li value="3">To choose a viewport: in the north arrow property sheet, click in the value field of the  <b>Associated viewport</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> then from the list, select a viewport name.</li>
+                                    <li class="continuation"> If there is only one viewport on the page, it will be automatically selected; if the page contains more than one viewport, you need to choose one from the list. </li>
+                                    <li value="4">To change the north arrow style, click in the value field of the <b>Arrow style</b> property, click <img src="../../Icons/buttonDropDownArrow.gif" class="icon" /> and select a style from the list.</li>
+                                    <li value="5">Set any outline, fill and shadow formatting options you want— see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="6">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                                <p class="note-info"> In projections where the map grid is not vertical at 0 degrees rotation, the north arrow may not accurately show grid north.</p>
+                            </div>
+                        </div>
+                        <h3>Shapes</h3>
+                        <p>Use the <b>Shapes</b> toolbar to insert polygon and polyline shapes on a layout page.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/IconPolyline.gif" class="icon" /> Inserting a polyline shape</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Create a trail with two or more points on the layout page. See <a href="../Trail/CreatingShapes.htm" class="MCXref xref">Creating shapes with the trail</a>.</li>
+                                    <li value="2">On the <b>Shapes</b> toolbar, click <b>Create Polyline from Trail</b><img src="../../Icons/buttonCreatePolylineFromTrail.gif" class="icon" />. </li>
+                                    <li value="3">Choose the line weight, pattern and colour options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="4">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonCreatePolygonFromTrail.gif" class="icon" /> Inserting a polygon shape</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Create a closed trail on the layout page. See <a href="../Trail/CreatingShapes.htm" class="MCXref xref">Creating shapes with the trail</a>.</li>
+                                    <li value="2">On the <b>Shapes</b> toolbar, click <b>Create Polygon from Trail</b><img src="../../Icons/buttonCreatePolygonFromTrail.gif" class="icon" />. </li>
+                                    <li value="3">Choose the line weight, pattern and colour options you want—see <a href="ElementFormatting.htm" class="MCXref xref">Formatting layout elements</a>.</li>
+                                    <li value="4">On the <b>Refresh</b> toolbar, click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" class="icon" /> to redraw the page view.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

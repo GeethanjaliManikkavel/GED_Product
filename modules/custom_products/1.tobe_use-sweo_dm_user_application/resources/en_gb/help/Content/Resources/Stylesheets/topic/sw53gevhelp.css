@@ -1,0 +1,693 @@
+/*<meta />*/
+
+@import url('gev_base_topic.css');
+
+@import url('../notes/notes_iconbubble.css');
+
+/*******************************************/
+/*** FONTS **/
+/*******************************************/
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: normal;
+	font-style: normal;
+	src: local("Roboto-Regular"), url('../../fonts/Roboto-Regular.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: normal;
+	font-style: italic;
+	src: local("Roboto-Italic"), url('../../fonts/Roboto-Italic.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: bold;
+	font-style: normal;
+	src: local("Roboto-Medium"), url('../../fonts/Roboto-Medium.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: bold;
+	font-style: italic;
+	src: local("Roboto-MediumItalic"), url('../../fonts/Roboto-MediumItalic.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: 500;
+	font-style: normal;
+	src: local("Roboto-Medium"), url('../../fonts/Roboto-Medium.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto";
+	font-weight: 500;
+	font-style: italic;
+	src: local("Roboto-MediumItalic"), url('../../fonts/Roboto-MediumItalic.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: normal;
+	font-style: normal;
+	src: local("RobotoMono-Regular"), url('../../fonts/RobotoMono-Regular.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: normal;
+	font-style: italic;
+	src: local("RobotoMono-Italic"), url('../../fonts/RobotoMono-Italic.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: bold;
+	font-style: normal;
+	src: local("RobotoMono-SemiBold"), url('../../fonts/RobotoMono-SemiBold.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: bold;
+	font-style: italic;
+	src: local("RobotoMono-SemiBoldItalic"), url('../../fonts/RobotoMono-SemiBoldItalic.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: 500;
+	font-style: normal;
+	src: local("RobotoMono-SemiBold"), url('../../fonts/RobotoMono-SemiBold.ttf');
+}
+
+@font-face 
+{
+	font-family: "Roboto Mono";
+	font-weight: 500;
+	font-style: italic;
+	src: local("RobotoMono-Medium"), url('../../fonts/RobotoMono-SemiBoldItalic.ttf');
+}
+
+:root
+{
+	--text-background: var(--evergreen);
+	--stretchy-pic-min: 600px;
+	--stretchy-pic-max: 800px;
+	--info-panel-bg: var(--evergreen-200);
+	--info-panel-border: solid 1px var(--dark-sky);
+}
+
+@media only screen and (max-width: 1400px)
+{
+	#right-pane
+	{
+		display: none;
+		/* only show right-pane when width greater than 1140px */
+	}
+}
+
+@media only screen and (min-width: 1241px)
+{
+	#toolbar-in-topic
+	{
+		display: block;
+		/* when width is greater than 1240px, move topic toolbar into RH pane */
+	}
+}
+
+@media only screen and (min-width: 1401px)
+{
+	#toolbar-in-topic
+	{
+		display: none;
+		/* when width is greater than 1140px, move topic toolbar into RH pane */
+	}
+}
+
+/***********************************************************************************/
+/* TOPIC TOOLBAR */
+/***********************************************************************************/
+
+.previous-topic-button
+{
+	background-image: url('../nav_icons/west_evg_24dp.svg') !important;
+}
+
+.next-topic-button
+{
+	background-image: url('../nav_icons/east_evg_24dp.svg') !important;
+}
+
+button.print-button
+{
+	background-image: url('../nav_icons/print_evg_24dp.svg') !important;
+}
+
+button.expand-all-button
+{
+	background-image: url('../nav_icons/unfold_more_evg_24dp.svg') !important;
+}
+
+button.collapse-all-button
+{
+	background-image: url('../nav_icons/unfold_less_evg_24dp.svg') !important;
+}
+
+button.remove-highlight-button
+{
+	background-image: url('../nav_icons/edit_off_evg_24dp.svg') !important;
+}
+
+/***********************************************************************************/
+/** HEADINGS **/
+/***********************************************************************************/
+
+h1
+{
+	margin-bottom: 1.25rem;
+}
+
+h4
+{
+	
+}
+
+h5
+{
+	color: var(--evergreen-1000);
+	font-weight: 500;
+	margin-top: 20px;
+	margin-bottom: 6px;
+}
+
+h5 i
+{
+	font-weight: 500 !important;
+	font-style: italic;
+	color: var(--evergreen-1000);
+}
+
+h3 + h5
+{
+	margin-top: 16px;
+}
+
+td h5:first-child
+{
+	margin-top: 0;
+}
+
+h6
+{
+	font-variant-caps: all-small-caps;
+	font-size: 1.25rem !important;
+	font-weight: 500 !important;
+	color: var(--neutral-600);
+}
+
+h6 + ul
+{
+	margin-top: 8px;
+}
+
+/***********************************************************************************/
+/** IMAGES **/
+/***********************************************************************************/
+
+img.icon	/* use for inline icons */
+{
+	max-height: 20px;
+	max-width: 20px;
+	vertical-align: text-bottom;
+	padding-left: 2px;
+	padding-right: 2px;
+}
+
+/* Floating images */
+
+img.floatleft
+{
+	float: left;
+	padding-right: 1.5rem;
+	padding-bottom: 1.5rem;
+}
+
+img.floatright
+{
+	float: right;
+	padding-left: 1.5rem;
+	padding-bottom: 1.5rem;
+	background-color: #fff;
+}
+
+/* This is the 'clearfix solution' to make sure that content after the floating image displays correctly.*/
+
+div.clearfix_pic::after
+{
+	content: "";
+	clear: both;
+	display: table;
+}
+
+/***********************************************************************************/
+/***  LISTS **************************************************************************/
+/***********************************************************************************/
+/***********************************************************************************/
+/***  LINKS **************************************************************************/
+/***********************************************************************************/
+
+a[href*='http']
+{
+	background-image: url('link_icons/open_in_new_evg_24dp.svg');
+	background-size: 1rem;
+	background-repeat: no-repeat;
+	background-position: left center;
+	padding-left: 16px;
+}
+
+.xref
+{
+	color: var(--linkcolour);
+	text-decoration: none;
+}
+
+a.standalone
+{
+	background-image: url('link_icons/east_evg_24dp.svg');
+	background-size: 1rem;
+	background-repeat: no-repeat;
+	background-position: right center;
+	padding-left: 0px;
+	padding-right: 20px;
+	color: var(--evergreen);
+}
+
+/***********************************************************************************/
+/** ADDITIONAL INLINE STYLES **/
+/***********************************************************************************/
+
+span.highlight-background	/* use for highlighting in text, e.g. version applicability */
+{
+	background-color: var(--text-background);
+	color: white;
+	text-align: center;
+	border-radius: 10%;
+	display: inline-block;
+	padding-left: 3px;
+	padding-right: 3px;
+	line-height: 24px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the background colour */
+	print-color-adjust: exact;
+}
+
+/* Blobs - first choice */
+
+span.blob-sky,
+span.blob-dksky,
+span.blob-dkgrey,
+span.blob-ev1000,
+span.blob-evergreen,
+span.blob-grey,
+span.blob-alert2,
+span.blob-urgency,
+span.blob-forest,
+span.blob-dkforest,
+span.blob-dkearth,
+span.blob-alert3,
+span.blob-alert4	/*use for numbered circles to accompany diagrams */
+{
+	font-weight: bold;
+	color: white;
+	text-align: center;
+	border-radius: 50%;
+	height: 28px;
+	width: 28px;
+	line-height: 28px;
+	display: inline-block;
+}
+
+span.blob-dksky
+{
+	background-color: var(--dark-sky);
+}
+
+span.blob-dkgrey
+{
+	background-color: var(--neutral-600);
+}
+
+span.blob-grey
+{
+	background-color: var(--neutral-400);
+}
+
+span.blob-ev1000
+{
+	background-color: var(--evergreen-1000);
+}
+
+span.blob-evergreen
+{
+	background-color: var(--evergreen);
+}
+
+span.blob-alert2
+{
+	background-color: var(--alert2);
+}
+
+span.blob-dkforest
+{
+	background-color: var(--dark-forest);
+}
+
+/** Blobs- second choices **/
+
+span.blob-sky
+{
+	background-color: var(--sky);
+	color: black;
+}
+
+span.blob-urgency
+{
+	background-color: var(--urgency-green);
+	color: black;
+}
+
+span.blob-forest
+{
+	background-color: var(--forest);
+	color: black;
+}
+
+span.blob-dkearth
+{
+	background-color: var(--dark-earth);
+}
+
+span.blob-alert3
+{
+	background-color: var(--alert3);
+}
+
+span.blob-alert4
+{
+	background-color: var(--alert4);
+}
+
+/* Inline styles for referring to code elements, UI elements, file names and file paths, example values etc. */
+
+span.attrib-value	/* use for picking out user entered values or example values in inline text */
+{
+	font-style: italic;
+}
+
+span.field-name	/* use for field names for objects, e.g. when describing use of object editors. Use inline, but not for tables. */
+{
+	font-style: italic;
+}
+
+span.ui-element	/* use for dialog names, button labels, menu items etc. */
+{
+	font-weight: 500;
+}
+
+span.file-path	/* use for picking out file names or paths in text */
+{
+	font-style: italic;
+}
+
+span.env-var	/* use for environment variables only, e.g. JAVA_HOME, K8SHOST, SW_GISA_LOGGING_LEVEL */
+{
+	font-family: var(--monofont);
+	color: var(--alert1);
+}
+
+/***********************************************************************************/
+/** DROPDOWNS AND TOGGLERS  **/
+/***********************************************************************************/
+
+div.MCDropDown
+{
+	margin-top: 1rem;
+}
+
+a.MCDropDownHotSpot
+{
+	font-size: 1.25rem;
+	color: var(--gridos-text);
+	margin-left: -4px;
+	padding-left: 4px;
+}
+
+a.MCDropDownHotSpot_small
+{
+	font-size: 1rem;
+	font-weight: 500;
+}
+
+div.MCDropDown_Open a.MCDropDownHotSpot_.MCHotSpotImage,
+div.MCDropDown_Open a.MCDropDownHotSpot_.MCHotSpotImage.MCDropDownHotSpot_small
+{
+	background-position: left;
+	background-image: url('../skin/tab_icons/expand_more_grey14_24dp.svg');
+	padding-left: 6px;
+	padding-right: 0;
+}
+
+div.MCDropDown_Closed a.MCDropDownHotSpot_.MCHotSpotImage,
+div.MCDropDown_Closed a.MCDropDownHotSpot_.MCHotSpotImage.MCDropDownHotSpot_small
+{
+	background-position: left;
+	background-image: url('../skin/tab_icons/chevron_right_grey14_24dp.svg');
+	padding-left: 6px;
+	padding-right: 0;
+}
+
+div.MCDropDownBody
+{
+	border-left: solid 1px var(--neutral-600);
+	margin-left: 8px;
+	padding-left: 10px;
+	margin-top: 12px;
+}
+
+div.MCDropDownBody > p:first-child
+{
+	margin-top: 0;
+}
+
+div.MCDropDownBody > p.note-info:first-child,
+div.MCDropDownBody > p.note-tip:first-child,
+div.MCDropDownBody > p.note-important:first-child,
+div.MCDropDownBody > p.note-warning:first-child,
+div.MCDropDownBody > p.note-success:first-child
+{
+	margin-top: 12px;
+}
+
+div.MCDropDownBody > p:last-child
+{
+	margin-bottom: 0;
+}
+
+div.MCDropDownBody div.MCDropDownBody
+{
+	border: none;
+}
+
+div.MCDropDownBody h3	/* reduce size of h3 when it's inside a drop-down */
+{
+	font-size: 1.25rem;
+}
+
+div.dropdown_sandwich,
+p.dropdown_sandwich	/*add a bit more space if a single paragraph element is surrounded by dropdowns */
+{
+	margin-top: 1.25rem;
+	margin-bottom: 1.25rem;
+}
+
+p.dropdown_sandwich + p.dropdown_sandwich
+{
+	margin-top: -0.5rem;
+	/* fix space if using more than one sandwich paragraph */
+}
+
+/* Togglers */
+
+a.MCToggler_Closed.MCTogglerHotSpot_.MCHotSpotImage
+{
+	background-position: left;
+	background-image: url('../skin/tab_icons/chevron_right_grey14_24dp.svg') !important;
+	background-size: 20px;
+	padding-left: 0px;
+	padding-right: 0;
+}
+
+a.MCToggler_Open.MCTogglerHotSpot_.MCHotSpotImage
+{
+	background-position: left;
+	background-image: url('../skin/tab_icons/expand_more_grey14_24dp.svg') !important;
+	background-size: 20px;
+	padding-left: 0px;
+	padding-right: 0;
+}
+
+a.toggler:link
+{
+	color: var(--evergreen);
+	font-weight: 500;
+}
+
+div.exp_toggler
+{
+	border-left: solid 1px var(--evergreen-1000);
+	background-color: var(--grey-bgcol);
+	padding: 2px 6px;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the icons and the background colour */
+	print-color-adjust: exact;
+}
+
+div.exp_toggler_white
+{
+	border-left: solid 1px var(--evergreen-1000);
+	background-color: #fff;
+	padding: 2px 6px;
+}
+
+div.exp_toggler > p:first-child,
+div.exp_toggler_white > p:first-child
+{
+	margin-top: 0;
+}
+
+div.exp_toggler > p:last-child,
+div.exp_toggler_white > p:last-child
+{
+	margin-bottom: 0;
+}
+
+/***********************************************************************************/
+/** TABLE EXTRAS **/
+/***********************************************************************************/
+/* Allow links to show up when in a grey or blue side header */
+
+td[role=rowheader] a
+{
+	color: #fff;
+}
+
+/***********************************************************************************/
+/********************   MISCELLANEOUS *************************************************/
+/***********************************************************************************/
+
+p.hide
+{
+	display: none;
+	mc-hidden: hidden;
+}
+
+.sw_comment
+{
+	font-style: italic;
+	color: red;
+	border-color: red;
+	border-width: 4px;
+	border-left: double;
+	border-right: double;
+	padding-left: 6px;
+	mc-conditions: 'Internal.WorkInProgress';
+}
+
+.sw_writers_only
+{
+	font-style: italic;
+	color: blueviolet;
+	border-color: blueviolet;
+	border-width: 4px;
+	border-left: double;
+	border-right: double;
+	padding-left: 6px;
+	mc-conditions: 'Internal.NotCurrentlyUsed';
+}
+
+/***********************************************************************************************/
+/**********  L E G A C Y  **********************************************************************/
+/***********************************************************************************************/
+/* These are for legacy definition lists - for new definition lists, use dl/dt/dd instead */
+
+p.definition_term
+{
+	font-weight: 500;
+	margin-bottom: 0.25rem;
+	margin-top: 0.5rem;
+}
+
+p.definition_term i
+{
+	font-weight: 500;
+	font-style: italic;
+}
+
+p.definition_term + p.definition_term
+{
+	margin-top: 0;
+}
+
+p.indent
+{
+	margin-top: 3px;
+	margin-bottom: 3px;
+	margin-left: 30px;
+}
+
+p.indent + pre
+{
+	margin-left: 30px;
+}
+
+/***********************************************************************************/
+/********************   PRINT MODS  **********************************************************/
+/***********************************************************************************/
+
+@media print
+{
+	pre.indent,
+	pre.indent2,
+	div.code_indent
+	{
+		max-height: none;
+		break-inside: avoid;
+	}
+
+	a[href*='http']:after	/* SW-specific? */
+	{
+		content: " (" attr(href) ") ";
+	}
+
+	a[href*='pdf']:after	/* SW-specific? */
+	{
+		content: " (PDF) ";
+	}
+}
+

@@ -1,0 +1,14 @@
+setvars
+eo_connector_segment_inst
+eo_structure_nodes_manager
+#eo_radial_flow_direction_setter_routine
+#eo_composite_switch
+eo_customer_relationship_mixin
+eo_template_capable_mixin
+asset_viewer_plugin
+cs_template_lister_plugin_mods
+swo_qm_state_model_transition_engine_mods
+electric_phase_manager
+swg_dsn_admin_engine
+swg_dsn_design_manager
+qm_engine

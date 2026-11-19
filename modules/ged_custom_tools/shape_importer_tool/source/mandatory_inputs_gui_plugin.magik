@@ -1,0 +1,204 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+
+remex(:mandatory_inputs_gui_plugin)
+$
+
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================= 
+_pragma(classify_level=basic, topic={mandatory_inputs_gui_plugin} )
+def_slotted_exemplar( :mandatory_inputs_gui_plugin,
+	{
+		#To store the GUI elements
+		{ :menu_items, _unset } ,
+		{:values,_unset },
+		{:fld_name,_unset },
+		{:ext_fld_name,_unset }
+		
+	},
+	:plugin)
+$
+# =========================================================
+# 	       DEFINE SLOT ACCESS
+# =========================================================
+
+_pragma(classify_level=restricted, topic={mandatory_inputs_gui_plugin})
+mandatory_inputs_gui_plugin.define_slot_access( :menu_items , :readable , :public )
+$
+
+# ===============================================================
+#               INTIALIZE  SLOT  VARIABLES
+# ===============================================================
+_pragma(classify_level=basic, topic={mandatory_inputs_gui_plugin} )
+_method mandatory_inputs_gui_plugin.init( a_frm , args )
+	##
+	## DESCRIPTION : INTIALIZES THE SLOT VARIABLES
+	## CONDITIONS  : <NOTHING>
+	## RETURNS     : CURRENT INSTANCE
+	##
+	
+	_super.init( a_frm , args )
+	
+	.menu_items << property_list.new()
+
+	.menu_items[:frame_wrk] << args
+	
+	>> _self
+	
+_endmethod
+$
+# =================================================================
+#                       DEFINE METHODS
+# =================================================================
+
+
+_pragma(classify_level=basic, topic={ mandatory_inputs_gui_plugin} )
+_method mandatory_inputs_gui_plugin.init_actions()
+	## 
+	## 
+	##  Define this plugin's actions.
+        ##  Run Action: Calculates the Signal Loss. 
+	## <Parameters>:None
+	## <Returns>: None
+	
+	_self.add_action(sw_action.new(:submit,
+				       :engine,_self,
+				       :menu_control,:button_item,
+				       :toolbar_control, :image_button_item,
+				       :image,{:submit,_self.module_name},
+				       :tooltip,"Submit",
+				       :caption, "Submit",
+				       :enabled?,_true   ,
+				       :action_message,:submit|()|))
+
+	_self.add_action(sw_action.new(:exit,
+				       :engine,_self,
+				       :menu_control,:button_item,
+				       :toolbar_control, :image_button_item,
+				       :image,{:exit,_self.module_name},
+				       :tooltip,_self.message(:exit),
+				       :caption, _self.message(:exit),
+				       :enabled?,_true   ,
+				       :action_message,:close_gui|()|))
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={mandatory_inputs_gui_plugin})
+_method mandatory_inputs_gui_plugin.build_gui(a_container)
+	## Build the GUI for the plugin in the given
+        ## gui container a_container.
+	## <Parameters>: Top Frame.
+	## < Returns> : None.
+
+	a_container.top_frame.resizable? << _false
+	a_container.top_frame.maximizable? << _false
+	
+	top_rc << rowcol.new(a_container,2,2,
+			     :pixel,
+			     :style,:top_level)		
+	
+
+	rc1 << rowcol.new(top_rc,2,2,			  
+			  :pixel,
+			  :row,1,
+			  :col,1,
+			  :row_spacing, 20,
+			  :col_spacing,1)
+
+	obj_ext_name << "Selected Table: "
+
+	.menu_items[:sw_object_selected] << label_item.new(rc1,obj_ext_name,:row, 1, :col,1)
+
+	rc1_1 << rowcol.new(rc1,
+			    1,2,
+			    :pixel,
+			    :row,2,
+			    :col,1,
+			    :row_spacing, 20,
+			    :col_spacing,1)
+	
+	label  << label_item.new(rc1_1,"",
+				 :row,1,:col,1)
+	
+	
+	_if ~.values.empty?
+	_then
+		.menu_items[:input_values] << text_choice_item.new(rc1_1,.ext_fld_name,
+								   :model,_self.framework.framework,
+								   :row,1,:col,2,
+								   :label_item,label,
+								   :items,.values,
+								   :col_alignment,:centre,
+								   :row_alignment,:centre,
+								   :width,150)
+	_else
+		.menu_items[:input_values] << text_item.new(rc1_1,.ext_fld_name,
+							    :model,_self.framework.framework,
+							    :row,1,:col,2,
+							    :label_item,label,
+							    :value,"",
+							    :col_alignment,:centre,
+							    :row_alignment,:centre,
+							    :width,150)
+	_endif
+	
+	gr_box << group_box.new(top_rc,
+				"",
+				:row, 2,
+				:col,1 ,
+				:col_alignment, :centre)
+	
+	gr_box.set_size(200, 50)
+	
+	rc2 << rowcol.new(gr_box,
+			  1,2,			  
+			  :pixel,
+			  :row_spacing, 20,
+			  :col_spacing,30,
+			  :style,
+			  :group_box)
+
+	.menu_items[:ok] <<  button_item.new_safe( rc2, "Submit",
+						   _self, :submit|()|,
+						   :col_alignment , :right ,
+						   :enabled?,_true ,
+						   :row, 1, :col, 1 , :min_width, 80)
+	
+	.menu_items[:exit] <<  button_item.new_safe( rc2, _self.message(:exit),
+						     _self, :close_gui|()|,
+						     :col_alignment , :right ,
+						     :enabled?,_true ,
+						     :row, 1, :col, 2 , :min_width, 80)
+
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={mandatory_inputs_gui_plugin})
+_method mandatory_inputs_gui_plugin.submit()
+	## 
+	## This method is called when the user clicks on 'Run' button
+	## in the GUI
+	## < Parameters>: None.
+	## < Returns> : None
+
+	_self.changed(:value_selected,{.fld_name,.menu_items[:input_values].value})
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={mandatory_inputs_gui_plugin})
+_method mandatory_inputs_gui_plugin.close_gui()
+	## 
+	## This method is called when the user clicks on 'Close' button
+	## in the GUI
+	## < Parameters>: None.
+	## < Returns> : None
+	
+	_self.framework.close()
+_endmethod
+$

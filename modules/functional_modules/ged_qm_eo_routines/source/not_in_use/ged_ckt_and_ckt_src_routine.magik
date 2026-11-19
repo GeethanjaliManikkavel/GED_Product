@@ -1,0 +1,89 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_ckt_and_ckt_src_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : GED routine that validate circuit source created for the LT Network.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level={basic},topic={ged})
+def_slotted_exemplar(:ged_ckt_and_ckt_src_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level={basic},topic={ged})
+ged_ckt_and_ckt_src_routine.define_shared_constant(
+	:re_runnabele?,
+	_false,
+	:public)
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_ckt_and_ckt_src_routine.can_run_on?(a_record)
+	## 
+	## 
+	can_run_on?<<_false
+	
+	_if a_record.source_collection.name _is :eo_power_xfrmr_inst _andif
+	    a_record.device_type = "Distribution Transformer"
+	_then
+		can_run_on?<<_true
+	_endif
+
+	>>can_run_on?
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_ckt_and_ckt_src_routine.init(a_manager)
+	## 
+ 	## 
+	>>_super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_ckt_and_ckt_src_routine.run(a_record)
+	## 
+	##	
+	
+		_if _not a_record.is_circuit_source?
+		_then
+			_self.create_flag_for({a_record}, :ckt_src_unset,:error,
+					      _self.message(:ckt_src_details))
+		_endif
+
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_ckt_and_ckt_src_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$
+
+
+

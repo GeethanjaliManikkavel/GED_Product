@@ -1,0 +1,404 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_hvds_quality_check_tool_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Performs HVDS transformer network quality checks and flags configuration mismatches.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+def_slotted_exemplar(:ged_hvds_quality_check_tool_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_hvds_quality_check_tool_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	_local can_run_on? << _false
+	_local l_name << a_record.source_collection.name
+	
+	#Check Record is a Transformer Installation
+	_if l_name = :eo_power_xfrmr_inst
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.run( a_record   )
+	## 
+	## Args: a_record is Transformer
+	
+	# Check Transformer Type is HVDS
+	write("+++ged_hvds_quality_check_tool_routine  +++")
+
+	_if a_record.gp_usage ~= "Distribution Transformer"
+	_then
+		_return 
+	_endif
+
+
+	_local tr_eng << eo_trace_engine.new()
+	_local b_state << cs_network_trace_state.new()
+
+	_if a_record.source_table_name _is :eo_power_xfrmr_inst
+	_then
+		a_node << a_record.all_connected_like({eo_wire_segment_inst}).an_element().route.last_node	
+		
+	_else
+		a_node << a_record.route.last_node
+	_endif
+	
+	# Run downstream Trace to get elements
+	b_state.manifold_names<<{:elec_trans}
+	b_state.direction << :downstream
+	b_state.network_state << :future
+	b_state.obey_normal_status? << _false
+
+	tr_eng.parameters[:direction]<< :downstream
+	tr_eng.parameters[:end_nodes] << _unset
+	tr_eng.parameters[:phasing] << "RYB"
+	tr_eng.parameters[:trace_type] << :trace_out
+	tr_eng.parameters[:mounting] << :all
+	tr_eng.parameters[:network_state] << :current
+	tr_eng.parameters[:obey_normal_status?] <<_false            
+	tr_eng.parameters[:work_order_number] << :all 
+	tr_eng.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary}
+	tr_eng.parameters[:max_cost] << _unset 
+	tr_eng.parameters[:state] << b_state
+
+	#	start_node << a_record.route.first_node
+	
+	tr_eng.parameters[:start_node] <<  {a_node} 
+	tr_eng.launch_trace()
+	
+	traced_dt_set << tr_eng.result_rwo_set()
+
+	write("+++ traced_dt_set +++",traced_dt_set)
+	
+	_self.check_traced_objects( traced_dt_set , a_record )
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.check_traced_objects( traced_dt_set, a_record )
+	## 
+	## 
+	error_msgs << rope.new()
+
+	_for i_obj  _over traced_dt_set.fast_elements()
+	_loop
+
+		write("+++  i_obj+++",i_obj)
+		
+		_if i_obj.responds_to?(:ivr_no)
+		_then
+			_if i_obj.ivr_no ~= a_record.ivr_no 
+			_then
+				error_desc << _self.message(:ivr_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:ivr_mismatch , error_desc })
+			_endif
+			
+		_elif i_obj.responds_to?(:name)
+		_then
+			
+			
+			_if i_obj.name ~= a_record.name 
+			_then	
+				error_desc << _self.message(:feeder_name_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:feeder_name_mismatch , error_desc })
+			_endif
+		_elif i_obj.responds_to?(:gp_station_name)
+		_then
+			_if i_obj.gp_station_name   ~= a_record.gp_sub_station_name
+			_then	
+				error_desc << _self.message(:station_name_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:station_name_mismatch , error_desc })
+			_endif
+		_endif
+
+		_if i_obj.rwo_type _is :eo_isolating_eqpt_inst
+		_then
+			_if i_obj.lt_feeder_name ~= a_record.substation_name 
+			_then
+				error_desc << _self.message(:feeder_name_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:feeder_name_mismatch , error_desc })
+			_elif i_obj.substation_name ~= a_record.substation_name
+			_then
+				error_desc << _self.message(:ivr_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:ivr_mismatch , error_desc })
+			_endif
+		_elif i_obj.rwo_type _is :ed_service_line _orif
+		      i_obj.rwo_type _is :ed_customer
+		_then
+			_if i_obj.dt_no ~= a_record.ivr_no 
+			_then
+				error_desc << _self.message(:dt_no_mismatch_desc ,
+							    i_obj.external_name , i_obj.id)
+				error_msgs.add(  {:dt_no_mismatch , error_desc })
+			_endif
+		_endif
+	_endloop
+
+	write("+++ b4 error +++")
+	
+	#	_self.check_hvds_arrangement(a_record,error_msgs)
+
+	write("+++ after error +++")
+	
+	# Raise Flags for error messages
+	write("+++ error_msgs +++",error_msgs)
+	
+	_for  e_msg _over error_msgs.fast_elements()
+	_loop
+		#write("+++ e_msg +++",e_msg)
+		#print(e_msg)
+		_self.create_flag_for({a_record},
+				      e_msg[1].as_symbol(), :error, e_msg[2])
+	_endloop
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.check_hvds_arrangement(a_record,error_msgs) 
+	## 
+	## FIXME 
+	# Get Capacity
+	l_capacity << a_record.dt_capacity
+	l_capacity << l_capacity.split_by("KVA")
+
+	l_dt_cap << l_capacity[1]
+	_if l_dt_cap < 63 
+	_then
+		_self.check_arrangement_for_less_63kva( a_record , error_msgs)
+	_elif l_dt_cap > 63
+	_then
+		_self.check_arrangement_for_more_63kva( a_record , error_msgs )
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.check_arrangement_for_less_63kva( a_dt , error_msgs )
+	## 
+	## Function : This method will test hvds arrangement for a hvds
+	## dt having capacity less than 63kVA.
+	# Valid Hvds arrangement :- First node of dt must be connected
+	# to a ht fuse and first node of the connected fuse must be
+	# connected to a jumper. The last node of DT must be connected
+	# to a fuse. "Jumper-Fuse-DT-Fuse". If it deviates from the
+	# valid hvds arrangement
+
+	a_first_node << a_dt.primary_location.node
+	a_last_node << a_dt.secondary_location.node
+	l_up? << _false
+	l_down? << _false 
+
+	_for i_geom  _over a_first_node.top_level_geoms()
+	_loop
+		# Check Geom is Fuse 
+		_if i_geom _isnt _unset _andif
+		    i_geom.rwo_type _is :eo_isolating_eqpt_inst _andif
+		    (l_obj << i_geom.rwo).ht_route _isnt _unset 
+		_then
+			_for i_geom1  _over l_obj.ht_route.first_node.top_level_geoms()
+			_loop
+				# FIXME Check For Jumper 
+				_if i_geom1 _isnt _unset _andif
+				    i_geom1.rwo_type _is :eo_wire_segment_inst 
+				_then
+					l_up? << _true
+					_leave 
+				_else
+					error_desc << _self.message(:wrong_jumper_arrangement_desc ,
+								    l_obj.external_name , l_obj.gis_id)
+					error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+				_endif
+			_endloop
+		_endif
+
+	_endloop
+	
+	_if _not l_up?
+	_then
+		error_desc << _self.message(:wrong_up_fuse_arrangement_desc ,
+					    a_dt.external_name , a_dt.gis_id)
+		error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+	_endif
+
+
+	_for l_geom  _over a_last_node.top_level_geoms()
+	_loop
+		_if l_geom _isnt _unset _andif
+		    l_geom.rwo_type _is :eo_isolating_eqpt_inst _andif
+		    (l_obj << i_geom.rwo).ht_route _isnt _unset 
+		_then
+			l_down? << _true 
+		_endif
+	_endloop
+
+	_if _not l_down?
+	_then
+		error_desc << _self.message(:wrong_down_fuse_arrangement_desc ,
+					    a_dt.external_name , a_dt.gis_id)
+		error_msgs.add(  {:wrong_hvds_arrangement , error_desc })	
+	_endif
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.check_arrangement_for_more_63kva(a_dt,error_msgs)
+	## 
+	## Function : The method will check hvds arrangement for hvds dt
+	## having capacity >= 63kVA.
+	# Valid Arrangement :- "Jumper-Isolator-Fuse-DT-LT Feeder-Fuse"
+	# The first node of the dt must be connected to a ht fuse, then
+	# first node of ht fuse must be connected to a isolator and a
+	# jumper must be connected to isolator. The last node of dt
+	# must be connected to a lt feeder(lt cable or lt line) and
+	# this lt feeder must be connected to a fuse. If this method
+	# deviates from standard arrangement, then the method will
+	# return false. otherwise return true.
+	
+	a_first_node << a_dt.primary_location.node
+	a_last_node << a_dt.secondary_location.node
+	l_iso? << _false
+	l_up? << _false 
+
+
+	_for i_geom  _over a_first_node.top_level_geoms()
+	_loop
+		# Check Geom is Fuse 
+		_if i_geom _isnt _unset _andif
+		    i_geom.rwo_type _is :eo_isolating_eqpt_inst _andif
+		    (l_obj << i_geom.rwo).ht_route _isnt _unset 
+		_then
+			_for i_geom1  _over l_obj.ht_route.first_node.top_level_geoms()
+			_loop
+				# FIXME Check For Isolator 
+				_if i_geom1 _isnt _unset _andif
+				    i_geom1.rwo_type _is :eo_isolating_eqpt_inst
+				_then
+					l_isolator << i_geom1.rwo
+					l_iso? << _true 
+					#Check or jumper 
+					l_jumper << l_isolator.all_connected_like({eo_wire_segment_inst}).an_element()
+					_if l_jumper _isnt _unset 
+					_then
+						l_up? << _true
+						_leave
+					_else
+						error_desc << _self.message(:wrong_jumper_arrangement_desc ,
+									    l_isolator.external_name , l_isolator.gis_id)
+						error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+					_endif
+				_endif 
+			_endloop
+		_endif	
+	_endloop
+
+	_if _not l_up? 
+	_then
+		_if _not l_iso?
+		_then
+			error_desc << _self.message(:wrong_up_isolator_arrangement_desc ,
+						    a_dt.external_name , a_dt.gis_id)
+			error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+		_else 
+			error_desc << _self.message(:wrong_up_fuse_arrangement_desc ,
+						    a_dt.external_name , a_dt.gis_id)
+			error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+		_endif
+	_endif 
+
+	_for l_geom  _over a_last_node.top_level_geoms()
+	_loop
+		_if l_geom _isnt _unset _andif
+		    ( l_geom.rwo_type _is :eo_cable_segment_inst _orif
+		      l_geom.rwo_type _is :eo_wire_segment_inst) 
+		_then
+			l_feeder << l_geom.rwo
+			a_fuse << l_feeder.all_connected_like({eo_isolating_eqpt_inst}).an_element()
+			_if a_fuse _isnt _unset 
+			_then
+				l_down? << _true
+			_else
+				error_desc << _self.message(:wrong_down_fuse_arrangement_desc ,
+							    l_feeder.external_name , l_feeder.gis_id)
+				error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+			_endif
+		_endif
+	_endloop
+
+	_if _not l_down?
+	_then
+		error_desc << _self.message(:wrong_down_feeder_arrangement_desc ,
+					    a_dt.external_name , a_dt.gis_id)
+		error_msgs.add(  {:wrong_hvds_arrangement , error_desc })
+	_endif
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_hvds_quality_check_tool_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

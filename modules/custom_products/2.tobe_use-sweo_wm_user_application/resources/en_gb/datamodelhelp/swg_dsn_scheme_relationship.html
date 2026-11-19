@@ -1,0 +1,268 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Scheme Relationship</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Scheme Relationship</td> </tr>
+	<tr><td> Internal Name </td> <td>swg_dsn_scheme_relationship</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a swg_dsn_scheme_relationship</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Table Code </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint64">
+Type: ds_uint64 <br/>
+</a>
+Physical Type: :ds_uint64(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: table_code<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Object Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: object_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Operation </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_byte">
+Type: ds_byte <br/>
+</a>
+Physical Type: :ds_byte(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: operation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Time Stamp </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: time_stamp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swg_dsn_sr_key_string.html">
+Swg Dsn Sr Key String
+</a>
+</td> <td>
+<a href="swg_dsn_sr_key_string.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="swg_dsn_sr_key_string.html">
+SR Key String
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(swg_dsn_sr_key_string.swg_dsn_scheme_relationship)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: swg_dsn_sr_key_string<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swg_dsn_scheme_transaction.html">
+Swg Dsn Scheme Transaction
+</a>
+</td> <td>
+<a href="swg_dsn_scheme_transaction.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="swg_dsn_scheme_transaction.html">
+Scheme Transaction
+</a>
+<br/>
+Intermediate Table: dd_table(int!swg_dsn_schem_swg_dsn_schem)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swg_dsn_scheme_transaction.swg_dsn_scheme_relationships)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: swg_dsn_scheme_transaction<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Scheme Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint64">
+Type: ds_uint64 <br/>
+</a>
+Physical Type: :ds_uint64(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: scheme_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Tracked? </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: tracked?<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swg_dsn_sr_build_phase.html">
+Swg Dsn Sr Build Phases
+</a>
+</td> <td>
+<a href="swg_dsn_sr_build_phase.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="swg_dsn_sr_build_phase.html">
+Scheme Relationship Build Phase
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(swg_dsn_sr_build_phase.swg_dsn_scheme_relationship)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: swg_dsn_sr_build_phases<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!swg_dsn_schem_swg_dsn_schem.html">
+dd!join7239
+</a>
+</td> <td>
+<a href="int!swg_dsn_schem_swg_dsn_schem.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!swg_dsn_schem_swg_dsn_schem.html">
+int!swg_dsn_schem_swg_dsn_schem
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!swg_dsn_schem_swg_dsn_schem.dd!join7239!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join7239<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

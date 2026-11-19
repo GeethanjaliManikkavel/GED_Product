@@ -1,0 +1,543 @@
+﻿/*<meta />*/
+
+/** this is the base style sheet for overrides and additions to the Flare-generated skin styles **/
+
+@import url('../base/gev_base.css');
+
+
+
+:root
+{
+	--nav-width: 320px;
+	/* width of the navigation pane, also left position for the content area */
+	--resp-header-height: 90px;
+	--navpanelcolour: #ebeced;
+}
+
+/**********************************************************************************************/
+/***  HEADER     ***/
+/**********************************************************************************************/
+
+#responsiveHeader
+{
+	height: var(--resp-header-height);
+	text-align: initial;
+}
+
+#header .logo
+{
+	margin-left: 0px;
+}
+
+#responsiveHeader .logo
+{
+	display: inline-block;
+	margin: 0;
+	position: relative;
+	left: 36px;
+}
+
+/* Styles for header inserted via JS */
+
+#header-title
+{
+	font-family: Roboto, Arial, sans-serif;
+	color: #ffffff;
+	display: block;
+	position: absolute;
+	left: var(--nav-width);
+	top: 20px;
+	border-left: solid 1px #fff;
+	padding-left: 16px;
+}
+
+#header-title #product-header-title	/* value comes from Skin.Caption variable */
+{
+	margin: 0;
+	font-size: 24px;
+}
+
+#header-title #product-header-version
+{
+	margin: 0;
+	font-size: 16px;
+}
+
+#responsive-header-title
+{
+	font-family: Roboto, Arial, sans-serif;
+	color: #ffffff;
+	display: block;
+	position: absolute;
+	left: 288px;
+	top: 26px;
+	border-left: solid 1px #fff;
+	padding-left: 12px;
+}
+
+#responsive-header-title #product-resp-title	/* value comes from Skin.Caption variable */
+{
+	margin: 0;
+	font-size: 22px;
+}
+
+#responsive-header-title #product-resp-version
+{
+	margin: 0;
+	font-size: 16px;
+}
+
+/**********************************************************************************************/
+/***  SEARCH IN HEADER     ***/
+/**********************************************************************************************/
+
+.search-account-container	/* position the search functionality on the right */
+{
+	right: 24px;
+	top: 12px;
+}
+
+.search-filter-wrapper .search-filter
+{
+	padding-right: 12px;
+	line-height: 40px;
+	font-size: var(--basefontsize);
+}
+
+.search-filter-wrapper .selected	/* Adding a max width to the search filter drop down so it doesn't push too far left. Long filter names are truncated with ellipsis */
+{
+	max-width: 200px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding-right: 16px;
+}
+
+.search-filter span
+{
+	padding-left: 12px;
+}
+
+.search-filter span::after	/* This is the drop down arrow for the search filter menu */
+{
+	border-width: 6px;
+	border-top-width: 8px;
+	right: 116px;
+}
+
+#search-field
+{
+	width: 320px;
+	background-color: var(--search-input-colour);
+	background-repeat: no-repeat;
+	background-position-x: 4px;
+	background-position-y: center;
+	padding-left: 30px;
+	color: var(--search-field-text);
+}
+
+
+
+
+.search-submit-wrapper
+{
+	margin-left: 8px;
+}
+
+.search-submit
+{
+	width: 82px;
+	height: 40px;
+	padding-left: 8px;
+	text-align: -webkit-center;
+	text-align: center;
+	background-color: var(--search-button-colour);
+	border-radius: 4px;
+}
+
+.search-submit .invisible-label
+{
+	display: inline-block;
+	padding-top: 10px;
+	font-size: 1rem;
+	color: #ffffff;
+	height: 30px;
+}
+
+/***********************************************************************************************/
+/*******  NAVIGATION             *****************/
+/***********************************************************************************************/
+
+ol,
+ul,
+li
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	vertical-align: baseline;
+	font-weight: normal;
+}
+
+#navigationResizeBar	/* remove the resize bar */
+{
+	display: none;
+	width: 0px;
+}
+
+#show-hide-navigation	/* remove the resize button */
+{
+	display: none;
+}
+
+.tabs-panel-content	/* use full area of navigation panel */
+{
+	top: 0px;
+	right: 0px;
+	left: 0px;
+	padding: 0;
+}
+
+/* tab icons */
+
+.tabs-nav-icon
+{
+	width: 24px;
+	height: 24px;
+}
+
+#home-icon	/* this is only used in tablet mode - it's the top 'button' to show or hide the list of navigation tabs */
+{
+	background-image: url('tab_icons/view_list_white_24dp.svg');
+}
+
+/* icons for expanded/collapsed/new entries in Nav panels */
+
+.tree-node.tree-node-leaf > div
+{
+	background-image: none !important;
+	padding-left: 0px;
+}
+
+.tree-node.tree-node-expanded > div
+{
+	background-repeat: no-repeat;
+	background-position-y: 4px;
+	/* padding-left: 24px; */
+}
+
+.tree-node.tree-node-collapsed > div
+{
+	background-repeat: no-repeat;
+	background-position-y: 4px;
+	/* padding-left: 24px; */
+}
+
+.tree-node .new-indicator
+{
+	top: 6px;
+	background-image: url('tab_icons/new_yellow.svg');
+	background-repeat: no-repeat;
+	width: 8px;
+	height: 8px;
+	left: 4px;
+}
+
+/* Styles for contents tree */
+
+#toc.tabs-panel-content
+{
+	padding-left: 0px;
+}
+
+ul.tree
+{
+	white-space: normal;
+	/* make the entries wrap instead of scroll or clip */
+}
+
+.tree-node div
+{
+	padding-right: 4px;
+	padding-top: 6px;
+	padding-bottom: 6px;
+	line-height: 140%;
+}
+
+/* top-level leaf in TOC */
+
+ul:not(.inner) .tree-node-leaf div
+{
+	margin-left: 0px;
+	padding-left: 12px;
+}
+
+ul:not(.inner) > .tree-node-leaf div
+{
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+
+ul:not(.inner) > .tree-node-collapsed > div,
+ul:not(.inner) > .tree-node-expanded > div
+{
+	box-shadow: 0px 1px 1px var(--vernova-grey3);
+}
+
+/* First level toc branch */
+
+#toc ul:not(.inner) .tree-node-collapsed div,
+#toc ul:not(.inner) .tree-node-expanded div
+{
+	padding-left: 0;
+	margin-left: 0;
+	padding-left: 24px;
+	background-position-x: 4px;
+}
+
+
+.tree-node-selected div
+{
+	background-position-y: 5px;
+}
+
+
+#toc ul:not(.inner) > .tree-node-collapsed > div,
+#toc ul:not(.inner) > .tree-node-expanded > div
+{
+	padding-top: 12px;
+	padding-bottom: 12px;
+	background-position-y: 10px;
+}
+
+
+.web .tree-node.tree-node-expanded > div:hover,
+.web .tree-node.tree-node-collapsed > div:hover,
+.web .tree-node.tree-node.leaf > div:hover
+{
+	font-weight: 500;
+}
+
+#toc .tree-node-selected.tree-node-leaf div
+{
+	background-color: var(--selected_nav_item_bg);
+	font-weight: 500;
+}
+
+#toc ul:not(.inner) > .tree-node:first-child
+{
+	margin-top: 4px;
+	font-weight: 500;
+	text-transform: uppercase;
+	box-shadow: 0px 1px 1px var(--vernova-grey3);
+}
+
+/* First level toc leaf */
+
+#toc ul.inner .tree-node-leaf div
+{
+	margin-left: -20px;
+}
+
+/* Second level toc branch */
+
+#toc ul.inner .tree-node-collapsed div,
+#toc ul.inner .tree-node-expanded div
+{
+	margin-left: -20px;
+	padding-left: 38px;
+	background-position-x: 18px;
+}
+
+/* Second level toc leaf */
+
+#toc ul.inner .inner .tree-node-leaf div
+{
+	margin-left: -38px;
+}
+
+/* Third level toc branch */
+
+#toc ul.inner .inner .tree-node-collapsed div,
+#toc ul.inner .inner .tree-node-expanded div
+{
+	margin-left: -38px;
+	padding-left: 48px;
+	background-position-x: 28px;
+}
+
+/* Third level toc leaf */
+
+#toc ul.inner .inner .inner .tree-node-leaf div
+{
+	margin-left: -56px;
+}
+
+/* Fourth level toc branch */
+
+#toc ul.inner .inner .inner .tree-node-collapsed div,
+#toc ul.inner .inner .inner .tree-node-expanded div
+{
+	margin-left: -60px;
+	padding-left: 66px;
+	background-position-x: 46px;
+}
+
+/* Fourth level toc leaf */
+
+#toc ul.inner .inner .inner .inner .tree-node-leaf div
+{
+	margin-left: -76px;
+	padding-left: 64px;
+}
+
+/* Fifth level toc branch */
+
+#toc ul.inner .inner .inner .inner .tree-node-collapsed div,
+#toc ul.inner .inner .inner .inner .tree-node-expanded div
+{
+	margin-left: -76px;
+	padding-left: 76px;
+	background-position-x: 56px;
+}
+
+/* Fifth level toc leaf */
+
+#toc ul.inner .inner .inner .inner .inner .tree-node-leaf div
+{
+	margin-left: -94px;
+	padding-left: 74px;
+}
+
+.tree-node-expanded .inner
+{
+	background-color: #f5f5f6;
+}
+
+
+
+/***************************************************************/
+/* CONTENT BODY */
+/***************************************************************/
+
+html.left-layout #contentBody
+{
+	left: var(--nav-width);
+	/* remove rounding on corners of content body */
+	-webkit-border-radius: 0;
+	-moz-border-radius: 0;
+	border-radius: 0;
+}
+
+#contentBody .toolbar-buttons
+{
+	/* remove the toolbar buttons from the skin - we will put them in the topic instead */
+	display: none;
+}
+
+#contentBodyInner
+{
+	border: none;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+}
+
+
+/**************************************************************************/
+/* SEARCH RESULTS */
+/**************************************************************************/
+
+#searchPane
+{
+	min-width: var(--minimum-content-width);
+	max-width: var(--maximum-content-width);
+	padding-left: 24px;
+}
+
+#results-heading
+{
+	border: none;
+	padding-bottom: 24px;
+	margin-bottom: 24px;
+}
+
+#resultList > li
+{
+	margin-bottom: 24px;
+}
+
+/* used when search results go over more than one page */
+
+#pagination
+{
+	margin-top: 32px;
+	padding-top: 12px;
+}
+
+#pagination a#selected
+{
+	border-radius: 4px;
+}
+
+#pagination a.specificPage:hover
+{
+	border-radius: 4px;
+}
+
+#pagination a.nextPage:hover,
+#pagination a.previousPage:hover
+{
+	border: none;
+	text-decoration: underline;
+}
+
+
+/***************************************************************/
+/* *** TABLET MODS **/
+/***************************************************************/
+
+@media only screen and (max-width: 1279px)
+{
+	/*change percentage width of nav panel from Flare default of 50% */
+
+	.hide-extras.active #navigation[role="complementary"]
+	{
+		width: 30%;
+		display: block;
+	}
+	
+	html.left-layout #contentBody
+	{
+		left: 0px;
+	}
+	
+		#contentBodyInner
+	{
+		top: var(--resp-header-height);
+	}
+
+	.active #contentBody[role="main"]
+	{
+		margin-right: -30%;
+	}
+
+	/* Hamburger menu icon to show/hide navigation tabs in tablet mode */
+
+	.menu-icon button span
+	{
+		background-image: url('../nav_icons/menu_white_24dp.svg');
+		background-repeat: no-repeat;
+		width: 32px;
+		height: 28px;
+		top: 72px;
+	}
+
+	.tabs-nav-inactive:hover .tabs-nav-text
+	{
+		color: var(--gridos-text);
+		font-weight: bold;
+	}
+}

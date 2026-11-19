@@ -1,0 +1,249 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_package sw
+$
+
+_pragma(classify_level=basic)
+_method qm_engine.run_checks( activity_name, source_class, _gather keys_and_args)
+	##
+	## Runs all the quality_checks in the named group on the
+	## records which will be supplied by the class SOURCE_CLASS,
+	## which should be a subclass of qm_source.
+	##
+	## ACTIVITY_NAME - the name of an activity configured in this
+	## manager's configuration. All of the routines in each group
+	## configured for that activity will be run.
+	##
+	## SOURCE_CLASS - a subclass of qm_source which will provide
+	## the records to be checked.
+	##
+	## Valid KEYS_AND_ARGS comprise:
+	##
+	##  :routines, a list of quality check routine exemplars
+	##    - if specified, the ACTIVIY_NAME arguments is ignored and
+	##      this set of routines is run
+	##
+	##  :application, an_application
+	##    - the application within which _self is being run (which
+	##      may be used by the source to extract data)
+	##
+	##  :source_data, source_data
+	##    - data required by SOURCE_CLASS to run, and supplied to
+	##      SOURCE_CLASS.new(). This data is opaque as far as the
+	##      engine is concerned.
+	##
+	##  :stop_on_severity, :error/:warning/:information/:any/:none
+	##    - Used to control what the engine does when a flag is
+	##      generated. :error means stop if a flag with severity
+	##      :error is raised; :warning means stop if a flag with
+	##      severity :warning or :error is raised; :information/:any
+	##      means stop at the first flag raised. :none (the default)
+	##      means don't stop when a flag is raised, just carry on.
+	##
+	##  :stop_on_count, <n>
+	##    - Used to stop processing after N flags have been
+	##      raised. The default is _unset, which means keep
+	##      going no matter how many flags are raised.
+	##
+	## If information monitoring is enabled, then this
+	## method send :progress_info change notifications. Each
+	## notification will be accompanied by a type, followed by a
+	## vector of keys and args, as follows:
+	##  :init - the first type raised, can be used to
+	##      initialise things.
+	##  :initialising_routines - indicates the routines are being
+	##      set up.
+	##  :gathering_data - indicates the source is initialising
+	##      itself (and possibly gathering all the records immediately
+	##      rather than lazily).
+	##  :start_run, :n_records, n_records, :n_routines, n_routines
+	##      - the start of actual checking. N_RECORDS may be
+	##        unset, in which case N_PERCENT will be unset during
+	##        :run_check
+	##  :run_check, :routine, routine, :record, a_rec, :n_pc, n_percent,
+	##          :n_checks, n_checks, :n_errors, n_errors,
+	##          :n_warnings, n_warnings, :n_infos, n_infos
+	##      - called for each record checked. N_PERCENT will be set if
+	##        we know how many records there are. Other values show how
+	##        many checks have been run in total, and how many of those
+	##        has failed.
+	##  :check_failed, :routine, a_check, :record, a_rec,
+	##                 :n_errors, n_errors, :n_warnings, n_warnings,
+	##                 :n_infos, n_infos
+	##      - called whenever a check fails
+	##  :end_run/:interrupted, :nth_record, nth_record, :n_checks, n_checks, :n_errors, n_errors,
+	##              :n_warnings, n_warnings, :n_infos, n_infos,
+	##              :time_taken, n_seconds, :n_records, n_records
+	##      - called at the end of a run: N_RECORDS is always the
+	##        total expected to be processed, NTH_RECORD is the
+	##        number actually processed (which may be less if the
+	##        run was interrupted.
+	##
+
+	_dynamic !qm_engine_ignore_observer_notification?! << _true
+	_dynamic !notify_lwt_state_changes?!
+
+	params << property_list.new_from_gathered(keys_and_args)
+	an_application << params[:application]
+	source_data << params[:source_data]
+	stop_on_severity << params[:stop_on_severity].default(:none)
+	stop_on_count << params[:stop_on_count]
+	selected_routines << params[:routines]
+
+	start_time << system.elapsed_seconds()
+	routines_exemplars << selected_routines
+
+	_if routines_exemplars _is _unset
+	_then routines_exemplars << .configuration.get_routines_for_activity( activity_name )
+	_endif
+
+	_self.inform(:init)
+	_self.inform(:initialising_routines)
+
+	interrupt? << _false
+	ok? << _false
+	_protect
+		_self.inform(:gathering_data)
+
+		.current_source << source_class.new(_self.database, an_application, source_data)
+		.user_data.empty()
+
+		#
+		# Ensure all routines are initialised, or none are.
+		#
+		_protect
+		_protection
+			routines << _self.initialise_routines(routines_exemplars)
+		_endprotect
+
+		.flag_manager.start_run()
+
+		_if .current_source.size_is_fast?
+		_then n_records << .current_source.size
+		_endif
+
+		n_checks << n_errors << n_warnings << n_infos << n_raised << n_tot << 0
+
+		_if n_records _isnt _unset
+		_then n_max_checks << n_records*routines.size
+		_else n_max_checks << _unset
+		_endif
+
+		_self.inform(:start_run, :n_records, n_records, :n_routines, routines.size)
+
+		#
+		# We run all the records against each routine in turn. This is
+		# potentially less efficient than the other way around, but
+		# seems to be the more popular, espeically in the context of
+		# ordered routines. The loop can be interrupted externally, or
+		# by various cases of raising a flag, and we also do all the
+		# monitoring in the loop.
+		#
+		_for a_check _over routines.elements()
+		_loop @outer
+			nth_record << 0
+			_for a_rec, rec_data _over .current_source.elements()
+			_loop
+				
+				nth_record +<< 1
+				n_tot +<< 1
+
+				## GED Upgrade, #FIXME
+				_try 
+					_if _not _self.check_record?(a_check, a_rec)
+					_then _continue
+					_endif
+				_when error
+					write(a_rec,%tab,rec_data)
+					_continue 
+				_endtry 
+				
+				n_checks +<< 1
+				_if n_max_checks _isnt _unset
+				_then n_pc << ((n_tot/n_max_checks)*100).rounded
+				_endif
+
+				_self.inform(:run_check,
+					     :routine, a_check,
+					     :record, a_rec,
+					     :n_pc, n_pc,
+					     :nth_record, nth_record,
+					     :n_checks, n_checks,
+					     :n_errors, n_errors,
+					     :n_warnings, n_warnings,
+					     :n_infos, n_infos)
+
+				severity_types << _self.run_check(a_check, a_rec, rec_data)
+
+				_if severity_types.empty?
+				_then _continue
+				_endif
+
+				(n_raised, n_errors, n_warnings, n_infos, interrupt?) <<
+					_self.process_severity_types(severity_types, n_raised, n_errors,
+								     n_warnings, n_infos, stop_on_severity)
+
+				_self.inform(:check_failed, :routine, a_check, :record, a_rec,
+					     :n_errors, n_errors, :n_warnings, n_warnings, :n_infos, n_infos)
+
+				_if stop_on_count _isnt _unset
+				_then interrupt? _or<< n_raised >= stop_on_count
+				_endif
+
+				_if interrupt?
+				_then _leave @outer
+				_endif
+			_endloop
+		_endloop
+
+		severity_types << _self.complete_routines(routines)
+		(n_raised, n_errors, n_warnings, n_infos) <<
+			_self.process_severity_types(severity_types, n_raised, n_errors,
+						     n_warnings, n_infos)
+
+		ok? << _true
+	_protection
+		mess << _if ok? _andif _not interrupt?
+			_then >> :end_run
+			_else >> :interrupted
+			_endif
+
+		_self.inform(mess, :n_records, n_records, :nth_record, nth_record, :n_checks, n_checks,
+			     :n_errors, n_errors, :n_warnings, n_warnings, :n_infos, n_infos,
+			     :n_pc, n_pc, :time_taken, system.elapsed_seconds()-start_time)
+		.flag_manager.end_run()
+
+		_if routines _isnt _unset
+		_then
+			_self.terminate_routines(routines)
+		_endif
+
+		_self.changed( :results )
+	_endprotect
+
+_endmethod
+$

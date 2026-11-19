@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="xlsx">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="status" external_name="Status" out_name="Status" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="Number" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="Asset ID" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="Date Installed" type="String"/>
+	<field internal_name="material" external_name="Material" out_name="Material" type="String"/>
+	<field internal_name="size_val" external_name="Size" out_name="Size" type="String"/>
+	<field internal_name="box_pad_usage" external_name="Box Pad Usage" out_name="Box Pad Usage" type="String"/>
+	<field internal_name="type" external_name="Type" out_name="Type" type="String"/>
+	<field internal_name="design" external_name="Design" out_name="Design" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="Location Description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+</schema>

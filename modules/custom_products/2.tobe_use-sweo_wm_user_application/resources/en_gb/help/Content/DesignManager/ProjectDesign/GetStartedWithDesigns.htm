@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Projects and designs" data-mc-conditions="swPrimaryUser.swdmUser" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Changing design states</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Getting started with projects and designs</h1>
+                        <h2>Creating and opening projects and designs</h2>
+                        <p>To start work on a project and a design, you can:</p>
+                        <ul>
+                            <li>Create a new project and a design within it. </li>
+                            <li>Open an existing project/design from a list of recent designs. </li>
+                            <li>Open an existing project/design from the <b>Design Browser</b>. </li>
+                            <li>Create a new design within an existing project. </li>
+                            <li data-mc-conditions="Electric.EOCymdist,Electric.EODesign,Electric.EOWorkflow,Base.DMExtUser,Base.DMUser,Gas.GDODesign,Gas.GDOWorkflow,Gas.GTODesign,Gas.GTOWorkflow,Base.NRMUserWithDM,swPrimaryUser.swCommsUser">Create a new subdesign within an existing project. </li>
+                        </ul>
+                        <p data-mc-conditions="Electric.EOCymdist,Electric.EODesign,Electric.EOWorkflow,Base.DMExtUser,Base.DMUser,Base.NRMUserWithDM,Gas.GDODesign,Gas.GDOWorkflow,Gas.GTODesign,Gas.GTOWorkflow,swPrimaryUser.swCommsUser">When you create a project, you create a single design belonging to the project. If required, you can then create further designs, as alternative designs or as subdesigns, or (depending on your application configuration) you can create phases within your design. </p>
+                        <p>The boundary of a project is defined by the boundary or the Main view, or by a closed trail if one is present. </p>
+                        <p>Project areas can be identified in the main view by:</p>
+                        <ul>
+                            <li>The border and the project ID, when these objects are set to be visible (via Object Control). </li>
+                            <li>Shading outside the project area. This is managed by a Design Display option, see <a href="../../Options/User/COptionsDesignDisplay.htm" class="MCXref xref">Options: Design display</a>.</li>
+                        </ul>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Creating a new project and design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Define the area that will be covered by the project by doing one of the following:</li>
+                                    <ul>
+                                        <li>Navigate in the main view to the area you want to use for the project. You can then use the current view to define the area for the project.</li>
+                                        <li>Or create a closed trail in the main view to define the area you want to use for the project. </li>
+                                    </ul>
+                                    <li value="2" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMExtUser,Base.DMUser">On the <b>Project/Design</b> tab, click <b>Create Design</b> <img src="../../Icons/buttonNew.gif" />.</li>
+                                    <li value="3">Enter the project details:</li>
+                                    <ol>
+                                        <li value="1">In the <b>ID</b> box, enter the project identifier.</li>
+                                        <li class="continuation">Your administrator will tell you whether should use the <b>Validate Name</b> button. By default, you cannot validate the project ID unless your application is customised to allow this.</li>
+                                        <li value="2">In the <b>Title</b> box, enter the project title.</li>
+                                        <li value="3">Select a project type from the <b>Type</b> list.</li>
+                                    </ol>
+                                    <li value="4" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">Enter the design details:</li>
+                                    <ul data-mc-conditions="Base.DMUser,Base.DMExtUser,swPrimaryUser.swOfficeUser">
+                                        <li>You must enter a <b>Name</b> for the design. Design names must be unique within each project.</li>
+                                        <li>If configured, choose a <b>Change driver</b> from the list. You can use the change driver to identify the purpose or context of this piece of work.</li>
+                                    </ul>
+                                    <li value="5">Click <b>OK</b> to create the project and design.</li>
+                                    <li class="continuation">If a closed trail exists in the main view, the area within the trail is used as the project area, otherwise the area in the main view is used as the project area.</li>
+                                    <li class="continuation">If the area for the project is too large then a warning message is displayed, otherwise the project and design are created and the design is opened.</li>
+                                    <li value="6">A message asks if you want to view any overlapping projects. Click <b>Yes</b> to display the <b>Overlapping Project Query</b> dialog box, identifying the project ID, and the name, status, title and owner of any overlapping designs.</li>
+                                </ol>
+                                <p>The title bar of the application window shows the project name, design name and status.</p>
+                                <p data-mc-conditions="swPrimaryUser.swOfficeUser">Your design must be in a writable state, such as <i>As Built Changes</i> or <i>In Design</i>,  before you can begin work on it. For some project types, the initial state of the design is writable, but if the initial state is readonly, you need to change the state of the design. To do this, in the <b>Project/Design</b> tab, right-click on the Design, point to <b>Change State</b> in the shortcut menu and then select the new state. For more about changing states, see <a href="ChangingDesignStates.htm" class="MCXref xref">Changing design states</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Controlling access to the project</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You may need to define who can use this project and any designs in it:</p>
+                                <p>On the <b>File</b> menu, click <b>Project</b>. In the <b>Project</b> dialog box, set the:</p>
+                                <ul>
+                                    <li><b>Group / Department</b> to the user group authorised to create and edit designs in this project</li>
+                                    <li><b>Responsible Group</b> to the user group authorised to own the project</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Opening a recently used design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>'Recent designs' are designs that you have recently created or updated; this list doesn't include existing designs that you have simply opened for viewing earlier in the session.</p>
+                                <p>To open a recently used design: </p>
+                                <ol>
+                                    <li value="1">In the <b>File</b> menu, click <b>Recent Designs</b>. </li>
+                                    <li class="continuation">A list of recently used designs, and the projects to which they belong, is displayed. </li>
+                                    <li value="2">Click the required design. This becomes the current design.
+</li>
+                                    <li class="continuation">
+If you already have a design open, this design is closed (after you have saved or discarded any unsaved changes) before the other design is opened.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Opening an existing design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To open an existing project and design: </p>
+                                <ol>
+                                    <li value="1" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">On the <b>Project/Design</b> tab, click <b>Browse</b><img src="../../Icons/buttonOpen.gif" />. </li>
+                                    <li value="2">In the <b>Design Browser</b> window, complete any combination of the <b>Project</b> and <b>Design</b> search fields. 
+Wildcards (*) are supported. </li>
+                                    <li value="3">Click <b>Run Query</b><img src="../../Icons/buttonRun.gif" /> on the <b>Design Browser</b> toolbar. The design list refreshes, based on the matches found for your search criteria. </li>
+                                    <li value="4">Select the required project/design, then in the <b>Design Hierarchy</b> tab double-click the design you want to open. </li>
+                                    <li class="continuation" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMExtUser,Base.DMUser">Details for the new project and design are displayed in the <b>Project/Design</b> tab. The Main View updates to show the design. </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating a new design for an existing project</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>When a project is created, a design is created automatically. To create an additional (alternative) design for an existing project: </p>
+                                <ol>
+                                    <li value="1" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">
+                        On the <b>Project/Design</b> tab, click <b>Browse</b><img src="../../Icons/buttonOpen.gif" />. </li>
+                                    <li value="2">In the <b>Design Browser</b>, locate a project/design for the required project and select it.</li>
+                                    <li class="continuation"> 
+This does not have to be the active project/design in the <b>Project</b> tab. </li>
+                                    <li value="3">In the <b>File</b> menu of the <b>Design Browser</b>, click <b>New Design for <i>&lt;project&gt;</i></b>. </li>
+                                    <li value="4">In the <b>New Design</b> dialog box, specify a name for the new design and click <b>OK</b>. </li>
+                                    <li class="continuation">Details for the new design are displayed in the <b>Project</b> tab. </li>
+                                    <li value="5" data-mc-conditions="Base.DMUser,Base.DMExtUser,swPrimaryUser.swOfficeUser">In the <b>Project/Design</b> tab, change to a writable status if required so that you can  start work on the design.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating a new sub-design for an existing project</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>A design can contain one or more sub-designs. Each of these contributes to the design as a whole. To create a sub-design for an existing project: </p>
+                                <ol>
+                                    <li value="1" data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">
+                        On the <b>Project/Design</b> tab, click <b>Browse</b><img src="../../Icons/buttonOpen.gif" />. </li>
+                                    <li value="2">In the <b>Design Browser</b>, locate a project/design for the required project and select it.</li>
+                                    <li class="continuation"> 
+This does not have to be the active project/design in the <b>Project</b> tab. </li>
+                                    <li value="3">In the <b>File</b> menu of the <b>Design Browser</b>, click <b>New Sub-Design for <i>&lt;project&gt;/&lt;design&gt;</i></b>. </li>
+                                    <li value="4">In the <b>New Sub-Design</b> dialog box, specify a name for the new design and click <b>OK</b>. </li>
+                                    <li class="continuation">Details for the new design are displayed in the <b>Project</b> tab. </li>
+                                    <li value="5" data-mc-conditions="Base.DMUser,Base.DMExtUser,swPrimaryUser.swOfficeUser">In the <b>Project/Design</b> tab, change to a writable status if required so that you can  start work on the subdesign.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <h2>
+Working on a project/design</h2>
+                        <p>Once you get started on a project/design, you can:</p>
+                        <ul>
+                            <li>Check for overlapping projects.</li>
+                            <li>Refresh the current design</li>
+                            <li>View/edit the attributes of the current project or the current design</li>
+                        </ul>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Checking for overlapping projects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To check for overlapping projects: </p>
+                                <ol>
+                                    <li value="1">In the <b>View</b> menu, click <b>Overlapping Projects</b>. </li>
+                                    <li class="continuation">The <b>Overlapping Project Query</b> window appears.</li>
+                                    <li value="2">Click <b>Run Query</b><img src="../../Icons/buttonRun.gif" />. </li>
+                                    <li class="continuation">A list of overlapping projects is displayed. </li>
+                                </ol>
+                                <p>See <a href="ProjectOverlap.htm" class="MCXref xref">Finding overlapping projects and designs</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Refreshing the current design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To update the current design with objects from the <i>As Built</i> network: </p>
+                                <ol>
+                                    <li value="1">Click <b>Refresh Design</b> <img src="../../Icons/buttonRefreshFromAsBuilt.gif" />. A confirmation dialog appears. </li>
+                                    <li value="2">Click <b>OK</b> to refresh the design. </li>
+                                    <li class="continuation">
+                                        <p class="note-info">In the case of a sub-design, the refresh is taken from the parent design.</p> </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadExamplesHotspot"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ ExamplesHotspot MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Viewing/editing attributes for the current project or current design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">To view and edit attributes for the current project:</p>
+                                <ol>
+                                    <li value="1">In the <b>File</b> menu, click <b>Project</b>. The <b>Project</b> editor appears. </li>
+                                    <li value="2">View/edit the project attributes and click <b>Update</b><img src="../../Icons/ObjEdButtonUpdate.gif" /> if required. 
+</li>
+                                </ol>
+                                <p data-mc-conditions="swPrimaryUser.swOfficeUser,Base.DMUser,Base.DMExtUser">To view and edit attributes for the current design:</p>
+                                <ol>
+                                    <li value="1">In the <b>File</b> menu, click <b>Design</b>. The <b>Design</b> editor appears. </li>
+                                    <li value="2">View/edit the design attributes and click <b>Update</b><img src="../../Icons/ObjEdButtonUpdate.gif" /> if required. 
+</li>
+                                </ol>
+                                <p>See <a href="EditingProjectDesignAttributes.htm" class="MCXref xref">Editing project, design and phase attributes</a> for more details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

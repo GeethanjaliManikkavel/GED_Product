@@ -1,0 +1,9 @@
+ged_product_config	config_product
+
+title
+	GED Electric Office Configuration
+end
+
+description
+	Configuration product for GED Electric Office.
+end

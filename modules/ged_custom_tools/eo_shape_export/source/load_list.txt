@@ -1,0 +1,9 @@
+mapping/
+apdrp_office_shape_writer
+export_layers
+generate_map_files
+eo_shape_export_engine
+eo_shape_export_framework
+eo_shape_export_plugin
+eo_shape_export_activation_plugin
+eo_shape_export_activation_proc

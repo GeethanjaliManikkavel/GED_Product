@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Projects and designs|Working on a project/design" data-mc-conditions="Base.DMUser,Base.DMExtUser,swPrimaryUser.swOfficeUser" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Listing objects in the current design</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/
+
+</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Object List</h1>
+                        <p>The <b>Object List</b> in the <b>Project/Design</b> tab shows which objects you have created, updated or deleted in the current design.  </p>
+                        <p><b>Note </b>The list does <i>not</i> include objects that are implicitly related to listed design objects by joins.</p>
+                        <!--populate manually -->
+                        <!--populate automatically -->
+                        <!--select datasets -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="PopulateList"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Populating the Object List</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can choose to show all objects in the design, or a subset by choosing the required option from the list then clicking <img src="../../Icons/buttonConfirmSelection.gif" /> to refresh the list. The options available depend on how your application is configured:</p>
+                                <p>
+                                    <img src="images/ObjectListOptions.png" />
+                                </p>
+                                <ul>
+                                    <li><i>Selected in map view</i>: of the objects in the current design, lists only those that are selected in the view.</li>
+                                    <li><i>Trail in map view</i>: lists all objects in the current design that are within or that cross a closed trail in the view</li>
+                                    <li><i>Entire map view</i>: lists only the objects from the current design that are within the current view. You can pan and zoom to display the objects that you want to include.</li>
+                                    <li><i>All objects in design</i>: this lists all of the objects in the design.</li>
+                                    <li><i>All objects (including posted) in design</i>: in some configurations, you may be able to publish design changes before the end of the design life cycle. This option lists all of the objects, including ones you've previously published, in the current design.</li>
+                                    <li><i>All objects deleted in design</i>: lists only the objects that you have deleted.</li>
+                                </ul>
+                                <p>If you make no selection, no objects are listed when you refresh the list. This is useful for very large or complex designs that include many design changes.</p>
+                                <p>Usually, the Object List is empty when a design is opened. To enable automatic population of the Object List, displaying all objects in the design when you open it:</p>
+                                <ol>
+                                    <li value="1">On the <b>Tools</b> menu, click <b>Options</b>.</li>
+                                    <li value="2">In the list of option groups, click <b>Design Display</b>.</li>
+                                    <li value="3">In the Design Display options, select the <b>Populate the Object List automatically</b> check box.</li>
+                                </ol>
+                                <p>You can also filter the Object List to show only objects from specific datasets, or to temporarily exclude specific objects. See <a href="#FilterObjectList">Filtering the object list</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="WhatsInObjectList"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">What you can see in the Object List</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p data-mc-conditions="swPrimaryUser.sweoUser">
+                                    <img src="images/ObjList_EO.png" />
+                                </p>
+                                <p>The Object List uses the following symbols to identify design changes:</p>
+                                <table style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');width: 80%;" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorFolderOpen.gif" />
+                                            <img src="../../Icons/indicatorFolderClosed.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">The current design. Only one design can be listed. The name of the design is shown, with the status of the design in brackets. If the design is active, the text of the design is shown with <b>bold emphasis</b>. </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorObjectType.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">An object type. All instances of an object type are listed under this entry. </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorObjectInserted.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">The object was created in the current design. </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorObjectGeomUpdated.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">The object, which exists in the <i>As Built</i> network, was updated in the current design by modifying one of more of its geometries. </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorObjectUpdated.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">The object, which exists in the <i>As Built</i> network, was updated in the current design, for example by changing the value of a text attribute. </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/indicatorObjectDeleted.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">The object, which exists in the <i>As Built</i> network, was deleted in the current design.</td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/indicatorObjectAssigned.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>The object is assigned to a phase in the current design. For details, see <a href="../Phases/WorkingwithPhases.htm" class="MCXref xref">Working with design phases</a>.</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p>In this example:</p>
+                                <ul>
+                                    <li>The current design has a status of <i>As Built Changes</i> and is active. </li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">There are four object types: <i>Cable Segment</i>, <i>Wire Segment</i>, <i>Pole</i> and <i>Distribution Structure Node</i>.</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">The geometry (route) of an existing Cable Segment has been updated; this has been assigned to a design phase.</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">A Cable asset has been added to an existing Cable Segment;  the asset is shown as created and its owning installation is shown as updated. Both changes have been assigned to a design phase.</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">A Cable asset has been updated; the asset and its owning installation are shown as updated. .</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">One pole has been created and another has moved; these changes are assigned to a design phase.</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">One pole has been updated.</li>
+                                    <li data-mc-conditions="swPrimaryUser.sweoUser">A Wire Segment has been updated; this is assigned to a design phase. Any assets associated with this installation are unchanged.</li>
+                                </ul>
+                                <p data-mc-conditions="swPrimaryUser.sweoUser"><a targets="EONetworkChanges" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="EONetworkChanges"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Here is another example. </a>
+                                </p>
+                                <div style="display: none;" data-mc-target-name="EONetworkChanges" data-mc-conditions="swPrimaryUser.sweoUser">
+                                    <p data-mc-conditions="swPrimaryUser.sweoUser">This shows a piece of electrical network before and after design changes are made. The Object List displays the objects that are created, updated or deleted in the design. This design does not have design phases.</p>
+                                    <p>
+                                        <img src="images/DesignChangesBeforeAndAfter.gif" />
+                                    </p>
+                                    <p>In this example, the following changes were made:</p>
+                                    <ol>
+                                        <li value="1">The geometry of one <i>Energy Consumer</i> was updated by moving it.</li>
+                                        <li value="2">The geometry of the <i>Cable Segment</i> connected to the Energy Consumer was updated when the Energy Consumer moved.</li>
+                                        <li class="continuation">The Cable Segment <i>Asset ID</i> was updated to <i>cbl1</i>, and an extra <i>Cable</i> was added to the cable segment.</li>
+                                        <li class="continuation">An annotation (<i>Cable Annotation</i>) was also added to the Cable Segment.</li>
+                                        <li value="3">A <i>Pole</i> was moved using a DLT.</li>
+                                        <li value="4">Moving the Pole also caused the geometry of the associated <i>Wire Segment</i> to be updated.</li>
+                                        <li class="continuation">In addition, each of the <i>Wires</i> belonging to the Wire Segment was updated by adding a specification.</li>
+                                        <li value="5">The <i>Number</i> (<i>P1</i>) for another <i>Pole</i> was updated and an annotation added.</li>
+                                        <li value="6">A new <i>Cable</i> was added to an existing cable segment: the Cable is shown as <i>inserted</i> and its owning installation is shown as <i>updated</i>.</li>
+                                        <li value="7">An <i>Energy Consumer</i> was deleted and replaced with a new <i>Service Point</i>.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- remove object -->
+                        <!--object list area and toolbar -->
+                        <!--toolbar -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="ObjectToolbar"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+The Object List toolbar</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>On the <b>Project/Design</b> tab, the toolbar at the top of the <b>Object List</b> area enables a number of operations: </p>
+                                <table style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonActivate.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Activates the current design, making it possible to add, modify and delete objects in the design. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonAssignToPhase.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Assigns any objects that are selected in the <b>Object List</b> to the active phase. If no phase is active, this assigns the objects to the selected phase. See <a href="../Phases/PhasesAssignObjs.htm">Assigning objects to a phase</a>. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonEditObject.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Displays an editor for viewing or editing a single selected design or object. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonGoto.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Changes the focus of the main map to include all selected objects in the <b>Object List</b>. You can select the design itself to also include all objects in the design, or an object type to include all objects of that type. Where multiple objects are selected, the default context such as <i>Geographic</i> is always used. When a single object with multiple contexts is selected, you choose the required context from a list. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonHighlight.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>When this toggle control is active, if you select an object in the <b>Object List</b> it is highlighted automatically in the main map. You are also able to select an object type or the design itself. These selections will also select all objects that belong to the selection. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img src="../../Icons/buttonShowGeomDifferences.gif" />
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">For objects with changed geometry, show the original geometry in the view.</td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonSelectInMap.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Any objects that are selected in the <b>Object List</b> are selected in the main map. The focus of the main map does not change. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonGisHome.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>Displays the defined Home view for the design. By default, this is the boundary of the design. </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-GreyBasic-Body-Body1">
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../Icons/buttonShowAssignedObjects.gif" />
+                                            </p>
+                                        </td>
+                                        <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>When this filter is active, the <b>Object List</b> includes objects that are assigned to a phase. See <a href="../Phases/PhasesListObjs.htm">Including/excluding assigned objects in the Object List</a>. </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="WorkWithObjectList"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Working with the Object List</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can use the actions on the Object List toolbar to find out more about the objects in the design or to zoom to or identify them in the view.</p>
+                                <p>To zoom the view to the extent of the design, click <b>Home</b><img src="../../Icons/buttonGisHome.gif" />. This extent is usually the boundary that you set when you created the design.</p>
+                                <p>To display the editor for an object, select it in the Object List then click <b>Edit Selected Item</b><img src="../../Icons/buttonEditObject.gif" /> in the Object List toolbar. If you select the design itself, you can display the properties of the design.</p>
+                                <p>If you select one or more objects in the Object List, you can:</p>
+                                <ul>
+                                    <li>Click <b>Goto</b><img src="../../Icons/buttonGoto.gif" /> to zoom to the selected object(s) in the view.</li>
+                                    <li>Click <b>Select in Map</b><img src="../../Icons/buttonSelectInMap.gif" /> to select the object(s) in the view.</li>
+                                </ul>
+                                <p>Click <b>Highlight</b><img src="../../Icons/buttonHighlight.gif" /> to highlight one or more selected objects in the view. (You can also highlight the location of deleted objects so that you can see where they were originally.) If you select an object type for highlighting, all instances of that object in the design are highlighted.</p>
+                                <p>For objects with updated geometry, select them in the Object List, then click <b>Show Geometry Differences</b><img src="../../Icons/buttonShowGeomDifferences.gif" /> to see the original geometry. (This is the geometry as it was in the <i>As Built</i> network or in the parent design when you created or last refreshed your design.)</p>
+                                <p data-mc-conditions="swPrimaryUser.sweoUser">This picture shows (in pink) where the original geometries of the updated <i>Energy Consumer</i>, <i>Cable Segment</i>, <i>Pole</i> and <i>Wire Segment</i> are.</p>
+                                <div>
+                                    <img src="images/DesignChangesGeomDifferences.gif" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="FilterObjectList"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Filtering the Object List</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can filter which objects are displayed in the list according to which dataset they belong to. By default, the Object List displays objects from all user datasets, but you can restrict this to show only objects from specific datasets.
+For each dataset that you are interested in:</p>
+                                <ol>
+                                    <li value="1">Right-click in the Object List then click <b>Datasets</b> in the shortcut menu.</li>
+                                    <li value="2">Select the required dataset.</li>
+                                </ol>
+                                <p>You can also temporarily remove objects that you are not interested in at the moment. This only removes them from the current display in the Object List, not from the design.  To remove one or more objects from the list:</p>
+                                <ol>
+                                    <li value="1">Select the object(s) in the list.</li>
+                                    <li value="2">Right-click in the Object List, then click <b>Remove</b> in the shortcut menu.</li>
+                                </ol>
+                                <p>When you refresh the Object List, these objects are listed again.</p>
+                                <p>If you are using design phases, you can filter the Object List so that it also includes objects that are assigned to phases. If the list is filtered, you will only see objects that belong to the design but have not been allocated to a phase.</p>
+                                <p>See <a href="../Phases/PhasesListObjs.htm">Including/excluding assigned objects in the Object List</a>. </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,18 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_block
+	#sw_module_manager.load_module_definition("\\gis-dev\Development\GED_Product\modules\functional_modules\ged_circuit_build\module.def")
+	#sw_module_manager.load_module(:ged_circuit_build)
+	_local  ckt_bld << ged_circuit_build.new()
+	ckt_bld.run_circuit_build()
+	_thisthread.sleep(5000)
+	system.quit()
+_endblock

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Network schematics" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Modifying a schematic</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Modifying a schematic</h1>
+                        <p>Schematic nodes and links are generated automatically when you update the schematic after making network changes, so you have no need to create links or nodes directly. However, in some cases you may want to modify the objects in your schematic to aid clarity. For example, you can:</p>
+                        <ul>
+                            <li>Add schematic areas to indicate the boundary for equipment that belongs to a structure such as a substation, or for the components of a composite switch.</li>
+                            <li class="continuation"><a href="#Creating" class="MCXref xref">Creating schematic areas</a>
+                            </li>
+                            <li>Manipulate the schematic objects, for example by moving nodes, changing the route of schematic links, scaling and so on.</li>
+                            <li class="continuation"><a href="#Manipula" class="MCXref xref">Manipulating schematic objects</a>
+                            </li>
+                            <li>Add annotations to schematic areas, links or nodes.</li>
+                            <li class="continuation"><a href="#Adding" class="MCXref xref">Adding annotations to schematic objects</a>
+                            </li>
+                        </ul>
+                        <h2><a name="Creating"></a>Creating schematic areas</h2>
+                        <p>Schematic areas are used to add clarity to a schematic by adding a boundary around equipment that belongs to a structure<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser"> such as a substation, or the components of a composite switch</MadCap:conditionalText>. Schematic areas are not generated automatically when a schematic is first created, but you can create them manually.</p>
+                        <p>
+                            <img src="images/SchemArea.png" />
+                        </p>
+                        <p class="note-tip" data-mc-conditions="swPrimaryUser.sweoUser">  &#160;&#160;Substations often appear in more than one schematic, so you may want to create a schematic area for the substation in each schematic in which it features.</p>
+                        <p>To create a schematic area and associate it with a network object:</p>
+                        <ol>
+                            <li value="1">In the map (geographic view) select the object for which you'll create the schematic area<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser"> (such as a substation)</MadCap:conditionalText>, then right-click and choose <b>Copy to Scrapbook</b> in the shortcut menu.</li>
+                            <li class="note-tip" data-mc-conditions="swPrimaryUser.sweoUser">If you are adding a schematic area for a composite switch, you can select a composite switch either in the map or in substation internals.</li>
+                            <li value="2">In the main view, display the schematic in which you want to create the schematic area.</li>
+                            <li value="3">Display the Schematic Area editor: in Object Control, locate the Schematic Area object and double-click to open the editor. <MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">(Schematic Area will usually be under <i>Schematics</i> in the <i>Electric</i> dataset.)</MadCap:conditionalText></li>
+                            <li value="4">In the Schematic Area editor, fill in the details for the new schematic area:</li>
+                            <ul>
+                                <li>Click in the <i>Schematic</i> field, then click <b>Select Joined Record</b> <img src="../../Icons/FieldEdButtonList.gif" class="icon" />and choose the schematic you are working on.</li>
+                                <li>Click in the <i>Network Records</i> field, then click <b>Paste Records</b> <img src="../../Icons/buttonPaste.gif" class="icon" />. (This populates the field with the object <MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">(substation or composite switch for example) </MadCap:conditionalText>that you added to the scrapbook.)</li>
+                            </ul>
+                            <li value="5">Click <b>Insert</b> <img src="../../Icons/ObjEdButtonInsert.gif" class="icon" />.</li>
+                            <li value="6">In the <b>Specials</b> menu, click <b>Update Extent</b> to draw the area extent on the schematic.</li>
+                            <li class="continuation">
+                                <div class="note-tip">
+                                    <p data-mc-conditions="swPrimaryUser.sweoUser">When you add the schematic area extent for a network object, it is usually created with a buffer around the schematic nodes and links that represent the network objects associated with the network object associated with the area. This could mean that, for composite switches, the associated schematic area may be drawn around schematic nodes and links that represent network objects that aren't part of the composite switch. If necessary, you can manually adjust the schematic area (in this example, we have created a circular extent instead.)</p>
+                                    <p data-mc-conditions="swPrimaryUser.sweoUser">
+                                        <img src="images/CompSwitchManExtent.png" />
+                                    </p>
+                                    <p>If you want to create the area extent manually, you can:</p>
+                                    <ol>
+                                        <li value="1">Draw a closed trail around the network object you have associated with the area.</li>
+                                        <li value="2">In the Schematic Area editor, in the <i>Extent</i> field, click <b>Create Geometry from Trail</b> <img class="icon" src="../../Icons/buttonCreateGeomFromTrail.gif" />.</li>
+                                        <li value="3">Click <b>Update</b> <img src="../../Icons/ObjEdButtonUpdate.gif" class="icon" /> to add the area extent.</li>
+                                    </ol>
+                                </div>
+                            </li>
+                            <p data-mc-conditions="swPrimaryUser.sweoUser">When you add the schematic area extent for a network object, it is usually created with a buffer around the schematic nodes and links that represent the network objects associated with the network object associated with the area. This could mean that, for composite switches, the associated schematic area may be drawn around schematic nodes and links that represent network objects that aren't part of the composite switch. If necessary, you can manually adjust the schematic area (in this example, we have created a circular extent instead.)</p>
+                        </ol>
+                        <p class="note-tip">You can also add annotations to the schematic area: see <a href="#Adding" class="MCXref xref">Adding annotations to schematic objects</a>.</p>
+                        <h2><a name="Manipula"></a>Manipulating schematic objects</h2>
+                        <p>To improve clarity in a schematic you can directly modify the geometry of the schematic objects. The floating <b>Schematic Operations</b> toolbar provides a number of actions that you can use to manipulate the schematic objects.</p>
+                        <p>
+                            <img src="images/Toolbar_SchematicOperations.png" />
+                        </p>
+                        <p>You can:</p>
+                        <ul>
+                            <li>Move selected schematic objects.</li>
+                            <li>Rotate selected schematic objects.</li>
+                            <li>Scale selected schematic objects</li>
+                            <li>Flip (mirror) selected schematic objects.</li>
+                            <li>Move, add or remove vertices.</li>
+                            <li>Regenerate selected schematic links or areas.</li>
+                            <li>Align schematic nodes.</li>
+                            <li>Distribute schematic nodes vertically or horizontally.</li>
+                        </ul>
+                        <p class="note-info">The Move, Rotate, Scale and Mirror actions are specialised versions of the standard transform tools. They have additional behaviour to tidy up secondary schematic links and nodes affected by the transform.</p>
+                        <p>To illustrate the transform operations, we will use an example from an ortho-schematic previously in the <span class="mc-variable Electric.electric_shorter variable">Smallworld GNM&#160;for Electric</span> example database. </p>
+                        <p>
+                            <img src="images/SchemOpsExample.png" />
+                        </p>
+                        <p class="note-info">Schematic links, if redrawn, follow the rules for the type of schematic you are working on in. In an ortho-schematic, as illustrated in these examples, the links are redrawn orthogonally with respect to the schematic grid as far as possible. This is not necessary for geo-schematics.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Moving schematic objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To move schematic objects by dragging:</p>
+                                <ol>
+                                    <li value="1">Select the schematic objects you want to move.</li>
+                                    <li value="2">On the <b>Schematic Operations</b> toolbar, click <b>Move by Dragging</b> <img src="../../Icons/buttonSchematicMove.png" />.</li>
+                                    <li value="3">Drag the schematic objects to their new position.</li>
+                                </ol>
+                                <p>
+                                    <img src="images/SchemMove.png" />
+                                </p>
+                                <p>You can see that the objects have been moved to their new position.  In addition, the connected schematic links outside the substation have also been updated and, because this is an ortho-schematic, the updated links are recalculated to be orthogonal. </p>
+                                <div class="note-tip">
+                                    <p>The <b>Move by Dragging</b> tool on the <b>Schematic Operations</b> toolbar is a specialised version of the standard <b>Move by Dragging</b> tool (available on the Transform toolbar). You can still use the standard <b>Move by Dragging</b> action when you are working in a schematic but the result will be slightly different.</p>
+                                    <p>
+                                        <img src="images/SchemMove_Std.png" />
+                                    </p>
+                                    <p>In this case, you can see that  the connected schematic links outside the substation are not redrawn orthogonally. If you want to achieve the same result as with the specialised schematic operation, you could:</p>
+                                    <ul>
+                                        <li>Update the route of each schematic link to make them orthogonal.</li>
+                                        <li>Regenerate the  schematic links.</li>
+                                    </ul>
+                                    <p>See <a href="#Tidying" class="MCXref xref">Tidying up: updating and regenerating schematic objects</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Rotating schematic objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To rotate schematic objects:</p>
+                                <ol>
+                                    <li value="1">Select the schematic objects you want to rotate.</li>
+                                    <li value="2">On the <b>Schematic Operations</b> toolbar, click <b>Rotate by Dragging</b> <img src="../../Icons/buttonSchematicRotate.png" />.</li>
+                                    <li value="3">Drag the schematic objects to their new position.</li>
+                                </ol>
+                                <p>
+                                    <img src="images/SchemRotate.png" />
+                                </p>
+                                <p>You can see that the schematic area has been recalculated so that it remains orthogonal in the schematic, as do the connected schematic links.</p>
+                                <div class="note-tip">
+                                    <p>The schematic area is only recalculated when it is part of a set of multiple schematic objects; if you do want to rotate the schematic area (and its annotation) rather than recalculating it, you can simply select only the area (and the annotation if required) and use the <b>Rotate by Dragging</b> action on the <b>Schematic Operations</b> toolbar.</p>
+                                    <p>The <b>Rotate by Dragging</b> tool on the <b>Schematic Operations</b> toolbar is a specialised version of the standard <b>Move by Dragging</b> tool (available on the Transform toolbar). You can still use the standard <b>Rotate by Dragging</b> action when you are working in a schematic but the result will be slightly different.</p>
+                                    <p>
+                                        <img src="images/SchemRotate_Std.png" />
+                                    </p>
+                                    <p>In this case, you can see that  the schematic area is rotated (and not recalculated) and the connected schematic links outside the substation are not redrawn orthogonally. If you want to achieve the same result as with the specialised schematic operation, you could:</p>
+                                    <ul>
+                                        <li>Update the schematic area extent and the routes of the schematic links to make them orthogonal.</li>
+                                        <li>Regenerate the schematic area and schematic links.</li>
+                                    </ul>
+                                    <p>See <a href="#Tidying" class="MCXref xref">Tidying up: updating and regenerating schematic objects</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Scaling schematic objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can scale a set of schematic objects, for example if you want to expand the set of objects that represent substation internals so that you can see the detail more easily. </p>
+                                <p>To scale schematic objects:</p>
+                                <ol>
+                                    <li value="1">Select the schematic objects you want to scale.</li>
+                                    <li class="note-tip">Do not select the annotation text unless you want to scale the text size.</li>
+                                    <li value="2">On the <b>Schematic Operations</b> toolbar, click <b>Scale by Dragging</b> <img src="../../Icons/buttonSchematicScale.png" />.</li>
+                                    <li value="3">Drag outwards from the centre to scale up or expand, or inwards to scale down or contract.</li>
+                                </ol>
+                                <p>
+                                    <img src="images/SchemScale.png" />
+                                </p>
+                                <p>You can see that the schematic objects have been scaled in terms of their spacing, but the schematic nodes retain their original size. The schematic area, if selected, is redrawn to enclose the expanded (or contracted) objects.</p>
+                                <div class="note-tip">
+                                    <p>When schematic nodes are part of a multiple selection, they retain their original size after the schematic scaling operation; however if your selection is just a single schematic node, the standard scaling behaviour applies and the node is scaled up or down.</p>
+                                    <p>The <b>Scale by Dragging</b> tool on the <b>Schematic Operations</b> toolbar is a specialised version of the standard <b>Scale by Dragging</b> tool (available on the Transform toolbar). You can still use the standard <b>Scale by Dragging</b> action when you are working in a schematic but the result will be slightly different.</p>
+                                    <p>
+                                        <img src="images/SchemScale_Std.png" />
+                                    </p>
+                                    <p>In this case, you can see that  the schematic area is scaled, rather than recalculated (in this picture, you can see that the space between the schematic objects and the boundary of the schematic area is larger). The connected schematic links outside the substation are not redrawn orthogonally. If you want to achieve the same result as with the specialised schematic operation, you could:</p>
+                                    <ul>
+                                        <li>Update the schematic area extent and the routes of the schematic links to make them orthogonal.</li>
+                                        <li>Regenerate the schematic area and schematic links.</li>
+                                    </ul>
+                                    <p>See <a href="#Tidying" class="MCXref xref">Tidying up: updating and regenerating schematic objects</a></p>
+                                    <p>Also in this example, you can see that the size of the schematic nodes has changed. To achieve the same result as with the schematic operation, you would need to scale the schematic nodes down again.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Mirroring schematic objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To mirror schematic objects:</p>
+                                <ol>
+                                    <li value="1">Select the schematic objects you want to mirror.</li>
+                                    <li value="2">Create a two point trail to indicate the position of the mirror.</li>
+                                    <li class="note-tip">You can draw the trail, as in this example, or you can create a trail from the geometry of one of the schematic links.</li>
+                                    <li value="3">On the <b>Schematic Operations</b> toolbar, click <b>Mirror by Trail</b> <img src="../../Icons/buttonSchematicMirror.png" />.</li>
+                                </ol>
+                                <p>
+                                    <img src="images/SchemMirror.png" />
+                                </p>
+                                <p>You can see that the selected schematic objects have been flipped across the line indicated by the trail, and the schematic area and connected schematic links are redrawn.</p>
+                                <div class="note-tip">
+                                    <p>In the example above, we have drawn the trail to create a mirror at an angle so that you can clearly see the effect of the mirror. In practice, you are more likely to use a horizontal or vertical mirror. For example, you could select the central vertical busbar and create a trail from it (right-click and choose <b>Create Trail from Selection</b> in the shortcut menu), and then use that as the mirror.</p>
+                                    <p>
+                                        <img src="images/MirrorTrailfromGeom.png" />
+                                    </p>
+                                    <p>If you select only the schematic area, it is mirrored according to the line indicated by the trail, and is not recalculated.</p>
+                                    <p>The <b>Mirror by Trail</b> tool on the <b>Schematic Operations</b> toolbar is a specialised version of the standard <b>Mirror by Trail</b> tool (available on the Transform toolbar). You can still use the standard <b>Mirror by Trail</b> action when you are working in a schematic but the result will be slightly different.</p>
+                                    <p>
+                                        <img src="images/SchemMirror_Std.png" />
+                                    </p>
+                                    <p>In this case, you can see that  the schematic area is mirrored, rather than recalculated. The connected schematic links outside the substation are not redrawn orthogonally. If you want to achieve the same result as with the specialised schematic operation, you could:</p>
+                                    <ul>
+                                        <li>Update the schematic area extent and the routes of the schematic links to make them orthogonal.</li>
+                                        <li>Regenerate the schematic area and schematic links.</li>
+                                    </ul>
+                                    <p>See <a href="#Tidying" class="MCXref xref">Tidying up: updating and regenerating schematic objects</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Moving, adding and deleting vertices</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The standard Move Vertex <b>Move Vertex</b><img src="../../Icons/buttonMoveVertex.gif" /> and <b>Add/Move Vertex</b><img src="../../Icons/buttonAddMoveVertex.png" />tools are available on the Schematic Operations toolbar for convenience, but they do not have any specialised schematics behaviour. These tools are also available on:</p>
+                                <ul>
+                                    <li>the Geometry Operations toolbar</li>
+                                    <li>the Action Viewer toolbar</li>
+                                    <li>the Selected Geometries tab</li>
+                                </ul>
+                                <p class="note-info">We recommend that you limit the use of these tools to moving existing schematic vertices in links or adding new vertices to the middle of existing schematic links. The tools will move schematic nodes, but the results can invalidate the schematic; so, if you want to move schematic nodes, you should use the dedicated schematic move tools instead.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <p>For example, this picture from an ortho-schematic shows coincident and crossing links:</p>
+                                                <p>
+                                                    <img src="images/AddMoveVertexToFix.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                                <p>You can use the vertex manipulation tools to modify the links so that they look like this instead:</p>
+                                                <p>
+                                                    <img src="images/AddMoveVertex_after.png" />
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>There are a number of ways to address this by manipulating the vertices of the schematic links; these steps describe one example and illustrates the use of both tools.</p>
+                                <p class="note-tip">When you are working with the vertex manipulation tools it may be helpful to display the grid.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>Select the link that you want to modify first, and then click <b>Move Vertex</b> <img src="../../Icons/buttonMoveVertex.gif" />.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex1.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>Drag the vertex <img src="../../Core/ManipulatingGeometry/images/Vertex.png" /> to its new position.</p>
+                                                <p>In this picture, you can see that the Vertical snap is displayed to help with the creation of orthogonal lines.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex2.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>The link is redrawn with the new vertex.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex3.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>Now select the link again and, this time, click <b>Add/Move Vertex</b> <img src="../../Icons/buttonAddMoveVertex.png" />.</p>
+                                                <p>You can see the new vertex symbol <img src="../../Core/ManipulatingGeometry/images/AddVertex.png" /> when you move the cursor over the midpoint of the segment.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex4.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>Drag the new vertex into position (this time, you can use the orthogonal snap).</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex5.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>You could add or move more vertices if required. When you are happy with the modified link, press <b>Esc</b> to complete the operation.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertex6.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <p>Use the <b>Add/Move Vertex</b> <img src="../../Icons/buttonAddMoveVertex.png" />tool to modify the schematic link that crosses another link.</p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                                <img src="images/AddMoveVertex7.png" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p class="note-info">You can also delete a vertex: hover over the vertex and press <b>Delete</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Aligning and distributing schematic nodes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can align or distribute a selected group of schematic nodes. First, select the schematic nodes you want to align, then choose the align or distribute action that you want to apply. The connected schematic links are redrawn and, in an ortho-schematic, the orthogonality of the links is preserved where possible.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" style="width: 230px;" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonAlignLeft.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p><b>Align Left</b> </p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExAlignLeft.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p>Move the selected schematic nodes sideways to align with the leftmost node in the selection.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonAlignRight.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p><b>Align Right</b><![CDATA[  ]]></p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExAlignRight.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">Move the selected schematic nodes sideways to align with the rightmost node in the selection.</td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonAlignTop.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p><b>Align Top</b>
+                                                </p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExAlignTop.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p>  Moves the selected schematic nodes up to align with the topmost node in the selection.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonAlignBottom.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p><b>Align Bottom</b>
+                                                </p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExAlignBottom.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p>Move the selected schematic nodes down to align with the bottom-most node in the selection.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonDistributeHorizontally.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p><b>Distribute Horizontally</b>
+                                                </p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExDistributeHorizontal.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p> Move the selected nodes sideways so that they are spaced evenly between the leftmost and rightmost node in the selection.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Icons/SGButtonDistributeVertically.gif" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <p><b>Distribute Vertically</b>
+                                                </p>
+                                                <p>
+                                                    <img src="images/ExAlignBefore.png" />
+                                                    <img src="images/ExDistributeVertical.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                                <p>  Move the selected nodes up or down so that they are spaced evenly between the topmost and bottom-most node in the selection.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>For example, here is a fragment of an ortho-schematic, with three schematic nodes selected:</p>
+                                <p>
+                                    <img src="images/AlignExample_before.png" />
+                                </p>
+                                <p>To modify this layout, you could:</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Resources/CommonPix/Step1.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p>Use <b>Align Top</b> <img src="../../Icons/SGButtonAlignTop.gif" /> to line up the selected nodes horizontally.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Resources/CommonPix/Step2.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <p>Use <b>Align Right</b> <img src="../../Icons/SGButtonAlignRight.gif" /> to line up the selected nodes vertically.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <p>
+                                                    <img src="../../Resources/CommonPix/Step3.png" />
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                                <p>Use <b>Distribute Vertically</b> <img src="../../Icons/SGButtonDistributeVertically.gif" /> to even out the spacing between the nodes.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>
+                                    <img src="images/AlignExample_after.png" />
+                                </p>
+                                <div class="note-tip">
+                                    <ul>
+                                        <li>Alignment is based on the underlying point geometry and not on the symbols displayed in the schematic.</li>
+                                        <li>If moving the nodes would cause the connected schematic links to overlap, the operation will not be performed.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Tidying"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Tidying up: updating and regenerating schematic objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>In addition to using the manual transform and vertex manipulation tools, you can automatically update or regenerate schematic areas or schematic links.</p>
+                                <p>To update an invididual schematic area, select it and then, in the editor, click <b>Specials</b>  then <b>Update Extent</b>.</p>
+                                <p>To update an individual schematic link, select it and then, in the editor, click <b>Specials</b>  then <b>Update Route</b>.</p>
+                                <p>To regenerate multiple schematic objects, select the objects you want to update then, on the <b>Schematic Operations</b> toolbar, click <b>Regenerate Selected Objects</b> <img src="../../Icons/buttonSchematicRegenerate.png" />.</p>
+                                <p>For example, in this picture, the schematic objects and the schematic area for the <i>Monkfield Lane</i> substation have been moved and mirrored using the standard transform tools:</p>
+                                <p>
+                                    <img src="images/SchemTidyUpBefore.png" />
+                                </p>
+                                <p>We can regenerate the schematic area and the two schematic links connected to nodes in the substation so that they are orthogonal again.</p>
+                                <p>
+                                    <img src="images/SchemTidyUpAfter.png" />
+                                </p>
+                            </div>
+                        </div>
+                        <h2><a name="Adding"></a>Adding annotations to schematic objects</h2>
+                        <p>You can add annotations to schematic nodes, links and areas to provide more detail in a schematic. </p>
+                        <p>The available annotation types are set up by your administrator<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">, but might provide information such as the circuit id, phasing or which network objects are represented. For substation areas, you can use an area annotation to add the name of the substation</MadCap:conditionalText>.</p>
+                        <p>These steps explain how to add an annotation to a schematic link object. You can follow the same steps to add annotations to schematic areas and schematic nodes; note that the set of available annotation types is likely to be different for links, areas and nodes.</p>
+                        <ol>
+                            <li value="1">Display the schematic to which you will add the annotations.</li>
+                            <li value="2">Select the schematic link. </li>
+                            <li value="3">In the Schematic Link editor, click in the <i>Schematic Link Annotations</i> field, then click <b>Create New Object</b> <img src="../../Icons/buttonCreateObject.gif" />.</li>
+                            <li value="4">In the <i>Schematic Link Annotation</i> editor, choose an <i>Annotation Type</i>, such as <i>Circuit</i>.</li>
+                            <li value="5">In the <i>Annotation</i> field, click <b>Create Geometry from Trail</b> <img src="../../Icons/buttonCreateGeomFromTrail.gif" />.</li>
+                            <li value="6">Optionally, add a leader line. <ol><li value="1">Draw a two-point trail between the schematic object and the new annotation.</li><li value="2">In the <i>Leader Line</i> field, click <b>Create Geometry from Trail</b><img src="../../Icons/buttonCreateGeomFromTrail.gif" />.</li></ol></li>
+                            <li value="7">Click <b>Insert</b> <img src="../../Icons/ObjEdButtonInsert.gif" />.</li>
+                        </ol>
+                        <p>You can use the same steps to add more annotations to the same schematic object if required. Note that, for each annotation you want to add, you must display the annotation editor from the relevant schematic object editor, to ensure that it is associated with a schematic object. <MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser"> In this picture, we have added a <i>Lowest rated conductor</i> annotation and a <i>Network records</i> annotation. The <i>Network records</i> annotation identifies all of the network records represented by this link. The <i>Circuit</i> annotation also includes a leader line.</MadCap:conditionalText></p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/SchemLinkAnnotations.png" />
+                        </p>
+                        <div class="note-tip" data-mc-conditions="swPrimaryUser.sweoUser">
+                            <p>For all schematic objects, you can add a <i>Remarks</i> annotation. To use this annotation type, you should populate the <i>Remarks</i> field in the <i>Schematic Link Annotation</i> editor (or <i>Schematic Node Annotation</i> or <i>Schematic Area Annotation</i> editors). </p>
+                            <p>For substations in <span class="mc-variable Electric.electric_shorter variable">Smallworld GNM&#160;for Electric</span>, a Schematic Area Annotation is used to identify the substation in the schematic. In the <span class="mc-variable Electric.electric_shorter variable">Smallworld GNM&#160;for Electric</span> Example Database, we have used the <i>Remarks</i> annotation type to simply include the substation name; the <i>Network records</i> annotation type displays the substation name, owner and date of installation.</p>
+                            <p>
+                                <img src="images/SchemAreaMultiAnnotations.png" />
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

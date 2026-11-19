@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Dimension Toolkit" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Dimension styles and units</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/gev_BasicTable_StickyHeader.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/gev_BasicTable.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/gev_SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1><a name="170696"></a>Dimension styles and units</h1>
+                        <p><a name="170698"></a>You can use the <span class="ui-element">Configuration</span> tab of the<span class="ui-element"> Dimensioning</span> tool to modify the point, text and line style, and to set the text units, of the selected dimension.</p>
+                        <div class="clearfix_pic">
+                            <p>
+                                <img src="images/DimStylesUnits.png" class="floatleft" />
+                            </p>
+                            <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_SimpleNoBorder.css');" class="TableStyle-gev_SimpleNoBorder" cellspacing="0">
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <tbody>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">1</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1"><a href="#DimPoint" class="MCXref xref">Point styles</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">2</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1"><a href="#DimText" class="MCXref xref">Text styles</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">3</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1"><a href="#DimLine" class="MCXref xref">Line styles</a>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyB-Column1-Body1"><span class="blob-evergreen">4</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyA-Column1-Body1"><a href="#170836" class="MCXref xref">Units</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h2>Modifying the style of a dimension</h2>
+                        <ol>
+                            <li value="1">In the map view, click a dimension.</li>
+                            <li value="2"><a name="269292"></a>In the <span class="ui-element">Configuration</span> tab of the <span class="ui-element">Dimension</span> window, click one of the <span class="ui-element">Point</span>, <span class="ui-element">Text</span> or <span class="ui-element">Line</span> style buttons in the <span class="ui-element">Geometries</span> pane, or select a blank button to make a geometry invisible.</li>
+                            <li class="continuation">The cursor changes to <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />.</li>
+                            <li value="3">In the view, click the geometry that you want to modify.</li>
+                        </ol>
+                        <h2>Point styles<a name="DimPoint"></a></h2>
+                        <p>Point styles determine the style of the end points of dimension lines.</p>
+                        <p>
+                            <img src="images/DimPointStyles.png" />
+                        </p>
+                        <p>You can change arrows for internal dimensions to arrows for external dimensions. Perpendicular line symbols are rotated by 90° and angled line symbols are mirrored.</p>
+                        <p>Changing the point styles of a dimension:</p>
+                        <ol>
+                            <li value="1">In the view, select the required dimension.</li>
+                            <li value="2">In the <span class="ui-element">Configuration</span> tab, select the<span class="ui-element"> Complemental Rendering </span>check box.</li>
+                            <li value="3">In the Geometries pane, select the required <span class="ui-element">Point</span> button for the dimension line end symbol.</li>
+                            <li value="4">In the map view, with the <img src="images/PointerGeometries.gif" border="0" /> cursor, click the dimension that you want to change.</li>
+                        </ol>
+                        <p>To define that short dimension lines should always be drawn with arrows for external dimensions (regardless of the status of the
+<span class="ui-element">Complementary Rendering</span> check box), select the <span class="ui-element">Use 'Limit outer arrows'</span> check box.
+</p>
+                        <p class="note-info">By default, this setting applies to dimension lines that are shorter than 2.5&#160;m. This value can be changed by your administrator.</p>
+                        <p class="note-tip">If you click in the middle third of the dimension line, both end points are changed.</p>
+                        <p>Exceptions to this rule are the following dimensions, where abscissas of several components can overlap, so there may be ambiguities in the selection:</p>
+                        <ul>
+                            <li>Orthogonal</li>
+                            <li>Alignment</li>
+                            <li>Distance </li>
+                            <li>Lengthening</li>
+                            <li>Multi-directed Chain</li>
+                            <li>Chain</li>
+                        </ul>
+                        <p>The following rule applies to the dimensions above: </p>
+                        <ul>
+                            <li>The line whose end point is the first lying above the cursor (from the origin) is always selected. </li>
+                            <li>The start or end point, or both, are then modified for this line, according to which third of the line you clicked.</li>
+                        </ul>
+                        <h3>Example</h3>
+                        <p>This example illustrates the procedure: both the base line and a base component (abscissa) for each of the two orthogonal components start at the origin (<span class="attrib_value">0.00</span>). If you click the position indicated by the cursor, you select all three lines. The line whose end point is nearest the cursor in relation to the origin is selected, for example, the line from <span class="attrib_value">0.00</span> to <span class="attrib_value">7.79</span>. As the line is in the upper third, the end point is modified.</p>
+                        <p class="indent">
+                            <img src="images/ExampleDimLinesEndPoint.gif" border="0" />
+                        </p>
+                        <h2>Text styles<a name="DimText"></a></h2>
+                        <p>Text styles determine the appearance of the dimension text.</p>
+                        <div class="clearfix_pic">
+                            <p>
+                                <img src="images/DimTextStyles.png" class="floatleft" />
+                            </p>
+                            <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_SimpleNoBorder.css');" class="TableStyle-gev_SimpleNoBorder" cellspacing="0">
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <tbody>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">1</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Defining the general style of the dimension text</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">2</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Displaying the calculated value /&#160;the measured value /&#160;both</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">3</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Changing text size</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">4</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Exempting the dimension text</p>
+                                            <p class="note-tip">Exempted text is drawn with a white background so that it is not obscured by other geometry.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">5</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Adding brackets to the dimension text</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyB-Column1-Body1"><span class="blob-evergreen">6</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyA-Column1-Body1">Positioning the text</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3><a name="264243"></a>General text style</h3>
+                        <p>To define the general appearance of the dimension text, click one of the following buttons:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_normal.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Normal text</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_box.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Box text</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_under.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Underlined text</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_under_dashed.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Text dashed underlined</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_under_double.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                Text double underlined
+                            </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Icon-Body1">
+                                        <img src="images/dim_text_box_double.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">Box text double underlined</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>Dimension value display</h3>
+                        <p>To define what dimension value should be displayed, click on of the following buttons:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable_StickyHeader.css');" class="TableStyle-gev_BasicTable_StickyHeader" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable_StickyHeader-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable_StickyHeader-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable_StickyHeader-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_calculated_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyD-Column1-Body1">Calculated value</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable_StickyHeader-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyE-Icon-Body1">
+                                        <img src="images/dim_text_measured_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyD-Column1-Body1">Measured value</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable_StickyHeader-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyB-Icon-Body1">
+                                        <img src="images/dim_text_calc_meas_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable_StickyHeader-BodyA-Column1-Body1">Calculated and measured value</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="note-info">The measured value must be entered manually into the value table in the <span class="ui-element">General</span> tab.</p>
+                        <h3><a name="269538"></a>Text size</h3>
+                        <ol>
+                            <li value="1">In the <span class="ui-element">Scaling</span> box, enter a scale factor (for example, <span class="attrib_value">2</span> doubles the size of the text compared to the standard dimension).</li>
+                            <li value="2">Click <span class="ui-element">Scaling</span>.</li>
+                            <li value="3">In the map view, with the pointer  cursor <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />, click the text to be changed.</li>
+                        </ol>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Text exemption</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Click the exemption button<img src="images/Exempt_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />.</li>
+                                    <li value="2">In the map view, with the pointer  cursor <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />, click the text to be changed.</li>
+                                </ol>
+                                <p>To un-exempt it, click the first button<img src="images/buttonDimTextUnexempt_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />.</p>
+                            </div>
+                        </div>
+                        <h3>Brackets</h3>
+                        <ol>
+                            <li value="1">To add brackets to the dimension text, click one of the following buttons:</li>
+                            <li class="continuation">
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                                    <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                                    <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                            <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                                <img src="images/dim_text_imprecise1_20x20.png" class="icon" style="font-style: normal;width: 20;height: 20;" />
+                                            </td>
+                                            <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Round brackets</td>
+                                        </tr>
+                                        <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                            <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                                <img src="images/dim_text_imprecise2_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                            </td>
+                                            <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                                <li> Curly brackets</li>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                            <td class="TableStyle-gev_BasicTable-BodyB-Icon-Body1">
+                                                <img src="images/dim_text_imprecise3_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                            </td>
+                                            <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">Square brackets</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </li>
+                            <li value="2">In the map view, with the pointer cursor <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />, click the text to be changed.</li>
+                        </ol>
+                        <p>To remove the brackets, click the first button <img src="images/buttonDimTextUnexempt_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />.</p>
+                        <h3>Text position and rotation</h3>
+                        <p>You can use the arrow buttons to move the text up/down or left/right, or the rotation button <img src="images/dim_rotate.png" style="width: 15px;height: 15px;" class="icon" /> to rotate the text by 90 degrees counter-clockwise.</p>
+                        <div class="clearfix_pic">
+                            <p>
+                                <img src="images/DimMoveText.png" />
+                            </p>
+                            <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_SimpleNoBorder.css');" class="TableStyle-gev_SimpleNoBorder" cellspacing="0">
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                                <tbody>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">1</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Move text up or down</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><span class="blob-evergreen">2</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">Move text left or right</td>
+                                    </tr>
+                                    <tr class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyB-Column1-Body1"><span class="blob-evergreen">3</span>
+                                        </td>
+                                        <td class="TableStyle-gev_SimpleNoBorder-BodyA-Column1-Body1">Rotate text</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>To move/rotate the text:</p>
+                        <ol>
+                            <li value="1">Click one of the arrow buttons or the rotation button <img src="images/dim_rotate.png" style="width: 15px;height: 15px;" class="icon" />.</li>
+                            <li value="2">Click the text positioning button <img src="images/buttonSetTextPosition_20x20.gif" border="0" style="width: 20;height: 20;" class="icon" />.</li>
+                            <li value="3">In the map view, with the pointer cursor <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />, click the text to be moved/rotated.</li>
+                        </ol>
+                        <p>The text is always positioned so that each component is displayed with the text running from bottom left to top right.</p>
+                        <p>Exceptions to the rule are abscissas of the following dimension types, where the text is placed orthogonally by default:</p>
+                        <ul>
+                            <li>Orthogonal</li>
+                            <li>Distance </li>
+                            <li>Extension</li>
+                            <li>Chain</li>
+                        </ul>
+                        <h2>Line styles<a name="DimLine"></a></h2>
+                        <p>Line styles determine the style of the dimension line. For the header, leader and reference line, you can hide the line (empty button), show a solid line (<img src="images/dim_line_normal_20x20.png" class="icon" style="width: 20;height: 20;" />) or select one of the dotted line styles (<img src="images/dim_line_dashed_20x20.png" class="icon" style="width: 20;height: 20;" /> or <img src="images/dim_line_dashdotted_20x20.png" class="icon" style="width: 20;height: 20;" />).</p>
+                        <p>
+                            <img src="images/DimLineStyles.png" />
+                        </p>
+                        <p>To modify a dimension line style:</p>
+                        <ol>
+                            <li value="1">In the map view, select a dimension.</li>
+                            <li value="2">Select a line style by clicking one of the <span class="ui-element">Header Line</span>, <span class="ui-element">Leader Line</span>, or <span class="ui-element">Reference Line</span> buttons.</li>
+                            <li value="3">In the map view, with the pointer cursor <img src="images/PointerGeometries_20x20.gif" border="0" class="icon" style="width: 20;height: 20;" />, click the line to be changed.</li>
+                        </ol>
+                        <p>To define that short dimension lines are drawn invisible, select the <span class="ui-element">Use 'Limit invisible header line'</span> check box.</p>
+                        <p class="note-info">By default, this setting applies to dimension lines that are shorter than 2.5m. This value can be changed by your administrator.</p>
+                        <h2>Units<a name="170836"></a></h2>
+                        <p>You can use the <span class="ui-element">Unit</span> pane to select the unit to be displayed in the dimension text. You can specify different units for display in the value table in the <span class="ui-element">General</span> tab and in the map view.</p>
+                        <p>To set the dimensioning units:</p>
+                        <ol>
+                            <li value="1">In the map view, select a dimension.</li>
+                            <li value="2"><a name="269825"></a>In the <span class="ui-element">Configuration</span> tab, select the unit in the <span class="ui-element">Value Window</span> list, and specify the number of decimal places in the <span class="ui-element">Decimals</span> list.</li>
+                            <li value="3">To specify the unit for the map view, select the unit in the <span class="ui-element">Graphics Window</span> list, and specify the number of decimal places in the <span class="ui-element">Decimals</span> list.</li>
+                            <li value="4">To display the units in the map view, select the <span class="ui-element">Display Units</span> check box; to hide units in the map view, clear the <span class="ui-element">Display Units</span> check box.</li>
+                            <li value="5">Click <span class="ui-element">Set</span>.</li>
+                            <li class="continuation">The calculated values are converted to the specified unit and displayed.</li>
+                        </ol>
+                        <p class="note-info"><a name="170849"></a>The degree unit for angle dimensions cannot be changed.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

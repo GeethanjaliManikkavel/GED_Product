@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+
+<!-- gui.xml for the CU User SWAF Professional application -->
+<gui base="sweo_wm_user_application.gui">
+
+    <!-- MENUBAR -->
+
+    <menu name="menubar" type="menubar">
+
+	<submenu name="jobs" mnemonic_id="file_m"/>
+
+	<submenu name="edit" mnemonic_id="edit_m"/>
+
+	<submenu name="view" mnemonic_id="view_m"/>
+
+	<submenu name="trail" mnemonic_id="trail_m" />
+
+	<submenu name="tools" mnemonic_id="tools_m"/>
+
+	<!--  Inherit Smallworld GNM for Electric Applications, window and Help menus from the base application i.e. the standard EO app 
+	--> 
+	<submenu name="applications" mnemonic_id="applications_m"/>
+	 
+	<submenu name="window" mnemonic_id="window_m"/>
+	<submenu name="help" mnemonic_id="help_m"/>
+
+    </menu> <!-- Menubar -->
+
+    <menu path="menubar.applications">
+	<!-- No super in order to maintain the order after parent changes -->
+	<submenu name="general"/>
+	<submenu name="design" mnemonic_id="design_m">
+	    <action name="dm!point_span_editor.activate"/>
+	    <action source="design_summary" name="activate_dialog"/>
+	</submenu>
+	<submenu name="electric"/>
+	</menu>
+	
+    <!-- TOOLBARS -->
+	
+    <!-- STATUSBAR -->
+    <statusbar name="test"/>
+</gui>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<ChangedRules>
+
+    <IgnoreTable dataset_name="electric" collection_name="eo_map_grid" > </IgnoreTable>
+    <CheckGeomConnected dataset_name="electric"> </CheckGeomConnected>
+
+    <ChangedRule getter="yourself" name="Returns object itself" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+
+    <ChangedRule getter="corresponding_associated_elements()" name="Returns elements that might be unfed after deletion" >
+	    <ChangedRuleUsages>
+    	    <ChangedRuleUsage dataset_name="electric" collection_name="eo_circuit" source="yourself" rule_type="remove"/>
+	    </ChangedRuleUsages>
+    </ChangedRule>
+
+    <ChangedRule getter="get_circuit()" name="Returns owning circuit" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_extent" source="yourself" rule_type="insert" > 
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_extent" source="yourself" rule_type="update" > 
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_extent" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_source" source="yourself" rule_type="insert" > 
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_source" source="yourself" rule_type="update" > 
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_source" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section_extent" source="get_circuit_section()" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section_extent" source="get_circuit_section()" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_section_extent" source="get_circuit_section()" rule_type="remove">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+    
+    <ChangedRule getter="get_circuits()" name="Returns related circuits" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="i_circuit_element_mixin" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+		<ChangedRuleUsage 
+		dataset_name="electric" collection_name="i_circuit_element_mixin" source="yourself" rule_type="update" base_condition="update_affects_circuit?()">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="i_circuit_element_mixin" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset_phase" source="installation()" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset_phase" source="installation()" rule_type="update" base_condition="update_affects_circuit?()">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset_phase" source="installation()" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="insert" base_condition="update_affects_circuit?()">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="update" base_condition="update_affects_circuit?()">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_stopper" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_stopper" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_circuit_stopper" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+</ChangedRules>

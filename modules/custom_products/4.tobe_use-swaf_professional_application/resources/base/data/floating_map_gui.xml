@@ -1,0 +1,93 @@
+<?xml version="1.0" standalone="yes"?>
+
+<!-- gui configuration for floating map windows in the swaf_professional application -->
+
+<gui base="swaf_professional_application.embedded_map_gui">
+    
+	<accelerators>
+        <accelerator id="refresh_a2"          name="view_refresh" /> 
+		<accelerator id="refresh_a"           name="view_refresh" /> 
+		<accelerator id="interrupt_refresh_a" name="view_interrupt_refresh" /> 
+		<accelerator id="interaction_mode_a"  name="interaction_mode" />
+		<accelerator id="set_trail_to_selection_a" name="map_set_trail_to_selection"/>
+    </accelerators>
+	
+	<toolbar name="window">
+		<action name="dock"/>
+	</toolbar>
+
+	<toolbar name="interaction">
+		<action name="interaction_mode"/>
+	</toolbar>
+
+	<toolbar name="refresh">
+		<action name="view_interrupt_refresh"/>
+		<action name="view_refresh"/>
+	</toolbar>
+
+	<toolbar name="navigation">
+		<action name="previous_view"/>
+		<action name="next_view"/>
+		<action name="home_view"/>
+		<action name="bookmark_dialog"/>
+		<action name="bookmarks"/>
+		<action name="detail_view"/>
+                <action name="view_zoom_to_trail"/>
+                <action name="view_zoom_to_selection"/>
+	</toolbar>
+
+	<toolbar name="view">
+		<action name="view_view_scale"/>
+		<action name="view_display_style"/>
+		<action name="view_lock_display_style"/>
+		<action name="view_coordinate_system"/>
+                <action name="view_snapshot"/>
+	</toolbar>
+
+	<dock name="top">
+		<toolbar name="interaction"/>
+		<toolbar name="refresh"/>
+		<toolbar name="navigation"/>
+		<section/>
+		<toolbar name="view"/>
+	</dock>	
+
+	<work_area>
+		<self width="500" height="300"/>
+	</work_area>
+
+    <!-- POPUP MENUS FOR THE STATUSBAR -->
+
+    <menu name="statusbar_location_popup" type="popup">
+    	<action name="location_status_mode"/>
+    </menu>
+
+    <menu name="statusbar_rendering_popup" type="popup">
+    	<action name="view_refresh"/>
+    	<action name="view_interrupt_refresh"/>
+    </menu>
+
+    <menu name="statusbar_selection_popup" type="popup">
+    	<action source="application" name="editor_manager.edit_object" mnemonic_id="edit_object_m"/>
+    	<separator/>
+    	<action name="map_clear_selection" mnemonic_id="clear_selection_m"/>
+    	<action name="map_next_selection_candidate" mnemonic_id="next_selection_m"/>
+    	<action name="map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+	<action name="multiple_selection_dialog"/>
+    	<separator/>
+    	<action name="view_zoom_to_selection" mnemonic_id="zoom_to_selection_right_m"/>
+    </menu>
+
+    <statusbar name="default">
+	<pane id="map_selection_status" 
+              style="innie" 
+              width="250" 
+              springy="true" 
+              menu="statusbar_selection_popup"/>
+	<pane id="map_location_status" 
+              style="innie" 
+	      width="250" 
+	      menu="statusbar_location_popup"/>
+	</statusbar>
+
+</gui>

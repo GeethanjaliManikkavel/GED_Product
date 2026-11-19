@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!--  config.xml for the Standard EO User application  -->
+<config base="sweo_base_user_application.config">
+    
+    <framework_data>
+		<!-- specify which ACE to use to view each spatial_context type -->
+		<spatial_context redefine="True" name="geographic" ace_name="EO" universe_name="gis"/>
+		<!-- The internals ACE name must be entered in lowercase, otherwise setting
+		the minimum goto bounds for internals from the options has no effect (core bug) -->
+		<spatial_context redefine="True" name="internals" ace_name="EO_internals" universe_name="internals"/>
+		<spatial_context redefine="True" name="plotting" ace_name="drawing" universe_name="drawing"/>
+    </framework_data>
+    
+    <plugins>
+        <!-- The Points/Spans DLT needs to be exlcuded in the workflow app, so reconfigure the plugin
+	     to use the specialised EO implementation .-->
+        <plugin name="dlt_app_plugin" class_name="dm_dlt_app_plugin">
+            <properties>
+                <property name="map_manager_name" value="maps"/>
+                <property name="transform_plugin_name" value="emst_transform_plugin"/>
+                <property name="core_transform_plugin_name" value="transform"/>
+                <property name="editor_manager_name" value="editor_manager"/>
+                <property name="dw!cu_suggestor_name" value="dw!cu_suggestor"/>
+                <property name="pseudo_grs_name" value="pseudo_grs"/>
+                <property name="multi_editor_manager_name" value="wiz_multi_editor_manager"/>
+                <property name="definition_module_name" value="eo_gens_wizard_manager"/>
+                <property name="config_definition_file_name" value="dlt_config.xml"/>
+                <property name="embedded_gui_definition_file_name" value="dlt_embedded_gui.xml"/>
+                <property name="floating_gui_definition_file_name" value="dlt_floating_gui.xml"/>
+            </properties>
+        </plugin>
+
+		<plugin name="visibility_override" class_name="visibility_override_plugin">
+			<properties>
+				<property name="config_module_name" value="sweo_wm_user_application"/>
+			</properties>
+		</plugin>
+		- <plugin name="eo_colour_by" class_name="colour_by_plugin">
+			<properties>
+				<property name="config_module_name" value="sweo_wm_user_application" />
+				<property name="config_file_name" value="colour_by_config" />
+			</properties>
+		</plugin>
+
+		<plugin name="wiz_multi_editor_manager" class_name="multi_editor_manager">
+	    	<properties>
+		    <property name="map_manager_name" value="maps"/>
+		    <property name="default_editor_class" value="dw_object_editor"/>
+		    <property name="editor_config_definition_module_name" value="dmo_multi_object_editor"/>
+		    <property name="editor_config_definition_file_name" value="config.xml"/>
+		    <property name="editor_gui_definition_module_name" value="sweo_wm_user_application"/>
+		    <property name="editor_gui_definition_file_name" value="cu_multi_object_editor_gui.xml"/>
+	    	</properties>
+	  </plugin>
+
+	  <!-- Change detector plugins -->
+	  <plugin name="eo_changed_circuits_detector" class_name="change_detector_plugin">
+	      <plugin_data>
+		  <rules_files>
+		      <rules_file name="sweo_wm_user_application.changed_circuits_rules"/>
+		  </rules_files>
+	      </plugin_data>
+	      <properties>
+		  <property name="request_name" value="changed_circuits"/>
+	      </properties> 
+	  </plugin>
+
+	  <plugin name="eo_design_changes_detector" class_name="change_detector_plugin">
+	      <plugin_data>
+		  <rules_files>
+		      <rules_file name="sweo_wm_user_application.eo_design_changes"/>
+		      <rules_file name="sweo_wm_user_application.changed_circuits_rules"/>
+		      <rules_file name="sweo_wm_user_application.schematic_changes_rules"/>
+		  </rules_files>
+	      </plugin_data>
+	      <properties>
+		  <property name="request_name" value="eo_design_changes"/>
+	      </properties> 
+	  </plugin>
+	  
+
+	<plugin name="eo_schematic_changes_detector" class_name="change_detector_plugin">
+	  <plugin_data>
+	  <rules_files>
+		  <rules_file name="sweo_wm_user_application.schematic_changes_rules"/>
+	  </rules_files>
+	  </plugin_data>
+	  <properties>
+	  <property name="request_name" value="eo_schematic_changes"/>
+	  </properties> 
+	</plugin>
+
+	  <plugin name="asset_viewer" class_name="asset_viewer_plugin"/>
+    </plugins>
+</config>

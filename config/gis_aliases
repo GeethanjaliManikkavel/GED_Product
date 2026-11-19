@@ -1,0 +1,168 @@
+	#
+# Smallworld Core Windows Platforms Standard Core Product Aliases
+#
+# The Smallworld Product's standard aliases file should not be edited
+# by hand.  A user can have personal aliases by placing them in a file
+# named `gis_aliases' in his/her home directory, but the alias names
+# must be chosen not to clash with those in the standard aliases file.
+#
+emacs:
+	EMACSROOT = \\gis-dev\Development\GED_Product\emacs
+	title = GED GIS GNM -Electric 536.1 [EO Emacs_d]
+	program = %EMACSROOT%\bin\runemacs.exe
+	icon_file = \\gis-dev\Development\GED_Product\emacs\bin\runemacs.exe
+	log_file = nul:	
+	product = emacs
+	EMACSLOADPATH = %EMACSROOT%\site-lisp;%EMACSROOT%\lisp;%EMACSROOT%\leim
+	PATH = %PATH%;%EMACSROOT%\bin
+	HOME = %HOMEDRIVE%%HOMEPATH%
+	
+ged_eo:
+	title                   = Start GED Smallworld Electric Office Closed
+	session                 = goa_custom_product:ged_eo
+	SW_CONSTRUCTION_PACK_DIR= C:/Temp
+	product                 = goa_custom_product
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx8g
+	
+ged_eo_open:
+	title                   = Start GED Smallworld Electric Office Application (GED USER GIS)
+	session                 = goa_custom_product:ged_eo_open
+	SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+	SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+	SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+	GED_SESSION_TYPE		= GED_USER 
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	product                 = goa_custom_product
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx3g
+	
+ged_eo_open_dev:
+	title                   = Start GED Smallworld Electric Office Application(GED GIS)
+	session                 = goa_custom_product:ged_eo_open
+	SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+	SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+	SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+	GED_SESSION_TYPE		= GED_PRD 
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	product                 = goa_custom_product
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx3g
+
+ged_eo_open_test:
+	title                   = Start GED Smallworld Electric Office Application(GED GIS)
+	session                 = goa_custom_product:ged_eo_open
+	#SW_ACE_DB_DIR           = D:\RPS_working\Ajay\GED_DS\ds_admin
+	SW_ACE_DB_DIR           =10.154.2.6:/ged_home/GIS/Smallworld/GED_DS/ds_admin
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+	SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+	SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+	GED_SESSION_TYPE		= GED_PRD 
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	product                 = goa_custom_product
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx3g
+	
+ged_job_open:
+	title                   = Start GED Smallworld Electric Office Application
+	session                 = goa_custom_product:ged_job_open
+	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+	SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	SW_CONSTRUCTION_PACK_DIR= %Temp%
+	SW_LAYOUT_DOCUMENT_DIR	= %Temp%
+	GED_SESSION_TYPE		= GED_USER 
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	product                 = goa_custom_product
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx3g
+	SESSION_TYPE			= JOB
+	
+# Task Management CLI
+ged_eo_web_tm_closed:
+  title   = Run Task Management closed image on the Smallworld GED GNM for Electric Database
+  session = goa_custom_product:ged_eo_web_tm_closed
+  CONFIG_FOR_STARTUP = magikCLIConfig
+  product = goa_custom_product
+
+ged_eo_web_tm_open:
+  title   = Run Task Management open image on the Smallworld GED GNM for Electric Database
+  session = goa_custom_product:ged_eo_web_tm_open
+  CONFIG_FOR_STARTUP = magikCLIConfig
+  product = goa_custom_product
+  #SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+  #SW_ACE_DB_DIR      = %SMALLWORLD_GIS%/../electric_office/example_db/ds/ds_admin
+  splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+  SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+  args               = -cli
+  GED_SESSION_TYPE		= GED_USER 
+  SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+  SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+# STSHOST            = kubernetes_server_name 
+
+ged_eo_web_tm_dsst_server:
+  title   = Run Task Management Short Transaction Server image on the Smallworld GNM for Electric Database
+  session = goa_custom_product:ged_eo_web_tm_dsst_server
+  CONFIG_FOR_STARTUP = magikCLIConfig
+  product = goa_custom_product
+  splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+  SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+  args               = -dsst_server_port 4000
+
+ged_upgrade:
+	title                   = Start GED GNM Electric Office Closed Session
+	session                 = goa_custom_product:ged_upgrade
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	SW_CONSTRUCTION_PACK_DIR= C:/Temp
+	product                 = goa_custom_product
+	SW_ACE_DB_DIR		   	= \\gis-dev\Development\GED_DS_New\ds_admin
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	EO_SOURCE_DB_VERSION    = 434
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx32g
+	
+ged_eo_open1:
+	title                   = Start GED Smallworld Electric Office Application (GED USER GIS)
+	session                 = goa_custom_product:ged_eo_open
+	SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS_Old\ds_admin
+	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
+	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+	SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+	SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+	GED_SESSION_TYPE		= GED_USER 
+	#splash_screen           = %SMALLWORLD_GIS%/../electric_office/resources/base/bitmaps/smallworld_electric_splash.png
+	splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+	product                 = goa_custom_product
+	args		        	= -cli
+	SW_LAUNCH_JAVA_MEMORY   = -Xmx3g
+	
+#
+#
+#
+ged_eo_web_tm_open_test:
+  title   = Run Task Management open image on the Smallworld GED GNM for Electric Database
+  session = goa_custom_product:ged_eo_web_tm_open
+  CONFIG_FOR_STARTUP = magikCLIConfig
+  product = goa_custom_product
+  #SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
+  #SW_ACE_DB_DIR      = %SMALLWORLD_GIS%/../electric_office/example_db/ds/ds_admin
+  splash_screen           = \\gis-dev\Development\GED_Product\resources\base\bitmaps\smallworld_electric_splash.png
+  #SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
+  SW_ACE_DB_DIR           = 10.154.2.6:/ged_home/GIS/Smallworld/GED_DS/ds_admin
+  args               = -cli
+  GED_SESSION_TYPE		= GED_USER 
+  SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
+  SW_LAYOUT_DOCUMENT_DIR	= \\gis-dev\Development\GED_Logs\Layouts
+  STSHOST            = giswebdev.goaelectricity.gov.in
+

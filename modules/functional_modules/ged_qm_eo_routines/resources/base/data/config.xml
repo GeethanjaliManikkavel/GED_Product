@@ -1,0 +1,5 @@
+<plugin name="quality" classname="ipa_qm_plugin">
+  <property name="qm_routine_config"
+             value="ged_application.qm_routine_config.xml"/>
+   
+</plugin>

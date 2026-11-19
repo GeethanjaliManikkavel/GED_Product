@@ -1,0 +1,337 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>drawing_function</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>drawing_function</td> </tr>
+	<tr><td> Internal Name </td> <td>drawing_function</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a drawing_function</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> function_name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: <br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: function_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> evaluation </td>
+ <td>
+<a href="drawing_function_evaluation.html">
+Enumerator: drawing_function_evaluation<br/>
+</a>
+Mandatory? True<br/>
+Default Value: On Insert<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: evaluation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> param_1 </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: <br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: param_1<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> param_2 </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: <br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: param_2<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> param_3 </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: <br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: param_3<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> param_4 </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: <br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: param_4<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="drawing_function.html">
+owner
+</a>
+</td> <td>
+<a href="drawing_function.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="drawing_function.html">
+drawing_function
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(drawing_function.children)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: owner<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> draw_order </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: draw_order<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="drawing_function.html">
+children
+</a>
+</td> <td>
+<a href="drawing_function.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="drawing_function.html">
+drawing_function
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(drawing_function.owner)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: children<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="sw_gis!drawing_function_param.html">
+extra_params
+</a>
+</td> <td>
+<a href="sw_gis!drawing_function_param.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="sw_gis!drawing_function_param.html">
+sw_gis!drawing_function_param
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(sw_gis!drawing_function_param.drawing_function)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: extra_params<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> flags </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> func_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: func_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="function_geometry.html">
+function_geometries
+</a>
+</td> <td>
+<a href="function_geometry.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="function_geometry.html">
+function_geometry
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(function_geometry.function)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: function_geometries<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> owner_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: owner_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> universe_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: universe_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> world_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: world_id<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

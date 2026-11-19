@@ -1,0 +1,15 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+smallworld_product.add_startup_procedure( _proc @load_ged_fixes()
+						  _if (hotfix_path << system.getenv("GED_GIS_PRODUCT")) _isnt _unset
+						  _then 
+							  write("================ L O A D I N G      H O T     F I X E S =====================")
+							  load_file_list(hotfix_path+"\modules\ged_custom_patches\hot_fixes")
+						  _endif 
+					  _endproc, 1 )
+$
+
+smallworld_product.run_application_procedures()
+$

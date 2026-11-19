@@ -1,0 +1,687 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+remex(:shape_importer_engine)
+$
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# =========================================================
+_pragma(classify_level= basic, topic={shape_importer_engine})
+def_slotted_exemplar(:shape_importer_engine,
+	## 
+	## 
+	## 
+	{
+		{:a_plugin, _unset, :writable},
+		{:contents,_unset, :writable},
+		{:headings,_unset, :writable},
+		{:selected_collection, _unset, :writable}
+	},
+	:engine_model)
+$
+# =========================================================
+# 	       DEFINE SLOT ACCESS
+# =========================================================
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+shape_importer_engine.define_shared_variable(:is_via_shp?,_false  ,:public)
+$
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+_method shape_importer_engine.new( l_plugin )
+	## 
+	##	
+
+	_return _clone.init(l_plugin)
+	
+_endmethod
+$
+# ===============================================================
+#               INTIALIZE  SLOT  VARIABLES
+# ===============================================================
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+_method shape_importer_engine.init( l_plugin )
+	_super.init( l_plugin )
+	.a_plugin << l_plugin
+	.contents << _unset
+	.headings << _unset
+	.selected_collection << l_plugin.current_coll
+	_return _self 
+_endmethod
+$
+_pragma(classify_level=basic, topic={shape_importer_engine})
+shape_importer_engine.define_shared_constant(:module_path,write_string(system.canonicalise(sw_module_manager.module(:shape_file_importer).safe_full_directory)),:public)
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+shape_importer_engine.define_shared_constant(:default_value_folder,write_string(shape_importer_engine.module_path + "\resources\base\data\default_values"),:public)
+$
+
+# =========================================================
+#	         DEFINING METHODS
+# =========================================================
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+_method shape_importer_engine.start_import_data()
+	## 
+	## 
+	## Start the data import process
+	## <Parameters>:None
+	## <Returns>: None
+	
+	_self.run_engine( _thisthread.high_background_priority,
+			  _if .a_plugin.gui_items[:update_val].value _is _true 
+			  _then
+				  >> :int!update_data|()|
+			  _else
+				  >> :int!import_data|()|
+			  _endif )
+
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+_method shape_importer_engine.int!import_data()	
+	##
+	## 
+	## Process the data import into the Smallworld
+	## <Parameters>:None
+	## <Returns>: None
+	
+	shape_importer_engine.is_via_shp? << _true
+	_self.changed(:import_start)
+	plug << l_parent     << .a_plugin
+	l_app        << .a_plugin.grs
+	l_coll       << .a_plugin.current_coll
+	l_view       << .a_plugin.gis_vw
+	l_error      << .a_plugin.error_info
+	l_file_name << l_parent.gui_items[:input_values].value
+	(f_name, l_log_path) << system.pathname_components(l_file_name)
+	l_error[:migrated_recs] << equality_hash_table.new()
+	
+	_protect
+		_for i_idx,i_insert_prps _over .a_plugin.valid_records.fast_keys_and_elements()
+		_loop
+			# collections added
+			_if {:ed_pole,:eo_service_point}.eq_includes?(l_coll.name)
+			_then
+				geom_type << :location
+			_elif {:eo_cable_segment_inst}.eq_includes?(l_coll.name)
+				_then
+				geom_type << :route
+		
+			_elif {:sub_substation}.eq_includes?(l_coll.name)
+			_then
+				
+				geom_type << :extent
+			_endif
+			l_geom << i_insert_prps[geom_type].deep_copy()
+			i_insert_prps.remove_key(geom_type)
+		
+			_try _with cond
+				_if geom_type _is :location
+				_then
+					pt <<  pseudo_point.new(l_geom.coordinate)
+				_elif geom_type _is :route
+				_then
+					pt <<  pseudo_chain.new(l_geom)
+					
+				_elif geom_type _is :extent
+				_then
+					pt <<  pseudo_area.new(l_geom)
+
+				_endif
+				pt.world << l_view.world
+				i_insert_prps[geom_type] << pt
+				l_coord << pt.coordinate
+				
+				bng_coord << coordinate.new(l_coord.x + 0.0000000010,l_coord.y + 0.0000000010)
+				a_loc << pseudo_text.new_with(bng_coord,:string, "", :world, l_view.world)
+				i_insert_prps[:annotation] << a_loc
+				_if l_coll.name _is :ed_pole
+				_then
+					# input data with proper description
+					rt << record_transaction.new_insert(l_coll,i_insert_prps)
+					rt.run()
+					a_rec << rt.result
+					l_error[:migrated_recs][i_idx] << write_string("Migrated : ",a_rec)
+				# add service point
+				_elif l_coll.name _is :eo_service_point
+				_then 
+					rt << record_transaction.new_insert(l_coll,i_insert_prps)
+					rt.run()
+					a_rec << rt.result
+					l_error[:migrated_recs][i_idx] << write_string("Migrated : ",a_rec)
+					
+				# add cable segment
+				_elif l_coll.name _is :eo_cable_segment_inst
+				_then 
+					rt << record_transaction.new_insert(l_coll,i_insert_prps)
+					rt.run()
+					a_rec << rt.result
+					l_error[:migrated_recs][i_idx] << write_string("Migrated : ",a_rec)
+				
+                                 # add substation
+				_elif l_coll.name _is :sub_substation
+				_then
+					rt << record_transaction.new_insert(l_coll,i_insert_prps)
+					rt.run()
+					a_rec << rt.result
+					l_error[:migrated_recs][i_idx] << write_string("Migrated : ",a_rec)	
+				_endif
+				
+			
+	
+			_when error
+				_dynamic !print_float_precision! << 15
+				_if l_error[:geom_error] _is _unset
+				_then
+					l_error[:geom_error] << equality_hash_table.new_with(i_idx,cond.report_contents_string)
+				_else
+					l_error[:geom_error][i_idx] << cond.report_contents_string 
+				_endif
+				
+			_endtry
+				
+		_endloop
+		
+	_protection
+		_if l_error[:geom_error] _is _unset
+		_then
+			_self.changed(:import_end)
+		_elif l_error[:geom_error] _isnt _unset _andif _not l_error[:geom_error].empty?
+		_then
+			_self.changed(:geom_error)
+		_endif
+		
+	_endprotect
+	_return _true 
+_endmethod
+$
+
+
+_pragma(classify_level= basic, topic={shape_importer_engine})
+_method shape_importer_engine.int!update_data()
+	## Builds one property_list per record (id + fields) from the
+	## already-validated .a_plugin.valid_records, then runs the update.
+	_local rp_id << equality_set.new()
+	_local rp_header << equality_set.new()
+	_local rp_records << rope.new()
+	
+	_for i,j _over .a_plugin.valid_records.fast_keys_and_elements()
+	_loop
+		_local id << i
+		rp_id.add(id)
+		
+		_local pl << property_list.new()
+		pl[:id] << id
+		_for key,val _over j.fast_keys_and_elements()
+		_loop
+			rp_header.add(key)
+			pl[key] << val
+		_endloop 
+		
+		rp_records.add(pl)
+	_endloop
+	
+	.headings << rp_header
+	.contents << rp_records
+	_self.int!start_process(rp_id)
+	_return rp_id, rp_header, rp_records
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+_method shape_importer_engine.int!start_process(rp_id)
+	## Writes all errors straight into .a_plugin.error_info, keyed by
+	## the SAME error_types the GUI plugin's write_error_log() already
+	## knows how to print - no separate log slot on the engine, no
+	## engine-invented changed() states. The plugin's note_change only
+	## reacts to :import_start, :import_end, :geom_error, :missing_id,
+	## :record_not_found and :update_error, so those are the only
+	## events fired here.
+
+	.selected_collection << .a_plugin.current_coll
+	_self.changed(:import_start)
+	l_error << .a_plugin.error_info
+	l_error[:update_end] << equality_hash_table.new()
+	no_fields_updated << 0
+	st << set.new()
+	## .headings is an equality_set of field-name symbols, e.g. {:id, :material}
+	_if .headings _is _unset _orif .headings.empty?
+	_then
+		_self.changed(:missing_id)
+		_return
+	_endif
+	
+	
+		## .contents is a rope of property_lists, one per record.
+		_for a_record _over .contents.fast_elements()
+		_loop
+			i_id << a_record[:id]
+			_if i_id _is _unset
+			_then
+				_if l_error[:missing_id] _is _unset _then l_error[:missing_id] << equality_hash_table.new() _endif
+				l_error[:missing_id][a_record] << _self.message(:invalid_id)
+				_continue
+			_endif
+
+			a_obj << .selected_collection.at(i_id)
+
+			_if a_obj _is _unset
+			_then
+				_if l_error[:record_not_found] _is _unset _then l_error[:record_not_found] << equality_hash_table.new() _endif
+				l_error[:record_not_found][i_id] << _self.message(:obj_not_found)
+				_continue
+			_endif
+
+			pl << property_list.new()
+
+			_for a_key, a_value _over a_record.fast_keys_and_elements()
+			_loop
+				_if a_key _is :id _then
+					_continue
+				_endif
+
+				a_field << .selected_collection.field(a_key)
+
+				_if a_field _is _unset _orif a_field.is_readonly? _orif a_field.is_key? _orif a_field.is_derived?
+				_then
+					_continue
+				_endif
+
+				a_res << _self.get_value(a_value, a_field)
+
+				_if a_res _is :invalid_value
+				_then
+					_if l_error[:update_error] _is _unset _then l_error[:update_error] << equality_hash_table.new() _endif
+					l_error[:update_error][i_id] << write_string(_self.message(:chk_inp_fld), a_field.external_name)
+					_continue
+				_endif
+
+				_if a_res _isnt _unset _andif a_res.class_name _is :char16_vector
+				_then
+					a_res << a_res.write_string.trim_spaces()
+				_endif
+
+				pl[a_field.name] << a_res.default("")
+			_endloop
+
+			_try _with cond
+				_for k,v _over pl.fast_keys_and_elements()
+				_loop
+					existing_value << a_obj.perform(k)
+
+					_if v = "" _andif a_obj.field_value_and_aspect(k) _is _unset
+					_then
+						_continue
+					_endif
+
+					_if v.write_string = existing_value.write_string
+					_then
+						_continue
+					_else
+						_if v <> a_obj.field_value_and_aspect(k)
+						_then
+							_if v <> "" _andif v <> _unset
+							_then
+								plu << property_list.new_with(k,v)
+								rt << record_transaction.new_update(a_obj, plu, _self.message(:updating_data))
+								a_rec << rt.run()
+								_if l_error[:update_end][i_id] _is _unset
+								_then 
+									l_error[:update_end][i_id] << write_string("Updated : ", a_rec)
+								_else
+									l_error[:update_end][i_id] << write_string(l_error[:update_end][i_id], ", ", a_rec)
+								_endif
+								
+								no_fields_updated +<< 1
+								st.add(a_obj.id.as_number())
+							_endif
+						_endif
+					_endif
+				_endloop
+			_when error
+				_if l_error[:update_error] _is _unset _then l_error[:update_error] << equality_hash_table.new() _endif
+				l_error[:update_error][i_id] << cond.report_string
+			_endtry
+
+		_endloop
+
+	gis_program_manager.cached_dataset(.selected_collection.dataset_name).commit()
+
+	_if (l_error[:missing_id] _is _unset _orif l_error[:missing_id].empty?) _andif
+	    (l_error[:record_not_found] _is _unset _orif l_error[:record_not_found].empty?) _andif
+	    (l_error[:update_error] _is _unset _orif l_error[:update_error].empty?)
+	_then
+		_self.changed(:update_end)
+	_elif _not (l_error[:missing_id] _is  _unset) 
+	_then 
+		_self.changed(:missing_id)
+	_elif _not (l_error[:record_not_found] _is _unset )
+	_then
+		_self.changed(:record_not_found)
+	_elif _not (l_error[:update_error] _is _unset)
+	_then
+		_self.changed(:update_error)
+	_endif
+
+	_return _true
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+_method shape_importer_engine.get_value(a_value, a_field)
+	## Validates/coerces an ALREADY TYPED attribute value against the
+	## target field's expected type. No file line, no headings index -
+	## the caller already matched a_value to a_field by key.
+
+	_if a_value _is _unset _then
+		_return a_value
+	_endif
+
+	_if a_field.type.name _is :ds_float
+	_then
+		_if a_value.is_kind_of?(number)
+		_then
+			_return a_value.as_number()
+		_endif
+
+		_if a_value.class_name _is :char16_vector
+		_then
+			_if a_value.write_string.trim_spaces().size = 0 _then
+				_return a_value
+			_endif
+
+			a_sv << a_value.write_string.split_by(%.)
+			_if a_sv.size = 1 _then
+				_return :invalid_value
+			_endif
+
+			s_str_1 << a_sv[1].as_number()
+			_if s_str_1 _is _unset _then
+				_return :invalid_value
+			_endif
+
+			_if s_str_1 - (s_str_1.floor) = 0 _then
+				s_str_1 << s_str_1.rounded
+			_endif
+			s_str_2 << a_sv[2].write_string
+
+			_return s_str_1.as_number()+("."+s_str_2).as_number()
+		_endif
+
+		_return :invalid_value
+
+	_elif a_field.type.class = 0
+	_then
+		_if a_value.is_kind_of?(number)
+		_then
+			_return a_value
+		_elif a_value.class_name _is :char16_vector
+		_then
+			_if a_value.write_string.trim_spaces().size = 0 _then
+				_return a_value
+			_endif
+			_if a_value.as_number() _is _unset _then
+				_return :invalid_value
+			_else
+				_return a_value.as_number()
+			_endif
+		_else
+			_return :invalid_value
+		_endif
+
+	_elif a_field.type.name _is :ds_date
+	_then
+		_if a_value.is_kind_of?(date)
+		_then
+			_return a_value
+		_elif a_value.class_name _is :char16_vector _andif a_value.write_string.trim_spaces().size > 0
+		_then
+			_return date.new_from_string(a_value)
+		_else
+			_return a_value
+		_endif
+
+	_elif a_field.type.name _is :eo_line_voltage
+	_then
+		_if a_value.class_name _is :char16_vector
+		_then
+			_if a_value.write_string.trim_spaces().size = 0 _then
+				_return a_value
+			_endif
+
+			a_sv << a_value.write_string.split_by(% )
+			_if a_sv.size = 1 _then
+				_return :invalid_value
+			_endif
+
+			s_str_1 << a_sv[1].as_number()
+			_if s_str_1 _is _unset _then
+				_return :invalid_value
+			_endif
+
+			_if s_str_1 - (s_str_1.floor) = 0 _then
+				s_str_1 << s_str_1.rounded
+			_endif
+			s_str_2 << a_sv[2].write_string
+
+			_if s_str_2 = _self.message(:kv)
+			_then
+				_return voltage_value.new(s_str_1, :kV)
+			_else
+				_return voltage_value.new(s_str_1, :V)
+			_endif
+		_else
+			_return a_value
+		_endif
+
+	_elif a_field.type.class _is _true
+	_then
+		_if a_value.is_kind_of?(boolean)
+		_then
+			_return a_value
+		_elif a_value.class_name _is :char16_vector
+		_then
+			_if a_value.write_string.uppercase = _self.message(:true)
+			_then
+				_return _true
+			_elif a_value.write_string.uppercase = _self.message(:false)
+			_then
+				_return _false
+			_else
+				_return a_value
+			_endif
+		_else
+			_return a_value
+		_endif
+
+	_else
+		_return a_value
+	_endif 
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+_method shape_importer_engine.get_field_names(rp)
+	## 
+	## Get the actual name of the field from the input header,
+	## as a symbol
+	
+	fld_names << rope.new()
+	b_correct_heading? << _false
+	
+	
+      	_for heading _over rp.an_element().split_by(%tab,_true).fast_elements()
+	_loop
+		_if heading.default("").write_string.trim_spaces().empty? _then
+			_continue
+		_endif 
+		_if heading.uppercase = _self.message(:id) _then
+			fld_names.add(:id)
+			_continue 
+		_endif
+		
+		b_correct_heading? << _false
+		
+		_for flds _over .selected_collection.all_fields.fast_elements()
+		_loop
+			_if flds.method(:is_geometry?) _isnt _unset _andif
+			    flds.is_geometry?
+			_then
+				_continue
+			_endif
+			
+			_if flds.method(:is_join?) _isnt _unset _andif
+			    flds.is_join?
+			_then
+				_continue
+			_endif
+			
+			_if flds.external_name.uppercase = heading.uppercase
+			_then
+				fld_names.add(flds.name)
+				b_correct_heading? << _true 
+			_endif
+		_endloop
+		_if _not b_correct_heading? _then
+			_return 
+		_endif 
+	_endloop
+	_return fld_names
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+_method shape_importer_engine.check_for_join_or_geom(file_head_names)
+	## 
+	##
+	rp_join_geom_fld_names << rope.new()
+
+	_for a_col_name _over file_head_names.fast_elements()
+	_loop
+		_for a_field _over .selected_collection.all_fields.fast_elements()
+		_loop
+
+			
+			_if a_field.external_name.write_string.uppercase = a_col_name
+			_then
+				_if a_field.is_join? _orif a_field.is_geometry? _then 
+					rp_join_geom_fld_names.add(a_col_name)
+				_endif
+				_leave 
+			_endif 
+		_endloop 
+	_endloop 
+	_return rp_join_geom_fld_names
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={shape_importer_engine})
+_method shape_importer_engine.check_file_headings_with_col_field_names(col_field_names,
+									file_head_names)
+	## 
+	##
+	b_result << _true
+	s_invalid_col_name << _unset
+	s_join_or_geom << _unset 
+
+	_for a_col_name _over file_head_names.fast_elements()
+	_loop
+		_if _not col_field_names.includes_by_equality?(a_col_name.write_string)
+		_then
+			b_result << _false
+			s_invalid_col_name << a_col_name.write_string
+			_leave
+		_endif 
+	_endloop
+	_return b_result, s_invalid_col_name
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method shape_importer_engine.chek_for_audit_history(xml_file_name)
+	#
+	#
+	s_file_path << ""
+	
+	_for a_path _over smallworld_product.full_resource_directories(:ged_bulk_update)
+	_loop
+		i_len << a_path.size
+		s_serach_str << a_path.slice(i_len - 3, i_len)
+		_if s_serach_str = "base" _then
+			s_file_path << write_string(a_path,"\data\",xml_file_name)
+			_leave
+		_endif 
+	_endloop
+
+	a_xml_file << simple_xml.read_element_file(s_file_path)
+	p_xml_values << property_list.new()
+
+	_for i _over a_xml_file.xml_elements()
+	_loop
+		_for j _over i.xml_elements()
+		_loop
+			s_key << j.attribute(:key)
+			s_allowed_for_ah << j.attribute(:value)
+		_endloop 
+	_endloop
+	_return s_allowed_for_ah
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method shape_importer_engine.get_pole_obj(s_no)
+	## 
+	##
+	sv_pole_no_fields << {:number, :tp_second_pole_no,
+			      :tp_third_pole_no, :tp_fourth_pole_no}
+	
+	_for a_f_name _over sv_pole_no_fields.fast_elements()
+	_loop
+ 		a_field << .selected_collection.field(a_f_name)
+		_if a_field _is _unset _then _return _endif
+
+		pred_1 << predicate.eq(a_f_name, s_no.write_string)
+		a_pole << .selected_collection.select(pred_1).an_element()
+		_if a_pole _isnt _unset _then _leave _endif 
+	_endloop 
+	_return a_pole
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method shape_importer_engine.check_headings()
+	## 
+	##
+	result << 0
+	heading_size << .headings.size
+
+	_for a_head _over .headings.fast_elements()
+	_loop
+		_if a_head _is :id _then
+			result +<< 1
+			_continue
+		_endif
+
+		_for j _over .selected_collection.all_fields.fast_elements()
+		_loop
+			_if a_head _is j.name
+			_then
+				result +<< 1
+				_leave
+			_endif
+		_endloop
+	_endloop
+
+	_if result <> heading_size
+	_then
+		_self.changed(:mismatch)
+	_endif
+
+_endmethod
+$

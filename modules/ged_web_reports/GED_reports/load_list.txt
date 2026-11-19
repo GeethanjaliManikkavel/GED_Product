@@ -1,0 +1,13 @@
+ged_cabinet_details
+ged_dt_pole_consumer_report_engine
+ged_dt_report_detailed_report
+ged_dtc_detailes
+ged_hv_connectivity_details
+ged_hv_network_state_details
+ged_lt_feeder_report
+ged_lv_connectivity_details
+ged_lv_network_state_details
+ged_pole_details
+ged_rmu_report_details
+ged_streetlight_pole_mis_engine
+ged_trunk_feeder_report

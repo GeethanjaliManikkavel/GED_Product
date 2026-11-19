@@ -1,0 +1,71 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines indexable field names for multiple GIS classes (pole, service point, substation, consumer, landmark) to enable faster querying and lookup based on key attributes.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_method ed_pole.indexable_field_names
+		 ## 
+		 ## 
+		 _return {:gp_source_pole_no, :gp_dt_no}
+		 
+	 _endmethod
+$
+
+_method eo_service_point.indexable_field_names
+		 ## 
+		 ## 
+		 _return {:status, :gp_dt_no}
+		 
+	 _endmethod
+$
+
+
+_method sub_substation.indexable_field_names
+	##
+	## Returns indexable field names.
+	##
+
+	_return {:name}
+
+_endmethod
+$
+
+
+_method gp_consumer.indexable_field_names
+	##
+	## Returns indexable field names.
+	##
+
+	_return {:gp_cid,:gp_inst_no}
+
+_endmethod
+$
+
+_method gp_landmark.indexable_field_names
+	##
+	## Returns indexable field names.
+	##
+
+	_return {:gp_name}
+
+_endmethod
+$

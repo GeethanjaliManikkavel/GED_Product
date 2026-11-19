@@ -1,0 +1,787 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>3-Winding Transformer Spec</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>3-Winding Transformer Spec</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_3w_power_xfrmr_spec</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_3w_power_xfrmr_spec</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field" > <td> Spec Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_name">
+Type: eo_spec_name <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: spec_name<br/>
+ </td>
+	<td>The name which uniquely identifies a particular specification in this specification table. If the same name is used in a different spec table, it may refer to something entirely different</td> </tr>
+	<tr class="dd_phys_field" > <td> Manufacturer </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_manufacturer">
+Type: eo_spec_manufacturer <br/>
+</a>
+Physical Type: :ds_char16canon(25) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 21<br/>
+Internal Name: manufacturer<br/>
+ </td>
+	<td>The name of the manufacturer of this asset or material</td> </tr>
+	<tr class="dd_phys_field" > <td> Manufacturer Code </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_manufacturer_code">
+Type: eo_manufacturer_code <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: manufacturer_code<br/>
+ </td>
+	<td>The manufacturer's code for the asset represented by this spec. Only used if the spec is specific to a particular manufacturer</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Device Type </td>
+ <td>
+<a href="eo_xfrmr_device_type.html">
+Enumerator: eo_xfrmr_device_type<br/>
+</a>
+Domains: 2
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: device_type<br/>
+ </td>
+	<td>For a generic object, the specific type of that object modelled by this instance</td> </tr>
+	<tr class="dd_phys_field" > <td> Description </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_spec_description">
+Type: eo_spec_description <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: description<br/>
+ </td>
+	<td>Text on a spec record which clarifies the use or purpose of the object represented by that spec, where this is not obvious from the Spec Name assigned by the company</td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Primary Voltage </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Kilovolt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kV<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_source_voltage<br/>
+ </td>
+	<td>The maximum voltage at which the high voltage side of a transformer is rated to operate</td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Secondary Voltage </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Kilovolt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kV<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_load_voltage<br/>
+ </td>
+	<td>The maximum voltage at which the low voltage side of a transformer is rated to operate</td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Tertiary Voltage </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Kilovolt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kV<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_tertiary_voltage<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> No Load Loss </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kW<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: no_load_loss<br/>
+ </td>
+	<td>Energy (kw) lost as heat by this transformer when energised but drawing no load</td> </tr>
+	<tr class="dd_phys_field" > <td> Full Load Loss </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kW<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: full_load_loss<br/>
+ </td>
+	<td>Energy (kw) lost as heat by this transformer when energised and supplying its full rated load</td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Apparent Power - Pri </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kiloVolt-Ampere<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kVA<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_app_power_pri<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Apparent Power - Sec </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kiloVolt-Ampere<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kVA<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_app_power_sec<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Rated Apparent Power - Ter </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kiloVolt-Ampere<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kVA<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: rated_app_power_ter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Vector Group </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_vector_group">
+Type: eo_vector_group <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 5<br/>
+Internal Name: vector_group<br/>
+ </td>
+	<td>IEC code describing how the transformer windings are configured</td> </tr>
+	<tr class="dd_phys_field" > <td> Primary Voltage Capability </td>
+ <td>
+<a href="eo_primary_voltage_capability.html">
+Enumerator: eo_primary_voltage_capability<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 16<br/>
+Internal Name: primary_voltage_capability<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Bank Type </td>
+ <td>
+<a href="eo_xfrmr_bank_type.html">
+Enumerator: eo_xfrmr_bank_type<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 12<br/>
+Internal Name: bank_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Insulation </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_insulation">
+Type: eo_insulation <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: insulation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Impedance (Pri - Sec) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: impedance_pri_to_sec<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Impedance (Sec -Ter) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: impedance_sec_to_ter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Impedance (Pri -Ter) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: impedance_pri_to_ter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> X/R Ratio (Pri - Sec) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: x_r_ratio_pri_to_sec<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> X/R Ratio (Pri - Ter) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: x_r_ratio_pri_to_ter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> X/R Ratio (Sec - Ter) </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: x_r_ratio_sec_to_ter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Obsolete </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: obsolete<br/>
+ </td>
+	<td>If true, this spec cannot be used for new construction. It is only valid when updating the spec of assets already in the network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> LV </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: lv<br/>
+ </td>
+	<td>If True, this spec is valid for use on the LV network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> MV </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: mv<br/>
+ </td>
+	<td>If True, this spec is valid for use on the MV network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> HV </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: hv<br/>
+ </td>
+	<td>If True, this spec is valid for use on the HV network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> EHV </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ehv<br/>
+ </td>
+	<td>If True, this spec is valid for use on the EHV network</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Sub </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: sub<br/>
+ </td>
+	<td>If True, this spec is valid for use within substations</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Real Spec </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: real_spec<br/>
+ </td>
+	<td>If True, this spec is a genuine one. If False, the spec was created by the system as a way to record incomplete physical or electrical properties of existing network objects</td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 Location </td>
+ <td>
+<a href="eo_xfrmr_side.html">
+Enumerator: eo_xfrmr_side<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 Location </td>
+ <td>
+<a href="eo_xfrmr_side.html">
+Enumerator: eo_xfrmr_side<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 No. of Taps </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1_taps_count<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 No. of Taps </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2_taps_count<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap 1 Neutral Position </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: neutral_tap_position_1<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap 2 Neutral Position </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: neutral_tap_position_2<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 Lower Bandwidth </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1_lower_bandwidth<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 Lower Bandwidth </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2_lower_bandwidth<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 Upper Bandwidth </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1_upper_bandwidth<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 Upper Bandwidth </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2_upper_bandwidth<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 Min. Range </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1_min_range<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 Min. Range </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2_min_range<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-1 Max. Range </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_1_max_range<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Tap-2 Max. Range </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Percent<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 %<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: ltc_2_max_range<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_3w_power_xfrmr.html">
+Equipment
+</a>
+</td> <td>
+<a href="eo_3w_power_xfrmr.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_3w_power_xfrmr.html">
+3-Winding Transformer
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero7888)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_3w_power_xfrmr.specification)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: equipment<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_3w_power_x_eo_3w_power_x.html">
+dd!join13177
+</a>
+</td> <td>
+<a href="int!eo_3w_power_x_eo_3w_power_x.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_3w_power_x_eo_3w_power_x.html">
+int!eo_3w_power_x_eo_3w_power_x
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_3w_power_x_eo_3w_power_x.dd!join13177!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join13177<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero7888.html">
+equipment!int
+</a>
+</td> <td>
+<a href="int!hetero7888.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero7888.html">
+int!hetero7888
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero7888.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: equipment!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

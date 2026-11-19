@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="csv">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="map_name" external_name="Map Name" out_name="Map Name" type="String"/>
+	<field internal_name="map_type" external_name="Map Type" out_name="Map Type" type="String"/>
+	<field internal_name="latitude" external_name="Latitude" out_name="Latitude" type="String"/>
+	<field internal_name="longitude" external_name="Longitude" out_name="Longitude" type="String"/>
+	<field internal_name="grid_position" external_name="Grid Position" out_name="Grid Position" type="String"/>
+	<field internal_name="grid_size" external_name="Grid Size" out_name="Grid Size" type="String"/>
+	<field internal_name="parent_grid_id" external_name="Parent Grid ID" out_name="Parent Grid ID" type="String"/>
+	<field internal_name="plot_date" external_name="Plot Date" out_name="Plot Date" type="String"/>
+	<field internal_name="update_flag" external_name="Update Flag" out_name="Update Flag" type="String"/>
+	<field internal_name="update_count" external_name="Update Count" out_name="Update Count" type="String"/>
+</schema>

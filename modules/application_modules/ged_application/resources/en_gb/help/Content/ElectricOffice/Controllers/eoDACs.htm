@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Equipment controllers" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Using Distribution Automation Controllers</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+	<param name="ALink Name" value="Using Distribution Automation Controllers">
+</object> -->
+                        <h1>Using Distribution Automation Controllers</h1>
+                        <p>Distribution Automation Controllers (DACs) are associated with equipment installations and with energy sources. You can place them in the map and associate them with a structure such as a substation or a pole, or you can place them directly in the internals of a structure such as a substation or cabinet.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating a Distribution Automation Controller</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To create a Distribution Automation Controller:</p>
+                                <ol>
+                                    <li value="1">Place a trail point in the view where you want to position the controller.</li>
+                                    <li class="continuation">If the controller will be inside a substation or other structure, select the structure in the map first. If the structure already has equipment inside, Object View displays the internals and you can place the trail point in there. Otherwise, click <b>Go to Internals</b><img class="icon" src="../../Icons/buttonGoToInternals.gif" /> on the toolbar below the map, and then place the trail point in the internal.</li>
+                                    <li value="2">Display the Distribution Automation Controller editor.</li>
+                                    <li value="3">Enter the details for the controller, including <i>Lifecycle Status</i> and, for example, a <i>Specification</i> and <i>Control Setting</i>, if available.</li>
+                                    <li class="continuation">Specifications record details about the equipment such as its manufacturer and device type; control settings describe what control functions the DAC performs. The lists of available specifications and control settings are configured by your administrator to provide the information required by your utility.</li>
+                                    <li class="continuation">To choose a specification or control setting, click <img class="icon" src="../../Icons/buttonArrowDown.gif" /> and select from the list</li>
+                                    <li class="continuation">
+                                        <img src="images/ChooseSpecification.gif" />
+                                    </li>
+                                    <li class="continuation">If you want to check the details of the specification or control setting first, you can use the <b>Specification Selector</b>. To display this, click in the <i>Specification</i> or <i>Control Setting</i> field, then click <b>Filter</b><img class="icon" src="../../Icons/buttonSpecificationSelector.gif" /> (or click <img class="icon" src="../../Icons/buttonArrowDown.gif" /> and select <i>More</i> in the list).</li>
+                                    <li class="continuation">For more about how to use the Specification Selector, see <a href="../../OfficeCommon/Specs/SpecSelector.htm" class="MCXref xref">Specification Selector</a>.</li>
+                                    <li value="4">Click <b>Place New Object</b><img class="icon" src="../../Icons/buttonPlaceNewObject.gif" />.</li>
+                                </ol>
+                                <p>
+                                    <img src="images/DACInMapOrInternal.gif" />
+                                </p>
+                            </div>
+                        </div>
+                        <!-- end of Creating DAC -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Associating the Distribution Automation Controller with electrical equipment</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>In <span class="mc-variable Electric.electric_short variable">Smallworld GNM-E</span>, Distributed Automation Controllers are related to equipment installations, rather than individual assets.</p>
+                                <p>To associate a group of equipment with the DAC:</p>
+                                <ol>
+                                    <li value="1">In the view (geographic or internal as appropriate), select the equipment you want to associate with the controller, then right-click and select <b>Copy to Scrapbook</b>.</li>
+                                    <li class="continuation">
+                                        <img src="images/SelectEquipmentForController.gif" />
+                                    </li>
+                                    <li value="2">Select the DAC in the view.</li>
+                                    <li value="3">In the Distribution Automation Controller editor, click in the <i>Equipment</i> field and then click <b>Edit/View Joined Records</b><img class="icon" src="../../Icons/FieldEdButtonList.gif" />.</li>
+                                    <li value="4">In the <b>Equipment</b> dialog box, click <b>Paste Records</b><img class="icon" src="../../Icons/buttonPaste.gif" />, then click <b>OK</b>.</li>
+                                    <li class="continuation">The equipment you selected is added to the list of associated equipment. (Notice that only the electrical equipment is added: any conductors that you selected are not included.)</li>
+                                    <li value="5">Click <b>Update</b><img class="icon" src="../../Icons/ObjEdButtonUpdate.gif" /> to update the DAC record.</li>
+                                </ol>
+                                <p>Alternatively, you can copy the DAC to the scrapbook and paste this into the <i>Distribution Automation Controller</i> field for the relevant equipment installation or energy source. The association is completed when you update the installation or energy source object.</p>
+                                <p>
+                                    <img src="images/AssociateDACWithTransformer.gif" />
+                                </p>
+                                <p>The editor for the equipment installation or energy source shows the relationship with the DAC in the <i>Controllers</i> list:</p>
+                                <p>
+                                    <img src="images/AssociateDACWithTransformer2.gif" />
+                                </p>
+                            </div>
+                        </div>
+                        <!-- end of associating DACs -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="AssocDACWithStructure"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Associating a Distribution Automation Controller with a structure</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <h3>Distribution Automation Controller inside structure</h3>
+                                <p>If you have placed the Distribution Automation Controller inside a structure's internals, the DAC is automatically associated with the structure. You can verify this by checking the <i>Equipment</i> relationships for the structure,</p>
+                                <div>
+                                    <img src="images/DACAssociatedWithSubstation.gif" />
+                                </div>
+                                <p>or the <i>Structure</i> relationships for the DAC:</p>
+                                <div>
+                                    <img src="images/SubstationAssociatedWithDAC.gif" />
+                                </div>
+                                <p>You can only remove this automatic association by deleting the DAC record.</p>
+                                <h3>Distribution Automation Controller on the map</h3>
+                                <p>If you placed the DAC in the map, you need to associate it with the structure manually.</p>
+                                <p>To associate the DAC with a substation:</p>
+                                <ol>
+                                    <li value="1">Select the substation in the map, then lock the editor.</li>
+                                    <li value="2">Select the DAC in the map.</li>
+                                    <li value="3">In the substation editor, click <b>Specials</b> then <b>Manage Electrical Relationships</b>.</li>
+                                    <li value="4">In the <b>Manage Substation Relationships</b> dialog box, click <b>Add from Selection</b><img class="icon" src="../../Icons/buttonAddFromSelection.gif" />.</li>
+                                    <li value="5">Close the dialog box and unlock the editor.</li>
+                                    <li value="6">In the editor, verify that the DAC has been added to the list of <i>Equipment</i> relationships for the substation.</li>
+                                </ol>
+                                <p>(Alternatively, you could select the DAC in the view and copy it to the scrapbook and then use <b>Paste from Scrapbook</b><img class="icon" src="../../Icons/buttonPaste.gif" /> in the <b>Manage Substation Relationships</b> dialog box.)</p>
+                                <p>To remove an association between a substation and a Distribution Automation Controller placed on the map:</p>
+                                <ol>
+                                    <li value="1">Select the substation in the map then, in the substation editor, click <b>Specials</b> then <b>Manage Electrical Relationships</b>.</li>
+                                    <li value="2">In the <b>Manage Substation Relationships</b> dialog box, select the Distribution Automation Controller in the list of equipment, then click <b>Remove from List</b><img class="icon" src="../../Icons/buttonRemoveFromList.gif" />.</li>
+                                    <li value="3">Close the dialog box.</li>
+                                </ol>
+                                <p>To associate the DAC with a structure such as a pole:</p>
+                                <ol>
+                                    <li value="1">Select the pole and click the <b>Object Relationships</b> tab in the editor.</li>
+                                    <li value="2">In the Object Relationships toolbar, click <b>Associate</b><img class="icon" src="../../Icons/buttonAssociate.gif" />.</li>
+                                    <li value="3">In the map, click on the DAC that you want to associate with the pole.</li>
+                                    <li value="4">Press <b>F12</b> to return to select mode. (Or you can click <b>Associate</b><img class="icon" src="../../Icons/buttonAssociate.gif" /> again on the Object Relationships toolbar.)</li>
+                                </ol>
+                                <div>
+                                    <img src="images/AssociateDACwithPole.gif" />
+                                </div>
+                                <p>(You could also do this the other way around by selecting the DAC and associating the pole.)</p>
+                                <p>To remove an association between the Distribution Automation Controller and structure (other than a substation), click <b>Dissociate</b><img class="icon" src="../../Icons/buttonDissociateStructCondEqpt.gif" /> on the Object Relationships toolbar.</p>
+                            </div>
+                        </div>
+                        <!-- end of Associating with structure -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Removing associations</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To remove one or more associated objects from the Distribution Automation Controller (DAC):</p>
+                                <ol>
+                                    <li value="1">Select the DAC.</li>
+                                    <li value="2">In the DAC editor, in the <i>Equipment</i> field, click <b>Edit/View Joined Records</b><img class="icon" src="../../Icons/FieldEdButtonList.gif" />.</li>
+                                    <li value="3">Select the object(s) you want to remove, click <b>Clear Joined Records</b><img class="icon" src="../../Icons/ObjEdButtonClear.gif" /> and then click <b>OK</b>.</li>
+                                    <li value="4">Update the DAC object.</li>
+                                </ol>
+                                <p> To remove the associated Distribution Automation Controller from a particular installation or energy source:</p>
+                                <ol>
+                                    <li value="1">Select the installation or energy source.</li>
+                                    <li value="2">In the editor, click the <b>Object Relationships</b> tab and select <i>Controllers</i> in the list of relationships.</li>
+                                    <li value="3">Select <i>Distribution Automation Controller</i> in the list of associated controller types.</li>
+                                    <li value="4">Select the associated DAC then, in the Object Relationships toolbar, click  <img class="icon" src="../../Icons/buttonControllerDissociate.png" />.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- end of Removing associations -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Visualising the associations</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>As well as using the Object Relationships tab to look at the associations between the Distributed Automation Controllers and the equipment installations they control, you can also see these in the view.</p>
+                                <ul>
+                                    <li>In the Distribution Automation Controller editor, clicking <b>Inspect</b><img class="icon" src="../../Icons/buttonInspect.gif" />  zooms the view to the controller and its associated equipment, identifying the relationships between them.</li>
+                                    <div>
+                                        <img src="images/InspectDAC.gif" />
+                                    </div>
+                                    <li>In the Object Relationships tab, you can use <b>Highlight Selection</b><img class="icon" src="../../Icons/buttonHighlightSelection.gif" /> to highlight selected equipment in the view.</li>
+                                    <div>
+                                        <img src="images/HighlightEqptFromDAC.gif" />
+                                    </div>
+                                    <li>Distribution Automation Controllers also have an <i>Associated Objects</i> context: you can use this to zoom to a view that includes all of the equipment associated with the controller. You can use Object View to see this or you can click <b>Go To Object</b><img class="icon" src="../../Icons/buttonGoto.gif" /> on the drop-down list <img class="icon" src="../../Icons/ObjEdButtonGoToMenu_20x20.gif" style="width: 20;height: 20;" /> and then choose the <i>Associated Objects</i> context in the <b>Select Context</b> dialog box.</li>
+                                    <div>
+                                        <img src="images/DACSpatialContext.gif" />
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- end of Visualising associations -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />DAC Control Settings</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>In the field, Distribution Automation Controllers can be configured to perform a single function, or a combination of functions. This configuration is captured in <span class="mc-variable Electric.electric_short variable">Smallworld GNM-E</span> as a <i>DAC Control Setting</i>. When you create a Distribution Automation Controller object, you can choose a <i>Control Setting</i>.</p>
+                                <p><i>DAC Control Settings are usually created and managed by an administrator, who has the necessary authorisation to create, update and delete control settings</i>.</p>
+                                <p class="note_important">Before you update any DAC Control Settings, you must first commit or rollback any uncommitted database changes.</p>
+                                <p>To create a new DAC control setting:</p>
+                                <ol>
+                                    <li value="1">Display the DAC Control Setting editor.</li>
+                                    <li class="continuation">Alternatively, you can display the Distribution Automation Controller editor, click <b>Filter</b><img class="icon" src="../../Icons/buttonSpecificationSelector.gif" /> in the <i>Control Setting</i> field, then click <b>Create</b> in the <b>Specification Selector</b>.</li>
+                                    <li value="2">Enter the details for the new control setting.</li>
+                                    <ul>
+                                        <li> The attributes that describe the <a targets="controlFunctions" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="controlFunctions"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />control functions</a>, such as <i>Distribution Energy Management</i> are mandatory: select <i>True</i> or <i>False</i> for each of the available control functions.</li>
+                                        <div class="exp_toggler_white" style="display: none;" data-mc-target-name="controlFunctions">
+                                            <img src="images/CreateDACControlSetting.gif" />
+                                        </div>
+                                        <li><i>Obsolete</i> – set this to <i>False</i> to indicate that this control setting is for current use.</li>
+                                    </ul>
+                                    <li value="3">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" /> to create the new control setting.</li>
+                                </ol>
+                                <p>Administrators can also modify and delete control setting records.</p>
+                                <p><b>Note</b> If you want to keep a control setting record, but to withdraw it from use for new equipment, change the <i>Obsolete</i> attribute value to <i>True</i> then click <b>Update</b><img class="icon" src="../../Icons/ObjEdButtonUpdate.gif" />.</p>
+                            </div>
+                        </div>
+                        <!-- end of DAC Control Settings -->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+
+<!-- gui.xml for the CU User SWAF Professional application -->
+<gui base="sweo_dm_user_application.gui">
+
+    <!-- MENUBAR -->
+
+    <menu name="menubar" type="menubar">
+
+	<submenu name="jobs" mnemonic_id="file_m"/>
+
+	<submenu name="edit" mnemonic_id="edit_m"/>
+
+	<submenu name="view" mnemonic_id="view_m"/>
+
+	<submenu name="trail" mnemonic_id="trail_m" />
+
+	<submenu name="tools" mnemonic_id="tools_m"/>
+	
+	<!--  Inherit Electric Office Applications, window and Help menus from the base application i.e. the standard EO app 
+	--> 
+	<submenu name="goa_tools">
+	<!-- Added by Redplanet Spatial Solutions - Geethanjali - 18th Feb 2026 -->
+	<!-- <action name="ged_bulk_update_tool.activate_dialog" /> 
+	<action name="common_attribute_update_tool.activate_com_att_update" />-->
+	<action name="ged_consumer_mapping.activate_my_application"/>
+	<action name="export_tool.activate"/> 
+	<action name="shape_import_tool.activate_shape_importer_tool"/> 
+	<!-- <action name="ged_consumer_mapping.activate_my_application"/> -->
+	<action name="object_history_tool.activate_dialog"/>
+	<!-- <action name="land_alternative_tool.land_alternative_activate_dialog"/> -->
+	<!--<action name="pole_insertion_tool.pole_insertion_activate_dialog"/>-->
+	<!-- Changes End -->
+	</submenu>
+	
+	<submenu name="applications" mnemonic_id="applications_m"/>
+	<submenu name="window" mnemonic_id="window_m"/>
+	<submenu name="help" mnemonic_id="help_m"/>
+	
+	
+	<action name="select_and_transform" mnemonic_id="select_and_transform_m"/>
+	<!-- Changes End -->
+    </menu> <!-- Menubar -->
+
+    <menu path="menubar.applications">
+	<!-- No super in order to maintain the order after parent changes -->
+	<submenu name="general"/>
+	<submenu name="design" mnemonic_id="design_m">
+	    <action name="dm!point_span_editor.activate"/>
+	    <action source="design_summary" name="activate_dialog"/>
+	</submenu>
+	<submenu name="electric"/>
+	
+	<!-- Custom GED Tools 
+	<submenu name="ged_tools"/> -->
+	
+	</menu>
+	
+	<!-- GED Upgrade -->
+	<menu path="menubar.help">
+		<action name="help_contents_and_index" mnemonic_id="help_contents_and_index_m"/>
+		<action name="how_to_get_help" mnemonic_id="how_to_get_help_m"/>
+		<action name="show_datamodel_html_help" mnemonic_id="datamodel_help_m"/>
+		
+		<submenu name="ged_documentation">
+			<action name="app_over_view" mnemonic_id="app_overview_help"/>
+			<action name="digitization_help" mnemonic_id="digitz_help"/>
+			<action name="qm_help" mnemonic_id="quality_routine"/>
+			<action name="cstm_tool_help" mnemonic_id="custom_tool"/>
+			<action name="dm_help" mnemonic_id="data_model"/>
+		</submenu>
+		
+	<separator/>
+		<action name="about_application" mnemonic_id="about_application_m"/>
+  </menu>
+	<!-- Changes End -->
+	
+	<!-- TOOLBARS -->
+	
+	<toolbar name="design_manager">
+	  <action source="dm_design_browser" name="create_project_and_scheme"/>
+	  <action source="dm_design_browser" name="activate"/>
+	  <action source="dm_design_browser" name="save_design"/>
+	</toolbar> <!-- GED Upgrade -->
+	
+	<toolbar name="duplicate_selection" mnemonic_id="duplicate_selection_m">
+		<action name="transform.duplicate_dynamic" caption_id="position_dynamic" mnemonic_id="position_dynamic_m"/>
+		<action name="transform.duplicate_by_trail" caption_id="position_by_trail" mnemonic_id="position_by_trail_m"/>
+	</toolbar> <!-- GED Upgrade -->
+
+	<toolbar name="view">
+		<action name="maps.view_view_scale" />
+		<action name="maps.view_display_style" />
+		<action name="maps.view_lock_display_style" />
+		<action name="maps.view_coordinate_system" />
+		<action name="maps.view_snapshot" />
+		<!-- <action name="map_tiles.background_map_type" />
+		<action name="map_tiles.intensity_value" /> -->
+	</toolbar>
+	
+	<toolbar name="task_bar">
+	<action name="explorer.start_explorer"/>
+	<action name="quality_management.activate_quality_check_dialog"/>
+	<action name="network_trace.activate_eo_network_trace_dialog"/>
+	<!-- <action name="design_summary.activate_dialog"/> -->
+	<!-- <action name="dm!point_span_editor.activate"/> -->
+	<action name="construction_pack.activate_construction_pack"/>
+	<!--<action name="schematics.validate_schematic"/>-->
+	</toolbar>
+
+	<toolbar name="swaf_address_search_toolbar">
+		<action name="swaf_address_search.address_to_search"/>
+		<action name="swaf_address_search.search_address"/>
+	</toolbar>
+	<!-- Added by Hexamap Solutions - Kavin - 11th March 2025 -->
+	<toolbar name="pole_highlight">
+	  <action source="application" name="pole_highlight.toggle_display"/>
+	</toolbar>
+	
+	<!-- <toolbar name="land_alternative">
+	  <action source="open" name="land_alternative.go_to_alt"/>
+	  <action source="save" name="land_alternative.commit_alt"/>
+	  <action source="revert" name="land_alternative.revert"/>
+	  <action source="post" name="land_alternative.post_alt"/>
+	</toolbar> -->
+	
+	<toolbar name="land_alternative">
+	  <action name="land_alternative.go_to_alt"/>
+	  <action name="land_alternative.commit_alt"/>
+	  <action name="land_alternative.revert"/>
+	  <action name="land_alternative.post_alt"/>
+	</toolbar>
+	
+	<toolbar name="load_hotfix">
+	<action name="load_hotfix.ged_load_hotfix"/>
+	</toolbar>
+	<!-- <toolbar name="cw_highlight">
+	     <action source="application" name="cw_highlight.toggle_display"/>
+	     </toolbar> -->
+	<!-- Changes End -->
+	<dock name="top">
+	  <toolbar name="design_manager"/> <!-- GED Upgrade -->
+	  <toolbar name="task_bar" />	
+	  <toolbar name="view" />
+	  <!-- <toolbar name="duplicate_selection"/>--> <!-- GED Upgrade -->
+	  <toolbar name="transform"/> <!-- GED Upgrade -->
+	  <toolbar name="land_alternative"/> <!-- GED Upgrade -->
+	  <toolbar name="load_hotfix"/> <!-- GED Upgrade -->
+	  <!-- <toolbar name="swaf_address_search_toolbar" /> -->
+	</dock> 
+	<!-- Added by Hexamap Solutions - Kavin - 11th March 2025  -->
+	<toolbar name="pole_highlight"/>
+	
+	<!-- STATUSBAR <toolbar name="view" />
+	     <toolbar name="swaf_address_search_toolbar" />--> 
+	<work_area>
+	  <paned_window side_by_side="no" top_spacing="2" bottom_spacing="2" row_spacing="0">
+	    
+		<!-- <plugin plugin_name="asset_search"/> -->
+	    <plugin plugin_name="task_bar"/>
+	    
+	    <paned_window side_by_side="yes" stretch="1" col_spacing="0" top_spacing="6" left_spacing="6" right_spacing="6" >
+	      <!-- The blank paned_window is needed so that separator below does not lose the rowcol to its left
+		   when controls_pane is floated -->
+	      <paned_window>
+		<paned_window side_by_side="no" row_spacing="0" role="controls_pane">
+		  <border stretch="3">
+		    <tab_box multiline="yes">
+		      <!-- these roles are used by the pane_manager to allow
+			   the user to switch the visibility of these tabs -->
+		      <plugin plugin_name="dm!gazetteer_fw" role="navigation"/> <!-- GED Upgrade -->
+		      <plugin plugin_name="dm!design_tab_plugin" tab_label_id="project_design_tab" role="project_design_tab"/>
+		      <paned_window side_by_side="no" row_spacing="8" stretch="1" tab_label_id="object_control" role="object_control_tab">
+			<plugin plugin_name="object_control" role="object_control"/>
+			<tab_box multiline="yes">
+			  <plugin plugin_name="visibility_override" role="visibility_override"/>
+			  <plugin plugin_name="eo_colour_by"/>
+			</tab_box>
+		      </paned_window>
+		      <plugin plugin_name="dlt_app_plugin" cad_tools="no" role="layout_tools"/>
+		      <plugin plugin_name="network_trace" role="network_trace"/> <!-- GED Upgrade -->
+		      <plugin plugin_name="find"/>
+		      <plugin plugin_name="quality_management" gui_type="flag_details"/>
+		      
+		    </tab_box>
+		  </border>
+		  
+		  <!-- <separator side_by_side="no" minimise_direction="down"/>
+		  
+		  <border stretch="1">
+		    <paned_window dynamic="no" border="yes">
+		      <plugin plugin_name="overviewer" role="overviewer"/>
+		    </paned_window>
+		  </border> --> <!-- GED Upgrade -->
+		</paned_window>
+	      </paned_window>
+	      
+	      <separator side_by_side="yes" minimise_direction="left"/>
+	      
+	      <border stretch="1">
+		<plugin plugin_name="document_manager">
+		  <document plugin_name="maps" map_type="geographic" />
+		</plugin>
+	      </border>
+	      
+	      <separator side_by_side="yes" minimise_direction="right"/>
+	      
+	      <paned_window side_by_side="no" row_spacing="0" role="details_pane">
+		<border>
+		  <tab_box multiline="yes">
+		    <!-- <plugin plugin_name="spatial_context_viewer" role="object_viewer"/> --> <!-- GED Upgrade -->
+		    <plugin plugin_name="asset_viewer" tab_label_id="asset_viewer" role="asset_viewer"/>
+		    <plugin plugin_name="streetview"/>
+		    <plugin plugin_name="map_selection_viewer"/>
+		    <plugin plugin_name="cad_tools_plugin"/> <!-- GED Upgrade -->
+		  </tab_box>
+		</border>
+		<separator side_by_side="no" minimise_direction="up"/>
+		
+		<!-- note: role viewport_mapping means Layouts is allowed to build panes inside this tab -->
+		
+		<border stretch="1">
+		  <tab_box role="viewport_mapping">
+		    <plugin plugin_name="editor_manager" role="editor_manager"/>
+		  </tab_box>
+		</border>
+	      </paned_window>
+	    </paned_window>
+	    
+	  </paned_window>
+	</work_area>
+	
+  <!-- STATUSBAR -->
+  <statusbar name="test"/>
+</gui>

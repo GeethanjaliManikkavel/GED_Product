@@ -1,0 +1,45 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_DM_DIR\design_manager\modules\dpc_manager\source\dm!dpc_manager.magik
+
+_pragma(classify_level=advanced, topic={swg_design}, usage={redefinable})
+dm!dpc_manager.define_shared_variable(
+
+	## Maximum supported number of changes allowed in a design that
+	## is allowed to be phased. Exceeding this limit will result in
+	## the raising of the condition :pp_max_changes_exceeded.
+	##
+	## The default value defined here is 10000.
+	##
+	## Although not recommneded, for performance reasons, this may
+	## be raised (up to a physical limit of the value of a 
+	## bignum) at the expense of the additional time and system
+	## resources that will be required to process the design
+	## differences.
+	
+	:max_allowed_changes, 20000, :public)
+
+$

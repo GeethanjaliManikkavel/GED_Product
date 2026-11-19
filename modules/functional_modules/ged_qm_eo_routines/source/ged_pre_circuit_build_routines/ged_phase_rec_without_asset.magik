@@ -1,0 +1,92 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_phase_rec_without_asset
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the Phase record without asset
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_phase_rec_without_asset, {}, {:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_phase_rec_without_asset.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_phase_rec_without_asset.can_run_on?( a_record )
+	## 
+	## 
+	can_run_on? << _false
+	phase_names << {:eo_cable_exi_phase, :eo_wire_exi_phase, :eo_isolating_eqpt_exi_phase ,:eo_connector_segment_exi_phase , :eo_power_xfrmr_exi_phase }
+
+	#_for i_phase_name _over phase_names.fast_elements()
+	#_loop
+		_if a_record _isnt _unset _andif
+		    phase_names.includes?(a_record.source_collection.name)
+		_then
+			can_run_on? << _true 
+		_endif
+	#_endloop 
+	>> can_run_on?
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_phase_rec_without_asset.init( a_manager )
+	## 
+	## 
+	>> _super.init( a_manager )
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_phase_rec_without_asset.run( a_record )
+	## 
+	## 
+	## Consider to check all these objects for validating qm , fixme
+	
+	#i_phase_name << a_record.source_collection.name
+	#_for i_phase_rec _over a_record.source_view.collections[i_phase_name].fast_elements()
+	#_loop
+		_try _with cond
+			_if a_record.asset _is _unset 
+			_then
+				_self.create_flag_for({a_record},:no_asset, :error, write_string(_self.message(:no_asset),tab_char,a_record,tab_char, a_record.installation))						      
+			_endif
+			
+		_when error
+			_self.create_flag_for({a_record},:error_found, :error, write_string("Error : ",tab_char,a_record, tab_char, cond.report_contents_string))
+		_endtry 
+#	_endloop 
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_phase_rec_without_asset.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

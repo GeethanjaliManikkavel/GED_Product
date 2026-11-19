@@ -1,0 +1,178 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+def_slotted_exemplar(:ged_dt_report_detailed_report,
+	{
+	}
+)
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.new()
+	## 
+	## 
+	>>_clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.init()
+	## 
+	## 
+	>>_self 
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.all_dt_details()
+	## 
+	##
+
+	##handle on collectionstp
+
+
+	_protect
+		_try _with cond
+			_dynamic !print_float_precision!
+			!print_float_precision!<<10
+
+			write("ged_dt_report_detailed_report")
+			write("+++ Start Time +++",date_time.now())
+
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Detailed")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Detailed")
+			_endif
+			
+			lstrm1<<external_text_output_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Detailed\dt_report_detailed_report.csv")
+			lstrm1.write("Division Number",",","Subdivision Number",",","Dt No",",","Location Name",",","Substation Name",",","DT Capacity",",","DT Gis Id",",","DT Usage",",","Pole No",",","Geometry",",","Distribution transformer type",",","Phasing Status",",","Commissioned date",",","Manufacturer",",","Owner",",","Maintained by",",","Asset no", "Latitude", "Longitude")
+			lstrm1.newline()
+
+			trans_coll <<gis_program_manager.databases[:electric].collection(:eo_power_xfrmr_inst).select(predicate.eq(:device_type,"Distribution Transformer"))
+			_for i_tran _over trans_coll.elements()
+			_loop
+				_self.dt_details(i_tran,lstrm1)
+			_endloop
+		_when error
+			lstrm1.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		lstrm1.close()
+		
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.dt_details(dtrans,lstrm1)
+	## 
+	##
+	write(dtrans)
+	sub_name << dtrans.alias
+
+	_if sub_name="" _orif sub_name _is _unset _orif sub_name=" " _orif sub_name="unset"
+	_then
+		circuit_id << dtrans.id
+	 	cir_coll << gis_program_manager.databases[:electric].collections[:eo_circuit]
+		
+
+		circuit << cir_coll.select(predicate.eq(:circuit_id,circuit_id.write_string)).an_element()
+
+		_if circuit _isnt  _unset
+		_then
+
+			sub_station << circuit.originating_substations.an_element()
+
+			_if sub_station _isnt  _unset
+			_then
+
+				sub_name << sub_station.name.default("--").write_string.substitute_string(",","|")
+				
+				
+			_else
+
+				sub_name << "No originating substations for circuit with ID-"+circuit.id.write_string
+				
+
+			_endif
+		_else
+			sub_name << "No circuit found with id -"+dtrans.id.write_string
+
+		_endif
+	_endif
+	sub_name << sub_name.default("--").write_string.substitute_string(",","|")
+
+	i_dis_code << dtrans.gp_division_number.default("--").write_string
+	i_zone_code << dtrans.gp_sub_division_number.default("--").write_string
+
+	dt_name << dtrans.name.default("--").write_string.substitute_string(",","|") 
+	dt_no << dtrans.gp_dt_no.default("--").write_string 
+	dt_usage << dtrans.gp_usage.default("--").write_string.substitute_string(",","|") 
+	dt_gis_id << dtrans.id.default("--").write_string
+	
+
+	location << dtrans.location_description.default("--").write_string
+	phasing_status << dtrans.existing_phasing.default("--").write_string
+	commis_date << "--"
+	manu << "--"
+	
+	dis_trs_type << dtrans.device_type.default("--").write_string
+
+	struc << dtrans.structures()
+
+	trans_geo << dtrans.source_location.write_string.substitute_string(",","|")
+
+	pole_no << "--"
+	
+	_if struc.an_element() _isnt _unset
+	_then 
+		
+		pole_no << struc.an_element().number
+
+		
+
+	_else
+
+		pole_no << "No pole for dt"
+		
+	_endif
+
+	#super_fuc << dtrans.tp_supr_functional_loc.default("--").write_string
+	assetno << "--"
+	owner <<  dtrans.owner_name.default("--").write_string
+	main << "--"
+	wbsid << "--"
+
+	
+	dt_asset <<dtrans.existing_assets.an_element()
+
+	
+	dt_capacity_value << "--"
+	_if dt_asset _isnt _unset
+	_then
+		manu <<dt_asset.manufacturer.default("--").write_string
+		assetno << dt_asset.asset_id.default("--").write_string
+		main << dt_asset.gp_tap_change_mfr_name.default("--").write_string
+		#wbsid << dt_asset.tp_wbs_id.default("--").write_string
+		commis_date << dt_asset.date_manufactured.default("--").write_string
+		
+		dt_capacity<<dt_asset.rated_apparent_power
+		_if dt_capacity _isnt _unset 
+		_then
+			dt_capacity_value << dt_capacity.value.write_string + "kVA"
+		_endif 
+	_endif
+	
+	lstrm1.write(i_dis_code,",",i_zone_code,",",dt_no,",",dt_name,",",sub_name,",",dt_capacity_value,",",dt_gis_id,",",dt_usage,",",pole_no,",",trans_geo,",",dis_trs_type,",",phasing_status,",",commis_date,",",manu,",",owner,",",main,",",assetno)
+	lstrm1.newline()
+	
+
+_endmethod
+$
+
+
+

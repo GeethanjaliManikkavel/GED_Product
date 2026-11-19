@@ -1,0 +1,261 @@
+﻿/*<meta />*/
+
+:root
+{
+	--rhpane-max-width: 480px;
+	--rhpane-min-width: 280px;
+	--breadcrumb-bgcol: #1b2a33;
+	--breadcrumb-shadow: 0 0 4px rgba(72, 72, 72, 0.5);
+	--breadcrumb-previous: #77cdfc;
+	--breadcrumb-active: #fff;
+}
+
+/*************************************************************************************/
+/* TOPIC STRUCTURE */
+/************************************************************************************/
+/* Switch right-hand panel on and off - only show this when window is wide enough */
+
+@media only screen and (max-width: 1240px)
+{
+	#right-pane
+	{
+		display: none;
+		/* only show right-pane when width greater than 1240px */
+	}
+}
+
+@media only screen and (min-width: 1241px)
+{
+	#toolbar-in-topic
+	{
+		display: none;
+		/* when width is greater than 1240px, move topic toolbar into RH pane */
+	}
+}
+
+/* TOPIC AREA - elements introduced by master page */
+
+#article-container
+{
+	display: flex;
+	margin-top: 32px;
+}
+
+#main-content-area
+{
+	max-width: var(--maximum-content-width);
+	min-width: var(--minimum-content-width);
+	padding: 0px 36px 12px 36px;
+	border-right: solid 1px var(--vernova-grey2);
+}
+
+#toolbar-in-topic .button-group-container-left	/* position the toolbar when it's in the main topic */
+{
+	float: right;
+	margin: 0;
+}
+
+#toolbar-in-rhpane
+{
+	margin-bottom: 24px;
+}
+
+/* Right-hand pane */
+
+#right-pane
+{
+	min-width: var(--rhpane-min-width);
+	max-width: var(--rhpane-max-width);
+	padding: 0px 24px 0px 12px;
+	position: fixed;
+	left: var(--maximum-content-width);
+}
+
+/* @media only screen and (max-width: 1279px)
+{
+	#right-pane
+	{
+		left: var(--resp-max-content-width);
+	}
+} */
+
+#right-pane-content	/* rh pane doesn't scroll, so allowing scrolling on inner area if there is a lot of content */
+{
+	max-height: 90vh;
+	overflow-y: auto;
+}
+
+#right-pane-content p
+{
+	font-size: 0.9rem;
+	color: var(--vernova-grey4);
+}
+
+/* BREADCRUMBS */
+
+#breadcrumbs-area
+{
+	padding: 8px 4px 4px 4px;
+	background-color: var(--breadcrumb-bgcol);
+	box-shadow: var(--breadcrumb-shadow);
+	color: var(--day);
+	margin-bottom: 16px;
+	font-size: 14px;
+	line-height: 20px;
+	position: sticky;
+	top: 0px;
+	min-height: var(--breadcrumbs-min-height);
+	z-index: 1000;
+}
+
+div.breadcrumbs
+{
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+
+span.MCBreadcrumbsPrefix
+{
+	/* color: var(--vernova-grey1);
+	font-style: italic; */
+	display: none;
+}
+
+a.MCBreadcrumbsLink
+{
+	color: var(--breadcrumb-previous);
+	text-decoration: none;
+}
+
+a.MCBreadcrumbsLink:hover
+{
+	color: var(--breadcrumb-previous);
+	text-decoration: underline;
+}
+
+span.MCBreadcrumbsDivider
+{
+	color: white;
+}
+
+span.MCBreadcrumbsSelf
+{
+	color: var(--breadcrumb-active);
+	text-decoration: none;
+}
+
+div.article-container
+{
+	padding-left: 24px;
+}
+
+.home-button
+{
+	background-image: url('../nav_icons/home_white_24dp.svg') !important;
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+	background-position-y: -3px;
+	width: 28px;
+	border: none;
+	webkit-box-shadow: none;
+	box-shadow: none;
+}
+
+/* TOPIC TOOLBAR */
+
+.previous-topic-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+	margin-top: 1px;
+	/* temp correction to align with 'next' arrow' */
+}
+
+.next-topic-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+}
+
+button.print-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+}
+
+button.expand-all-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+}
+
+button.collapse-all-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+}
+
+button.send-feedback-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	background-position: center center !important;
+	margin: 0;
+}
+
+button.remove-highlight-button
+{
+	background-size: 24px !important;
+	background-repeat: no-repeat !important;
+	margin: 0;
+}
+
+/***********************************************************************************/
+/** PRINT OVERRIDES  **/
+
+/* This is mainly to provide overrides for printing a page for the browser. This isn't
+a comprehensive set of PDF styles */
+
+/***********************************************************************************/
+
+@media print
+{
+	/* Don't print these parts of the structure */
+
+	#right-pane,
+	#toolbar-in-topic,
+	#breadcrumbs-area
+	{
+		display: none;
+	}
+
+	#main-content-area
+	{
+		border-right: none;
+	}
+}
+
+/***********************************************************************************/
+/** HIDE FROM MADCAP STYLES VIEWER  **/
+/***********************************************************************************/
+/* You can only hide element.class items, not classes alone */
+
+button.print-button,
+button.expand-all-button,
+button.collapse-all-button,
+button.send-feedback-button,
+button.remove-highlight-button,
+div.article-container,
+div.breadcrumbs,
+fieldset,
+address
+{
+	mc-hidden: hidden;
+}

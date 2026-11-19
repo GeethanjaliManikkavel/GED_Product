@@ -1,0 +1,127 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_package sw
+$
+
+_pragma(classify_level=restricted, topic={swg_design})
+_method swg_dsn_design_manager.int!merge_and_post_scheme(parms, active_scheme)
+        ##
+        ## Perform all steps necessary to perform the merge and post
+        ## for ACTIVE_SCHEME, using configuration defined in PARMS.
+        ## Note that this code is shared both by this menu, and
+        ## by swg_dsn_restricted_admin_editor - which may initiate a
+        ## merge and post when the status attribute is updated.
+        ##
+        ## Returns:
+        ##  - false if failed
+        ##  - maybe if a batch job is submitted
+        ##  - true if performed interactively.
+        ##
+
+        _handling swg_dsn_scheme_out_of_date _with _self.swg_dsn_scheme_out_of_date_handler
+        _handling swg_dsn_information        _with _self.swg_dsn_information_handler
+        _handling user_error                 _with _self.user_error_handler
+        _handling error                      _with _self.error_handler
+
+        _dynamic !swg_dsn_performing_state_transition?!
+
+        initiator << _self.default_initiator
+
+        # Perform actions that must occur before a post can be done.
+        swg_dsn_admin_engine.perform_pre_integration_tasks()
+
+        # Do this, as the previous step may have deleted temp
+        # invisibility records.
+        .engines[:vis_engine].adjust_ace_predicates()
+
+        # Do the actual work.  First case: not doing interactive
+        # conflict handling, so schedule the whole thing.
+        #        _if swg_dsn_admin_engine.interactive_conflicts? _is _false _andif
+        #        _not swg_dsn_admin_engine.active_design.is_build_phase?
+
+        _if swg_dsn_admin_engine.interactive_conflicts? _is _false
+        _then
+                # NOTE: at this point, a_scheme must be the active scheme.
+                _for i _over swg_dsn_admin_engine.active_scheme_datasets.fast_elements()
+                _loop
+                        _if i.writable? _andif i.updated? _then i.commit() _endif
+                        i.switch(:readonly)
+                _endloop
+
+                pl << property_list.new_with(:original_state,         parms[:original_state],
+                                             :original_project_state, parms[:original_project_state])
+                # NOTE: UNTIL THE POST-PENDING_STATE CAN BE REMOVED FROM THE
+                #       STATE MODEL WE MUST SET THIS DYNAMIC TO TRUE IF WE ARE
+                #       STATE-MODEL DRIVEN AS THIS METHOD WILL BE BEING CALLED
+                #       BETWEEN COMPLETION OF THE POST-PENDING TRANSITION AND
+                #       IMMEDIATELY PRIOR TO DOING THE MERGE & POST AND
+                #       AUTO-PEFORMING THE POSTED TRANSITION ON COMPLETION.
+                #       IF WE ARE SUBMITTING A JOB FOR THE MERGE AND POST THEN
+                #       WE MUST RECORD THE JOB ID BY SETTING THIS BOOLEAN TO TRUE
+
+                !swg_dsn_performing_state_transition?! << active_scheme.state_model.transition_control?? _isnt _false
+
+                swg_dsn_admin_engine.js_submit_merge_and_post_for_scheme(active_scheme, pl)
+		
+		# GED Upgrade, Change
+                #initiator.show_message(_self.message(:batch_integration_request_submitted))
+		#_return _maybe		
+                _return _true
+		# End Change
+        _endif
+
+        # Second case: the whole merge and post is interactive.
+        parms[:interactive?] << _true
+        _if swg_dsn_admin_engine.interactive_posting? _is _true
+        _then
+                ok? << _false
+                _protect
+                        # Merge and post should happen in current thread only. This is
+                        # required to ensure all other sequential actions like changing
+                        # the views to read-only, should happen only after execution of
+                        # current merge-post.
+                        parms[:execute_in_current_thread?] << _true
+                        swg_dsn_admin_engine.merge_and_post_scheme(parms, active_scheme)
+                        ok? << parms[:result] _isnt _false
+                _protection
+                        swg_dsn_admin_engine.transition_ended(active_scheme, ok?, _true)
+                _endprotect
+                _return _true
+        _endif
+
+        # Third case: the conflict resolution is interactive, the post
+        # is a scheduled job.
+
+        # Note: the following flag will be detected in
+        # merge_scheme_complete() - if the merge completed properly
+        # without conflicts, it will signal a request to post the job.
+        parms[:scheduled_post?] << _true
+        swg_dsn_admin_engine.merge_scheme(parms, active_scheme)
+        _return _true
+
+_endmethod
+$

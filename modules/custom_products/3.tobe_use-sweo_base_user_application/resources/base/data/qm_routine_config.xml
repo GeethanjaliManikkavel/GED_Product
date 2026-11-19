@@ -1,0 +1,173 @@
+<!---
+Configures quality check routines for this application.
+
+Routine groups can be defined directly in this file using <group> elements.
+Routine groups defined elsewhere can be included in this configuration using <group_file> elements.
+Groups can be assigned to roles using <role> elements. 
+-->
+
+<config>
+
+    <group name="circuit_validation">
+	<routine name="eo_ckt_src_stpr_check_routine"/>
+	<routine name="eo_circuit_builder_routine"/>
+	<routine name="eo_radial_flow_direction_setter_routine"/>
+	<routine name="eo_voltage_setter_routine"/>
+	<routine name="eo_network_loops_check_routine"/>
+	<routine name="eo_unfed_network_routine"/>
+	<routine name="eo_operational_group_qm_routine"/>
+	<routine name="eo_transformer_association_check_routine"/>
+	<routine name="eo_hypernode_annotation_update_routine"/>
+	<routine name="eo_network_hypernode_connectivity_routine"/>
+    </group>
+
+    <group name="ev_circuit_validation">
+	<!-- Existing view circuit validation routines -->
+	<routine name="eo_ev_circuit_builder_routine"/>
+	<routine name="eo_ev_future_circuit_associations_check_routine"/>
+	<routine name="eo_ev_radial_flow_direction_setter_routine"/>
+	<routine name="eo_ev_voltage_setter_routine"/>
+	<routine name="eo_ev_network_loops_check_routine"/>
+	<routine name="eo_ev_unfed_network_routine"/>
+	<routine name="eo_ev_transformer_association_check_routine"/>
+    </group>
+	
+	<!-- Circuit validation routines that by default should not be run during state transitions. -->
+	<group name="non_design_assurance_circuit_validation">
+	<routine name="eo_lv_phase_setter_routine"/>
+	</group>
+	
+	<group name="ev_non_design_assurance_circuit_validation">
+	<routine name="eo_ev_lv_phase_setter_routine"/>
+	</group>
+
+    <group name="transmission_circuit_validation">
+	<routine name="trans_linear_referencing_routine"/>
+    </group>
+
+    <group name="eo_data_integrity">
+	<routine name="eo_equipment_circuit_check_routine"/>
+	<routine name="parallel_conductors_routine"/>
+	<routine name="eo_structure_internal_world_routine"/>
+	<routine name="eo_hypernode_unique_style_check_routine"/>
+    </group>
+
+    <group name="equipment_association">
+	<routine name="eo_installation_asset_phase_routine"/>
+	<routine name="eo_installation_asset_association_routine"/>
+	<routine name="eo_installation_asset_status_routine"/>
+	<routine name="eo_installation_asset_owner_routine"/>
+	<routine name="eo_installation_asset_route_routine"/>
+	<routine name="eo_composite_switch_component_routine"/>
+	<routine name="eo_transformer_check_routine"/>
+    </group>
+
+    <group name="structural">
+	<routine name="guy_connectivity_routine"/>
+	<routine name="eo_ape_routine"/>
+	<routine name="eo_conduit_routine"/>
+	<routine name="eo_structure_geometry_routine"/>
+	<routine name="eo_removed_pole_routine"/>
+	<routine name="eo_pole_associated_facilities_routine"/>
+    </group>
+
+    <group name="schematics">
+	<routine name="schematic_link_routine"/>
+	<routine name="schematic_link_routine_manual_fixes"/>
+	<routine name="schematic_node_routine"/>
+	<routine name="schematic_record_routine"/>
+	<routine name="schematic_record_routine_manual_fixes"/>
+	<routine name="network_record_with_schematic_object_routine"/>
+    </group>
+
+    <group name="customer_network_link">
+	<routine name="transformer_load_routine"/>
+    </group>
+
+    <group name="conductor_isolating_connectivity">
+	<routine name="eo_multipin_validation_routine"/>
+	<routine name="short_conductors_routine"/>
+    </group>
+
+    <group name="object_validation">
+	<routine name="eo_ckt_src_stpr_check_routine"/>
+	<routine name="eo_geometry_check_routine"/>
+	<routine name="eo_installation_asset_phase_routine"/>
+	<routine name="eo_installation_asset_association_routine"/>
+	<routine name="eo_installation_asset_status_routine"/>
+	<routine name="eo_installation_asset_owner_routine"/>
+	<routine name="eo_installation_asset_route_routine"/>
+	<routine name="eo_composite_switch_component_routine"/>
+	<routine name="eo_multipin_validation_routine"/>
+	<routine name="short_conductors_routine"/>
+	<routine name="eo_transformer_check_routine"/>
+	<routine name="eo_deenergised_conductor_routine"/>
+	<routine name="eo_service_customer_routine"/>
+	<routine name="eo_unknown_phases_routine"/>
+	<routine name="eo_service_point_generation_routine"/>
+	<routine name="eo_bay_structure_check_routine"/>
+	<routine name="eo_bay_name_and_number_routine"/>
+	<!-- <routine name="rwo_gnss_record_routine"/>  -->
+    </group>
+
+    <group name="general">
+	<routine name="zero_len_chain_routine"/>
+	<routine name="coincident_geom_routine"/>
+	<routine name="empty_text_routine"/>
+	<routine name="geometry_mapping_routine"/>
+	<routine name="infinite_arcs_routine"/>
+	<routine name="orphan_geometry_routine"/>
+	<routine name="self_intersect_chain_routine"/>
+	<routine name="mandatory_fields_routine"/>
+    </group>
+
+    <!-- examples of how to include groups from other configuration files 
+    <group_file name="quality_control.quality_checks_config"/>
+    <group_file name="land_qm_routines.quality_checks_config"/>
+    -->
+
+    <activity name="eo_qm_electrical_network" groups="circuit_validation,non_design_assurance_circuit_validation,transmission_circuit_validation,equipment_association,conductor_isolating_connectivity">
+	<source class_name="eo_qm_design_source"/>
+	<source class_name="eo_qm_circuit_source"/>
+	<source class_name="eo_qm_select_circuit_components_source"/>
+    </activity>
+
+    <activity name="eo_qm_ev_electrical_network" groups="ev_circuit_validation,ev_non_design_assurance_circuit_validation">
+	<source class_name="eo_qm_design_source"/>
+	<source class_name="eo_qm_circuit_source"/>
+    </activity>
+
+    <activity name="eo_qm_structural" groups="structural">
+	<source class_name="eo_qm_design_source"/>
+	<source class_name="qm_current_selection_source"/>
+	<source class_name="qm_within_trail_source"/>
+	<source class_name="qm_within_trail_visible_only_source"/>
+	<source class_name="qm_current_window_source"/>
+	<source class_name="qm_current_window_visible_only_source"/>
+    </activity>
+
+    <activity name="eo_qm_data_migration" groups="eo_data_integrity,general">
+	<source class_name="eo_qm_design_source"/>
+	<source class_name="qm_current_selection_source"/>
+    </activity>
+
+    <activity name="eo_qm_electrical_objects" groups="object_validation">
+	<source class_name="eo_qm_design_source"/>
+	<source class_name="qm_current_selection_source"/>
+	<source class_name="eo_qm_circuit_source"/>
+	<source class_name="eo_qm_select_circuit_components_source"/>
+    </activity>
+
+    <activity name="eo_qm_design_assurance" groups="circuit_validation,equipment_association,conductor_isolating_connectivity,structural,schematics">
+	<source class_name="eo_qm_design_source"/>
+    </activity>
+
+    <activity name="eo_qm_publish" groups="ev_circuit_validation,equipment_association,conductor_isolating_connectivity,structural,schematics">
+	<source class_name="eo_qm_design_source"/>
+    </activity>
+	
+    <activity name="eo_qm_schematics" groups="schematics">
+	<source class_name="eo_qm_design_source"/>
+    </activity>
+
+</config>

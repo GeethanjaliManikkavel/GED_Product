@@ -1,0 +1,101 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_customer_relationship_mixin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Provides a reusable mixin to link Electric Office records with external customer data and retrieve related customer information.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+_pragma(classify_level=advanced, usage=redefinable)
+## The name of the customer table in the external dataset.
+eo_customer_relationship_mixin.define_shared_constant(
+	:customer_table_name,
+	:gp_consumer,
+	:public
+		      )
+$
+
+_pragma(classify_level=advanced, usage=redefinable)
+## The unique ID field in the customer collection that matches
+## the foreign key stored in Electric Office.
+eo_customer_relationship_mixin.define_shared_constant(
+	:customer_table_id_field_name,
+	#:gp_new_consumer_no,
+	:gp_inst_no,
+	:public
+		      )
+$
+
+## eo_service_connection main class have this method so igonred
+#_pragma(classify_level=restricted, usage=redefinable)
+#_method eo_service_connection.critical_customer
+#	##
+#	## This method is meant to be customized for each installation.
+#	## It will provide an API to retrieve the critcal_customer
+#	## field from a Customer table in a separate database.
+#	##
+#	## This default implementation provides an example working
+#	## against the cis_demo_customer table in the EO demonstration
+#	## database.
+#	##
+#	
+#	# In the case of our Demo CIS customer table, there is a
+#	# boolean is_critical field.  The boolean needs to be
+#	# translated to the correct enumerator value for the
+#	# critical_customer field.
+#	
+#	_local customer
+#	_local result << _self.translated_value_for(:critical_customer, "No")
+#	
+#	_if(customer << _self.customers().an_element()) _isnt _unset _andif
+#	   customer.is_critical _is _true
+#	_then
+#		result << _self.translated_value_for(:critical_customer, "Yes")
+#	_endif
+#	
+#	_return result
+#	
+#_endmethod
+#$
+
+### debug need to check it eo_service_connection main class for
+### this method 
+#_method eo_service_connection.usage
+#	##
+#	## This method is meant to be customized for each installation.
+#	## It will provide an API to retrieve the usage from a Customer
+#	## table in a separate database.
+#	##
+#	## This default implementation provides an example working
+#	## against the cis_demo_customer table in the EO demonstration
+#	## datbase.
+#	##
+#	
+#	# In this case, the Demo CIS customer table has the same
+#	# enumerator values.
+#	_local customer
+#	_local result << _self.translated_value_for(:usage, "Unknown")
+#	_return result
+#	
+#_endmethod
+#$

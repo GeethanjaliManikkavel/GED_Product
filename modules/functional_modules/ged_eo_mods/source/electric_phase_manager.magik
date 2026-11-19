@@ -1,0 +1,99 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_package sw
+$
+
+_pragma(classify_level=restricted, topic={EO, phase_conventions})
+_private _method electric_phase_manager.phase_info_for_collection(p_collection, _optional p_phase_field_name)
+
+	## Return a data structure with phase information for the
+	## passed collection.  The information will be retrieved from a
+	## cache if possible.
+	##
+	## @param p_collection DS_COLLECTION -- The table of interest. 
+	## @param p_phase_field_name SYMBOL -- Optional, this is the
+	##      name of the specific phase field to be used.
+	## @return PROPERTY_LIST of information about phase fields.
+
+	_local l_phase_field << ( _if p_phase_field_name _is _unset 
+				   _then
+					   >> _self.field_matching_type(p_collection, _self.phase_field_type_name)
+				  _else
+					  >> p_collection.field( p_phase_field_name )
+				  _endif )
+
+	#
+	# Get the collection level cache first.
+	#
+	_if (l_collection_pl << .phased_collections[p_collection.name]) _is _unset
+	_then
+		l_collection_pl << .phased_collections[p_collection.name] << property_list.new()
+	_endif 
+
+	#
+	# Now, if the field level cache hasn't been established, then
+	# do so.
+	#
+	_if l_phase_field _is _unset
+	_then
+		_return property_list.new()
+#<=====================
+	_endif
+		
+	_if ( l_field_pl << l_collection_pl[l_phase_field.name] ) _is _unset
+	_then
+		l_convention_field << _self.field_matching_type(p_collection, _self.convention_field_type_name)	
+		l_phase_ids << _self.domain_id_set_for_field(l_phase_field)
+		l_convention_ids << _self.domain_id_set_for_field(l_convention_field)
+		
+		_if p_collection.name _is :gp_current_transformer _orif 
+	            p_collection.name _is :gp_potential_transformer
+		  _then
+			  l_convention_field << l_phase_field
+		  _endif  
+		
+		l_field_pl << property_list.new_with(
+				      :phase_name,
+				      
+				      l_phase_field.name,
+				      :phase_internal_name,
+				      l_phase_field.internal_name,
+				      :phase_ids,
+				      l_phase_ids,
+				      :convention_name,
+				      l_convention_field.name,
+				      :convention_internal_name,
+				      l_convention_field.internal_name,
+				      :convention_ids,
+				      l_convention_ids)
+	
+		l_collection_pl[l_phase_field.name] << l_field_pl
+	_endif
+
+	>> l_field_pl
+_endmethod
+$

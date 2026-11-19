@@ -1,0 +1,38 @@
+<gui>
+  <menu name="data_list_popup" type="popup">
+    <!-- GED Upgrade , RPS Added Additional Actions to Open and close the design -->
+    <action source="dm!gazetteer" name="open_design"/>
+    <action source="dm!gazetteer" name="close_design"/>
+    <separator/>
+    
+    <action source="dm!gazetteer" name="select_all"/>
+    <action source="dm!gazetteer" name="select_clear"/>
+    <action source="dm!gazetteer" name="select_others"/>
+    <separator/>
+    <action source="dm!gazetteer" name="goto_selection"/>
+    <action source="dm!gazetteer" name="highlight_selection"/>
+    <action source="dm!gazetteer" name="edit_selection"/>
+  </menu>
+  
+  <toolbar name="query">
+    <action source="dm!gazetteer" name="run"/>
+    <action source="dm!gazetteer" name="interrupt"/>
+    <action source="dm!gazetteer" name="goto_selection"/>
+    <action source="dm!gazetteer" name="highlight_selection"/>
+    <action source="dm!gazetteer" name="edit_selection"/>
+
+  </toolbar>
+  <dock name="top">
+    <toolbar name="query"/>
+  </dock>
+
+  <work_area>
+	<paned_window side_by_side="no" dynamic="no">
+        <plugin plugin_name="dm!gazetteer" stretch="1"/>
+	</paned_window>
+  </work_area>
+
+	<statusbar name="default">
+		<pane id="status_info" style="innie" width="50" springy="true"/>
+	</statusbar>
+</gui>

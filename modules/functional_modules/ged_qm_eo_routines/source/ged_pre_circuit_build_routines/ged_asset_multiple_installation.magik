@@ -1,0 +1,108 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_asset_multiple_installation
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : check asset has no installation
+# or multiple installation
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_asset_multiple_installation, {}, {:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_asset_multiple_installation.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_asset_multiple_installation.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	assets_names << {:eo_cable,:eo_wire , :eo_power_xfrmr , :eo_connector_segment,:eo_isolating_eqpt }
+	_for i_asset_name _over assets_names.fast_elements()
+	_loop
+		_if a_record _isnt _unset _andif a_record.source_collection.name _is i_asset_name 
+		_then
+			can_run_on? << _true 
+		_endif
+	_endloop
+	
+	>> can_run_on?
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_asset_multiple_installation.init( a_manager )
+	## 
+	## Initialize various slots.
+	>> _super.init( a_manager )
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_asset_multiple_installation.run( a_record )
+	## 
+	## Parameter : a_record - to get an asset records
+	
+	i_asset_rec << a_record
+	_try _with cond
+		alredy_no_install? << _false 
+		_if (no_of_insts << i_asset_rec.installations()).empty?
+		_then
+			_if i_asset_rec.installation() _is _unset
+			_then
+				alredy_no_install? << _true
+				_self.create_flag_for({a_record},:no_installation, :error, write_string(_self.message(:no_installation),tab_char,i_asset_rec))
+			_endif 
+		_elif no_of_insts.size > 1
+		_then
+			_self.create_flag_for({a_record},:multiple_installation, :error, write_String(_self.message(:multiple_installation),tab_char,i_asset_rec))
+		_endif
+		
+		_if i_asset_rec.specification() _is _unset
+		_then
+			_if alredy_no_install?
+			_then
+				_self.create_flag_for({a_record}, :no_spec_inst, :error, write_string(_self.message(:no_spec_inst),tab_char,i_asset_rec))
+			_else
+				_self.create_flag_for({a_record},:no_spec, :error, write_string(_self.message(:no_spec),tab_char,i_asset_rec))
+			_endif 
+		_endif 
+		
+	_when error
+		_self.create_flag_for({a_record},:error_found, :error, write_String("Error : ",tab_char,cond.report_contents_string,tab_char, i_asset_rec) )
+	_endtry 
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_asset_multiple_installation.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

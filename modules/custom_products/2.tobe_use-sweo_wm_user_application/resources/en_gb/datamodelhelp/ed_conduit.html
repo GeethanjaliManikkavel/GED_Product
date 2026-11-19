@@ -1,0 +1,920 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Simple Conduit</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Simple Conduit</td> </tr>
+	<tr><td> Internal Name </td> <td>ed_conduit</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a ed_conduit</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Status </td>
+ <td>
+<a href="ed_status.html">
+Enumerator: ed_status<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? True<br/>
+Default Value: Proposed Install<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: status<br/>
+ </td>
+	<td>The network lifecycle status of this device<br/>e.g.
+<i>Existing, Proposed, Proposed Remove, Abandoned </i> etc.</td> </tr>
+	<tr class="dd_phys_field" > <td> Number </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_number">
+Type: ed_number <br/>
+</a>
+Physical Type: :ds_char16canon(15) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 15<br/>
+Internal Name: number<br/>
+ </td>
+	<td>An identifier, unique or otherwise (but usually not the Asset ID) by which this asset placed at this location is known</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Owner Type </td>
+ <td>
+<a href="ed_owner.html">
+Enumerator: ed_owner<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 16<br/>
+Internal Name: owner_type<br/>
+ </td>
+	<td>Broad categorisation of who owns this particular asset</td> </tr>
+	<tr class="dd_phys_field" > <td> Owner Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_owner_name">
+Type: ed_owner_name <br/>
+</a>
+Physical Type: :ds_char16canon(120) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 120<br/>
+Internal Name: owner_name<br/>
+ </td>
+	<td>The specific name of the organisation which owns this asset</td> </tr>
+	<tr class="dd_phys_field" > <td> Asset ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_asset_id">
+Type: ed_asset_id <br/>
+</a>
+Physical Type: :ds_char16canon(36) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 36<br/>
+Internal Name: asset_id<br/>
+ </td>
+	<td>Unique ID assigned by the company that unambiguously identifies this specific asset, particularly across different IT systems</td> </tr>
+	<tr class="dd_phys_field" > <td> Date Installed </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: date_installed<br/>
+ </td>
+	<td>The date at which this specific asset was installed at this specific location</td> </tr>
+	<tr class="dd_phys_field" > <td> Material </td>
+ <td>
+<a href="ed_conduit_material.html">
+Enumerator: ed_conduit_material<br/>
+</a>
+Mandatory? False<br/>
+Default Value: <br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 12<br/>
+Internal Name: material<br/>
+ </td>
+	<td>The material from which the asset is made e.g Aluminium, Copper, etc</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Size </td>
+ <td>
+<a href="ed_conduit_size.html">
+Enumerator: ed_conduit_size<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: size_val<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Actual Length </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_double">
+Type: ds_double <br/>
+</a>
+Physical Type: :ds_double(1) <br/>
+Stored Unit: Metre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 m<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: actual_length<br/>
+ </td>
+	<td>The actual measured length of this linear object. May be different from the length calculated by the GIS</td> </tr>
+	<tr class="dd_derived_field" > <td> Calculated Length </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_double">
+Type: ds_double <br/>
+</a>
+Physical Type: :ds_double(1) <br/>
+Stored Unit: Metre<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: calculated_length<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Length </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_double">
+Type: ds_double <br/>
+</a>
+Physical Type: :ds_double(1) <br/>
+Stored Unit: Metre<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: length<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 23<br/>
+Style Category: line<br/>
+Mapped Geom Field: dd_geom_field(ed_conduit.route)<br/>
+Mapped Method: route_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(ed_conduit.exi_route)<br/>
+dd_geom_field(ed_conduit.route)<br/>
+dd_geom_field(ed_conduit.pro_route)<br/>
+dd_geom_field(ed_conduit.pro_aba_route)<br/>
+dd_geom_field(ed_conduit.pro_rem_route)<br/>
+dd_geom_field(ed_conduit.ina_route)<br/>
+dd_geom_field(ed_conduit.rem_route)<br/>
+dd_geom_field(ed_conduit.tem_route)<br/>
+dd_geom_field(ed_conduit.aba_route)<br/>
+dd_geom_field(ed_conduit.pro_rep_route)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Mapped Geom Field: dd_geom_field(ed_conduit.annotation)<br/>
+Mapped Method: annotation_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(ed_conduit.ina_annotation)<br/>
+dd_geom_field(ed_conduit.pro_aba_annotation)<br/>
+dd_geom_field(ed_conduit.pro_annotation)<br/>
+dd_geom_field(ed_conduit.rem_annotation)<br/>
+dd_geom_field(ed_conduit.pro_rep_annotation)<br/>
+dd_geom_field(ed_conduit.tem_annotation)<br/>
+dd_geom_field(ed_conduit.aba_annotation)<br/>
+dd_geom_field(ed_conduit.annotation)<br/>
+dd_geom_field(ed_conduit.pro_rem_annotation)<br/>
+dd_geom_field(ed_conduit.exi_annotation)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation<br/>
+ </td>
+	<td>Object which will display on the map the annotation defined via Annotation Manager</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 78<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_geom_field" > <td> Leader Line </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_chain<br/>
+Priority: 37<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: leader_line<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit.html">
+Circuit/Section
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_circuit.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_circuit.html">
+Circuit
+</a>
+,
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero6866)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit.structures)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_duct.html">
+Duct
+</a>
+</td> <td>
+<a href="ed_duct.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_duct.html">
+Simple Duct
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_duct_ed_conduit1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_duct.ed_conduits)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_duct<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_conduit_annotation.html">
+Conduit Annotations
+</a>
+</td> <td>
+<a href="ed_conduit_annotation.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_conduit_annotation.html">
+Simple Conduit Annotation
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(ed_conduit_annotation.ed_conduit)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_conduit_annotations<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Spares Quantity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 999<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: spares_qty<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Occupied Quantity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_int">
+Type: ds_int <br/>
+</a>
+Physical Type: :ds_int(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 999<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: occupied_qty<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Inner Diameter </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: inner_diameter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Outer Diameter </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Millimetre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 mm<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: outer_diameter<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Availability </td>
+ <td>
+<a href="ed_conduit_status.html">
+Enumerator: ed_conduit_status<br/>
+</a>
+Mandatory? False<br/>
+Default Value: <br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: availability<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Measurement Type </td>
+ <td>
+<a href="ed_conduit_measurement_type.html">
+Enumerator: ed_conduit_measurement_type<br/>
+</a>
+Mandatory? False<br/>
+Default Value: <br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 18<br/>
+Internal Name: measurement_type<br/>
+ </td>
+	<td>Enumerated list, voltage or current measurement</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Location Description
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: location_description<br/>
+ </td>
+	<td>A description of where the asset is located e.g. "In the alleyway behind the Café on the corner of Main Street and Third Avenue" to help field crews locate it</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_marker.html">
+Markers
+</a>
+</td> <td>
+<a href="eo_marker.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_marker.html">
+Marker
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero10146)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_marker.associated_objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: markers<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_geom_field" > <td> Abandoned Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: aba_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Abandoned Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 18<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: aba_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Existing Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 37<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: exi_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Existing Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 19<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: exi_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Inactive Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: ina_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Inactive Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 20<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: ina_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Location Description Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: location_description_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Abandon Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_aba_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Abandon Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 20<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_aba_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Remove Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_rem_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Remove Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 20<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_rem_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Replace Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_rep_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Replace Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 20<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_rep_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Proposed Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 21<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pro_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Removed Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: rem_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Removed Route </td>
+ <td>
+Manifold name: null<br/>
+Geometry type: chain<br/>
+Priority: 22<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: rem_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Reverse Flow </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_kleene">
+Type: ds_kleene <br/>
+</a>
+Physical Type: :ds_kleene(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: reverse_flow_ind<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_source_data">
+Type: ed_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(6) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Temporary Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: tem_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Temporary Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 20<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: tem_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero6866.html">
+circuit_and_section!int
+</a>
+</td> <td>
+<a href="int!hetero6866.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero6866.html">
+int!hetero6866
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero6866.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_duct_ed_conduit1.html">
+dd!join6579
+</a>
+</td> <td>
+<a href="int!ed_duct_ed_conduit1.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_duct_ed_conduit1.html">
+int!ed_duct_ed_conduit1
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_duct_ed_conduit1.dd!join6579!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6579<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero10146.html">
+markers!int
+</a>
+</td> <td>
+<a href="int!hetero10146.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero10146.html">
+int!hetero10146
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero10146.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: markers!int<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,66 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : editor_viewer
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+_pragma(classify_level=restricted)
+_method editor_viewer.highlight_geometry_set()
+	##
+	## Return a geometry_set containing geometries that need to be
+	## highlighted.
+	## 
+
+	>> _if _self.action(:highlight_on_selection).value
+	   _then
+		   ## GED Upgrade - RPS 
+		   ## Add a highlight functionality for gp_consumer based onn
+		   ## their connected service connection record location
+		   # Start Change
+		  >> _if _self.current_editor.current_object.source_collection.name _is :gp_consumer
+		   _then
+			  
+			  l_dataset << gis_program_manager.cached_dataset(:electric)
+			  service_col << l_dataset.collection(:eo_service_connection)
+			  cis_rec << _self.current_editor.current_object.gp_inst_no
+			  service_rec << service_col.select(predicate.eq(:premise_id,cis_rec)).an_element()
+
+			 >> _if service_rec _isnt _unset _andif service_rec.location _isnt _unset
+			  _then
+				 
+				  >> geometry_set.new_with(service_rec.location)
+			  _else
+				  >> geometry_set.new()
+			  _endif
+			  
+		   _else 
+			  
+			  >> _self.current_editor.highlight_geometry_set()
+		     _endif
+		  # End Change
+	   _else
+		   >> geometry_set.new()
+	   _endif
+	
+_endmethod
+$

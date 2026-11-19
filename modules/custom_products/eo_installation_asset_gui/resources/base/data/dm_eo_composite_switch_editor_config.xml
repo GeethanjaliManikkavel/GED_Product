@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<config base="ged_application.cu_object_editor_config">
+    <plugins>
+	 	<plugin name="eo_installation_editor" class_name="eo_composite_switch_editor_plugin"/>
+		
+	</plugins>
+</config>

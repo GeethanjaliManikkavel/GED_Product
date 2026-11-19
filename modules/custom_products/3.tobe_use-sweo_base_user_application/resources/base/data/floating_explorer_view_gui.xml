@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<gui base="office_base_application.floating_explorer_view_gui">
+
+<menu name="menubar" type="menubar">
+    
+    <submenu name="file" mnemonic_id="file_m"/>
+    <submenu name="edit" mnemonic_id="edit_m"/>
+    <submenu name="view" mnemonic_id="view_m"/>
+	
+    <submenu name="object" mnemonic_id="object_m">
+	<action name="edit.edit"          mnemonic_id="edit_m"/>
+	<separator/>
+	<action name="edit.highlight"     mnemonic_id="highlight_m"/>
+	<action name="explorer_inspect.inspect" mnemonic_id="inspect_m"/>
+	<action name="edit.select_in_map" mnemonic_id="menu_select_in_map_m"/>
+	<action name="edit.select_spatial_context_and_goto"    mnemonic_id="goto_m"/>
+    </submenu>
+
+    <submenu name="help" mnemonic_id="help_m"/>
+
+</menu>
+    
+    <toolbar name="edit_selection">
+	<action name="edit.edit"/>
+	<action name="edit.highlight"/>
+	<action name="explorer_inspect.inspect"/>
+	<action name="edit.select_in_map"/>
+ 
+	<pulldown mode="simple" execute="yes">
+	    <action name="edit.goto_primary" /> 
+	    <action name="edit.select_spatial_context_and_goto" /> 
+	    <action name="edit.select_spatial_context_and_goto_new_window" /> 
+	</pulldown>
+    </toolbar>
+    
+</gui>

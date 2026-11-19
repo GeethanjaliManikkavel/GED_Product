@@ -1,0 +1,138 @@
+<!---
+Configures quality check routines for this application.
+
+Routine groups can be defined directly in this file using <group> elements.
+Routine groups defined elsewhere can be included in this configuration using <group_file> elements.
+Groups can be assigned to roles using <role> elements. 
+-->
+
+<config>
+
+	<group_file name="sweo_base_user_application.qm_routine_config"/>
+
+	<group name="eo_cost_object_checks">
+		<routine name="eo_cost_object_qm_routine"/>
+	</group>
+
+	<!-- examples of how to include groups from other configuration files 
+    <group_file name="quality_control.quality_checks_config"/>
+    <group_file name="land_qm_routines.quality_checks_config"/>
+    -->
+
+	<!-- <activity name="eo_qm_electrical_network" groups="circuit_validation,non_design_assurance_circuit_validation,transmission_circuit_validation,equipment_association,conductor_isolating_connectivity,eo_cost_object_checks">
+		<source class_name="eo_qm_design_source"/>
+		<source class_name="eo_qm_circuit_source"/>
+		<source class_name="eo_qm_select_circuit_components_source"/>
+	</activity>
+
+	<activity name="eo_qm_ev_electrical_network" groups="ev_circuit_validation,ev_non_design_assurance_circuit_validation,eo_cost_object_checks">
+		<source class_name="eo_qm_design_source"/>
+		<source class_name="eo_qm_circuit_source"/>
+	</activity>
+
+	<activity name="eo_qm_structural" groups="structural">
+		<source class_name="eo_qm_design_source"/>
+		<source class_name="qm_current_selection_source"/>
+		<source class_name="qm_within_trail_source"/>
+		<source class_name="qm_within_trail_visible_only_source"/>
+		<source class_name="qm_current_window_source"/>
+		<source class_name="qm_current_window_visible_only_source"/>
+	</activity>
+
+	<activity name="eo_qm_data_migration" groups="eo_data_integrity,general">
+		<source class_name="eo_qm_design_source"/>
+		<source class_name="qm_current_selection_source"/>
+	</activity>
+
+	<activity name="eo_qm_electrical_objects" groups="object_validation,eo_cost_object_checks">
+		<source class_name="eo_qm_design_source"/>
+		<source class_name="qm_current_selection_source"/>
+		<source class_name="eo_qm_circuit_source"/>
+		<source class_name="eo_qm_select_circuit_components_source"/>
+	</activity> -->
+	
+	<group name="prim_lvl_validation">
+	<routine name="zero_len_chain_routine"/>
+	<routine name="coincident_geom_routine"/>
+	<!-- <routine name="empty_text_routine"/> -->
+	<!-- <routine name="geometry_mapping_routine"/> -->
+	<!-- <routine name="infinite_arcs_routine"/> -->
+	<routine name="orphan_geometry_routine"/>
+	<!-- <routine name="self_intersect_chain_routine"/>
+	<routine name="mandatory_fields_routine"/> -->
+	<!-- <routine name="eo_unknown_phases_routine"/> -->
+    </group>
+	
+	<group name="ged_circuit_validation">
+	  <routine name="eo_ckt_src_stpr_check_routine"/>
+	  <routine name="eo_circuit_builder_routine"/>
+	  <!-- <routine name="eo_radial_flow_direction_setter_routine"/>
+	       <routine name="eo_voltage_setter_routine"/>
+	       <routine name="eo_network_loops_check_routine"/>
+	       <routine name="eo_unfed_network_routine"/>
+	       <routine name="eo_operational_group_qm_routine"/>
+	       <routine name="eo_transformer_association_check_routine"/>
+	       <routine name="eo_hypernode_annotation_update_routine"/>
+	       <routine name="eo_network_hypernode_connectivity_routine"/> -->
+	</group>
+	
+	<group name="ged_eo_qm_routines">
+	  <!-- <routine name="ged_lt_feeder_to_dt_qc_routine"/> 
+	  <routine name="ged_ht_feeder_to_hn_qc_routine"/>
+	  <routine name="ged_hvds_quality_check_tool_routine"/>
+	  <routine name="ged_qc_pole_and_feeder_pillar_routine"/> -->
+	  <!-- <routine name="ged_change_to_uppercase_routine"/> -->
+	  <!-- <routine name="ged_substation_name_update_routine"/> 
+	  <routine name="ged_composite_switch_update_routine"/> 
+	  <routine name="ged_ckt_and_ckt_src_routine"/> -->
+	  
+	  <!-- <routine name="ged_asset_multiple_installation"/> -->
+	  <routine name="ged_isolate_eqpt_with_existing_status"/>
+	  <routine name="ged_line_segments_fix_connectivity"/>
+	  <routine name="ged_phase_rec_without_asset"/>
+	  <routine name="ged_rmu_and_incoming_cable_or_wire"/>
+	  <routine name="ged_xfrmr_cable_and_wire_status"/>
+	  <routine name="ged_rmu_network_type_and_voltage"/>
+	  <routine name="ged_xfrmr_hanging_status_and_corrupted_geom"/>
+	  <routine name="ged_asset_and_spec_check_routine"/>
+	  <routine name="ged_update_comp_switch_routine"/>
+	  <routine name="ged_update_subs_name_routine"/>
+	</group>
+	
+	<group name="ged_post_circuit_updation">
+	  <!-- <routine name="ged_update_comp_switch_routine"/> 
+	  <routine name="ged_update_subs_name_routine"/> -->
+	  <routine name="ged_update_dt_no_routine"/>
+	  <routine name="ged_update_dt_service_point"/>
+	  <routine name="ged_feeder_code_update_routine"/>
+	  <!-- <routine name="ged_asset_and_spec_check_routine"/> -->
+	</group>
+	
+	<activity name="ged_qm_design_assurance" groups="prim_lvl_validation,ged_eo_qm_routines">
+	  <source class_name="eo_qm_design_source"/>
+	  <source class_name="qm_current_selection_source"/>
+	  <source class_name="qm_within_trail_source"/>
+	  <source class_name="qm_current_window_source"/>
+	  <source class_name="qm_scrapbook_source"/>
+	  <!-- <source class_name="qm_within_trail_visible_only_source"/>
+	       <source class_name="qm_current_window_visible_only_source"/> -->
+	</activity>
+	
+	<!-- <activity name="ged_qm_circuit_build" groups="ged_circuit_validation,ged_post_circuit_updation">
+	  <source class_name="eo_qm_design_source"/>
+	</activity> -->
+	
+	 <!-- <activity name="eo_qm_design_assurance" groups="ged_circuit_validation,ged_eo_qm_routines"> --> <!--equipment_association,conductor_isolating_connectivity,"> structural,schematics,">-->
+	  <!-- <source class_name="eo_qm_design_source"/>
+	</activity> -->
+	
+	<!-- <activity name="eo_qm_publish" groups="ev_circuit_validation,equipment_association,conductor_isolating_connectivity,structural">
+	  <source class_name="eo_qm_design_source"/>
+	</activity> -->
+	
+	<!--<activity name="eo_qm_schematics" groups="schematics">
+	    <source class_name="eo_qm_design_source"/>
+	    <source class_name="qm_current_selection_source"/>
+	    </activity>-->
+	
+      </config>

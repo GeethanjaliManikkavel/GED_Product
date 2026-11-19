@@ -1,0 +1,284 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Service Connection</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Service Connection</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_service_connection</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_service_connection</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field"style="font-weight:bold;" > <td> 
+<a href="eo_service_point.html">
+Service Point
+</a>
+</td> <td>
+<a href="eo_service_point.html#annotation_string">
+Join Aspect: annotation_string<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_service_point.html">
+Service Point
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(eo_service_point.service_connections)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: service_point<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Premise ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_premise_number">
+Type: eo_premise_number <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: premise_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Phasing </td>
+ <td>
+<a href="eo_phase.html">
+Enumerator: eo_phase<br/>
+</a>
+Domains: 143
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: phasing<br/>
+ </td>
+	<td>Indicates which phases are carried or controlled by this wire segment, cable segment or device</td> </tr>
+	<tr class="dd_phys_field" > <td> Connection Type </td>
+ <td>
+<a href="eo_serv_conn_connection_type.html">
+Enumerator: eo_serv_conn_connection_type<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: connection_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Generation Capacity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kW<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: gen_capacity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Max Generation Capacity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: max_gen_capacity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Critical Customer </td>
+ <td>
+<a href="eo_yes_no.html">
+Enumerator: eo_yes_no<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: critical_customer<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Usage </td>
+ <td>
+<a href="eo_serv_conn_usage_type.html">
+Enumerator: eo_serv_conn_usage_type<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: usage<br/>
+ </td>
+	<td>The particular purpose or function that this object performs</td> </tr>
+	<tr class="dd_derived_field" > <td> Type </td>
+ <td>
+<a href="eo_serv_conn_connection_type.html">
+Enumerator: eo_serv_conn_connection_type<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Default Class </td>
+ <td>
+<a href="eo_energy_consumer_class.html">
+Enumerator: eo_energy_consumer_class<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: default_class<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Profile Class </td>
+ <td>
+<a href="eo_energy_consumer_class.html">
+Enumerator: eo_energy_consumer_class<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: cis_profile_class<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_meter.html">
+Meter
+</a>
+</td> <td>
+<a href="eo_meter.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_meter.html">
+Meter
+</a>
+<br/>
+Intermediate Table: dd_table(int!eo_service_co_eo_meter)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_meter.service_connection)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: meter<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Service Point Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: service_point_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_service_co_eo_meter.html">
+dd!join15473
+</a>
+</td> <td>
+<a href="int!eo_service_co_eo_meter.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_service_co_eo_meter.html">
+int!eo_service_co_eo_meter
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_service_co_eo_meter.dd!join15473!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join15473<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,577 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_consumer_mapping_tool_gui_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines and implements the GED Consumer Mapping Tool engine, which reads consumer data from Excel/CSV, validates GIS network and land records, automatically creates or updates service points, service lines, connector points, and service connections in the electric network, handles multiple feeders and error conditions, and logs detailed mapping results.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_consumer_mapping_tool_gui_plugin)
+$
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+def_slotted_exemplar(:ged_consumer_mapping_tool_gui_plugin,
+	{
+		{:items,_unset},
+		
+		{:engine,_unset}
+		
+	},:plugin)
+$
+
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+ged_consumer_mapping_tool_gui_plugin.define_slot_access(:engine,:readable,:public)	
+$
+
+
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+ged_consumer_mapping_tool_gui_plugin.define_slot_access(:items,:readable,:public)	
+$
+
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+## 
+## Action Definitions
+## ------------------
+## <action_name>:
+##	<pupose>
+##	Toolbar: image_button_item
+##	Dialog : button_item
+##	Menubar: menu_button_item
+##
+ged_consumer_mapping_tool_gui_plugin.define_shared_constant(
+	:action_definitions,
+	keyed_set.new_with(
+		sw_action_def.new(
+			:xml_folder_browse,
+			:action_message, :xml_folder_browse|()|,
+			:menu_control,:button_item,
+			:dialog_control,:button_item),
+		
+		sw_action_def.new(
+			:Run,
+			:help_id,ged_consumer_mapping_tool_gui_plugin.help_id,
+			:action_message,:|run()|,
+			:image,{:import_data,ged_consumer_mapping_tool.module_name},
+			:dialog_control,:button_item) ,
+		sw_action_def.new(
+			:quit,
+			:help_id,ged_consumer_mapping_tool_gui_plugin.help_id,
+			:action_message,:|quit()|,
+			:image,{:import_data,ged_consumer_mapping_tool.module_name},
+			:dialog_control,:button_item) ,
+
+
+		sw_action_def.new(
+			:log_directory_browse,
+			:action_message, :log_directory_browse|()|,
+			:help_id,ged_consumer_mapping_tool_gui_plugin.help_id,
+			:menu_control,:button_item,
+			:dialog_control,:button_item),
+
+		sw_action_def.new(
+			:xml_file_folder, #The "XML Files Folder" text item		
+			:dialog_control, :text_item,
+			:help_id, ged_consumer_mapping_tool_gui_plugin.help_id,
+			:short_help_text, :xml_file_sh,
+			:editable?,_true),
+
+		sw_action_def.new(
+			:log_directory_folder, #The "Log Directory" text item		
+			:dialog_control, :text_item,
+			:short_help_text, :log_file_sh,
+			:editable?,_true),
+		
+		sw_action_def.new(
+			:interrupt,
+			:help_id, ged_consumer_mapping_tool_gui_plugin.help_id,
+			:action_message,:|interrupt()|,
+			:image,{:interrupt,ged_consumer_mapping_tool.module_name},
+			:enabled?,_true,
+			:dialog_control,:button_item),
+
+		sw_action_def.new(
+			:validate,
+			:help_id, ged_consumer_mapping_tool_gui_plugin.help_id,
+			:action_message,:|validate()|,
+			:image,{:interrupt,ged_consumer_mapping_tool.module_name},
+			:enabled?,_true,
+			:dialog_control,:button_item)
+		
+		  ),
+	:public
+			       )
+$
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.init(_gather args)
+	## Description: Initialises self's slots and returns self
+	## 
+	## Parameters : As required by the super implemenation
+	## 
+	## Returns    : The instance of the plugin
+
+	# Call the super implementation
+	_super.init(_scatter args)
+	
+	#--- CREATES INSTANCE FOR SLOTS ---
+	.items << property_list.new()
+
+	.engine << ged_consumer_mapping_tool.new()
+
+	.engine.add_dependent(_self)
+
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.build_gui(a_container)
+	## 
+	## 
+	.items[:paned_window] << a_container
+	
+	top_rc << rowcol.new(a_container,
+			     _unset,1,
+			     :pixel,
+			     :style,:top_level,
+			     :resize?,_true,
+			     :col_alignment,:fill,
+			     :row_alignment,:fill,
+			     :outer_spacing,10,
+			     :row_spacing,15)
+
+ 	group_box1 << group_box.new( top_rc, "", :row, 1, :col, 1,
+                               :col_alignment, :fill )
+	
+	rd_grp <<  rowcol.new(group_box1,2,2,:pixel,:row_spacing, 0, :style, :group_box)
+	.items[:radio_grp] << rg << radio_group.new( rd_grp, :always_one?, _true, :model, _self )
+
+	.items[:item1] << r1 << radio_item.new(rd_grp,_self.message(:item1) ,:row, 1, :col, 2)
+	rg.manage_child( r1, :one )
+
+	.items[:item2] <<  r2 << radio_item.new( rd_grp,_self.message(:item2) ,:row, 1, :col, 1)
+	rg.manage_child( r2, :two )
+
+	rg.change_selector << :|enable_toggle()|
+	.items[:item3]  << toggle_item.new( rd_grp,_self.message(:item3),:row, 2,:col,1,:enabled?,_false)
+	
+	
+	#-------- XML Files Folder SECTION -------
+	ch_rc << rowcol.new(top_rc,_unset,3,
+			    :pixel,
+			    :style,:nested,
+			    :resize?,_true ,
+			    :row_alignment,:fill,
+			    :col_spacing,10,
+			    :row_spacing,15,
+			    :col_alignment,:centre,
+			    :row,2,:col,1)
+	
+
+	l_label << label_item.new(ch_rc,_self.message(:xml_file_folder))
+
+	.items[:input_text_item] << _self.action(:xml_file_folder).place_control_on(ch_rc, :dialog)
+
+	.items[:input_text_item].resize? << _true  
+
+
+	.items[:input_btn] << _self.action(:xml_folder_browse).place_control_on(ch_rc, :dialog )
+
+	.items[:input_text_item].min_width << 75
+	
+
+	#-------------- LOG DIRECTORY SECTION -----------------
+	
+	
+	l_label << label_item.new(ch_rc,_self.message(:log_directory_folder))
+				  
+
+	.items[:log_text_item] << _self.action(:log_directory_folder).place_control_on(ch_rc, :dialog )
+
+	.items[:log_text_item].resize? << _true
+
+	.items[:log_btn] << _self.action(:log_directory_browse).place_control_on(ch_rc, :dialog )
+
+	.items[:log_text_item].min_width << 75	
+
+	#------------- BUTTON SECTION ----------------------
+	
+	
+	btn_ch_rc << rowcol.new(top_rc,1,_unset,
+				:pixel,
+				:style,:button_box,
+				:col_spacing,25,
+				:resize?,_true ,
+				:row_alignment,:fill,
+				:col_alignment,:centre)
+
+	validate_btn << _self.action(:validate).place_control_on( btn_ch_rc, :dialog )
+
+	validate_btn.min_width << 100
+	
+	generate_btn << _self.action(:Run).place_control_on( btn_ch_rc, :dialog )
+
+	generate_btn.min_width << 100
+
+	interrupt_btn << _self.action(:interrupt).place_control_on( btn_ch_rc, :dialog )
+
+	interrupt_btn.min_width << 100
+
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GOA,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.enable_toggle()
+	## 
+	##
+	_if .items[:radio_grp].value _is :two _then
+		.items[:item3].enabled? << _true
+	_elif .items[:radio_grp].value _is :one _then
+		.items[:item3].enabled? <<  _false 
+	_endif 	
+_endmethod
+$
+
+
+#------------------------- BROWSE METHODS --------------------------------
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.xml_folder_browse()
+	## 
+	## This method is used to activate the directory selection
+	## dialog on click on the 'Browse' button.
+	##
+	
+	_self.activate_file_selection(:xml_file_folder)
+	
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.log_directory_browse()
+	
+	## 
+	## This method is used to activate the directory selection
+	## dialog on click on the 'Browse' button.
+	## 
+	_self.activate_directory_selection(:log_directory_folder)
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_private _method ged_consumer_mapping_tool_gui_plugin.activate_file_selection(input)
+
+	
+	_self.action(:xml_folder_browse).enabled? << _true
+
+	dialog << file_dialog.new(_self)
+	dialog.title << _self.message(:select_csv)
+	dialog.filter << _self.message(:csv_type) 
+	dialog.ok_message << :directory_selected|()|
+	dialog.activate_relative_to(dialog.title, _self.top_frame)
+	
+	_self.action(:xml_folder_browse).enabled? << _true 
+	_self.action(:log_directory_browse).enabled? << _true 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.directory_selected(dialog)
+	## 
+	## This method is used to store the path selected in the text
+	## item action created.
+	##
+	file_path << dialog
+	_if dialog _is _unset _orif dialog = ""
+	_then
+		_return
+	_endif
+
+	# Directly update the text item
+	_self.action(:xml_file_folder).value << dialog
+	
+	_self.action(:log_directory_browse).enabled? << _true 
+	_self.action(:xml_folder_browse).enabled? << _true
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_private _method ged_consumer_mapping_tool_gui_plugin.activate_directory_selection(input)
+
+	
+	_self.action(:xml_folder_browse).enabled? << _true
+	
+	_if input _is _unset _then _return _endif
+	
+	#-------------------- Initial Directory to be opened -------------------------
+	
+	f_path << system.pathname_up(system.user_application_data_path(),1) + "\temp"
+	
+
+	_if _not (system.file_exists? (f_path))
+	_then 	
+		system.mkdir(f_path)	
+	_endif
+
+	#--------------- Open Window Standard Dialog ---------------------------
+
+	
+	dialog  << file_dialog.new(
+						_self,
+						{:log_path_selected|()|, input},
+						"",
+						:directory, f_path,
+						:operation, :select_directory,
+						:title, _self.message(:select_dir)
+						)
+	
+        
+	dialog.activate()
+	
+	_self.action(:xml_folder_browse).enabled? << _true  
+	_self.action(:log_directory_browse).enabled? << _true  
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.log_path_selected(input,p_path,ok?)
+	## 
+	## This method is used to store the path selected in the text
+	## item action created.
+	##
+	_if ok? _is _false
+	_then
+		
+		_self.action(:xml_folder_browse).enabled? << _true
+		_self.action(:log_directory_browse).enabled? << _true 
+	_else
+		
+		directory_path << system.pathname_for_directory(p_path)
+			
+		_self.action(input).value << directory_path
+	_endif
+	_self.action(:log_directory_browse).enabled? << _true 
+	_self.action(:xml_folder_browse).enabled? << _true
+_endmethod
+$
+
+#-------------------------- Running Tool -----------------------
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.validate()
+	## 
+	## Used to run the tool
+	##
+	_self.action(:xml_file_folder).enabled? << _false
+	_self.action(:log_directory_folder).enabled? << _false
+	_self.action(:xml_folder_browse).enabled? << _false
+	_self.action(:log_directory_browse).enabled? << _false
+	_self.action(:interrupt).enabled? << _true
+
+	_self.check_target_view_writable?()
+	app << smallworld_product.application(:sweo_wm_dm_user)
+	
+	_if app _is _unset
+	_then	
+		condition.raise(:map_tool_application_not_started,
+				:text_item,_self.message(:app_error))
+	_endif
+	
+	#1: Check xml_files folder has been selected or not.
+	#2: Check log directory has been selected or not.
+	
+	_for a_action_key _over {:xml_file_folder}.fast_elements()	         
+	_loop
+		csv_path << _self.action(a_action_key).value
+		_if csv_path _is _unset _orif
+		    csv_path = ""
+		_then
+			.items[:input_text_item].enabled? <<_true 
+			.items[:input_btn].enabled? << _true
+			.items[:log_text_item].enabled? <<_true 
+			.items[:log_btn].enabled? << _true
+			condition.raise(:map_tool_xml_file_not_entered,:text_item,_self.message(a_action_key))			
+		_endif 
+	_endloop
+	
+	_for a_action_key _over {:log_directory_folder}.fast_elements()
+	_loop
+		log_path << _self.action(a_action_key).value		
+		_if log_path _is _unset _orif
+		    log_path = ""
+		_then	
+			condition.raise(:map_tool_log_dir_not_entered,
+					:text_item,_self.message(a_action_key))
+		_endif 
+	_endloop
+
+	###Runing engine based on seletion of running or deletion
+
+	l_toggle_value << .items[:item3].value
+	
+	_if .items[:radio_grp].value _is :two _then
+		.engine.delete_data(csv_path,log_path,l_toggle_value)
+	_elif .items[:radio_grp].value _is :one _then 
+		.engine.validate_data(csv_path,log_path,_self)
+	_endif 
+	
+	
+	.items[:input_text_item].enabled? <<_true 
+	.items[:input_btn].enabled? << _true
+	.items[:log_text_item].enabled? <<_true 
+	.items[:log_btn].enabled? << _true
+
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.run()
+	## 
+	## Used to run the tool
+	##
+	_self.action(:interrupt).enabled? << _true
+	_self.action(:Run).enabled? << _false
+
+	_self.action(:xml_file_folder).enabled? << _true
+	_self.action(:log_directory_folder).enabled? << _true
+	_self.action(:xml_folder_browse).enabled? << _true
+	_self.action(:log_directory_browse).enabled? << _true
+	.engine.run_data()	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.interrupt()
+	##
+	## Description: This method is used to interrupt the process running.
+	## 
+	## Parameters : <None>
+	## 
+	## Returns    : <Nothing>
+	##
+	.engine.interrupt_engine()
+
+	_self.framework.set_status_info(_self.message(:interrupted))
+	_self.action(:interrupt).enabled? << _false
+	_self.action(:Run).enabled? << _true
+	_self.action(:xml_file_folder).enabled? << _true
+	_self.action(:log_directory_folder).enabled? << _true
+	_self.action(:xml_folder_browse).enabled? << _true
+	_self.action(:log_directory_browse).enabled? << _true
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.note_change(who,what,data)
+	## 
+	##
+	_if _not (who = .engine)
+	_then
+		_return
+	_endif
+	_if what _is :status
+	_then
+		_self.framework.set_status_info(data)
+		_if data =  _self.message(:validate_com) _orif data = _self.message(:completed)
+		     
+		_then
+			_self.action(:interrupt).enabled? << _false
+			_self.action(:Run).enabled? << _true
+			_self.action(:xml_file_folder).enabled? << _true
+			_self.action(:log_directory_folder).enabled? << _true
+			_self.action(:xml_folder_browse).enabled? << _true
+			_self.action(:log_directory_browse).enabled? << _true
+		_endif
+	_elif what _is :completed
+	_then 
+		_self.framework.set_status_info(_self.message(:completed))
+		_self.action(:interrupt).enabled? << _false
+		_self.action(:Run).enabled? << _true
+		_self.action(:xml_file_folder).enabled? << _true
+		_self.action(:log_directory_folder).enabled? << _true
+		_self.action(:xml_folder_browse).enabled? << _true 
+		_self.action(:log_directory_browse).enabled? << _true
+	_elif  what _is :error
+	_then
+		_self.action(:interrupt).enabled? << _false
+		_self.action(:run).enabled? << _true		
+		_self.show_message(data)
+		_self.framework.set_status_info(_self.message(:error_occured))
+	_endif 	
+	
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.pre_activation()
+	## 
+	##
+	
+	_self.framework.set_status_info(_self.message(:ready))
+	
+	_self.action(:interrupt).enabled? << _false
+
+	_self.action(:run).enabled? << _true
+
+	_self.action(:xml_file_folder).value << _unset
+
+	_self.action(:log_directory_folder).value << _unset
+	
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.check_engine_status?
+	## 
+	##
+	_try _with a_cond
+		
+	     _if .engine.run_status _is :running
+	     _then
+		     condition.raise(:mig_tool_engine_running)
+	     _endif
+
+	     _return _true
+
+	_when error
+
+		_self.show_message(a_cond.report_contents_string)
+
+		_return
+	_endtry
+	
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GED,mapping_tool})
+_method ged_consumer_mapping_tool_gui_plugin.check_target_view_writable?()
+	## 
+	##
+
+	a_view << gis_program_manager.cached_dataset(:electric)
+	_if _not a_view.writable?
+	_then
+		_self.framework.set_status_info(_self.message(:ready))
+		
+		condition.raise(:map_tool_view_read,
+				:view_dataset,a_view.name.write_string)
+	_endif
+	
+_endmethod
+$

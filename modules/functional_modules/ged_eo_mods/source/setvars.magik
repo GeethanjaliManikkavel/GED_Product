@@ -1,0 +1,81 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines global helper procedures and shortcuts for GIS datasets, maps, apropos lookup, and convenient object printing utilities.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_block 
+	!global_auto_declare?! << _true
+_endblock
+$
+
+_block
+	setvars << _proc @setvars()
+			   _global gpm,v,ev,lv,paf,pam
+			   gpm << gis_program_manager
+			   write("gpm = gis_program_manager")
+			 
+			   v   << gis_program_manager.cached_dataset(:gis)
+			   write("v = gis_ds_view(Gis)")
+			
+			   ev  << gis_program_manager.cached_dataset(:electric)
+			   write("ev = gis_ds_view(Electric)")
+			   
+			   lv << gis_program_manager.cached_dataset(:land)
+			   write("lv = gis_ds_view(Land)")
+
+			   cs << gis_program_manager.cached_dataset(:cis)
+			   write("cs = gis_ds_view(cis)")
+			   
+			   paf << smallworld_product.application(:sweo_wm_dm_user)
+
+			   patm << smallworld_product.application(:ged_tm_integrated_application)
+
+			   _if patm _isnt _unset _then
+				   write("patm = application(ged_tm_integrated_application)")
+			   _endif
+			   
+			   _if paf _isnt _unset _then
+				   write("paf = sweo_base_user_application(sweo_wm_dm_user)")
+				   pam << paf.plugin(:maps).current_map
+				   write("pam = map(EO)")
+				   ##tr  << paf.databus.request_data(:map_trail)[2]
+			   _endif
+
+			   _global me
+			
+		   _endproc 
+	
+	
+	   ap << _proc @ap(str)
+		      apropos(str)
+	      _endproc
+	
+_endblock
+$
+
+_method object.p
+	print(_self )
+_endmethod
+$
+
+_method object.ap(str)
+	_self.apropos(str)
+_endmethod 
+$

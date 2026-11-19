@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="xlsx">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="device_type" external_name="Device Type" out_name="Device Type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="Lifecycle Status" type="String"/>
+	<field internal_name="source_network_type" external_name="Primary Network Type" out_name="Primary Network Type" type="String"/>
+	<field internal_name="source_nominal_voltage_pp" external_name="Primary Nominal Voltage" out_name="Primary Nominal Voltage" type="String"/>
+	<field internal_name="load_network_type" external_name="Secondary Network Type" out_name="Secondary Network Type" type="String"/>
+	<field internal_name="load_nominal_voltage_pp" external_name="Secondary Nominal Voltage" out_name="Secondary Nominal Voltage" type="String"/>
+	<field internal_name="total_apparent_power" external_name="Total Apparent Power" out_name="Total Apparent Power" type="String"/>
+	<field internal_name="existing_phasing" external_name="Existing Phasing" out_name="Existing Phasing" type="String"/>
+	<field internal_name="future_phasing" external_name="Future Phasing" out_name="Future Phasing" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="Circuit ID" type="String"/>
+	<field internal_name="circuit_id2" external_name="Circuit ID2" out_name="Circuit ID2" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="Name" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="Alias" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="bank_configuration" external_name="Bank Configuration" out_name="Bank Configuration" type="String"/>
+	<field internal_name="kva_demand" external_name="Apparent Power Demand" out_name="Apparent Power Demand" type="String"/>
+	<field internal_name="customer_count" external_name="Customer Count" out_name="Customer Count" type="String"/>
+	<field internal_name="special_loading" external_name="Special Loading" out_name="Special Loading" type="String"/>
+	<field internal_name="banked_ind" external_name="Banked" out_name="Banked" type="String"/>
+	<field internal_name="parallel_ind" external_name="Parallel" out_name="Parallel" type="String"/>
+	<field internal_name="structure_mounting" external_name="Structure Mounting" out_name="Structure Mounting" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="Mounting" type="String"/>
+	<field internal_name="scada_type" external_name="SCADA Type" out_name="SCADA Type" type="String"/>
+	<field internal_name="scada_control_id" external_name="SCADA Control ID" out_name="SCADA Control ID" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="Location Description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+	<field internal_name="source_data" external_name="Source Data" out_name="Source Data" type="String"/>
+</schema>

@@ -1,0 +1,675 @@
+_package sw
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Division,Sub_Division,Town,Circle})
+_method sweo_rwo_record.ged_br_update_land_mand_fields()
+	## Business Rule to Update the Division Name and Division Number
+	##
+	#_local l_app <<smallworld_product.application(:sweo_wm_dm_user)
+
+	_if smallworld_product.application(:sweo_wm_dm_user) _isnt _unset 
+	_then
+		app << smallworld_product.application(:sweo_wm_dm_user)
+	_elif smallworld_product.application(:ged_tm_integrated_application) _isnt _unset 
+	_then
+		app << smallworld_product.application(:ged_tm_integrated_application)
+	_endif
+		
+	# Update Division Name and Division Number
+#	div_bndry << gis_program_manager.databases[:land].collection(:division_boundary)
+#
+#	_if _self.source_collection.name _is :sub_substation
+#	_then
+#		l_pred << div_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+#	_else
+#		l_pred << div_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+#	_endif
+#
+#	_if _self.has_field?(:gp_division_number) _andif
+#	    _self.has_field?(:gp_division_name)
+#	_then
+#		_if l_pred.size > 1
+#		_then
+#			_self.to_find_boundary(div_bndry)
+#		_endif
+#		
+#		_if l_pred.size <> 0 
+#		_then
+#			_self.gp_division_number << l_pred.an_element().gp_division_number
+#			_self.gp_division_name << l_pred.an_element().gp_division_name.uppercase
+#		_endif
+#
+#		_if _self.source_collection.name _is :sub_substation _andif
+#		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+#		_then
+#			_for a_rec _over int_recs.fast_elements()
+#			_loop
+#				_if a_rec.has_field?(:gp_division_number) _andif
+#				    a_rec.has_field?(:gp_division_name)
+#				_then
+#					a_rec.gp_division_number << _self.gp_division_number
+#					a_rec.gp_division_name << _self.gp_division_name
+#				_endif
+#			_endloop
+#		_endif
+#	_endif
+
+	# Update Sub Division Name and Division Number
+#	sub_div_bndry << gis_program_manager.databases[:land].collection(:sub_division_boundary)
+#
+#	_if _self.source_collection.name _is :sub_substation
+#	_then
+#		l_pred << sub_div_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+#	_else
+#		l_pred << sub_div_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+#	_endif 
+#	
+#	_if _self.has_field?(:gp_sub_division_number) _andif
+#	    _self.has_field?(:gp_sub_division_name)
+#	_then
+#		_if l_pred.size > 1 
+#		_then
+#			_self.to_find_boundary(sub_div_bndry)
+#		_endif
+#
+#		_if l_pred.size <> 0 
+#		_then
+#			_self.gp_sub_division_number << l_pred.an_element().gp_sub_division_no
+#			_self.gp_sub_division_name << l_pred.an_element().gp_name.uppercase
+#		_endif
+#
+#		_if _self.source_collection.name _is :sub_substation _andif
+#		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+#		_then
+#			_for a_rec _over int_recs.fast_elements()
+#			_loop
+#				_if a_rec.has_field?(:gp_sub_division_number) _andif
+#				    a_rec.has_field?(:gp_sub_division_name)
+#				_then
+#					a_rec.gp_sub_division_number << _self.gp_sub_division_number
+#					a_rec.gp_sub_division_name << _self.gp_sub_division_name
+#				_endif
+#			_endloop
+#		_endif
+#	_endif
+
+	# Update Town Name
+	town_bndry << gis_program_manager.databases[:land].collection(:town_boundary)
+
+	_if _self.source_collection.name _is :sub_substation
+	_then
+		l_pred << town_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+	_else 
+		l_pred << town_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+	_endif 
+	
+	_if _self.has_field?(:gp_town)
+	_then
+		_if l_pred.size > 1
+		_then
+		
+			_self.to_find_boundary(town_bndry)
+		_endif
+
+		_if l_pred.size <> 0 
+		_then
+			_if l_pred.an_element().gp_name _is _unset 
+			_then
+				app.show_message("No Town Name in the Town Boundary Record ID : ",l_pred.an_element().id)
+			_else
+				_self.gp_town << l_pred.an_element().gp_name.uppercase
+			_endif
+		_endif
+
+		_if _self.source_collection.name _is :sub_substation _andif
+		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+		_then
+			_for a_rec _over int_recs.fast_elements()
+			_loop
+				_if a_rec.has_field?(:gp_town)
+				_then
+					a_rec.gp_town << _self.gp_town
+				_endif
+			_endloop
+		_endif
+	_endif
+
+	# Update Circle Name
+	circle_bndry << gis_program_manager.databases[:land].collection(:circle_boundary)
+
+	_if _self.source_collection.name _is :sub_substation
+	_then
+		l_pred << circle_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+	_else
+		l_pred << circle_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+	_endif 
+	
+	_if _self.has_field?(:gp_circle)
+	_then
+		_if l_pred.size > 1
+		_then
+			_self.to_find_boundary(circle_bndry)
+		_endif
+
+		_if l_pred.size <> 0 
+		_then
+			_if l_pred.an_element().gp_name _is _unset 
+			_then
+				app.show_message("No Circle Name in the Circle Boundary Record ID :  ",l_pred.an_element().id)
+			_else
+				_self.gp_circle << l_pred.an_element().gp_name.uppercase
+			_endif
+			
+		_endif
+
+		_if _self.source_collection.name _is :sub_substation _andif
+		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+		_then
+			_for a_rec _over int_recs.fast_elements()
+			_loop
+				_if a_rec.has_field?(:gp_circle)
+				_then
+					a_rec.gp_circle << _self.gp_circle
+				_endif
+			_endloop
+		_endif
+	_endif
+
+	# Update Constituency Name
+	const_bndry << gis_program_manager.databases[:land].collection(:gp_constituencies_boundary)
+
+	_if _self.source_collection.name _is :sub_substation
+	_then
+		l_pred << const_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+	_else
+		l_pred << const_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+	_endif 
+	
+	_if _self.has_field?(:gp_constituency)
+	_then
+		_if l_pred.size > 1
+		_then
+			_self.to_find_boundary(const_bndry)
+		_endif
+
+		_if l_pred.size <> 0 
+		_then
+			_if l_pred.an_element().gp_constituency_name _is _unset 
+			_then
+				app.show_message("No Constituency Name in the Constituency Boundary Record ID : ",l_pred.an_element().id)
+			_else
+				_self.gp_constituency << l_pred.an_element().gp_constituency_name.uppercase
+			_endif
+			
+		_endif
+
+		_if _self.source_collection.name _is :sub_substation _andif
+		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+		_then
+			_for a_rec _over int_recs.fast_elements()
+			_loop
+				_if a_rec.has_field?(:gp_constituency)
+				_then
+					a_rec.gp_constituency << _self.gp_constituency
+				_endif
+			_endloop
+		_endif
+	_endif
+
+	# Update Village Name
+	village_bndry << gis_program_manager.databases[:land].collection(:gp_village_boundary)
+
+	_if _self.source_collection.name _is :sub_substation
+	_then
+		l_pred << village_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+	_else
+		l_pred << village_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+	_endif 
+	
+	_if _self.has_field?(:gp_village)
+	_then
+		_if l_pred.size > 1
+		_then
+			_self.to_find_boundary(village_bndry)
+		_endif
+
+		_if l_pred.size <> 0  
+		_then
+			_if l_pred.an_element().gp_village_name _is _unset 
+			_then
+				app.show_message("No Village Name in the Village Boundary Record ID : ",l_pred.an_element().id)
+			_else
+				_self.gp_village << l_pred.an_element().gp_village_name.uppercase
+			_endif
+		_endif
+
+		_if _self.source_collection.name _is :sub_substation _andif
+		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+		_then
+			_for a_rec _over int_recs.fast_elements()
+			_loop
+				_if a_rec.has_field?(:gp_village)
+				_then
+					a_rec.gp_village << _self.gp_village
+				_endif
+			_endloop
+		_endif
+	_endif
+
+	# Update Taluka Name
+	tlk_bndry << gis_program_manager.databases[:land].collection(:gp_taluka_boundary)
+
+	_if _self.source_collection.name _is :sub_substation
+	_then
+		l_pred << tlk_bndry.select(predicate.interacts(:geographic_area,_self.perform(:extent)))
+	_else
+		l_pred << tlk_bndry.select(predicate.interacts(:geographic_area,_self.perform(_self.get_default_geometry_field_name())))
+	_endif 
+	
+	_if _self.has_field?(:gp_taluka)
+	_then
+		_if l_pred.size > 1
+		_then
+			_self.to_find_boundary(tlk_bndry)
+		_endif
+
+		_if l_pred.size <> 0 
+		_then
+			_if l_pred.an_element().gp_taluka_name _is _unset 
+			_then
+				app.show_message("No Taluka Name in the Taluka Boundary Record ID : ",l_pred.an_element().id)
+			_else
+				_self.gp_taluka << l_pred.an_element().gp_taluka_name.titlecase
+			_endif		
+		_endif
+
+		_if _self.source_collection.name _is :sub_substation _andif
+		    _not (int_recs << _self.owned_world_geometries().rwo_set()).empty?
+		_then
+			_for a_rec _over int_recs.fast_elements()
+			_loop
+				_if a_rec.has_field?(:gp_taluka)
+				_then
+					a_rec.gp_taluka << _self.gp_taluka
+				_endif
+			_endloop
+		_endif
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Division,Sub_Division,Town,Circle})
+_method sweo_rwo_record.to_find_boundary(boundary)
+	## 
+	## 
+	_local source_view << gis_program_manager.databases[:electric]
+
+	#_self << obj
+	
+	_if _self.source_collection.name _isnt :sub_substation _andif
+	    _self.perform(_self.get_default_geometry_field_name()).geom_type _is :point
+	_then
+		condition.raise(:user_error,:string, write_string("Overlaying More Than One ",boundary.external_name,"...Please Choose One!!!"))
+	_elif _self.source_collection.name _isnt :sub_substation _andif
+	      _self.perform(_self.get_default_geometry_field_name()).geom_type _is :chain
+	_then
+		l_ps_pnt << pseudo_point.new_for_world(_self.route.first_coord,source_view.world)
+		l_pred << boundary.select(predicate.interacts(:geographic_area,l_ps_pnt))
+	_else 
+		l_ps_pnt << pseudo_point.new_for_world(_self.extent.bounds.centre,source_view.world)
+		l_pred << boundary.select(predicate.interacts(:geographic_area,l_ps_pnt))
+	_endif
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Uppercase})
+_method sweo_rwo_record.ged_br_update_field_value_to_uppercase()
+	## Business Rule to update Station Name, Alias, IVR Number
+	## field values to Uppercase
+	##
+	_if _self.has_field?(:gp_station_name) _andif
+	    _self.gp_station_name _isnt _unset
+	_then
+		_self.gp_station_name << _self.gp_station_name.uppercase
+	_endif
+
+	_if _self.has_field?(:alias) _andif
+	    _self.alias _isnt _unset
+	_then
+		_self.alias << _self.alias.uppercase
+	_endif
+
+	_if _self.has_field?(:gp_ivr_no) _andif
+	    _self.gp_ivr_no _isnt _unset
+	_then
+		_self.gp_ivr_no << _self.gp_ivr_no.uppercase
+	_endif
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Network_Type,Nominal_Voltage})
+_method sweo_rwo_record.br_validate_net_type_nml_volt()
+	## Business Rule to validate the Network Type and Nominal Voltage
+	##
+
+	l_ehv << rope.new_with(unit_value.new(110.000,:kV),unit_value.new(220.000,:kV))
+	l_hv << rope.new_with(unit_value.new(33.000,:kV))
+	l_mv << rope.new_with(unit_value.new(11.000,:kV))
+	l_lv << rope.new_with(unit_value.new(220.000,:V),unit_value.new(240.000,:V),unit_value.new(440.000,:V))
+	l_err << _unset
+
+	_if _self.source_collection.name _is :eo_power_xfrmr_inst
+	_then
+		_if _self.source_network_type = "EHV" _andif
+		    _not l_ehv.eq_includes?(_self.source_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.source_network_type = "HV" _andif
+		      _not l_hv.eq_includes?(_self.source_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.source_network_type = "MV" _andif
+		      _not l_mv.eq_includes?(_self.source_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.source_network_type = "LV" _andif
+		      _not l_lv.eq_includes?(_self.source_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_endif
+
+		_if _self.load_network_type = "EHV" _andif
+		    _not l_ehv.eq_includes?(_self.load_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.load_network_type = "HV" _andif
+		      _not l_hv.eq_includes?(_self.load_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.load_network_type = "MV" _andif
+		      _not l_mv.eq_includes?(_self.load_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.load_network_type = "LV" _andif
+		      _not l_lv.eq_includes?(_self.load_nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_endif
+	_elif _self.has_field?(:nominal_voltage) _andif
+	      _self.has_field?(:network_type)
+	_then
+		_if _self.network_type = "EHV" _andif
+		    _not l_ehv.eq_includes?(_self.nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.network_type = "HV" _andif
+		      _not l_hv.eq_includes?(_self.nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.network_type = "MV" _andif
+		      _not l_mv.eq_includes?(_self.nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_elif _self.network_type = "LV" _andif
+		      _not l_lv.eq_includes?(_self.nominal_voltage_pp)
+		_then
+			l_err << "error"
+		_endif
+	_endif
+
+	_if l_err _isnt _unset
+	_then
+		_self.handle_business_rule_error("Check the Combination of Network Type and Nominal Voltage Values, please give a Nominal Voltage PP value based on Network Type.")
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Network_Type,Nominal_Voltage})
+_method sweo_rwo_record.br_validate_network_type_connectivity()
+	## 
+	##
+	l_colls << property_list.new_with(:eo_cable_segment_inst,{:route},
+					  :eo_wire_segment_inst,{:route},
+					  :eo_connector_segment_inst,{:route},
+					  :eo_isolating_eqpt_inst,{:connector},
+					  :eo_protective_eqpt_inst,{:location},
+					  :gp_current_transformer,{:location},
+					  :gp_potential_transformer,{:location},
+					  :eo_network_hypernode,{:pin1,:pin2},
+					  :eo_service_point,{:location})
+	_if l_colls.includes_key?(_self.source_collection.name)
+	_then
+		_for geom_name _over l_colls[_self.source_collection.name].fast_elements()
+		_loop
+			cr_geom << _self.perform(geom_name)
+			_if cr_geom _is _unset
+			_then
+				# Rules will not applicable for Internals through Templates
+				_return
+			_else
+				l_err << _self.validate_network_type_connectivity(_self.source_view.world)
+			_endif
+			
+			_if l_err _isnt _unset
+			_then
+				_self.handle_business_rule_error("Please Connect Same Voltage Type and Value Records...!!!")
+			_endif 
+		_endloop
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={sweo_rwo_record})
+_method sweo_rwo_record.validate_network_type_connectivity(l_world)
+	## 
+	##
+	l_err << _unset
+
+	l_colls << property_list.new_with(:eo_cable_segment_inst,{:route},
+					  :eo_wire_segment_inst,{:route},
+					  :eo_connector_segment_inst,{:route},
+					  :eo_isolating_eqpt_inst,{:connector},
+					  :eo_protective_eqpt_inst,{:location},
+					  :gp_current_transformer,{:location},
+					  :gp_potential_transformer,{:location},
+					  :eo_network_hypernode,{:pin1,:pin2},
+					  :eo_service_point,{:location})
+	l_db << _self.source_view.rwo_set()
+	_if l_colls.includes_key?(_self.source_collection.name)
+	_then
+
+		p_geom << rope.new_with(:location,:pin1,:pin2)
+		_for geom_name _over l_colls[_self.source_collection.name].fast_elements()
+		_loop
+			_try _with cond
+				cr_geom << _self.perform(geom_name)
+				_if cr_geom _is _unset
+				_then
+					# Rules will not applicable for Internals through Templates
+					_return
+				_endif
+				par_con_geom << rwo_set.new()
+				_if p_geom.includes?(geom_name)
+				_then
+					p_point <<pseudo_point.new_for_world(cr_geom.a_coord(),l_world)#_self.source_view.world)
+
+					l_pred << l_db.select((predicate.interacts(:location,p_point)) _or (predicate.interacts(:route,p_point)) _and (predicate.ne(:id,_self.id)))
+
+					_for a_rec _over l_pred.fast_elements()
+					_loop
+						par_con_geom.add(a_rec.perform(a_rec.default_geom_field_name))
+					_endloop
+				_else
+					frst_point << pseudo_point.new_for_world(cr_geom.first_coord,l_world)#_self.source_view.world)
+					last_point << pseudo_point.new_for_world(cr_geom.last_coord,l_world)#self.source_view.world)
+					
+					frst_pred << l_db.select((predicate.interacts(:location,frst_point)) _or (predicate.interacts(:route,frst_point)) _and (predicate.ne(:id,_self.id)))
+					
+					last_pred <<  l_db.select((predicate.interacts(:location,last_point)) _or (predicate.interacts(:route,last_point)) _and (predicate.ne(:id,_self.id)))
+					_for a_rec _over frst_pred.fast_elements()
+					_loop
+						par_con_geom.add(a_rec.perform(a_rec.default_geom_field_name))
+					_endloop
+					
+					_for a_rec _over last_pred.fast_elements()
+					_loop
+						par_con_geom.add(a_rec.perform(a_rec.default_geom_field_name))
+					_endloop
+				_endif
+
+				#par_con_geom << _self.perform(geom_name).all_connected_geometry() 
+				_for a_geom _over par_con_geom.fast_elements()
+				_loop
+					a_rec << a_geom.rwo
+					_if _not a_rec.has_field?(:network_type)
+					_then
+						_continue 
+					_endif
+					_if _self.source_collection.name _is :gp_current_transformer _orif
+					    _self.source_collection.name _is :gp_potential_transformer
+					_then
+
+						_if a_rec.source_collection.name _is :eo_power_xfrmr_inst
+						_then
+							s_vol_val << a_rec.perform(:source_nominal_voltage_pp).write_string.split_by(".")[1]
+							s_vol_unit << a_rec.perform(:source_nominal_voltage_pp).write_string.split_by(".")[2].split_by(" ")[2].uppercase
+							s_volt_val << write_string(s_vol_val,s_vol_unit)
+
+							l_vol_val << a_rec.perform(:load_nominal_voltage_pp).write_string.split_by(".")[1]
+							l_vol_unit << a_rec.perform(:load_nominal_voltage_pp).write_string.split_by(".")[2].split_by(" ")[2].uppercase
+							l_volt_val << write_string(l_vol_val,l_vol_unit)
+							
+							_if (_self.perform(:network_type) <> a_rec.perform(:source_network_type) _andif
+							     _self.perform(:network_type) <> a_rec.perform(:load_network_type)) _orif
+							    (_self.perform(:gp_operating_voltage) <> s_volt_val _andif
+							     _self.perform(:gp_operating_voltage) <> l_volt_val)
+							_then
+								l_err << "error"
+							_endif
+
+						_else
+							vol_val << _self.perform(:nominal_voltage_pp).write_string.split_by(".")[1]
+							vol_unit << _self.perform(:nominal_voltage_pp).write_string.split_by(".")[2].split_by(" ")[2].uppercase
+							volt_val << write_string(vol_val,vol_unit)
+							
+							_if (_self.perform(:network_type) <> a_rec.perform(:network_type) _orif
+							     _self.perform(:gp_operating_voltage) <> volt_val) #_andif
+							    #_not par_con_geom.includes_any?(a_rec.perform(a_rec.default_geom_field_name).all_connected_geometry())
+							_then
+								l_err << "error"
+							_endif
+						_endif
+						
+					_elif _self.source_collection.name _is :eo_network_hypernode
+					_then
+						_if _self.perform(:network_type) <> a_rec.perform(:network_type)
+						_then
+							l_err << "error"
+						_endif
+					_else 
+						
+						_if a_rec.source_collection.name _is :eo_power_xfrmr_inst
+						_then
+							_if (_self.perform(:network_type) <> a_rec.perform(:source_network_type) _andif
+							     _self.perform(:network_type) <> a_rec.perform(:load_network_type)) _orif
+							    (_self.perform(:nominal_voltage_pp) <> a_rec.perform(:source_nominal_voltage_pp) _andif
+							     _self.perform(:nominal_voltage_pp) <> a_rec.perform(:load_nominal_voltage_pp))
+							_then
+								l_err << "error"
+							_endif
+							
+						_elif a_rec.source_collection.name _is :gp_current_transformer _orif
+						      a_rec.source_collection.name _is :gp_potential_transformer
+						_then
+							vol_val << _self.perform(:nominal_voltage_pp).write_string.split_by(".")[1]
+							vol_unit << _self.perform(:nominal_voltage_pp).write_string.split_by(".")[2].split_by(" ")[2].uppercase
+							volt_val << write_string(vol_val,vol_unit)
+							
+							_if (_self.perform(:network_type) <> a_rec.perform(:network_type) _orif
+							     volt_val <> a_rec.perform(:gp_operating_voltage)) #_andif
+							    #_not par_con_geom.includes_any?(a_rec.perform(l_colls[a_rec.source_collection.name].an_element()).all_connected_geometry())
+							_then
+								l_err << "error"
+							_endif
+							
+						_elif a_rec.source_collection.name _is :eo_network_hypernode
+						_then
+							_if _self.perform(:network_type) <> a_rec.perform(:network_type)
+							_then
+								l_err << "error"
+							_endif
+							
+						_else
+							_if (_self.perform(:network_type) <> a_rec.perform(:network_type) _orif
+							     _self.perform(:nominal_voltage_pp) <> a_rec.perform(:nominal_voltage_pp)) #_andif
+							#_not par_con_geom.includes_any?(a_rec.perform(a_rec.default_geom_field_name).all_connected_geometry())
+							_then
+								l_xfrmr << _self.br_to_find_geometry(a_rec,_self,p_geom,l_world)
+
+								_if l_xfrmr.size = 1
+								_then
+									_if (_self.perform(:network_type) <> l_xfrmr.an_element().perform(:load_network_type) _orif
+									     _self.perform(:nominal_voltage_pp) <> l_xfrmr.an_element().perform(:load_nominal_voltage_pp))
+									_then
+										l_err << "error"
+									_endif
+								_else
+									l_err << "error"
+								_endif
+							_endif
+						_endif			
+					_endif
+					
+				_endloop
+			_when error
+				#write(cond.report_contents_string)
+			_endtry
+		_endloop
+	_endif
+
+	_return l_err
+	#	_if changes_in_design_field? _is _true 
+	#	_then
+	#		_return l_err
+	#	_elif l_err _isnt _unset
+	#	_then
+	#		_self.handle_business_rule_error("Please Connect Same Voltage Type and Value Records...!!!")
+	#	_endif 
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={sweo_rwo_record})
+_method sweo_rwo_record.br_to_find_geometry(a_rec,self_rec,p_geom,l_world)
+	## 
+	##
+	
+	_if p_geom.includes?(self_rec.default_geom_field_name)
+	_then
+		cr_geom << self_rec.perform(self_rec.default_geom_field_name)
+		p_point << pseudo_point.new_for_world(cr_geom.a_coord(),l_world)#self_rec.source_view.world)
+		self_pred << (predicate.interacts(:load_location,p_point))
+	_else
+		cr_geom << self_rec.perform(self_rec.default_geom_field_name)
+		frst_point << pseudo_point.new_for_world(cr_geom.first_coord,l_world)#self_rec.source_view.world)
+		last_point << pseudo_point.new_for_world(cr_geom.last_coord,l_world)#self_rec.source_view.world)
+		self_pred << ((predicate.interacts(:load_location,frst_point)) _or (predicate.interacts(:load_location,last_point)))
+	_endif
+	
+
+	_if  p_geom.includes?(a_rec.default_geom_field_name)
+	_then
+		a_rec_geom << a_rec.perform(a_rec.default_geom_field_name)
+		p_point << pseudo_point.new_for_world(a_rec_geom.a_coord(),l_world)#self_rec.source_view.world)
+		a_rec_pred << (predicate.interacts(:load_location,p_point))
+	_else
+		a_rec_geom << a_rec.perform(a_rec.default_geom_field_name)
+		a_frst_point << pseudo_point.new_for_world(a_rec_geom.first_coord,l_world)#self_rec.source_view.world)
+		a_last_point << pseudo_point.new_for_world(a_rec_geom.last_coord,l_world)#self_rec.source_view.world)
+		a_rec_pred << ((predicate.interacts(:load_location,a_frst_point)) _or (predicate.interacts(:load_location,a_last_point)))
+	_endif 
+	_return ( self_rec.source_view.collection(:eo_power_xfrmr_inst).select(self_pred _and a_rec_pred))
+_endmethod
+$

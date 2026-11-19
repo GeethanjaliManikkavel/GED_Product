@@ -1,0 +1,50 @@
+#% text_encoding = iso8859_1
+$
+_package sw 
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : recordset_column
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Initializes a recordset column descriptor, handling pseudo fields.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+_pragma(classify_level=restricted)
+_method recordset_column.init(table, fieldname, type_data, field_index, user_params)
+	## 
+	## Return a new column descriptor for FIELDNAME in TABLE, using
+	## TYPE_DATA which is a type descriptor sent from
+	## acpt. FIELD_INDEX is the index of this field and USER_PARAMS
+	## is parameters such as coercions and default string lengths.
+	##
+	_local re << table.descriptor.record_exemplar 
+	_if re.responds_to?(:pseudo_fields)_andif (fd_prams << re.pseudo_fields[fieldname]) _isnt _unset 
+	_then
+		.fd << user:pseudo_field_descriptor.new_physical_field(fieldname,_scatter fd_prams)
+	_else
+		.fd << table.field(fieldname)
+	_endif
+
+	.field_name << fieldname           
+	.heading    << .fd.external_name.write_string   
+	.unit_format << .fd.stored_unit   
+	_self.make_acpt_type_for_field(.fd, type_data, field_index, user_params)
+	
+	>> _self
+	
+_endmethod
+$

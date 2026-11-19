@@ -1,0 +1,70 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_shape_export_activation_plugin
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Plugin initializes and activates EO to Shape export framework, creating and showing GUI dialog safely.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+def_slotted_exemplar(:eo_shape_export_activation_plugin,
+	## 
+	## 
+	{	
+
+	},
+	:plugin)
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_activation_plugin.init_actions()
+	## 
+	## 
+	_self.add_action(
+		sw_action.new( :activate,
+			       :engine, _self,
+			       :caption,"Data Export Tool",
+			       :action_message, :activate|()| ) )
+
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_activation_plugin.activate()
+	## 
+	## 
+	
+	_try _with a_cond
+		
+		_if (a_dialog << _self.get_dialog(:eo_shape_export)) _is _unset
+		_then
+			a_dialog<< eo_shape_export_framework.new(:eo_shape_export,_self,
+								 :resource_module_name,_self.module_name,
+								 :config_definition_file_name,"config.xml",
+								 :gui_definition_file_name,"gui.xml",
+								 :title,"Data Export Tool")
+			
+			a_dialog.resizable? << _false 
+			_self.cache_dialog(:eo_shape_export, a_dialog )
+		_endif
+		a_dialog.activate()
+	_when error
+		condition.raise(:error,:string,a_cond.report_contents_string)
+	_endtry
+	
+_endmethod
+$

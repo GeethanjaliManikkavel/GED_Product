@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<locatingRules xmlns="http://thaiopensource.com/ns/locating-rules/1.0">
+    <uri resource="config.xml" uri="../../../../../../data/xml_schemas/config_schema.rnc"/>
+    <uri resource="gui.xml" uri="../../../../../../data/xml_schemas/gui_schema.rnc"/>
+</locatingRules>

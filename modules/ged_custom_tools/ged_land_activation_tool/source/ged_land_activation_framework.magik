@@ -1,0 +1,70 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : ged_land_activation_tool
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : For Handling Land Dataset through
+#                             User respective alternatives
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_land_activation_framework,
+	##
+	##
+	{},
+	:gui_framework)
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_framework.set_status_info( a_string )
+	## 
+	## Description: sets A_STRING to either status bar or label
+	## item 
+	## 
+	## Conditions : <None> 
+	## 
+	## Returns    : <Nothing> 
+	## 
+	# Send a notification with the keys :text and :label. If the
+	# controls exist on the GUI..they get updated
+	
+	# :text - relates to the status bar
+	_self.changed(:status, 	:text, 	a_string )
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_framework.close()
+	## 
+	##
+	_if _self.component(:land_activation).check_status()
+	_then
+		_self.set_status_info(_self.message(:post_data))
+	_else
+		gis_program_manager.databases[:land].go_to_alternative("|DM Top")
+		_super.close()
+	_endif
+
+_endmethod
+$

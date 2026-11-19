@@ -1,0 +1,84 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+def_slotted_exemplar(:ged_slpmis_consolidated_service,{},{ :engine_model })
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_slpmis_consolidated_service.new()
+	## 
+	## 
+	>>_clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={task})
+_method ged_slpmis_consolidated_service.init()
+	## 
+	## 
+	>>_self 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={slp_mis})
+_method ged_slpmis_consolidated_service.do_request()
+	#
+	#
+
+
+	write("ged_slpmis_consolidated_service")
+	write("+++ Start Time +++",date_time.now())
+	i_pole_count << 0
+	i_spl_count << 0
+
+	_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_consolidated")
+	_then
+		system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_consolidated")
+	_endif
+
+	a_file_consolidated << external_text_output_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_consolidated\web_slp_mis_consolidated.csv")
+
+	a_file_consolidated.write("Poles with Street Light Installed",",","Street Light Pole")
+	a_file_consolidated.newline()
+
+	_protect
+		_try _with cond
+			
+			
+			a_file << external_text_input_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_detailed\slp_mis_consolidated.csv")
+
+			_loop
+				a_line << a_file.get_line()
+				_if a_line _is _unset _then _leave _endif
+
+				sv_data << a_line.split_by(",")
+				
+				i_size << sv_data.size
+				_if sv_data[i_size] = "Pole" _then
+					i_pole_count << i_pole_count + 1
+				_else
+					i_spl_count << i_spl_count + 1
+				_endif 
+			_endloop
+
+
+			a_file_consolidated.write(i_pole_count,",",i_spl_count)
+		_when error
+			a_file.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+
+		_if a_file _isnt _unset _then
+			a_file.close()
+		_endif
+
+		a_file_consolidated.close()
+	_endprotect
+
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+
+

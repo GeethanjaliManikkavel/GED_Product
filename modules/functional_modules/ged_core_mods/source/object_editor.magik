@@ -1,0 +1,151 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : object_editor
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+_pragma(classify_level=restricted)
+_private _method object_editor.manage_actions()
+	##
+	## Set the enabled? state of actions when current collection or
+	## current object changes.
+	##
+	
+	insertable? << .collection _isnt _unset _andif
+		      .collection.writable_in_run_transaction? _andif
+		      .collection.write_authorised?
+
+	updatable? << _self.updatable?
+
+	has_default_geometry? << .collection _isnt _unset _andif
+				 _self.default_geom_field_name() _isnt _unset
+
+
+	_self.action( :get ).enabled?                << .collection _isnt _unset
+	_self.action( :find ).enabled?               << .collection _isnt _unset
+	_self.action( :clear ).enabled?              << .collection _isnt _unset
+
+	_self.action( :insert ).enabled?             << insertable?
+	_self.action( :update ).enabled?             << updatable?
+	_self.action( :delete ).enabled?             << updatable?
+
+	_self.action( :place ).enabled?              << insertable? _andif has_default_geometry?
+	_self.action( :move ).enabled?               << updatable? _andif has_default_geometry?
+
+	_self.action( :browse ).enabled?             << .collection _isnt _unset
+
+	image_name << _if .collection _is _unset
+			 _then
+				 >> :nothing
+			 _elif insertable?
+			 _then
+				 >> :writable_state
+			 _else
+				 >> :read_only_state
+			 _endif
+	_self.action( :read_write_access_indicator ).set_image( { image_name, :ui_resources } )
+
+	_try
+		has_geometry? << (.current_object.source_collection.name _is :gp_consumer) _orif
+				 (.current_object _isnt _unset _andif
+				 .current_object.has_geometry?)		 
+	_when does_not_understand
+	        has_geometry? << _false
+	_endtry
+
+	_self.action( :goto ).enabled?                    << has_geometry?
+	_self.action( :goto_in_additional_view ).enabled? << has_geometry?
+
+	#	has_spatial_context? << .current_object _isnt _unset _andif
+	#				_self.application.has_spatial_contexts_for?( .current_object ) 
+
+	## GED Upgrade - RPS 
+	## enable goto button functionality for gp_consumer record
+	# Start Change
+	_if .current_object _isnt _unset _andif
+	    .current_object.source_collection.name _is :gp_consumer
+	_then
+		has_spatial_context? << _true
+	_else
+		has_spatial_context? << .current_object _isnt _unset _andif
+					_self.application.has_spatial_contexts_for?(.current_object)
+	_endif
+	# End Change
+	
+	_self.action( :highlight_object ).enabled?                           << has_spatial_context?
+	_self.action( :select_spatial_context_and_highlight ).enabled?       << has_spatial_context?
+	_self.action( :goto_primary ).enabled?                               << has_spatial_context?
+	_self.action( :goto_primary_new_window ).enabled?                    << has_spatial_context?
+	_self.action( :goto_primary_same_world ).enabled?                    << has_spatial_context?
+	_self.action( :select_spatial_context_and_goto ).enabled?            << has_spatial_context?
+	_self.action( :select_spatial_context_and_goto_new_window ).enabled? << has_spatial_context?
+	_self.action( :select_spatial_context_and_goto_same_world ).enabled? << has_spatial_context?
+
+_endmethod
+$
+_pragma(classify_level=restricted)
+_method object_editor.goto_primary_spatial_context( _gather args )
+	##
+	## Gets the primary spatial_context from the current object and
+	## requests a goto.
+	##
+	## ARGS - key/value pairs:
+	##	:new_window?, boolean
+	##	:world_change_allowed?, boolean
+	##
+
+	## GED Upgrade - RPS 
+	## Add a goto funactionality for gp_consumer record based on their
+	## connected service connection record
+	# Start Change
+	_if ( obj << _self.current_object ) _isnt _unset _andif _self.current_object.source_collection.name _is :gp_consumer
+	_then
+		l_dataset << gis_program_manager.cached_dataset(:electric)
+		service_col << l_dataset.collection(:eo_service_connection)
+		service_rec << service_col.select(predicate.eq(:premise_id,_self.current_object.gp_inst_no)).an_element()
+		_if service_rec _isnt _unset 
+		_then
+			params << property_list.new_with( _scatter args )
+
+			application << _self.application
+			sc_name     << application.get_primary_spatial_context_name_for( service_rec )
+			a_context   << application.get_spatial_context_for_record(service_rec , sc_name )
+			_self.make_goto_request( a_context,
+						 params[:new_window?],
+						 params[:world_change_allowed?] )
+		_endif
+		
+	_elif  ( obj << _self.current_object ) _isnt _unset
+	_then
+		params << property_list.new_with( _scatter args )
+
+		application << _self.application
+		sc_name     << application.get_primary_spatial_context_name_for( obj )
+		a_context   << application.get_spatial_context_for_record( obj, sc_name )
+		_self.make_goto_request( a_context,
+					 params[:new_window?],
+					 params[:world_change_allowed?] )
+	_endif
+	# End Change
+_endmethod
+$

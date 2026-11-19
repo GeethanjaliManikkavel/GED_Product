@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+
+<!-- gui.xml for the CU User SWAF Professional application -->
+<gui base="swo_wm_application.gui">
+
+  <!-- MENUBAR -->
+  <menu path="menubar.applications">
+    <submenu name="general" mnemonic_id="general_m"></submenu>
+    <submenu name="electric" mnemonic_id="electric_m">
+      <action name="network_trace.activate_eo_network_trace_dialog"/>
+      <action name="conduit_trace.activate_conduit_trace_dialog" mnemonic_id="activate_conduit_trace_dialog_m"/>
+      <action name="eo_dist.activate_rephase_dialog"/>
+      <action name="eo_dist.activate_reposition_dialog"/>
+      <action name="reconductor_plugin.activate_dialog"/>
+      <action name="cable_treatment_plugin.activate_dialog"/>
+      <action name="add_conduits.activate_add_conduits_dialog"/>
+	  <action name="dim_toolkit.activate_default"/>
+    </submenu>
+  </menu>
+
+  <menu path="menubar.help">
+    <action name="help_contents_and_index" mnemonic_id="help_contents_and_index_m"/>
+    <action name="how_to_get_help" mnemonic_id="how_to_get_help_m"/>
+    <action name="show_datamodel_html_help" mnemonic_id="datamodel_help_m"/>
+    <separator/>
+    <action name="about_application" mnemonic_id="about_application_m"/>
+  </menu>
+
+  <menu name="menubar" type="menubar">
+
+    <submenu name="jobs" mnemonic_id="file_m"/>
+
+    <submenu name="edit" mnemonic_id="edit_m">
+      <action name="undo" mnemonic_id="undo_m"/>
+      <action name="redo" mnemonic_id="redo_m"/>
+      <separator/>
+      <action name="editor_manager.edit_object" mnemonic_id="edit_object_m"/>
+      <action name="spatial_context_viewer.view_object" mnemonic_id="view_object_m"/>
+      <action source="dm_design_browser" name="activate_annotation_menu" mnemonic_id="annotation_assembler_m"/>
+      <separator/>
+      <submenu name="cancellation_controls" mnemonic_id="cancellation_controls_m">
+        <action source="dm_design_browser" name="activate_cancellation_menu"/>
+        <action source="dm_design_browser" name="cancel_geometries"/>
+        <action source="dm_design_browser" name="free_cancellation"/>
+        <action source="dm_design_browser" name="remove_cancellation"/>
+        <separator/>
+        <action source="dm_design_browser" name="show_cancellations"/>
+      </submenu>
+      <separator/>
+      <action name="maps.map_clear_selection" mnemonic_id="clear_selection_m"/>
+      <action name="maps.map_next_selection_candidate" mnemonic_id="next_selection_m"/>
+      <action name="maps.map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+      <action name="maps.map_gui_multiple_selection_dialog" mnemonic_id="multiple_selection_dialog_m"/>
+      <separator/>
+      <action name="maps.map_copy_to_clipboard" mnemonic_id="map_copy_to_clipboard_m"/>
+      <submenu name="paste_from_scrapbook" mnemonic_id="paste_from_scrapbook_m">
+        <action name="transform.dynamic_paste" mnemonic_id="dynamic_paste_m"/>
+        <action name="transform.paste_to_trail" mnemonic_id="paste_to_trail_m"/>
+      </submenu>
+      <submenu name="duplicate_selection" mnemonic_id="duplicate_selection_m">
+        <action name="transform.duplicate_dynamic" caption_id="position_dynamic" mnemonic_id="position_dynamic_m"/>
+        <action name="transform.duplicate_by_trail" caption_id="position_by_trail" mnemonic_id="position_by_trail_m"/>
+      </submenu>
+      <action name="maps.map_gui_delete_selection" mnemonic_id="map_gui_delete_selection_m"/>
+      <action name="maps.map_set_selection_invisible" mnemonic_id="map_set_selection_invisible_m"/>
+      <separator/>
+      <submenu name="temporary_text_controls" mnemonic_id="temporary_text_controls_m">
+        <action source="dm_design_browser" name="activate_transform_menu"/>
+        <action source="dm_design_browser" name="restore_text"/>
+        <action source="dm_design_browser" name="restore_all_text"/>
+        <action source="dm_design_browser" name="highlight_text_changes"/>
+      </submenu>
+    </submenu>
+
+    <submenu name="view" mnemonic_id="view_m"/>
+
+    <submenu name="trail" mnemonic_id="trail_m" />
+
+    <submenu name="tools" mnemonic_id="tools_m" />
+	
+
+    <!--  Inherit Smallworld GNM for Electric Applications, window and Help menus from the base application i.e. the standard EO app
+    -->
+    <submenu name="applications" mnemonic_id="apps_m"/>
+    <submenu name="window" mnemonic_id="window_m"/>
+    <submenu name="help" mnemonic_id="help_m"/>
+
+  </menu>  <!-- Menubar -->
+
+
+
+  <menu path="menubar.view" mnemonic_id="view_m">
+    <super/>
+    <separator/>
+    <action name="float_controls_pane"/>
+    <action name="float_details_pane"/>
+  </menu>
+
+  <!-- TOOLBARS -->
+  <toolbar name="action_viewer">
+    <action name="hop_over_plugin.insert_arc"/>
+    <action name="topology_split_plugin.merge"/>
+    <action name="topology_split_plugin.split"/>
+    <action name="transform.move_dynamic"/>
+    <action name="transform.rotate_dynamic"/>
+    <action name="transform.scale_dynamic"/>
+    <action name="transform.mirror_by_trail"/>
+    <action name="geometry_manipulation.align_text_to_trail"/>
+    <action name="geometry_manipulation.move_vertex"/>
+    <action name="geometry_manipulation.add_move_vertex"/>
+  </toolbar>
+
+  <dock name="top">
+  </dock>
+
+  <dock name="bottom">
+  </dock>
+
+  <!-- Removed
+       <toolbar name="trail_navigation"/>
+       <toolbar name="transform"/>
+       <toolbar name="drafting"/>
+       <toolbar name="dimensioning"/>
+  -->
+
+  <!-- WORK AREA -->
+  <work_area>
+    <paned_window side_by_side="no" top_spacing="2" bottom_spacing="2" row_spacing="0">
+
+      <plugin plugin_name="task_bar"/>
+
+      <paned_window side_by_side="yes" stretch="1" col_spacing="0" top_spacing="6" left_spacing="6" right_spacing="6">
+        <!-- The blank paned_window is needed so that separator below does not lose the rowcol to its left
+             when controls_pane is floated -->
+        <paned_window>
+          <paned_window side_by_side="no" row_spacing="0" role="controls_pane">
+            <border stretch="3">
+              <tab_box multiline="yes">
+                <!-- these roles are used by the pane_manager to allow
+		     the user to switch the visibility of these tabs -->
+                <plugin plugin_name="dm!design_tab_plugin" tab_label_id="project_design_tab" role="project_design_tab"/>
+                <paned_window side_by_side="no" row_spacing="8" stretch="1" tab_label_id="object_control" role="object_control_tab">
+                  <plugin plugin_name="object_control" role="object_control"/>
+                  <tab_box multiline="yes">
+                    <plugin plugin_name="visibility_override" role="visibility_override"/>
+                    <plugin plugin_name="eo_colour_by"/>
+                  </tab_box>
+                </paned_window>
+                <plugin plugin_name="dlt_app_plugin" cad_tools="no" role="layout_tools"/>
+                <plugin plugin_name="quality_management" gui_type="flag_details"/>
+                <plugin plugin_name="find"/>
+              </tab_box>
+            </border>
+
+            <separator side_by_side="no" minimise_direction="down"/>
+
+            <border stretch="1">
+              <paned_window dynamic="no" border="yes">
+                <plugin plugin_name="overviewer" role="overviewer"/>
+              </paned_window>
+            </border>
+          </paned_window>
+        </paned_window>
+
+        <separator side_by_side="yes" minimise_direction="left"/>
+
+        <border stretch="1">
+          <plugin plugin_name="document_manager">
+            <document plugin_name="maps" map_type="geographic" />
+          </plugin>
+        </border>
+
+        <separator side_by_side="yes" minimise_direction="right"/>
+
+        <paned_window side_by_side="no" row_spacing="0" role="details_pane">
+          <border>
+            <tab_box multiline="yes">
+              <plugin plugin_name="spatial_context_viewer" role="object_viewer"/>
+              <plugin plugin_name="asset_viewer" tab_label_id="asset_viewer" role="asset_viewer"/>
+              <plugin plugin_name="cad_tools_plugin"/>
+              <plugin plugin_name="map_selection_viewer"/>
+              <plugin plugin_name="streetview"/>
+            </tab_box>
+          </border>
+          <separator side_by_side="no" minimise_direction="up"/>
+
+          <!-- note: role viewport_mapping means Layouts is allowed to build panes inside this tab -->
+
+          <border stretch="1">
+            <tab_box role="viewport_mapping">
+              <plugin plugin_name="editor_manager" role="editor_manager"/>
+            </tab_box>
+          </border>
+        </paned_window>
+      </paned_window>
+
+    </paned_window>
+  </work_area>
+
+  <!-- STATUSBAR -->
+  <statusbar name="test"/>
+</gui>

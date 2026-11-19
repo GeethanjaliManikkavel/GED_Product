@@ -1,0 +1,7 @@
+condition.magik
+ged_consumer_mapping_tool.magik
+ged_consumer_mapping_tool_framework.magik
+ged_consumer_mapping_tool_gui_plugin.magik
+ged_consumer_mapping_tool_activation_plugin.magik
+activation_procedure.magik
+#consumer_debug_1.magik

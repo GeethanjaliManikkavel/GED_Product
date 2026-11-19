@@ -1,0 +1,190 @@
+#% text_encoding=iso8859_1
+_package user
+$
+remex(:ged_rmu_report_details)
+$
+
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+def_slotted_exemplar(:ged_rmu_report_details,
+{
+	{:list, _unset},
+	{:ed_view, _unset},
+	{:lb_view, _unset}
+
+
+},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+_method ged_rmu_report_details.new()
+	##
+	##
+	_return _self.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+_method ged_rmu_report_details.init()
+	## 
+	##
+	_super.init()
+	
+	.ed_view << gis_program_manager.databases[:electric]
+	.lb_view << gis_program_manager.databases[:land]
+	
+	_return _self 
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+_method ged_rmu_report_details.generate_report()
+
+	write("ged_rmu_report_details")
+	write("+++ Start Time +++",date_time.now())
+
+	sub_division_coll <<  gis_program_manager.databases[:land].collections[:sub_division_boundary]
+	
+	_for sub_div _over sub_division_coll.fast_elements()
+	_loop
+		_protect
+			_try _with cond	
+				_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\RMU_Reports")
+				_then
+					system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\RMU_Reports")
+				_endif
+				
+				s_file_name << "\\gis-dev\Development\GED_Reports\GED_Reports\RMU_Reports\"+sub_div.gp_sub_division_no.write_string
+
+				
+				_if _not (system.file_exists? (s_file_name))
+	                        _then 	
+					system.mkdir(s_file_name)	
+				_endif
+				
+				report << sub_div.gp_sub_division_no.write_string+ "_" + "RMU_details" + ".csv"
+				.list << external_text_output_stream.new(s_file_name+"\"+report)
+
+				.list.write("ID",",","Division No",",","Sub Division",",","Configuration",",","Lifecycle Status",",","Nominal Voltage(kV)",",","Phasing",",","Feeder name",",","Location")
+				.list.newline()
+				_self.run_rmu_details(sub_div,s_file_name)
+			_when error
+				.list.write(cond.report_contents_string,%newline)
+			_endtry
+		_protection
+			.list.close()
+		_endprotect
+	_endloop
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod
+
+$
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+_method ged_rmu_report_details.run_rmu_details(s_div_obj)
+	## 
+	##
+
+	pred << predicate.eq(:gp_sub_division_number,s_div_obj.gp_sub_division_no.write_string)
+	comp_in_sub_div << gis_program_manager.databases[:electric].collections[:eo_composite_switch].select(pred)
+
+	_for s_div _over comp_in_sub_div.fast_elements()
+	_loop
+		_self.rmu_report_details(s_div)
+	_endloop
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_rmu_report_details})
+_method ged_rmu_report_details.rmu_report_details(s_div)
+	## 
+	##
+	a_loc<<s_div.location
+	rope1<<rope.new()
+	pred1<<gis_program_manager.databases[:electric].collection(:eo_wire_segment_inst).select(predicate.interacts(:route,a_loc))
+	pred2<< gis_program_manager.databases[:electric].collection(:eo_cable_segment_inst).select(predicate.interacts(:route,a_loc))
+	rope1.add(pred1)
+	rope1.add(pred2)
+
+##	write("+++  +++",rope1.size)
+	
+
+	_for i  _over rope1.fast_elements()
+	_loop
+		_if i.an_element() _isnt _unset 
+		_then
+
+			_if i.an_element().gp_conductor_type _isnt "EHVHT Line" 
+			_then
+			##	write("i.alias",i.an_element().alias)
+				oba<< i.an_element().alias
+			_leave
+			_endif
+		_endif
+		
+	_endloop
+	alias<<oba.default("--").write_string.substitute_string(",","|")
+	
+	rm_id << s_div.id.write_string.default("--").write_string.substitute_string(",","|")
+##	rm_type << s_div.device_type.default("--").write_string.substitute_string(",","|")
+	rm_div_no << s_div.gp_division_number.default("--").write_string.substitute_string(",","|")
+	rm_s_divno << s_div.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+	rm_conf << s_div.specification
+	_if rm_conf _isnt _unset
+	_then
+		rm_conf  << rm_conf.configuration
+	_endif 
+	rm_conf.default("--").write_string.substitute_string(",","|")
+	rm_status << s_div.status.default("--").write_string.substitute_string(",","|")
+	rm_i_vol << s_div.nominal_voltage_pp
+	_if rm_i_vol _isnt _unset
+	_then
+		rm_i_vol << rm_i_vol.value
+	_endif
+	rm_i_vol.default("--").write_string.substitute_string(",","|")
+	rm_phasing << s_div.phasing.default("--").write_string.substitute_string(",","|")
+	
+	
+	
+	_if s_div _isnt _unset _andif s_div.location _isnt _unset 
+	_then
+		trans << transform.new_converting_cs_to_cs(s_div.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+		secs << trans.convert(s_div.location.coord)
+		a_rmu_loc << secs.y.write_string + "|" + secs.x.write_string
+		
+	_endif
+
+
+	
+	##	rm_remarks << s_div.remarks.default("--").write_string.substitute_string(",","|")
+	##	rm_locdes << s_div.location_description.default("--").write_string.substitute_string(",","|")
+	##	rm_i_dateinst << s_div.date_installed
+	##	_if rm_i_dateinst _isnt _unset
+	##	_then
+	##		rm_i_dateinst << rm_i_dateinst.safe_write_string()
+	##	_endif
+	##	rm_i_dateinst.default("--").write_string.substitute_string(",","|")
+	##	rm_manf << s_div.manufacturer_code.default("--").write_string.substitute_string(",","|")
+	##	rm_owner_name << s_div.owner_name.default("--").write_string.substitute_string(",","|")
+	##	rm_notif << s_div.gp_nf_no.default("--").write_string.substitute_string(",","|")
+	##	rm_sap_id << s_div.asset_id.default("--").write_string.substitute_string(",","|")
+
+	reps << {rm_id,rm_div_no,rm_s_divno,rm_conf,rm_status,rm_i_vol,rm_phasing,alias,a_rmu_loc}
+
+	.list.write(reps.join_as_strings(","), %newline)
+	
+_endmethod
+$

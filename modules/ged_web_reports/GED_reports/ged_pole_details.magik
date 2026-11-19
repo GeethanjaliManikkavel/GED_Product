@@ -1,0 +1,226 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+remex(:ged_pole_details)
+$
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={pole_details})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_pole_details,
+{
+	{:ed_view, _unset},
+
+	{:lb_view, _unset},
+
+	{:lstrm3, _unset},
+
+	{:details, _unset}
+},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_pole_details.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_pole_details.init()
+	## 
+	##
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	.lb_view << gis_program_manager.cached_dataset(:land)	
+	
+	
+	
+	>> _self
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_pole_details.get_zones_in_district()
+	
+	write("pole_details")
+
+	write("+++ Start Time +++",date_time.now())
+
+
+	zone_col << gis_program_manager.cached_dataset(:land).collection(:sub_division_boundary)
+	
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+
+	_for i_zone _over zone_col.elements()
+	_loop
+		
+		_protect
+			_try _with cond
+	
+				_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\Pole_Details")
+				_then
+					system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\Pole_Details")
+				_endif
+				
+				f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\Pole_Details\"+i_zone.gp_sub_division_no.write_string
+				
+				
+				_if _not (system.file_exists? (f_path))
+	                        _then 	
+					system.mkdir(f_path)	
+				_endif
+				
+				report_name3 << i_zone.gp_sub_division_no.write_string+ "_" + "pole_Details" + ".csv"
+				
+				.lstrm3 << external_text_output_stream.new(f_path+"\"+report_name3)
+				
+				.lstrm3.write("ID",",","Status",",","Usage",",","Number",",","2nd Pole No",",","3rd Pole No",",","4th Pole No",",","Material",",","Division No",",","Sub Division No",",","Type of Street light fittings",",","Cut Point",",","Distrbution box Installed",",","Street Light Installed",",","Total Wattage(KW)",",","Pole Assembly",",","Voltage Level",",","Rising",",","DT Number",",","Location")
+				.lstrm3.newline()
+
+				
+				_self.get_poles_in_zone(i_zone)
+				
+			_when error
+				.lstrm3.write(cond.report_contents_string,%newline)
+			_endtry
+		_protection
+			.lstrm3.close()
+			
+		_endprotect
+
+		
+
+	_endloop 
+
+	write("+++ End Time +++",date_time.now())
+
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_pole_details.get_poles_in_zone(i_zone)
+	## 
+	##
+	
+	pole_in_zone<< gis_program_manager.databases[:electric].collections[:ed_pole].select(predicate.eq(:gp_sub_division_number,i_zone.gp_sub_division_no.write_string) )
+
+	
+	_for i_pole _over pole_in_zone.fast_elements()
+	_loop
+		
+		_self.pl_details(i_pole)
+	_endloop
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_pole_details.pl_details(pole_rec)
+	## 
+	## 
+	
+	
+	pl_id<<pole_rec.id.default("--").write_string.substitute_string(",","|")
+	pl_status<<pole_rec.status.default("--").write_string.substitute_string(",","|")
+	usage<<pole_rec.usage.default("--").write_string.substitute_string(",","|")
+	number<<pole_rec.number.default("--").write_string.substitute_string(",","|")
+	second_pole<<pole_rec.gp_second_pole_no.default("--").write_string.substitute_string(",","|")
+	third_pole<<pole_rec.gp_third_pole_no.default("--").write_string.substitute_string(",","|")
+	fourth_pole<<pole_rec.gp_fourth_pole_no.default("--").write_string.substitute_string(",","|")
+	Dt_no<<pole_rec.gp_dt_no.default("--").write_string.substitute_string(",","|")
+#		fields_values.add(pole_rec.site_pole_no1.default("--"))
+#		fields_values.add(pole_rec.site_pole_no2.default("--"))
+##	owner<<pole_rec.owner_name.default("--").write_string.substitute_string(",","|")
+	asset<<pole_rec.asset_id.default("--").write_string.substitute_string(",","|")
+##	l_commissioned_date << pole_rec.date_installed
+##		_if l_commissioned_date _isnt _unset
+##		_then
+##			l_commissioned_date << l_commissioned_date.safe_write_string()
+##		_else
+##			l_commissioned_date << pole_rec.date_installed.default("--").write_string.substitute_string(",","|")
+##		_endif
+##	l_commissioned_date.default("--").write_string.substitute_string(",","|")
+	material<<pole_rec.material.default("--").write_string.substitute_string(",","|")
+##	type<<pole_rec.type.default("--").write_string.substitute_string(",","|")
+##	l_description<<pole_rec.location_description.default("--").write_string.substitute_string(",","|")
+##	_if l_description = " "
+##	_then
+##		l_description<<"--"
+##	_endif
+##	height<<pole_rec.height.default("--").write_string.substitute_string(",","|")
+##	treatment<<pole_rec.treatment.default("--").write_string.substitute_string(",","|")
+	division_number<<pole_rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+	sub_division_number<<pole_rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+	#	fields_values.add(pole_rec.supr_functional_loc.default("--"))
+	#	fields_values.add(pole_rec.maintained_by.default("--"))
+	#	fields_values.add(pole_rec.wbs_id.default("--"))
+	type_of_streetlight<<pole_rec.gp_type_of_streetlight.default("--").write_string.substitute_string(",","|")
+#		fields_values.add(pole_rec.ward_no.default("--"))
+#		fields_values.add(pole_rec.fitting_details.default("--"))
+	cut_point<<pole_rec.gp_cut_point.default("--").write_string.substitute_string(",","|")
+	dist_box<<pole_rec.gp_dist_box_installed.default("--").write_string.substitute_string(",","|")
+	street_light<<pole_rec.gp_street_light_installed.default("--").write_string.substitute_string(",","|")
+	l_wattage << pole_rec.gp_total_wattage
+	_if l_wattage _isnt _unset
+	_then
+		l_wattage << l_wattage.value
+	_else
+		l_wattage << pole_rec.gp_total_wattage.default("--").write_string.substitute_string(",","|")
+	_endif 
+
+##	asset_no<<pole_rec.gp_asset_no.default("--").write_string.substitute_string(",","|")
+	pole_assembly<<pole_rec.gp_pole_assembly.default("--").write_string.substitute_string(",","|")
+##	road_connectivity<<pole_rec.gp_road_connectivity.default("--").write_string.substitute_string(",","|")
+##	_if road_connectivity = " "
+##	_then
+##		road_connectivity << "--"
+##	_endif
+#		fields_values.add(pole_rec.sl_ca_no.default("--"))
+	voltage_level<<pole_rec.gp_voltage_level.default("--").write_string.substitute_string(",","|")
+	rising<<pole_rec.gp_rising.default("--").write_string.substitute_string(",","|")
+#		fields_values.add(pole_rec.st_pole_owning_agency.default("--"))
+##	pole_type<<pole_rec.gp_pole_type.default("--").write_string.substitute_string(",","|")
+	nf_no<<pole_rec.gp_nf_no.default("--").write_string.substitute_string(",","|")
+##	rec_type<<pole_rec.gp_type_of_pole.default("--").write_string.substitute_string(",","|")
+
+	## Geometry of pole
+	_if pole_rec _isnt _unset _andif pole_rec.location _isnt _unset 
+	_then
+		trans << transform.new_converting_cs_to_cs(pole_rec.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+		secs << trans.convert(pole_rec.location.coord)
+		a_pole_loc << secs.y.write_string + "|" + secs.x.write_string
+		
+	_endif
+
+	
+
+		rep  << {pl_id,pl_status,usage,number,second_pole,third_pole,fourth_pole,material,division_number,sub_division_number,type_of_streetlight,cut_point,dist_box,street_light,l_wattage,pole_assembly,voltage_level,rising,Dt_no,a_pole_loc}
+		
+		details << rep.join_as_strings(",")
+		
+		.lstrm3.write(details)
+		.lstrm3.newline()
+		
+_endmethod
+$
+
+
+
+
+

@@ -1,0 +1,336 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Schematic Link</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Schematic Link</td> </tr>
+	<tr><td> Internal Name </td> <td>schematic_link</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a schematic_link</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field"style="font-weight:bold;" > <td> 
+<a href="schematic.html">
+Schematic
+</a>
+</td> <td>
+<a href="schematic.html#name">
+Join Aspect: name<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="schematic.html">
+Schematic
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(schematic.schematic_links)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: schematic<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Network Type </td>
+ <td>
+<a href="eo_network_type.html">
+Enumerator: eo_network_type<br/>
+</a>
+Domains: 11
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: eo_network_type<br/>
+ </td>
+	<td>Enumeration of different network voltage levels
+
+<!--Enumerator value --></td> </tr>
+	<tr class="dd_phys_field" > <td> Circuit ID(s) </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(256) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 256<br/>
+Internal Name: eo_circuit_ids<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="schematic_link_annotation.html">
+Schematic Link Annotations
+</a>
+</td> <td>
+<a href="schematic_link_annotation.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="schematic_link_annotation.html">
+Schematic Link Annotation
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(schematic_link_annotation.schematic_link)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: schematic_link_annotations<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Route </td>
+ <td>
+Manifold name: schematic<br/>
+Geometry type: chain<br/>
+Priority: 40<br/>
+Style Category: line<br/>
+Mapped Geom Field: dd_geom_field(schematic_link.route)<br/>
+Mapped Method: route_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(schematic_link.eo_lv_route)<br/>
+dd_geom_field(schematic_link.eo_mv_route)<br/>
+dd_geom_field(schematic_link.eo_hv_route)<br/>
+dd_geom_field(schematic_link.route)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_cable_segment_inst.html">
+Network Records
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_cable_segment_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_network_hypernode.html">
+Network Hypernode
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero7614)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_cable_segment_inst.schematic_links)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: network_records<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_geom_field" > <td> HV Route </td>
+ <td>
+Manifold name: schematic<br/>
+Geometry type: chain<br/>
+Priority: 43<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: eo_hv_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> LV Route </td>
+ <td>
+Manifold name: schematic<br/>
+Geometry type: chain<br/>
+Priority: 41<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: eo_lv_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> MV Route </td>
+ <td>
+Manifold name: schematic<br/>
+Geometry type: chain<br/>
+Priority: 42<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: eo_mv_route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Schematic Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: schematic_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Style Subcode </td>
+ <td>
+<a href="schematic_link_style_subcode.html">
+Enumerator: schematic_link_style_subcode<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: style_subcode<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero7614.html">
+network_records!int
+</a>
+</td> <td>
+<a href="int!hetero7614.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero7614.html">
+int!hetero7614
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero7614.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: network_records!int<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

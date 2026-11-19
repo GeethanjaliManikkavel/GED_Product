@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<config base="office_base_application.swo_locator_config">
+    
+    <!-- Provide a list of Locator categories -->
+    <framework_data>
+	<locator_engine>
+	    
+	    <group name="office">
+		<categories>
+		    <category name="line_length_in_area" custom="yes" help_id="529012"/>
+		    <category name="area" custom="yes" help_id="529014"/>
+		</categories>
+	    </group>
+	    <group name="electric">
+		<categories>
+		    <category name="ad-hoc_circuit" custom="yes" help_id="533090"/>
+		    <category name="preset_summary" custom="yes" help_id="533092"/>
+		    <category name="transformer_load" custom="yes" help_id="533098"/>
+			<category name="transmission_circuit" custom="yes" help_id="533100"/>
+			<category name="transmission_dibp" custom="yes" help_id="533096"/>
+		    <category name="transmission_structure_long_lat" custom="yes" help_id="533094"/>
+		</categories>
+	    </group>
+	    <engine plugin_name="report_categories"/>
+	</locator_engine>
+    </framework_data>	  
+    
+    <plugins>
+	
+	<!-- PRESET QUERY PLUGINS -->
+	<plugin name="transformer_load" class_name="tlm_query_plugin">	
+	    <properties>
+		<property name="calculator_engines" value="{tlm_summer_winter_peak,customer_load,customer_count}"/>
+		<property name="themes" value="{{{:set_theme|()|,:overload}, :overloaded}, {{:set_theme|()|,:underload}, :underloaded}, {{:set_theme|()|,:over_under}, :over_underloaded}}"/>
+	    </properties>
+	</plugin>
+
+	<plugin name="transmission_circuit" class_name="eo_trans_circuit_query_plugin" />
+	
+	<plugin name="transmission_structure_long_lat" class_name="eo_trans_structure_lat_long_query_plugin"/>
+	<plugin name="transmission_dibp" class_name="eo_trans_dibp_query_plugin"/> -->
+	
+	<plugin name="ad-hoc_circuit" class_name="circuit_summary_query_plugin">
+	    <properties>
+		<property name="input_xml_file_name" value="circuit_summary_config.xml"/>
+	    </properties>
+	</plugin>
+	
+	<plugin name="preset_summary" class_name="preset_summary_query_plugin">
+	    <properties>
+		<property name="input_xml_file_name" value="preset_summary_config.xml"/>
+		<property name="export_extension" value="csv"/>
+	    </properties>
+	</plugin>
+	
+	<plugin name="line_length_in_area" class_name="eo_line_mileage_query_plugin"/>
+	<plugin name="area" class_name="eo_area_calculator_query_plugin"/>
+	
+    </plugins>
+</config>

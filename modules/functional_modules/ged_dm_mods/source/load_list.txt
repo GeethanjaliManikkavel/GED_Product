@@ -1,0 +1,12 @@
+swg_dsn_project
+cs_audit_history_manager_mods
+dm!gazetteer_mods
+swg_dsn_restricted_admin_editor_plugin_mods
+state_model_menu_mods
+dm!scheme_state_menu_manager_mods
+swg_dsn_admin_engine_mods
+swg_dsn_design_manager_mods
+dm!dpc_manager_mods
+dm!gazetteer!job_queries
+dm!gazetteer_pi_mods
+dm!design_tab_framework

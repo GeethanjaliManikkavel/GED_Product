@@ -1,0 +1,801 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package user
+$
+ 
+#################################################################################
+#
+# Name of the object        : asset_viewer_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To Add Instore status in Asset Viewer 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=restricted)
+asset_viewer_plugin.define_shared_constant( :databus_producer_data_types,
+	##
+	## This plugin puts the asset_phases data in the databus
+	##						
+	{
+		:asset_phases,
+		:phase_combinations,
+		:asset_list,
+		:to_store_record
+	},
+	:public )
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.enable_to_instore_asset?( state )
+	## 
+	##To Enable Instore Status in Asset Viewer plugin
+
+	_if state <> "Existing" _andif  state <> "In Store"
+	_then
+		_return _false
+	_endif
+
+	_if ( inst << _self.installation_object ) _is _unset _orif
+	    _self.is_component_of_composite_switch?( inst )
+	_then
+		_return _false
+	_endif
+
+	>> inst.proposed_replace_assets.size = 0 _andif
+		inst.proposed_abandon_assets.size = 0
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.enable_replace_asset?( state )
+	##
+	## Enable or disable replace_asset action.
+	##
+
+	_if state <> "Existing" _andif  state <> "In Store"
+	_then
+		_return _false
+	_endif
+	
+	_if ( inst << _self.installation_object ) _is _unset _orif
+	    _self.is_component_of_composite_switch?( inst )
+	_then
+		_return _false
+	_endif
+	
+	>> inst.proposed_remove_assets.size = 0 _andif
+		inst.proposed_abandon_assets.size = 0
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.enable_remove_asset?( state )
+	##
+	## Enable or disable remove_assets action.
+	##
+
+	_if state <> "Existing" _andif
+	    state <> "Abandoned" _andif 
+	    state <> "In Store"
+	_then
+		_return _false
+	_endif
+	
+	_if ( inst << _self.installation_object ) _is _unset _orif
+	    _self.is_component_of_composite_switch?( inst )
+	_then
+		_return _false
+	_endif
+	
+	>> inst.proposed_replace_assets.size = 0 _andif
+		inst.proposed_abandon_assets.size = 0
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.enable_abandon_asset?( state )
+	##
+	## Enable or disable abandon_assets action.
+	##
+
+	_if state <> "Existing" _andif  state <> "In Store"
+	_then
+		_return _false
+	_endif
+	
+	_if ( inst << _self.installation_object ) _is _unset _orif
+	    _self.is_component_of_composite_switch?( inst )
+	_then
+		_return _false
+	_endif
+	
+	>> inst.proposed_replace_assets.size = 0 _andif 
+		inst.proposed_remove_assets.size = 0
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+asset_viewer_plugin.def_property( :to_instore_asset_config_file,
+	:type, :string,
+	:default_value, "to_instore_asset_config.xml" )
+$
+
+
+_pragma(classify_level=restricted)
+asset_viewer_plugin.def_property( :to_instore_asset_gui_file,
+	:type, :string,
+	:default_value, "to_instore_asset_gui.xml" )
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.to_instore_asset( an_asset )
+	## 
+	## Remove Asset record from Existing Installation and associate
+	## the asset to Instore Installation record 
+
+
+#	_if ( inst << _self.installation_object ) _isnt _unset
+#	_then
+#		inst.disassoc_and_assoc_asset_to_instore_inst( rwo_set.new_with( an_asset ) )
+#	_endif
+
+	.current_assets << rwo_set.new_with( an_asset )
+	l_inst_obj << _self.installation_object
+	
+	_if l_inst_obj _isnt _unset 
+	_then
+		framework_name << :ged_to_instore_asset
+		config_file_name << _self.to_instore_asset_config_file
+		gui_file_name << _self.to_instore_asset_gui_file
+		
+		_if (a_fw << _self .get_dialog(framework_name)) _is _unset
+		_then
+			a_fw << ged_to_instore_assets_gui_framework.new(framework_name,_self,
+								     
+								     :resource_module_name, _self.module_name,								    
+								     :config_definition_file_name, config_file_name,								    
+								     :gui_definition_file_name, gui_file_name ,
+								     :title, "to instore"
+                                                                     #:maximizable?,_false,
+								     # :minimizable?,_true,
+								     # :resizable?,_true 
+								       )
+			
+			
+			_self.register_with_databus(a_fw.databus )
+			a_fw.modality << :primary_model
+			a_fw.activate_centred( _self.top_frame, _self.message(framework_name + :_title) )
+			_self.cache_dialog(framework_name,a_fw)
+		_else
+			a_fw.activate()
+		_endif
+
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.get_scheme_no_and_nf_number(l_scheme_no , l_nf_no)
+	## 
+	##
+	l_inst_obj << _self.installation_object
+	l_inst_obj.disassoc_and_assoc_asset_to_instore_inst( .current_assets, l_scheme_no , l_nf_no )
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.to_live_asset( an_asset )
+	## 
+	## 
+	_if ( inst << _self.installation_object ) _isnt _unset
+	_then
+		
+		# Raise a Pop To enter Asset Id which is unique
+		l_rec << ev.collection(:eo_protective_eqpt).an_element()
+		
+		_if l_rec _is _unset
+		_then
+			condition.raise()
+		_endif
+
+		inst.disassoc_and_assoc_asset_to_live_inst( rwo_set.new_with( an_asset)  )
+	_endif
+	
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.status_of_asset( an_asset )
+	## 
+	## 
+	_if (e_phase << an_asset.existing_phases.an_element()) _is _unset _and
+	    (f_phase << an_asset.future_phases.an_element()) _is _unset
+	_then
+		# This should never really happen, but part-way through some
+		# transactions, _self will try to refresh itself on incomplete
+		# data.  Simplest just to bail out.
+		_return ""
+	_endif
+	
+	_if f_phase _is _unset
+	_then
+		_if e_phase.abandoned _is _true
+		_then
+			_if _self.untranslated_status_for_installation() = "Proposed Remove"
+			_then
+				_return "Proposed Remove"
+			_else
+				_return "Abandoned"
+			_endif
+			
+		_elif _self.untranslated_status_for_installation() = "Existing"
+		_then
+			_return "Existing"
+			
+		_elif _self.untranslated_status_for_installation() = "In Store"
+		_then
+			_return "In Store"
+		_else
+			_return "Proposed Remove"
+		_endif
+	_endif
+
+	_if f_phase.abandoned _is _true
+	_then
+		_return "Proposed Abandon"
+	_endif
+
+	future_installation << f_phase.installation()
+	existing_installation << an_asset.existing_installation()
+	
+	_if existing_installation _is _unset _orif
+	    existing_installation <> future_installation
+	_then
+		_return "Proposed Install"
+	_else
+		_return "Existing"
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+asset_viewer_plugin.def_property( :add_instore_asset_config_file,
+	:type, :string,
+	:default_value, "add_instore_asset_config.xml" )
+$
+
+_pragma(classify_level=restricted)
+asset_viewer_plugin.def_property( :add_instore_asset_gui_file,
+	:type, :string,
+	:default_value, "add_instore_asset_gui.xml" )
+$
+
+
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.add_instore_asset( )
+	## 
+	## 
+
+	l_inst_obj << _self.installation_object
+	
+	_if l_inst_obj _isnt _unset 
+	_then
+		framework_name << :ged_add_instore_asset
+		config_file_name << _self.add_instore_asset_config_file
+		gui_file_name << _self.add_instore_asset_gui_file
+		
+		_if (a_fw << _self .get_dialog(framework_name)) _is _unset
+		_then
+			a_fw << ged_add_instore_assets_gui_framework.new(framework_name,_self,
+								     
+								     :resource_module_name, _self.module_name,								    
+								     :config_definition_file_name, config_file_name,								    
+								     :gui_definition_file_name, gui_file_name ,
+								     :title, "Add GED Assets"
+                                                                     #:maximizable?,_false,
+								     # :minimizable?,_true,
+								     # :resizable?,_true 
+								       )
+			
+			
+			_self.register_with_databus(a_fw.databus )
+			a_fw.modality << :primary_model
+			a_fw.activate_centred( _self.top_frame, _self.message(framework_name + :_title) )
+			_self.cache_dialog(framework_name,a_fw)
+		_else
+			a_fw.activate()
+		_endif
+
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method asset_viewer_plugin.get_asset_id_and_nf_number( l_asst_id , l_nf_no , l_scheme_no)
+	## 
+	## 
+	l_inst_obj << _self.installation_object
+	l_inst_obj.associate_asset_from_instore( l_asst_id ,l_scheme_no , l_nf_no )
+_endmethod
+$
+
+
+
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.untranslated_status_for_installation()
+	## 
+	## 
+
+	>> .current_object.untranslated_value_for(:status)
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.build_asset_pulldown_menu( an_asset, parent )
+	##
+	##
+
+	_if an_asset _isnt _unset
+	_then
+		a_state << _self.status_of_asset( an_asset )	
+	_endif
+
+	_if a_state _is _unset
+	_then
+		_return
+	_endif
+
+	_if _not _self.installation_writable?
+	_then
+		_return
+	_endif
+
+#	_if _not _self.enable_for_ape?
+#	_then
+#		_return
+#	_endif
+
+	## 5.3.6 added condition
+	installation_object? << _self.installation_object _isnt _unset
+
+	replace_asset? << _self.enable_replace_asset?( a_state )
+	remove_asset?  << _self.enable_remove_asset?( a_state )
+	abandon_asset? << _self.enable_abandon_asset?( a_state )
+	add_phase?     << _self.enable_add_phase?( a_state )
+	to_instore_asset? << _self.enable_to_instore_asset?( a_state)
+	
+	_if _not ( replace_asset? _orif
+		   remove_asset? _orif
+		   abandon_asset? _orif
+		   to_instore_asset? _orif
+		   add_phase? )
+	_then
+		_return
+	_endif
+
+	action_con << sw_container.new( parent, 1, _unset,
+					:left_spacing, 4,
+					:resize_x?, _false )
+
+	.items[:asset_menu_item] << pd_item <<
+		sw_pulldown_menu_item.new( action_con,
+					   :image, {:settings, :eo_asset_viewer},
+					   :embedded_menu?, _false,
+					   :outer_spacing, 4,
+					   :min_height, 22,
+					   :tooltip, _self.message(:asset_operations),
+					   :identifier, :asset_menu_item )
+
+	a_menu << pd_item.pulldown_menu
+	menu_con << a_menu.children_container
+	#menu_con.n_rows << 3   ---- customized
+	menu_con.n_rows << 4
+	menu_con.row_resize_values << {0,0,0 , 0}
+
+	op_con << sw_container.new( menu_con, 1, _unset,
+				    :col_spacing, 10,
+				    :col_resize_values, {0,0} )
+
+	## 5.3.6 split the method into two method
+	# Current View
+	_self.add_current_view_asset_actions( op_con, an_asset, replace_asset?, remove_asset?, abandon_asset?, to_instore_asset? )
+	
+	# Future View
+	_self.add_future_view_asset_actions( op_con, an_asset, replace_asset?, remove_asset?, abandon_asset? )
+
+	_if add_phase?
+	_then
+		_if replace_asset? _orif
+		    remove_asset? _orif
+		    abandon_asset? _orif
+		    to_instore_asset? 
+		_then
+			sw_separator.new( menu_con,
+					  :left_spacing, 0,
+					  :right_spacing, 0,
+					  :style, :solid,
+					  :line_colour, .styles[:asset_separator_colour] )
+		_endif
+
+		sw_menu_button_item.new( menu_con,
+					 :image, {:add, :eo_asset_viewer},
+					 :label, _self.message(:add_phase),
+					 :model, _self,
+					 :selector, {:add_phase|()|, an_asset},
+					 :col_alignment, :left,
+					 :identifier, :add_phase )
+	_endif
+
+	menu_con.calculate_minimum_size()
+	pd_item.set_data( :menu_offset_x, - menu_con.minimum_width - 8 + pd_item.min_height )
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.add_current_view_asset_actions( op_con, an_asset,
+								     replace_asset?, remove_asset?, abandon_asset?, to_instore_asset? )
+	##
+	##
+
+	left_con << sw_container.new( op_con, _unset, 1 )
+
+	_if replace_asset?
+	_then
+		sw_menu_button_item.new( left_con,
+					 :image, {:replace_asset, :eo_asset_viewer},
+					 :label, _self.message(:replace_asset),
+					 :model, _self,
+					 :selector, {:activate_replace_assets_dialog|()|,
+						     :replace, an_asset},
+					 :identifier, :replace )
+	_endif
+
+	_if remove_asset?
+	_then
+		sw_menu_button_item.new( left_con,
+					 :image, {:remove_asset, :eo_asset_viewer},
+					 :label, _self.message(:remove_asset),
+					 :model, _self,
+					 :selector, {:|remove_asset()|, an_asset},
+					 :identifier, :remove )
+	_endif
+
+	_if abandon_asset?
+	_then
+		sw_menu_button_item.new( left_con,
+					 :image, {:abandon_asset, :eo_asset_viewer},
+					 :label, _self.message(:abandon_asset),
+					 :model, _self,
+					 :selector, {:|abandon_asset()|, an_asset},
+					 :identifier, :abandon )
+	_endif
+
+	_if to_instore_asset?
+	_then
+		sw_menu_button_item.new( left_con,
+					 :image, {:replace_asset, :eo_asset_viewer},
+					 :label, _self.message(:to_instore_asset),
+					 :model, _self,
+					 :selector, {:|to_instore_asset()|, an_asset},
+					 :identifier, :instore )
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.build_installation_pulldown_menu(parent)
+	##
+	##
+
+	action_con << sw_container.new( parent, 1, _unset,
+					:left_spacing, 6,
+					:resize_x?, _false,
+					:col_alignment, :right )
+	
+	.items[:installation_menu_item] << pd_item <<
+		sw_pulldown_menu_item.new(action_con,
+			:image, {:settings, :eo_asset_viewer},
+			:embedded_menu?, _false,
+			:outer_spacing, 3,
+			:min_height, 22,
+			:tooltip, _self.message(:installation_operations),
+			:identifier, :installation_menu_item)
+
+	a_menu << pd_item.pulldown_menu
+	a_menu.max_height << 500
+
+	menu_con << a_menu.children_container
+	menu_con.col_alignment << :fill
+	menu_con.n_cols << 2
+	menu_con.col_spacing << 5
+	menu_con.col_resize_values << {0, 0}
+
+	_self.build_existing_view_menu(menu_con)
+
+	_self.build_future_view_menu(menu_con)
+
+	menu_con.calculate_minimum_size()
+	pd_item.set_data(:menu_offset_x, - menu_con.minimum_width - 9 + pd_item.min_height)
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.build_existing_view_menu(menu_con)
+
+	a_theme << menu_con.current_theme
+	group_style << a_theme[:bold_text_style]
+	#group_spacing << a_theme[:default_outer_border_spacing]
+	## GED Custom
+	group_spacing << 8
+	
+	separator_colour << .styles[:asset_separator_colour]
+
+	left_con << sw_container.new(menu_con, _unset, 1,
+		:top_spacing, 3,
+		:bottom_spacing, 2,
+		:left_spacing, 4,
+		:right_spacing, 4,
+		:row_alignment, :top)
+
+	.items[:install_assets_items] << install_items << rope.new()
+
+	sw_label_item.new(left_con, _self.message(:create_new),
+		:text_style, group_style,
+		:col_alignment, :left)
+
+	sep << sw_separator.new(left_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+
+	_for config _over _self.default_phases.fast_keys()
+	_loop
+		a_button << sw_menu_button_item.new(left_con,
+			:image, {:install_ + config, :eo_asset_viewer},
+			:label, _self.message(config),
+			:model, _self,
+			:selector, {:activate_install_assets_dialog|()|,
+				:create_new, config})
+
+		install_items.add_last(a_button)
+	_endloop
+
+	sw_label_item.new(left_con, _self.message(:add_existing),
+		:text_style, group_style,
+		:top_spacing, group_spacing,
+		:col_alignment, :left)
+
+	sep << sw_separator.new(left_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+
+	_for config _over _self.default_phases.fast_keys()
+	_loop
+		a_button << sw_menu_button_item.new(left_con,
+			:image, {:install_existing_ + config, :eo_asset_viewer},
+			:label, _self.message(config),
+			:model, _self,
+			:selector, {:activate_install_assets_dialog|()|,
+				:add_existing, config})
+
+		install_items.add_last(a_button)
+	_endloop
+
+	sep << sw_separator.new(left_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+	sep.top_spacing << group_spacing
+
+	## GED custom the message file name is different
+	.items[:open_current_item] << sw_menu_button_item.new( left_con,
+							       :image, {:open_isolating_eqpt_inst, :eo_asset_viewer},
+							       :label, _self.message(:open_phases),
+							       :model, _self,
+							       :selector, {:open_phases|()|, :existing},
+							       :identifier, :open_current )
+  
+	.items[:close_current_item] << sw_menu_button_item.new( left_con,
+								:image, {:close_isolating_eqpt_inst, :eo_asset_viewer},
+								:label, _self.message(:close_phases),
+								:model, _self,
+								:selector, {:close_phases|()|, :existing},
+								:identifier, :close_current )
+
+
+#	.items[:open_current_item] << sw_menu_button_item.new(left_con,
+#		:image, {:open_isolating_eqpt_inst, :eo_asset_viewer},
+#		:label, _self.message(:open_existing_phases),
+#		:model, _self,
+#		:selector, {:open_phases|()|, :existing},
+#		:identifier, :open_current)
+#
+#	.items[:close_current_item] << sw_menu_button_item.new(left_con,
+#		:image, {:close_isolating_eqpt_inst, :eo_asset_viewer},
+#		:label, _self.message(:close_existing_phases),
+#		:model, _self,
+#		:selector, {:close_phases|()|, :existing},
+#		:identifier, :close_current)
+	
+	## GED to add :add_instore_asset
+	sep << sw_separator.new( left_con,
+				 :left_spacing, 0,
+				 :right_spacing, 0,
+				 :style, :solid,
+				 :line_colour, separator_colour )
+	
+	.items[:add_instore_asset] << sw_menu_button_item.new( left_con,
+							       :image, {:refresh_from_asbuilt, :dm!design_tab},
+							       :label, _self.message(:add_instore_asset),
+							       :model, _self,
+							       :selector, :add_instore_asset|()| )
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.build_future_view_menu(menu_con)
+
+	a_theme << menu_con.current_theme
+	group_style << a_theme[:bold_text_style]
+	#group_spacing << a_theme[:default_outer_border_spacing]
+	## GED Custom
+	group_spacing << 8
+	separator_colour << .styles[:asset_separator_colour]
+
+	right_con << sw_container.new(menu_con, _unset, 1,
+		:top_spacing, 3,
+		:bottom_spacing, 2,
+		:left_spacing, 4,
+		:right_spacing, 4,
+		:row_alignment, :top)
+
+	.items[:propose_install_assets_items] << propose_install_items << rope.new()
+
+	sw_label_item.new(right_con, _self.message(:propose_install),
+		:text_style, group_style,
+		:col_alignment, :left)
+
+	sep << sw_separator.new(right_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+
+	_for config _over _self.default_phases.fast_keys()
+	_loop
+		a_button << sw_menu_button_item.new(right_con,
+			:image, {:install_ + config, :eo_asset_viewer},
+			:label, _self.message(config),
+			:model, _self,
+			:selector, {:activate_install_assets_dialog|()|,
+				:propose_install, config})
+
+		propose_install_items.add_last(a_button)
+	_endloop
+
+	sw_label_item.new(right_con, _self.message(:propose_install_existing),
+		:text_style, group_style,
+		:top_spacing, group_spacing,
+		:col_alignment, :left)
+
+	sep << sw_separator.new(right_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+
+	_for config _over _self.default_phases.fast_keys()
+	_loop
+		a_button << sw_menu_button_item.new(right_con,
+			:image, {:install_existing_ + config, :eo_asset_viewer},
+			:label, _self.message(config),
+			:model, _self,
+			:selector, {:activate_install_assets_dialog|()|,
+				:propose_install_existing, config})
+
+		propose_install_items.add_last(a_button)
+	_endloop
+
+	sep << sw_separator.new(right_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+	sep.top_spacing << group_spacing
+
+	## GED custom the message file is different
+	.items[:open_future_item] << sw_menu_button_item.new( right_con,
+							      :image, {:open_isolating_eqpt_inst, :eo_asset_viewer},
+							      :label, _self.message(:open_phases),
+							      :model, _self,
+							      :selector, {:open_phases|()|, :future},
+							      :identifier, :open_future )
+
+	.items[:close_future_item] << sw_menu_button_item.new( right_con,
+							       :image, {:close_isolating_eqpt_inst, :eo_asset_viewer},
+							       :label, _self.message(:close_phases),
+							       :model, _self,
+							       :selector, {:close_phases|()|, :future},
+							       :identifier, :close_future )
+	
+#	.items[:open_future_item] << sw_menu_button_item.new(right_con,
+#		:image, {:open_isolating_eqpt_inst, :eo_asset_viewer},
+#		:label, _self.message(:open_future_phases),
+#		:model, _self,
+#		:selector, {:open_phases|()|, :future},
+#		:identifier, :open_future)
+#
+#	.items[:close_future_item] << sw_menu_button_item.new(right_con,
+#		:image, {:close_isolating_eqpt_inst, :eo_asset_viewer},
+#		:label, _self.message(:close_future_phases),
+#		:model, _self,
+#		:selector, {:close_phases|()|, :future},
+#		:identifier, :close_future)
+
+	.items[:open_proposed_item] << sw_menu_button_item.new(right_con,
+		:image, {:open_isolating_eqpt_inst, :eo_asset_viewer},
+		:label, _self.message(:open_proposed_phases),
+		:model, _self,
+		:selector, {:add_proposed_phases|()|, _true},
+		:identifier, :propose_open)
+
+	.items[:close_proposed_item] << sw_menu_button_item.new(right_con,
+		:image, {:close_isolating_eqpt_inst, :eo_asset_viewer},
+		:label, _self.message(:close_proposed_phases),
+		:model, _self,
+		:selector, {:add_proposed_phases|()|, _false},
+		:identifier, :propose_close)
+
+	sep << sw_separator.new(right_con,
+		:left_spacing, 0,
+		:right_spacing, 0,
+		:style, :solid,
+		:line_colour, separator_colour)
+
+	.items[:make_current_item] << sw_menu_button_item.new(right_con,
+		:image, {:refresh_from_asbuilt, :dm!design_tab},
+		:label, _self.message(:make_current),
+		:model, _self,
+		:selector, :make_current|()|,
+		:identifier, :make_current)
+	
+	.items[:mark_as_installed_item] << sw_menu_button_item.new(right_con,		
+		:label, _self.message(:mark_as_installed),
+		:model, _self,
+		:selector, :prompt_date_installed|()|,
+		:identifier, :prompt_date_installed)
+	
+_endmethod
+$

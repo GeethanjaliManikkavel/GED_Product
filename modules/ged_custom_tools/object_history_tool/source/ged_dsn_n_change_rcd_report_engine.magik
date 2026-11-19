@@ -1,0 +1,264 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+def_slotted_exemplar(:ged_dsn_n_change_rcd_report_engine,
+	## 
+	## 
+	## 
+	{ {:evw,_unset},
+	  {:rp_evw,_unset },
+	  {:schm_coll,_unset}
+	},:engine_model)
+$
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+ged_dsn_n_change_rcd_report_engine.define_shared_variable(:ignore_tbls,
+		       {:construction ,:cs_audit_history,:qaqc_key_field,
+			:dimensioning,:qaqc_object_relshp,:qaqc_flag,:drafting_points,
+			:drafting_areas,:drafting_texts,:drafting_lines,:swg_dsn_scheme_relationship},:public )
+$
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+ged_dsn_n_change_rcd_report_engine.define_shared_variable(:dm_top_path,
+	"|DM Top",:public )
+$
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+ged_dsn_n_change_rcd_report_engine.define_shared_variable(:table_code_cache,
+	equality_hash_table.new(),:public )
+$
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+ged_dsn_n_change_rcd_report_engine.define_shared_variable(:operation_map,
+	equality_hash_table.new_with(1,"Insert",
+				     2,"Update",
+				     3,"Removed"),:public )
+$
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+ged_dsn_n_change_rcd_report_engine.define_shared_variable(:alt_path_cache,
+	equality_hash_table.new(),:public )
+$
+
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+_method ged_dsn_n_change_rcd_report_engine.new(ds_view)
+	## 
+	## 
+	>> _clone.init(ds_view)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+_method ged_dsn_n_change_rcd_report_engine.init(ds_view)
+	## 
+	##
+	_super.init()
+	
+	.evw << ds_view
+	>> _self 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+_method ged_dsn_n_change_rcd_report_engine.get_design_diffs(p_design_id,_optional is_current?)
+	## This method is to get the design updated records touched
+	## information by other designs
+	##
+
+	l_report_hash << equality_hash_table.new()
+
+	_protect
+		tmp_replicate_view << .evw.replicate()
+		tmp_replicate_view.go_to_alternative(_self.dm_top_path)
+		.schm_coll << swg_dsn_admin_engine.view.collections[:swg_dsn_scheme]
+		l_err_flg? << _false
+		
+		_if .schm_coll.at(p_design_id) _is _unset
+		_then
+			write("Please run this in a Design..",p_design_id)
+			_return l_report_hash
+		_endif 
+		
+		.rp_evw << .evw.replicate()
+
+		l_bs_alt_path << _self.dm_top_path 
+		l_schm_path << .schm_coll.at(p_design_id).scheme_path(.evw.name)
+		l_crnt_schm << .schm_coll.at(p_design_id)
+		
+		_for i_path _over l_schm_path.fast_elements()
+		_loop
+			alt_name << swg_dsn_user_alternative_control.id_to_alt_name(i_path,.evw.name)
+			l_bs_alt_path +<< "|"+alt_name
+		_endloop
+		
+		.rp_evw.go_to_alternative(l_bs_alt_path)
+	
+		l_schm_rel_prd_coll << .rp_evw.collections[:swg_dsn_scheme_relationship].select(predicate.eq(:scheme_id,p_design_id))
+		
+		_for i_schm_rel_rec _over l_schm_rel_prd_coll.fast_elements()
+		_loop
+			l_processed << rope.new()
+			
+			l_obj_id << i_schm_rel_rec.object_id
+
+			tbl_name << _self.get_table_name_from_code(i_schm_rel_rec.table_code,l_obj_id)
+
+			_if tbl_name _is _unset _orif _self.ignore_tbls.eq_includes?(tbl_name) _then _continue _endif
+			
+			_if is_current?
+			_then
+				l_key << write_string(l_obj_id,"-",tbl_name)
+				
+				dm_top_obj << tmp_replicate_view.collections[tbl_name].at(l_obj_id)
+				
+				_if dm_top_obj _isnt _unset
+				_then
+					a_recd << write_string("-",",",
+							       "-",",","DM TOP",",",
+							       "|Working_Top|DM Top",",","-",",","-",",",
+							       "-",",","-")
+					
+					_if l_report_hash[l_key] _is _unset
+					_then
+						l_report_hash[l_key] << rope.new()
+						l_report_hash[l_key].add_last(a_recd)
+					_else
+						l_report_hash[l_key].add_last(a_recd)
+					_endif
+				_endif 
+					
+				operat << _self.operation_map[i_schm_rel_rec.operation]
+				
+				a_recd << write_string(operat,",",
+						       l_crnt_schm.id,",",l_crnt_schm.full_design_name,",",
+						       l_bs_alt_path,",",l_crnt_schm.owner,",",l_crnt_schm.status,",",
+						       l_crnt_schm.geaendert_am,",",i_schm_rel_rec.time_stamp)
+
+				
+				_if l_report_hash[l_key] _is _unset
+				_then
+					l_report_hash[l_key] << rope.new()
+					l_report_hash[l_key].add_last(a_recd)
+				_else
+					l_report_hash[l_key].add_last(a_recd)
+				_endif
+				_continue 
+			_else 
+				l_obj_rel_prd_coll << tmp_replicate_view.collections[:swg_dsn_scheme_relationship].select(predicate.eq(:object_id,l_obj_id))
+				
+				_for i_rel_schm _over l_obj_rel_prd_coll.fast_elements()
+				_loop
+					_if i_schm_rel_rec.scheme_id = i_rel_schm.scheme_id _then _continue _endif 
+					
+					a_schm << .schm_coll.at(i_rel_schm.scheme_id)
+					
+					_if a_schm _isnt _unset
+					_then
+						_if (l_rv_alt_path << _self.alt_path_cache[i_rel_schm.scheme_id]) _is _unset
+						_then 
+							l_rv_alt_path << _self.dm_top_path 
+							l_schm_path << a_schm.scheme_path(.evw.name)
+							
+							_for i_path _over l_schm_path.fast_elements()
+							_loop
+								alt_name << swg_dsn_user_alternative_control.id_to_alt_name(i_path,.evw.name)
+								l_rv_alt_path +<< "|"+alt_name
+							_endloop
+							
+							_self.alt_path_cache[i_rel_schm.scheme_id] << l_rv_alt_path
+						_endif
+						
+						l_err_flg? << _true
+						
+						_if _not l_processed.eq_includes?(l_obj_id)
+						_then
+							l_key << write_string(l_obj_id,"-",tbl_name)
+							
+							dm_top_obj << tmp_replicate_view.collections[tbl_name].at(l_obj_id)
+							_if dm_top_obj _isnt _unset
+							_then
+								a_recd << write_string("-",",",
+										       "-",",","DM TOP",",",
+										       "|Working_Top|DM Top",",","-",",","-",",",
+										       "-",",","-")
+								
+								_if l_report_hash[l_key] _is _unset
+								_then
+									l_report_hash[l_key] << rope.new()
+									l_report_hash[l_key].add_last(a_recd)
+								_else
+									l_report_hash[l_key].add_last(a_recd)
+								_endif
+							_endif
+				
+							operat << _self.operation_map[i_schm_rel_rec.operation]
+							a_recd << write_string(operat,",",
+									       l_crnt_schm.id,",",l_crnt_schm.full_design_name,",",
+									       l_bs_alt_path,",",l_crnt_schm.owner,",",l_crnt_schm.status,",",
+									       l_crnt_schm.geaendert_am,",",i_schm_rel_rec.time_stamp)
+							
+							
+							_if l_report_hash[l_key] _is _unset
+							_then
+								l_report_hash[l_key] << rope.new()
+								l_report_hash[l_key].add_last(a_recd)
+							_else
+								l_report_hash[l_key].add_last(a_recd)
+							_endif
+						
+							l_processed.add(l_obj_id)
+						_endif
+						
+						
+						operat_chg << _self.operation_map[i_rel_schm.operation]
+						l_key << write_string(l_obj_id,"-",tbl_name)
+						a_recd << write_string(operat_chg,",",
+								       i_rel_schm.scheme_id ,",",a_schm.full_design_name,",",
+								       l_rv_alt_path,",",a_schm.owner,",",a_schm.status,",",
+								       a_schm.geaendert_am,",",i_rel_schm.time_stamp)
+						
+						_if l_report_hash[l_key] _is _unset
+						_then
+							l_report_hash[l_key] << rope.new()						
+							l_report_hash[l_key].add_last(a_recd)						
+						_else
+							l_report_hash[l_key].add_last(a_recd)
+						_endif 
+					_endif 
+				_endloop
+			_endif 
+		_endloop
+		
+	_protection
+		.rp_evw.discard()
+		tmp_replicate_view.discard()
+	_endprotect
+	_return l_report_hash, l_err_flg?
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_dsn_n_change_rcd_report_engine}, usage={ged_dsn_n_change_rcd_report_engine})
+_method ged_dsn_n_change_rcd_report_engine.get_table_name_from_code(p_tbl_code,p_obj_id)
+	## 
+	## 
+
+	tbl_name << swg_dsn_admin_engine.int!table_codes_to_names[p_tbl_code]
+	
+	_if tbl_name _is _unset
+	_then
+		tbl_name << _self.table_code_cache[p_tbl_code]
+	_endif
+	
+	_if tbl_name _is _unset
+	_then
+		recs_from_rwo_set << .rp_evw.rwo_set().select(predicate.eq(:id,p_obj_id))
+		_if _not recs_from_rwo_set.empty?
+		_then
+			a_rwo_rec << recs_from_rwo_set.an_element()
+			tbl_name << a_rwo_rec.source_collection.name
+			_self.table_code_cache[p_tbl_code] << tbl_name
+		_else
+			tbl_name << _unset #"Table Not Found"
+		_endif 
+	_endif
+
+	_return tbl_name
+_endmethod
+$

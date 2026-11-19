@@ -1,0 +1,309 @@
+<?xml version="1.0" standalone="yes"?>
+
+<!-- embedded map gui for the swaf professional application -->
+
+<gui>
+
+    <accelerators>
+        <accelerator id="refresh_a2"          name="view_refresh" /> 
+	<accelerator id="refresh_a"           name="view_refresh" /> 
+	<accelerator id="interrupt_refresh_a" name="view_interrupt_refresh" /> 
+	<accelerator id="interaction_mode_a"  name="interaction_mode" />
+    </accelerators>
+
+    <menu name="default_popup" role="rwo_specials">
+        <action name="trail_clear"                mnemonic_id="clear_trail_m"/>
+	<action name="map_set_trail_to_selection" mnemonic_id="set_trail_to_selection_m"/>
+	
+	<separator/>
+	<action source="application" name="editor_manager.edit_object" caption_id="edit_object" mnemonic_id="edit_object_m"/>
+	<action name="view_object"                      mnemonic_id="view_object_m"/>
+	<action name="map_clear_selection"              mnemonic_id="clear_selection_m"/>
+	<action name="view_zoom_to_selection"           mnemonic_id="zoom_to_selection_m"/>
+	<action name="map_copy_to_clipboard"            mnemonic_id="map_copy_to_clipboard_m"/>
+	<action name="map_set_selection_invisible"      mnemonic_id="map_set_selection_invisible_m"/>
+	<separator/>
+	<action name="map_next_selection_candidate"     mnemonic_id="next_selection_m"/>
+	<action name="map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+	<action name="multiple_selection_dialog"        mnemonic_id="multiple_selection_dialog_m"/>
+	<action source="application" name="map_selection_viewer.activate_selection_viewer" mnemonic_id="activate_selection_viewer_m"/>
+	<separator/>
+	<action name="previous_view" caption_id="previous_view" mnemonic_id="previous_view_m"/>
+	<action name="next_view"     caption_id="next_view"     mnemonic_id="next_view_m"/>
+	<action name="view_refresh"                             mnemonic_id="refresh_m"/>
+	<action name="view_interrupt_refresh"                   mnemonic_id="interrupt_refresh_m"/>
+	<action name="rotate_view"				mnemonic_id="rotate_view_m"/>
+	<separator/>
+	<action name="properties" mnemonic_id="properties_m"/>
+
+	<!-- rwo special actions will be added here -->
+    </menu>
+
+    <menu name="geometry_popup">
+        <action name="trail_clear" mnemonic_id="clear_trail_m"/>
+	<action name="map_set_trail_to_selection" mnemonic_id="set_trail_to_selection_m"/>
+	<separator/>
+	<submenu name="trail_override_snaps" mnemonic_id="trail_override_snaps_m" >
+	    <action name="trail_probe_free"/>
+	    <action name="trail_probe_near"/>
+	    <action name="trail_probe_seg"/>
+	    <action name="trail_probe_mid"/>
+	    <action name="trail_probe_perp"/>
+	    <action name="trail_probe_int"/>
+	    <action name="trail_probe_absprot"/>
+	    <action name="trail_probe_relprot"/>
+	    <action name="trail_probe_tan"/>
+	    <action name="trail_probe_cen"/>
+	    <action name="trail_probe_con"/>
+	</submenu>
+	<separator/>
+	<action source="application" name="editor_manager.edit_object"
+                caption_id="edit_object"                mnemonic_id="edit_object_m"/>
+	<action name="map_clear_selection"              mnemonic_id="clear_selection_m"/>
+	<action name="view_zoom_to_selection"           mnemonic_id="zoom_to_selection_m"/>
+	<action name="map_copy_to_clipboard"            mnemonic_id="map_copy_to_clipboard_m"/>
+	<action name="map_set_selection_invisible"      mnemonic_id="map_set_selection_invisible_m"/>
+	<separator/>
+	<action name="trail_reverse"                    mnemonic_id="trail_reverse_m"/>
+	<action name="trail_close"                      mnemonic_id="trail_close_m"/>
+	<action name="view_zoom_to_trail"               mnemonic_id="zoom_to_trail_m"/>
+	<action name="view_pan_to_selected_trail_point" mnemonic_id="pan_to_selected_trail_point_m"/>
+	<action name="trail_all_vertices"               mnemonic_id="trail_all_vertices_m"/>
+	<separator/>
+	<action name="previous_view" caption_id="previous_view" mnemonic_id="previous_view_m"/>
+	<action name="next_view"     caption_id="next_view"     mnemonic_id="next_view_m"/>
+	<action name="view_refresh"                                     mnemonic_id="refresh_m"/>
+	<action name="view_interrupt_refresh"                           mnemonic_id="interrupt_refresh_m"/>
+	<action name="rotate_view"					mnemonic_id="rotate_view_m"/>
+	<separator/>
+	<action name="properties" mnemonic_id="properties_m"/>
+        <action source="application" 
+                name="map_trail.trail_properties_dialog" 
+                mnemonic_id="trail_properties_in_popup_m"/>
+    </menu>
+
+    <menu name="zoom_in_popup">
+        <action name="trail_clear"                mnemonic_id="clear_trail_m"/>
+	<action name="map_set_trail_to_selection" mnemonic_id="set_trail_to_selection_m"/>
+
+	<separator/>
+	<action source="application" name="editor_manager.edit_object"
+                caption_id="edit_object"                mnemonic_id="edit_object_m"/>
+	<action name="map_clear_selection"              mnemonic_id="clear_selection_m"/>
+	<action name="view_zoom_to_selection"           mnemonic_id="zoom_to_selection_m"/>
+	<action name="map_copy_to_clipboard"            mnemonic_id="map_copy_to_clipboard_m"/>
+	<action name="map_set_selection_invisible"      mnemonic_id="map_set_selection_invisible_m"/>
+	<separator/>
+	<action name="map_next_selection_candidate"     mnemonic_id="next_selection_m"/>
+	<action name="map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+	<action name="view_zoom_to_trail"               mnemonic_id="zoom_to_trail_m"/>
+	<action name="view_pan_to_selected_trail_point" mnemonic_id="pan_to_selected_trail_point_m"/>
+	<separator/>
+	<action name="previous_view" caption_id="previous_view" mnemonic_id="previous_view_m"/>
+	<action name="next_view"     caption_id="next_view"     mnemonic_id="next_view_m"/>
+	<action name="view_refresh"                                     mnemonic_id="refresh_m"/>
+	<action name="view_interrupt_refresh"                           mnemonic_id="interrupt_refresh_m"/>
+	<action name="rotate_view"					mnemonic_id="rotate_view_m"/>
+	<separator/>
+	<action name="properties" mnemonic_id="properties_m"/>
+    </menu>
+
+    <menu name="zoom_out_popup">
+        <action name="trail_clear"                mnemonic_id="clear_trail_m"/>
+	<action name="map_set_trail_to_selection" mnemonic_id="set_trail_to_selection_m"/>
+	
+	<separator/>
+	<action source="application" name="editor_manager.edit_object"
+                caption_id="edit_object"                mnemonic_id="edit_object_m"/>
+	<action name="map_clear_selection"              mnemonic_id="clear_selection_m"/>
+	<action name="view_zoom_to_selection"           mnemonic_id="zoom_to_selection_m"/>
+	<action name="map_copy_to_clipboard"            mnemonic_id="map_copy_to_clipboard_m"/>
+	<action name="map_set_selection_invisible"      mnemonic_id="map_set_selection_invisible_m"/>
+	<separator/>
+	<action name="map_next_selection_candidate"     mnemonic_id="next_selection_m"/>
+	<action name="map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+	<action name="view_zoom_to_trail"               mnemonic_id="zoom_to_trail_m"/>
+	<action name="view_pan_to_selected_trail_point" mnemonic_id="pan_to_selected_trail_point_m"/>
+	<separator/>
+	<action name="previous_view" caption_id="previous_view" mnemonic_id="previous_view_m"/>
+	<action name="next_view"     caption_id="next_view"     mnemonic_id="next_view_m"/>
+	<action name="view_refresh"                             mnemonic_id="refresh_m"/>
+	<action name="view_interrupt_refresh"                   mnemonic_id="interrupt_refresh_m"/>
+	<action name="rotate_view"			        mnemonic_id="rotate_view_m"/>
+	<separator/>
+	<action name="properties" mnemonic_id="properties_m"/>
+    </menu>
+
+    <menu name="pan_popup">
+        <action name="trail_clear"                mnemonic_id="clear_trail_m"/>
+	<action name="map_set_trail_to_selection" mnemonic_id="set_trail_to_selection_m"/>
+	<separator/>
+	<action source="application" name="editor_manager.edit_object"
+                caption_id="edit_object"                mnemonic_id="edit_object_m"/>
+	<action name="map_clear_selection"              mnemonic_id="clear_selection_m"/>
+	<action name="view_zoom_to_selection"           mnemonic_id="zoom_to_selection_m"/>
+	<action name="map_copy_to_clipboard"            mnemonic_id="map_copy_to_clipboard_m"/>
+	<action name="map_set_selection_invisible"      mnemonic_id="map_set_selection_invisible_m"/>
+	<separator/>
+	<action name="map_next_selection_candidate"     mnemonic_id="next_selection_m"/>
+	<action name="map_previous_selection_candidate" mnemonic_id="previous_selection_m"/>
+	<action name="view_zoom_to_trail"               mnemonic_id="zoom_to_trail_m"/>
+	<action name="view_pan_to_selected_trail_point" mnemonic_id="pan_to_selected_trail_point_m"/>
+	<separator/>
+	<action name="previous_view" caption_id="previous_view" mnemonic_id="previous_view_m"/>
+	<action name="next_view"     caption_id="next_view"     mnemonic_id="next_view_m"/>
+	<action name="view_refresh"                                     mnemonic_id="refresh_m"/>
+	<action name="view_interrupt_refresh"                           mnemonic_id="interrupt_refresh_m"/>
+	<action name="rotate_view"					mnemonic_id="rotate_view_m"/>
+	<separator/>
+	<action name="properties" mnemonic_id="properties_m"/>
+    </menu>
+
+
+
+   <!-- TOOLBARS -->
+  
+    <toolbar name="advanced_find">
+        <action source="application" name="explorer.find_input"/>
+        <action source="application" name="explorer.find_target"/>
+        <action source="application" name="explorer.find"/>
+    </toolbar>
+
+    <toolbar name="navigation">
+	<action name="previous_view"/>
+	<action name="next_view"/>
+	<action name="home_view"/>
+	<action name="bookmark_dialog"/>
+	<action name="bookmarks"/>
+	<action name="detail_view"/>
+	<action name="view_zoom_to_trail"/>
+	<action name="view_zoom_to_selection"/>
+    </toolbar>
+
+    <toolbar name="objects">
+	<action source="application" name="editor_manager.edit_object"/>
+	<action source="application" name="spatial_context_viewer.view_object"/>
+	<action name="delete_selection"/>  
+	<action source="application" name="query_tool.activate_query_tool" />
+	<action source="application" name="explorer.start_explorer"/>
+	<action name="view_selection_filter"/>
+    </toolbar>
+
+    <toolbar name="interaction">
+	<action name="interaction_mode"/>
+    </toolbar>
+
+    <toolbar name="map_modes">
+	<action source="application" name="map_tooltip.set_tooltip_mode"/>
+    </toolbar>
+
+    <toolbar name="refresh">
+	<action name="view_interrupt_refresh"/>
+	<action name="view_refresh"/>
+    </toolbar>
+
+    <toolbar name="view">
+	<action name="view_view_scale"/>
+	<action name="view_display_style"/>
+	<action name="view_lock_display_style"/>
+	<action name="view_coordinate_system"/>
+	<action name="view_snapshot"/>
+    </toolbar>
+
+    <toolbar name="trail">
+	<action name="map_set_trail_to_selection"/>
+        <action name="trail_undo"/>
+        <action name="trail_redo"/>
+	<action name="trail_close"/>
+	<action name="trail_reverse"/>
+	<action name="trail_delete_coordinate"/>
+	<action name="trail_clear"/>
+	<pulldown mode="switch" execute="yes">
+	    <action name="trail_circle"/>
+	    <action name="trail_arc_thru_points"/>
+	    <action name="trail_circular_centre_point_arc"/>
+	    <action name="trail_centre_point_arc"/>
+	    <action name="trail_tangent_arc"/>
+	    <action source="application" name="map_trail.fillet"/>
+	    <action name="trail_rational_b_spline"/>
+            <action name="trail_swap_arc"/>
+	    <action name="trail_flip_arc"/>
+	    <action source="application" name="map_trail.adjust_tangent_arc"/>
+	    <action name="trail_uncurve"/>
+	</pulldown>
+	<pulldown mode="switch" execute="yes">
+	    <action name="trail_rectangle"/>
+	    <action source="application" name="map_trail.drag_trail_rectangle"/>
+	    <action source="application" name="map_trail.append"/>
+	    <action source="application" name="map_trail.divide"/>
+	    <action source="application" name="map_trail.offset"/>
+	    <action source="application" name="map_trail.buffer"/>
+	    <action name="trail_generalise"/>
+	    <!-- <action name="trail_angle"/> -->
+		<action name="trail_mark"/>
+	    <action source="application" name="coordinate_import_tool.open_coordinate_import_tool"/>
+	</pulldown>
+	
+	<action name="trail_z_on_off"/>
+	    
+	<action name="trail_dynamics_on_self"/>
+	<action name="trail_lock_angle"/>
+	<action name="trail_lock_length"/>
+
+    </toolbar>
+
+    <toolbar name="probes">
+	<pulldown mode="switch" execute="yes">
+	    <action name="trail_probe_near"/>
+	    <action name="trail_probe_seg"/>
+	    <action name="trail_probe_mid"/>
+	    <action name="trail_probe_perp"/>
+	    <action name="trail_probe_int"/>
+	    <action name="trail_probe_absprot"/>
+	    <action name="trail_probe_relprot"/>
+	    <action name="trail_probe_tan"/>
+	    <action name="trail_probe_cen"/>
+	    <action name="trail_probe_con"/>
+	</pulldown>
+	<action name="trail_probe_grid"/>
+	<action name="trail_probe_free"/>
+    </toolbar>
+
+    <toolbar name="trail_measurer">
+        <action source="application" name="map_trail.length" /> 
+	<action source="application" name="map_trail.bearing" /> 
+	<action source="application" name="map_trail.x_coord" /> 
+	<action source="application" name="map_trail.y_coord" /> 
+	<action source="application" name="map_trail.trail_length"/> 
+	<action source="application" name="map_trail.trail_area" /> 
+    </toolbar>
+		
+  <toolbar name="gnss">
+    <action source="application" name="gnss.show_gnss_data" />
+  </toolbar>
+
+
+    <dock name="top">
+	<toolbar name="navigation"/>
+	<toolbar name="objects"/>
+	<section/>
+	<toolbar name="interaction"/>
+	<toolbar name="map_modes"/>
+	<toolbar name="refresh"/>
+	<toolbar name="view"/>
+    </dock>
+
+    <dock name="bottom">
+	<toolbar name="trail"/>
+	<toolbar name="probes"/>
+	<toolbar name="trail_measurer"/>
+    </dock>
+
+
+    <work_area>
+      <paned_window dynamic="no" border="yes">
+	<self width="600" height="600" />
+      </paned_window>
+    </work_area>
+
+</gui>

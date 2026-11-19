@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Design Layout Tools (DLTs)" data-mc-conditions="swPrimaryUser.swDLTsUser" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Using DLTs to edit geometry</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/
+
+</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!-- This object holds all the keywords for this topic 
+<object type="application/x-oleobject" classid="clsid:1e2a7bd0-dab9-11d0-b93a-00c04fc99f9e">
+	
+	<param name="ALink Name" value="Using DLTs to edit geometry">
+	
+	<param name="Keyword" value="design layout tools">
+	<param name="Keyword" value="layout tools">
+	<param name="Keyword" value="reference lines">
+</object>
+
+-->
+                        <h1>Using DLTs to edit geometry</h1>
+                        <p>Your application may contain DLTs for editing objects and their geometry, such as:</p>
+                        <ul>
+                            <li>Moving an object, segment or a vertex</li>
+                            <li>Extending or trimming a line</li>
+                            <li>Adding geometry</li>
+                        </ul>
+                        <p>See <a href="StandardDLTs.htm">Standard DLTs</a> for details.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Rotating point symbols</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To rotate a DLT point geometry while you place it in the view, hold down <b>Shift</b> and drag the pointer to rotate the symbol.</p>
+                                <p>With <b>Screentips</b> switched on, the <a targets="RotationAngle" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="RotationAngle"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />rotation angle</a> of the point that you are placing is displayed.</p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="RotationAngle">
+                                    <p>Screentips display rotation information about DLT point geometry:</p>
+                                    <img src="images/ScreentipsExampleRotation.gif" />
+                                </div>
+                                <p>To snap the rotating symbol to increments of a specified angle, use <b>Absolute Angle</b> reference lines.</p>
+                                <p>See <a href="../CADTools/CADTools.htm">CAD Tools</a> for details of these tools. </p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Realigning chain geometry</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p><a name="realign"></a>You can use the Realign Chain Geometry DLTs to straighten the route of chain geometry and clean up the linear object. These DLTs keep the start and end points in their current locations and delete the unwanted intermediate points. The operation also moves any point objects that are topologically connected to the chain geometry. Related objects with point or linear geometry, such as annotations, are not moved. </p>
+                                <p>There are two DLTs:</p>
+                                <ul>
+                                    <li>Realign Chain Geometry (Single): straightens a single chain geometry</li>
+                                    <li>Realign Chain Geometry (Dual): straightens two adjacent chain geometries, such as conductors. The chain geometries must connect at either the start or end points, they must not connect at any other point and they must be adjacent to each other – disjoint geometries are not supported.</li>
+                                </ul>
+                                <p>To straighten the route: </p>
+                                <ol>
+                                    <li value="1">Start one of the Realign Chain Geometry DLTs. By default, these are in the <i>Standard</i> folder under <i>Object Operations</i> and then <i>Geometries</i>. </li>
+                                    <li value="2">Click anywhere on the chain geometry if using the single DLT or on both chain geometries if using the dual DLT.</li>
+                                    <li value="3">Repeat as required and then close the DLT by clicking <b>Cancel active DLT</b><img src="../../Icons/buttonCancelActiveDLT.gif" />.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="IncludingAssociatedGeom"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Including associated geometry</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>When using a DLT to edit an object, such as moving the location of a valve, you can choose whether to include the geometry of any associated objects as well (if this is configured):</p>
+                                <ul>
+                                    <li><b>Include Connected</b>: an object may be topologically connected to one or more objects. For example, a valve may be topologically connected to a water pipe. If you move a valve's point geometry, the DLT can also move the connected line geometry of the pipe.</li>
+                                    <div>
+                                        <img src="../../ImagesCommon/MoveTopology.gif" />
+                                    </div>
+                                    <li><b>Include Related</b> affects two types of association:</li>
+                                    <ul>
+                                        <li>An object may have more than one geometry. For example, a pole may have a location and an annotation. If you move the pole's location geometry, the DLT can also move the annotation geometry.</li>
+                                        <li>An object may be joined to one or more related objects, but not topologically connected to them. For example, a road route may be joined to a number of hazard sign locations. If you reroute the road's line geometry, the DLT can also move the related hazard sign point geometries.</li>
+                                    </ul>
+                                    <li class="continuation"><b>Include Related</b> operates when you move entire objects, not selected geometries, and applies to both the selected object and to topologically connected objects.</li>
+                                </ul>
+                                <p>To switch <b>Include Related</b> and <b>Include Connected</b>:</p>
+                                <ol>
+                                    <li value="1">When you start a DLT which is affected by the Include settings, the <b>Include</b> floating toolbar is displayed.</li>
+                                    <li value="2">To switch on or off <b>Include Related</b>, click <img src="../../Icons/buttonMoveRelated.gif" />.</li>
+                                    <li value="3">To switch on or off <b>Include Connected</b>, click <img src="../../Icons/buttonMoveConnected.gif" />.</li>
+                                    <li value="4">Perform the DLT operation; for example with the Standard <b>Move Object</b> DLT, move the pointer to the object and drag to move the object.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- Related Topics 
+<p><hr><object id="hhctrl" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+	<param name="Command" value="ALink,menu">
+	<param name="Button" value="">
+	<param name="Flags" value="1">
+	<param name="Item1" value="">
+	<param name="Item2" value="Design Layout Tools">
+	<param name="Item3" value="CAD Tools">
+	<param name="Item4" value="Using DLTs">
+</object>
+<span class="label">&nbsp;&nbsp;Related topics</p> -->
+                        <!-- ALinks for cross-references 
+<object width="0" height="0" id="ALink1" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="CAD Tools">
+</object>
+
+--> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

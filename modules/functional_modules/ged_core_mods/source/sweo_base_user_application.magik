@@ -1,0 +1,180 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_pragma(classify_level=restricted)
+_private _method sweo_base_user_application.init_actions()
+	##
+	## Defines the application's actions.
+	##
+	
+	_super.init_actions()
+	
+	_self.add_action( sw_action.new( :show_datamodel_html_help,
+					 :engine, _self,
+					 :action_message, :show_datamodel_html_help|()|))
+	
+	_self.add_action( sw_action.new( :remove_visibility_overrides,
+					 :engine, _self,
+					 :action_message, :|remove_visibility_overrides()| ) )
+
+        _self.add_action( sw_action.new( :float_controls_pane,
+                                         :engine, _self,
+					 :image, {:float, :magik_gui_components},
+                                         :action_message, :|float_controls_pane()| ) )
+
+        _self.add_action( sw_action.new( :float_details_pane,
+                                         :engine, _self,
+					 :image, {:float, :magik_gui_components},
+                                         :action_message, :|float_details_pane()| ) )
+
+	_self.add_action( sw_action.new( :app_over_view,
+					 :engine, _self,
+					 :action_message, :app_over_view|()| ))
+
+	_self.add_action( sw_action.new( :digitization_help,
+					 :engine, _self,
+					 :action_message, :digitization_help|()| ))
+	
+	_self.add_action( sw_action.new( :dm_help,
+					 :engine, _self,
+					 :action_message, :dm_help|()| ))
+
+	_self.add_action( sw_action.new( :cstm_tool_help,
+					 :engine, _self,
+					 :action_message, :cstm_tool_help|()| ))
+	
+	_self.add_action( sw_action.new( :qm_help,
+					 :engine, _self,
+					 :action_message, :qm_help|()| ))
+_endmethod
+$
+
+
+_pragma(classify_level=restricted)
+_method sweo_base_user_application.app_over_view()
+	## 
+	##
+	(data_files,data_list) << sw_module_manager.module(:ged_application).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name = "GED_Application_Overview.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method sweo_base_user_application.dm_help()
+	## 
+	## 
+	(data_files,data_list) << sw_module_manager.module(:ged_application).resource_files(:help,_true)
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name = "GED_DATA_MODEL.xltx"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+_endmethod
+$
+_pragma(classify_level=restricted)
+_method sweo_base_user_application.digitization_help()
+	## 
+	## 
+	(data_files,data_list) << sw_module_manager.module(:ged_application).resource_files(:help,_true)
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name = "GED_Data_Digitization.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method sweo_base_user_application.cstm_tool_help()
+	## 
+	##
+	(data_files,data_list) << sw_module_manager.module(:ged_application).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		
+		_if file_name = "GED_Custom_Tools.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+	
+_endmethod
+$
+_pragma(classify_level=restricted)
+_method sweo_base_user_application.qm_help()
+	## 
+	## 
+	(data_files,data_list) << sw_module_manager.module(:ged_application).resource_files(:help,_true)
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name = "GED_Quality_Manager_Routines.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+_endmethod
+$

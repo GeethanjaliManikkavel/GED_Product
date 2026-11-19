@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Working with objects" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Manipulating geometry</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Manipulating geometry</h1>
+                        <p>
+                            <img src="images/toolbarGeomOps.gif" />
+                        </p>
+                        <p>To display the <b>Geometry Operations</b> toolbar, on the <b>Tools</b> menu, point to <b>Floating Toolbars</b> then click <b>Geometry Operations</b>.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonExtendToIntersection.gif" /> Extend to Intersection</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To extend two linear geometries (lines or arcs) in a straight line to their intersection point:</p>
+                                <ol>
+                                    <li value="1">Select the two lines or arcs to extend.</li>
+                                    <li value="2">Click <b>Extend to Intersection</b><img src="../../Icons/buttonExtendToIntersection.gif" />.</li>
+                                </ol>
+                                <p>The lines or arcs maintain their direction and are extended in a straight line to the intersection point.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonExtendWithRadius.gif" /> Extend with Radius</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To extend two linear geometries (lines or arcs) in a straight line, adding a radius at their intersection point:</p>
+                                <ol>
+                                    <li value="1">Select the two lines or arcs to extend.</li>
+                                    <li value="2">Click <b>Extend with Radius</b><img src="../../Icons/buttonExtendWithRadius.gif" />.</li>
+                                    <li value="3">In the <b>Extend with Radius</b> box, enter the radius in the length units (which you can set in the <b>View defaults</b> pane of the <b>Options</b> dialog box—see <a href="../../Options/User/COptionsViewDefaults.htm">Options: View defaults</a>).</li>
+                                </ol>
+                                <p>The lines or arcs maintain their direction and are extended in a straight line to the intersection point, with the specified radius.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonExtendToSelection.gif" /> Extend to Selection</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To extend a single linear geometry (line or arc) to another selected line or arc:</p>
+                                <ol>
+                                    <li value="1">Select the two lines or arcs.</li>
+                                    <li class="continuation">The order in which you select the lines is not relevant. You can extend to lines, not to point or area geometry.</li>
+                                    <li value="2">Click <b>Extend to Selection</b><img src="../../Icons/buttonExtendToSelection.gif" />.</li>
+                                </ol>
+                                <p>The line or arc maintains its direction and is extended in a straight line to the selected geometry.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonTrimToIntersection.gif" /> Trim to Intersection</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To trim two linear geometries (lines or arcs) back to their intersection point:</p>
+                                <ol>
+                                    <li value="1">Select the two lines or arcs to trim.</li>
+                                    <li value="2">Click <b>Trim to Intersection</b><img src="../../Icons/buttonTrimToIntersection.gif" />.</li>
+                                </ol>
+                                <p>The lines or arcs are trimmed back to the intersection point.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonDistributeEvenly.gif" /> Distribute Evenly</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To position point geometries at regular intervals along the trail:</p>
+                                <ol>
+                                    <li value="1">Select two or more point geometries to distribute.</li>
+                                    <li class="continuation"> The order in which you select the points is not relevant.</li>
+                                    <li value="2">Create the trail along which you want to position them. To create a trail based on a linear geometry:</li>
+                                    <ol>
+                                        <li class="letter" value="1">In Select mode, select the geometry that you want to use to create the trail.</li>
+                                        <li class="letter" value="2">Click <b>Create Trail from Selection</b><img src="../../Icons/TrailCreateFromSelectionbutton.gif" /> on the <b>Trail</b> toolbar.</li>
+                                        <li class="continuation">Alternatively:</li>
+                                        <ul>
+                                            <li>Right-click in the view then click <b>Create Trail from Selection</b> on the shortcut menu</li>
+                                            <li>Press <b>F2</b></li>
+                                        </ul>
+                                    </ol>
+                                    <li value="3">Click <b>Distribute Evenly</b><img src="../../Icons/buttonDistributeEvenly.gif" />.</li>
+                                </ol>
+                                <p>The points are distributed along the trail, but not at the ends of the trail. The order is determined by the distance of the objects from the trail.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonAlignText.gif" /> Align Text to Trail</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To align text along the trail:</p>
+                                <ol>
+                                    <li value="1">Select the text.</li>
+                                    <li value="2">Create the trail along which you want to align it. To create a trail based on a linear geometry:</li>
+                                    <ol>
+                                        <li value="1">In Select mode, select the geometry that you want to use to create the trail.</li>
+                                        <li value="2">Click <b>Create Trail from Selection</b><img src="../../Icons/TrailCreateFromSelectionbutton.gif" /> on the <b>Trail</b> toolbar.</li>
+                                    </ol>
+                                    <li value="3">Click <b>Align Text to Trail</b><img src="../../Icons/buttonAlignText.gif" />.</li>
+                                    <li value="4">In the view, drag the text to align it as you require to the nearest trail segment.</li>
+                                    <li value="5">To retain the current angle of the text aligned with one of the trail segments, hold down the <b>Shift</b> key and continue dragging.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonMoveVertex.gif" /> Move Vertex</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To move a vertex:</p>
+                                <ol>
+                                    <li value="1">Select the geometry that contains the vertex.</li>
+                                    <li value="2">Click <b>Move Vertex</b><img src="../../Icons/buttonMoveVertex.gif" />.</li>
+                                    <li class="continuation">When you move the cursor over the geometry, you can see a vertex symbol <img src="images/Vertex.png" /> at vertices you can move.</li>
+                                    <li value="3">In the view, drag the required vertex to the new position.</li>
+                                    <li class="continuation">
+                                        <img src="images/MoveVertex.png" />
+                                    </li>
+                                </ol>
+                                <div class="note-tip">
+                                    <p>If you have snapping switched on, the vertex can snap to existing geometry in the view. For further information about snapping, see <a href="../Snaps/Snapping.htm">Snapping</a>.</p>
+                                    <p>As well as the geometry snaps, you can also use <i>Horizontal</i>, <i>Vertical </i>and <i>Orthogonal </i>snaps to align the new vertex position relative to the adjacent vertex.   These snaps are most applicable when you want to capture linear features according to an orthogonal grid<MadCap:conditionalText data-mc-conditions="swPrimaryUser.swOfficeUserAll">, for example when you are working with an orthogonal network schematic</MadCap:conditionalText>.</p>
+                                </div>
+                                <h5>What happens to connected objects?</h5>
+                                <p>Note that this operation only affects the object whose geometry you have selected: geometry of another object connected at this vertex does not move.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">Before moving the vertex</td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <img src="images/MoveVertexBefore.png" />
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/MoveVertexBefore_Point.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">After moving the vertex</td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <img src="images/MoveVertexAfter.png" />
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                                <img src="images/MoveVertexAfter_Point.png" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /><img src="../../Icons/buttonAddMoveVertex.png" />Add/Move Vertex</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Use this tool to move a vertex or, for linear and area geometries, to add a new vertex. You can also delete vertices, provided they are not connected to other geometries.</p>
+                                <ol>
+                                    <li value="1">Select the geometry that you want to modify.</li>
+                                    <li value="2">Click <b>Add/Move Vertex</b><img src="../../Icons/buttonAddMoveVertex.png" />.</li>
+                                    <li value="3">In the view, move the cursor over the selected geometry.</li>
+                                    <li class="continuation">For a linear or area geometry, you can see a vertex symbol <img src="images/Vertex.png" /> at the existing vertices or an add vertex symbol <img src="images/AddVertex.png" /> at the midpoints of segments; for a point geometry the vertex symbol is on the point itself.</li>
+                                    <li value="4">To move the vertex, drag the vertex symbol to the new position.</li>
+                                    <li class="continuation">To create a new vertex, drag the add vertex symbol at the segment midpoint to its new position.</li>
+                                    <li class="continuation">To delete a vertex, press <b>Delete</b> while the pointer is over the vertex symbol. You will only be able to delete a vertex if the remaining geometry will still have at least the minimum number of vertices, that is, a linear geometry must at least have a vertex at each end.</li>
+                                    <li value="5">You can continue to modify the vertices of the selected geometry. When you are happy with the new shape and position of the geometry, press <b>Esc</b> or clear the selection (right-click and choose <b>Clear Selection</b> in the shortcut menu) to end the operation.</li>
+                                </ol>
+                                <div class="bigpicture">
+                                    <p>
+                                        <img src="images/AddVertexExample.png" />
+                                    </p>
+                                </div>
+                                <div class="note-tip">
+                                    <p>If you have snapping switched on, the vertex can snap to existing geometry in the view. For further information about snapping, see <a href="../Snaps/Snapping.htm">Snapping</a>.</p>
+                                    <p>As well as the geometry snaps, you can also use <i>Horizontal</i>, <i>Vertical </i>and <i>Orthogonal </i>snaps to align the new vertex position relative to the adjacent vertex.  These snaps are most applicable when you want to capture linear features according to an orthogonal grid<MadCap:conditionalText data-mc-conditions="swPrimaryUser.swOfficeUserAll">, for example when you are working with an orthogonal network schematic</MadCap:conditionalText>.</p>
+                                </div>
+                                <h5>What happens to connected objects?</h5>
+                                <p>This operation also moves connected geometry belonging to other objects.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">Before adding the vertex</td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <img src="images/AddMoveVertexBefore.png" />
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertexBefore_Point.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">After adding the new vertex (or, for a point object, moving the vertex)</td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                                <img src="images/AddMoveVertexAfter1.png" />
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                                <img src="images/AddMoveVertexAfter_Point.png" />
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">After moving the end vertex</td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                                <img src="images/AddMoveVertexAfter2.png" />
+                                            </td>
+                                            <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">&#160;</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <h3>Various possible results</h3>
+                        <p>In many geometry operations, a number of different results are possible. For example, there may be four ways to trim two lines back to an intersection. In this situation, the <b>Possible Operations</b> dialog box lists all the possibilities, and they are all shown in the view. Select each operation in the list to highlight it in the view. Click <b>Update</b> to perform the operation that you have selected.</p>
+                        <p>To show in the view only the operation that you have selected in the list, select the <b>Show only selected operation</b> check box.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

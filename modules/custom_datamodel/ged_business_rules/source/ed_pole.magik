@@ -1,0 +1,113 @@
+_package sw
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Source_Pole_No})
+_method ed_pole.ged_update_source_pole_no()
+	## Business Rule to Update Source Pole Number from the ID field
+	##
+	
+	_self.gp_source_pole_no << write_string(_self.id)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Fourth_Pole_number})
+_method ed_pole.ged_br_update_fourth_pole_number()
+	## Business Rule to Update the fourth pole number based on
+	## Mapgrid, Division and Subdivision Numbers
+	## 
+
+	l_map_grid << gis_program_manager.databases[:land].collection(:map_grid)
+
+	l_ps_pnt << pseudo_point.new_for_world(_self.location,_self.source_view.world)
+	l_pred << l_map_grid.select(predicate.interacts(:gp_grid_boundary_area,l_ps_pnt))
+
+	_if l_pred.size <> 0
+	_then
+		l_pole << _self.source_collection.select(predicate.interacts(:location,l_pred.an_element().gp_grid_boundary_area))
+
+		_local l_sub_grid_no << l_pred.an_element().gp_sub_grid_no
+		_local l_div << _self.get_div_num[_self.gp_division_number]
+		_local l_sub_div << _self.get_sub_div_num[_self.gp_sub_division_number]
+		_local l_volt << _self.ged_get_voltage_level(_self)
+		
+		_if l_div = ""
+		_then
+			_self.handle_business_rule_error("Division Number Should not be Unset")
+		_elif l_sub_div = ""
+		_then
+			_self.handle_business_rule_error("Sub Division Number Should not be Unset")
+		_elif _self.gp_fourth_pole_no _isnt _unset 
+		_then
+			_if _self.gp_fourth_pole_no.index_of_seq(write_string(l_pred.an_element().gp_sub_grid_no)) _is _unset 
+			_then
+				_if _self.remarks _is _unset 
+				_then
+					_self.remarks << write_string("Fourth Pole Number : ",_self.gp_fourth_pole_no)
+				_else
+					_self.remarks << write_string(_self.remarks,", Fourth Pole Number : ",_self.gp_fourth_pole_no)
+				_endif				
+			_endif
+		_endif
+
+		_local l_cnt << 1
+		_local l_pole_no
+		_loop
+			 l_pole_no << write_string(l_sub_grid_no,"/",l_volt,l_div,l_sub_div,"/",l_cnt)
+			_local l_pole_rec << l_pole.select(predicate.eq(:gp_fourth_pole_no,l_pole_no) _and predicate.ne(:id,_self.id)).an_element()
+			
+			_if l_pole_rec _is _unset 
+			_then
+				_self. gp_fourth_pole_no << l_pole_no				
+				_leave
+			_else
+				l_cnt +<< 1
+			_endif
+		_endloop		
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Fourth_Pole_number})
+_method ed_pole.ged_get_voltage_level(a_pole)
+	## 
+	## 
+	_if a_pole.gp_voltage_level.write_string = "220V" _orif
+	    a_pole.gp_voltage_level.write_string = "240V" _orif
+	    a_pole.gp_voltage_level.write_string = "440V"
+	_then
+		_return "LT"
+	_elif a_pole.gp_voltage_level.write_string = "11 KV AB Cable Pole" _orif
+	      a_pole.gp_voltage_level.write_string =  "11KV" _orif
+	      a_pole.gp_voltage_level.write_string =  "33KV"
+	_then
+		_return "HT"
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Fourth_Pole_number})
+ed_pole.define_shared_constant(:get_div_num,
+	equality_property_list.new_with("I","01","II","02",
+					"III","03","IV","04",
+					"V","05","VI","06",
+					"VII","07","VIII","08",
+					"IX","09","X","10",
+					"XI","11","XII","12",
+					"XIII","13","XIV","14",
+					"XV","15","XVI","16",
+					"XVII","17","XVIII","18",
+					"","",
+					"No Record Available","No Record Available"),
+	:public )
+$
+
+_pragma(classify_level=basic, topic={Business_rule}, usage={Fourth_Pole_number})
+ed_pole.define_shared_constant(:get_sub_div_num,
+	equality_property_list.new_with("I","1","II","2",
+					"III","3","IV","4",
+					"V","5","VI","6",
+					"","",
+					"No Record Available","No Record Available"),
+	:public )
+$

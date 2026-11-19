@@ -1,0 +1,88 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_isolate_eqpt_with_existing_status
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Isolating equipment installation with existing status should have both Connector & Pin1 geometry
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_isolate_eqpt_with_existing_status, {}, {:qm_routine})
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_isolate_eqpt_with_existing_status.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_isolate_eqpt_with_existing_status.can_run_on?( a_record )
+	## 
+	##  Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	_if a_record _isnt _unset _andif a_record.source_collection.name _is :eo_isolating_eqpt_inst 
+	_then
+		can_run_on? << _true 
+	_endif
+
+	>> can_run_on?
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_isolate_eqpt_with_existing_status.init( a_manager )
+	## 
+	## Initialize various slots.
+	
+	>> _super.init( a_manager )
+	 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_isolate_eqpt_with_existing_status.run( a_record ) 
+	## 
+	## Paramter: a_record to get an Isolating record
+	i_iso << a_record
+	_if i_iso.status = "Existing" _andif i_iso.connector _is _unset _or i_iso.pin1 _is _unset
+	_then
+		_if i_iso.connector _is _unset _and i_iso.pin1 _is _unset
+		_then
+			_self.create_flag_for({i_iso},:no_connect_pin, :error, write_string(i_iso, tab_char,i_iso.status, tab_char,_self.message(:no_connect_pin)))
+		_elif i_iso.connector _is _unset
+		_then
+			_self.create_flag_for({i_iso},:no_connect_pin, :error,write_string(i_iso, tab_char,i_iso.status, tab_char, _self.message(:no_connect)))
+		_elif  i_iso.pin1 _is _unset
+		_then
+			_self.create_flag_for({i_iso},:no_connect_pin, :error, write_string(i_iso, tab_char,i_iso.status, tab_char,_self.message(:no_pin)))
+		_endif
+		
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_isolate_eqpt_with_existing_status.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

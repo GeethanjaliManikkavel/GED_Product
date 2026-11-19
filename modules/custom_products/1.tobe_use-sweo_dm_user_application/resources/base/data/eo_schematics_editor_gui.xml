@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<gui base="sweo_dm_user_application.eo_object_editor_gui">
+
+  <work_area>
+      <paned_window side_by_side="no" dynamic="no">
+	  <self stretch="0" />
+	  <tab_box stretch="50" >
+	      <paned_window side_by_side="no" tab_label_id="details">
+		  <plugin plugin_name="swo_action_editor"/>
+		  <plugin plugin_name="field_lister" gui_type="field_lister" />
+		  <plugin plugin_name="field_lister" gui_type="field_value_editor" />
+	      </paned_window>
+	      <plugin plugin_name="multi_object_viewer" tab_label_id="tab_label" />
+	      <plugin plugin_name="cs_embedded_soft_joins"/>
+	  </tab_box>
+      </paned_window>
+  </work_area>
+
+</gui>

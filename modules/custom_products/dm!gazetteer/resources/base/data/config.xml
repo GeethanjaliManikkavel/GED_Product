@@ -1,0 +1,21 @@
+<!-- this file configures the gazetteer plugin -->
+
+<config>
+  <plugins>
+    <plugin name="dm!gazetteer" class_name="dm!gazetteer_pi">
+      <export>
+	
+	<!-- GED Upgrade , RPS Added Additional Actions to Open and close the design -->
+	<action name="open_design"/>
+	<action name="close_design"/>
+
+	<action name="select_all"/>
+	<action name="deselect_all"/>
+	<action name="select_others"/>
+	<action name="goto_selection"/>
+       	<action name="draw_selection"/>
+	<action name="edit_selection"/>
+      </export>
+    </plugin>
+  </plugins>
+</config>

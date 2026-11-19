@@ -1,0 +1,1034 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Transmission Structure Node</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Transmission Structure Node</td> </tr>
+	<tr><td> Internal Name </td> <td>et_structure_node</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a et_structure_node</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_derived_field" > <td> Circuit ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#et_network_id">
+Type: et_network_id <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: network_id<br/>
+ </td>
+	<td>The name of the circuit which this asset is part of.</td> </tr>
+	<tr class="dd_geom_field" > <td> Location </td>
+ <td>
+Manifold name: elec_trans<br/>
+Geometry type: point<br/>
+Priority: 16<br/>
+Style Category: point<br/>
+Mapped Geom Field: dd_geom_field(et_structure_node.location)<br/>
+Mapped Method: location_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(et_structure_node.topo_location)<br/>
+dd_geom_field(et_structure_node.simple_location)<br/>
+dd_geom_field(et_structure_node.location)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+</td> <td>
+<a href="ed_cabinet.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_cabinet_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_cabinet.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_cabinet<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+</td> <td>
+<a href="ed_customer_station.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_customer_s_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_customer_station.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_customer_station<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+</td> <td>
+<a href="ed_decorative_pole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_decorative_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_decorative_pole.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_decorative_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_handhole.html">
+Handhole
+</a>
+</td> <td>
+<a href="ed_handhole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_handhole.html">
+Handhole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_handhole_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_handhole.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_handhole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_manhole.html">
+Manhole
+</a>
+</td> <td>
+<a href="ed_manhole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_manhole.html">
+Manhole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_manhole_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_manhole.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_manhole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pad.html">
+Pad
+</a>
+</td> <td>
+<a href="ed_pad.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pad.html">
+Pad
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pad_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pad.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pad<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+</td> <td>
+<a href="ed_pedestal.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pedestal_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pedestal.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pedestal<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pit.html">
+Pit
+</a>
+</td> <td>
+<a href="ed_pit.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pit.html">
+Pit
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pit_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pit.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pit<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pole.html">
+Pole
+</a>
+</td> <td>
+<a href="ed_pole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pole.html">
+Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pole_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pole.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pole_structure.html">
+Pole Structure
+</a>
+</td> <td>
+<a href="ed_pole_structure.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pole_structure.html">
+Pole Structure
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pole_struc_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pole_structure.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pole_structure<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+</td> <td>
+<a href="ed_pullbox.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pullbox_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pullbox.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pullbox<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_secondary_bus_enclosure.html">
+Secondary Bus Enclosure
+</a>
+</td> <td>
+<a href="ed_secondary_bus_enclosure.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_secondary_bus_enclosure.html">
+Secondary Bus Enclosure
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_secondary__et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_secondary_bus_enclosure.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_secondary_bus_enclosure<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_structure.html">
+Structure
+</a>
+</td> <td>
+<a href="et_structure.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_structure.html">
+Structure
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_structure_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_structure.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_structure<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+</td> <td>
+<a href="ed_switchgear.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_switchgear_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_switchgear.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_switchgear<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_tower.html">
+Tower
+</a>
+</td> <td>
+<a href="et_tower.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_tower.html">
+Tower
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_tower_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_tower.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_tower<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_pole.html">
+Transmission Pole
+</a>
+</td> <td>
+<a href="et_pole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_pole.html">
+Transmission Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_pole_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_pole.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_vault.html">
+Vault
+</a>
+</td> <td>
+<a href="ed_vault.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_vault.html">
+Vault
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_vault_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_vault.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_vault<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> DIBP </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Kilometre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: -1.000 km<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: dibp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Type </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_accurate_point.html">
+Accurate Point
+</a>
+</td> <td>
+<a href="eo_accurate_point.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_accurate_point.html">
+Accurate Point
+</a>
+<br/>
+Intermediate Table: dd_table(int!eo_accurate_p_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_accurate_point.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: eo_accurate_point<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_junction.html">
+Junction
+</a>
+</td> <td>
+<a href="ed_junction.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_junction.html">
+Junction
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_junction_et_structure_)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_junction.et_structure_nodes)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_junction<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_geom_field" > <td> Simple Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: simple_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_source_data">
+Type: ed_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(6) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 6<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 12<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Topo Location </td>
+ <td>
+Manifold name: elec_trans<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: topo_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_accurate_p_et_structure_.html">
+dd!join4646
+</a>
+</td> <td>
+<a href="int!eo_accurate_p_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_accurate_p_et_structure_.html">
+int!eo_accurate_p_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_accurate_p_et_structure_.dd!join4646!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join4646<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pedestal_et_structure_.html">
+dd!join4957
+</a>
+</td> <td>
+<a href="int!ed_pedestal_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pedestal_et_structure_.html">
+int!ed_pedestal_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pedestal_et_structure_.dd!join4957!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join4957<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pit_et_structure_.html">
+dd!join4972
+</a>
+</td> <td>
+<a href="int!ed_pit_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pit_et_structure_.html">
+int!ed_pit_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pit_et_structure_.dd!join4972!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join4972<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_cabinet_et_structure_.html">
+dd!join4987
+</a>
+</td> <td>
+<a href="int!ed_cabinet_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_cabinet_et_structure_.html">
+int!ed_cabinet_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_cabinet_et_structure_.dd!join4987!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join4987<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pullbox_et_structure_.html">
+dd!join5002
+</a>
+</td> <td>
+<a href="int!ed_pullbox_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pullbox_et_structure_.html">
+int!ed_pullbox_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pullbox_et_structure_.dd!join5002!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5002<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_tower_et_structure_.html">
+dd!join5017
+</a>
+</td> <td>
+<a href="int!et_tower_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_tower_et_structure_.html">
+int!et_tower_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_tower_et_structure_.dd!join5017!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5017<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_pole_et_structure_.html">
+dd!join5032
+</a>
+</td> <td>
+<a href="int!et_pole_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_pole_et_structure_.html">
+int!et_pole_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_pole_et_structure_.dd!join5032!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5032<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_manhole_et_structure_.html">
+dd!join5047
+</a>
+</td> <td>
+<a href="int!ed_manhole_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_manhole_et_structure_.html">
+int!ed_manhole_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_manhole_et_structure_.dd!join5047!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5047<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pole_struc_et_structure_.html">
+dd!join5062
+</a>
+</td> <td>
+<a href="int!ed_pole_struc_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pole_struc_et_structure_.html">
+int!ed_pole_struc_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pole_struc_et_structure_.dd!join5062!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5062<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pad_et_structure_.html">
+dd!join5077
+</a>
+</td> <td>
+<a href="int!ed_pad_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pad_et_structure_.html">
+int!ed_pad_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pad_et_structure_.dd!join5077!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5077<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_decorative_et_structure_.html">
+dd!join5092
+</a>
+</td> <td>
+<a href="int!ed_decorative_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_decorative_et_structure_.html">
+int!ed_decorative_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_decorative_et_structure_.dd!join5092!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5092<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pole_et_structure_.html">
+dd!join5107
+</a>
+</td> <td>
+<a href="int!ed_pole_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pole_et_structure_.html">
+int!ed_pole_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_pole_et_structure_.dd!join5107!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5107<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_switchgear_et_structure_.html">
+dd!join5122
+</a>
+</td> <td>
+<a href="int!ed_switchgear_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_switchgear_et_structure_.html">
+int!ed_switchgear_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_switchgear_et_structure_.dd!join5122!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5122<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_structure_et_structure_.html">
+dd!join5137
+</a>
+</td> <td>
+<a href="int!et_structure_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_structure_et_structure_.html">
+int!et_structure_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_structure_et_structure_.dd!join5137!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5137<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_vault_et_structure_.html">
+dd!join5152
+</a>
+</td> <td>
+<a href="int!ed_vault_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_vault_et_structure_.html">
+int!ed_vault_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_vault_et_structure_.dd!join5152!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5152<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_secondary__et_structure_.html">
+dd!join5167
+</a>
+</td> <td>
+<a href="int!ed_secondary__et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_secondary__et_structure_.html">
+int!ed_secondary__et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_secondary__et_structure_.dd!join5167!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5167<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_handhole_et_structure_.html">
+dd!join5182
+</a>
+</td> <td>
+<a href="int!ed_handhole_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_handhole_et_structure_.html">
+int!ed_handhole_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_handhole_et_structure_.dd!join5182!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5182<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_customer_s_et_structure_.html">
+dd!join5197
+</a>
+</td> <td>
+<a href="int!ed_customer_s_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_customer_s_et_structure_.html">
+int!ed_customer_s_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_customer_s_et_structure_.dd!join5197!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5197<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_junction_et_structure_.html">
+dd!join7344
+</a>
+</td> <td>
+<a href="int!ed_junction_et_structure_.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_junction_et_structure_.html">
+int!ed_junction_et_structure_
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!ed_junction_et_structure_.dd!join7344!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join7344<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

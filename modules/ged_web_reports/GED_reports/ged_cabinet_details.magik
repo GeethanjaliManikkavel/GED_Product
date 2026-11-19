@@ -1,0 +1,155 @@
+#% text_encoding = iso8859_1
+_package user
+$
+remex(:ged_cabinet_details)
+$
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={cabinet_details})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_cabinet_details,
+	{
+		{:ed_view, _unset},
+
+		{:lb_view, _unset},
+
+		{:lstrm3, _unset},
+
+		{:details, _unset}
+	},{:engine_model}
+)
+$
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_cabinet_details.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={cabinet_details})
+_method ged_cabinet_details.init()
+	## 
+	##
+	.ed_view << gis_program_manager.databases[:electric]
+	.lb_view << gis_program_manager.databases[:land]
+	>> _self	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={cabinet_details})
+_method ged_cabinet_details.get_subdivision_in_division()
+	##
+	##
+
+	write("cabinet_details")
+	write("+++ Start Time +++",date_time.now())
+	zone_coll << gis_program_manager.databases[:land].collection(:sub_division_boundary).select(predicate)
+	
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+
+	_for i_zone _over zone_coll.elements()
+	_loop	
+		_protect
+			_try _with cond	
+				_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\Feeder_Service_Details")
+				_then
+					system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\Feeder_Service_Details")
+				_endif
+				
+				f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\Feeder_Service_Details\"+i_zone.gp_sub_division_no.write_string
+				
+				_if _not (system.file_exists? (f_path))
+				_then 	
+					system.mkdir(f_path)	
+				_endif
+				
+				report_name3 << i_zone.gp_sub_division_no.write_string+ "_" + "Feeder_Service_Details" + ".csv"			
+				.lstrm3 << external_text_output_stream.new(f_path+"\"+report_name3)
+				
+				.lstrm3.write("ID",",","CIRCLE",",","DIVISION NUMBER",",","SUB DIVISION NUMBER",",","RATED VOLTAGE",",","STATUS",",","NUMBER",",","TYPE",",","OWNER TYPE",",","DT NUMBER",",","Location")
+				.lstrm3.newline()
+				
+				_self.get_cabinets_in_zone(i_zone)
+			_when error
+				.lstrm3.write(cond.report_contents_string,%newline)
+			_endtry
+		_protection
+			.lstrm3.close()			
+		_endprotect
+	_endloop 
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={cabinet_details})
+_method ged_cabinet_details.get_cabinets_in_zone(i_zone)
+	## 
+	##
+	cabinet_in_zone<< gis_program_manager.databases[:electric].collections[:ed_cabinet].select(predicate.eq(:gp_sub_division_number,i_zone.gp_sub_division_no.write_string) )
+	
+	_for  i_cabinet _over cabinet_in_zone.fast_elements() 
+	_loop
+		_if i_cabinet.type =  "Feeder Pillar"
+		_then 
+			_self.fp_details(i_cabinet)
+			
+		_elif i_cabinet.type = "Service Pillar"
+		
+		_then
+			_self.fp_details(i_cabinet)
+			
+		_endif 
+	_endloop
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_cabinet_details.fp_details(c_rec)
+	## 
+	##
+	
+	fp_id<<c_rec.id.default("--").write_string.substitute_string(",","|")
+	circle<<c_rec.gp_circle.default("--").write_string.substitute_string(",","|")
+	div_no<<c_rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+	subdiv_no<<c_rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+	rt_voltage<<c_rec.rated_voltage.default("--").write_string.substitute_string(",","|")
+	status<<c_rec.status.default("--").write_string.substitute_string(",","|")
+	
+
+	number<<c_rec.number.default("--").write_string.substitute_string(",","|")
+	type<<c_rec.type.default("--").write_string.substitute_string(",","|")
+	
+	omnertype<<c_rec.owner_type.default("--").write_string.substitute_string(",","|")
+	
+	dtnumber<<c_rec.gp_dt_no.default("--").write_string.substitute_string(",","|")
+	
+	_if c_rec _isnt _unset _andif c_rec.location _isnt _unset 
+	_then
+		trans << transform.new_converting_cs_to_cs(c_rec.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+		
+		secs << trans.convert(c_rec.location.coord)
+		loc << secs.y.write_string + "|" + secs.x.write_string
+		
+		
+	_endif
+	
+	rep<<{fp_id,circle,div_no,subdiv_no,rt_voltage,status,number,type,omnertype,dtnumber,loc}	
+	details << rep.join_as_strings(",")
+	
+	.lstrm3.write(details)
+	.lstrm3.newline()
+	
+_endmethod
+$

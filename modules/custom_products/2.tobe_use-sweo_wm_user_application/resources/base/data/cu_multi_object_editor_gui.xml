@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gui>
+  <accelerators>
+    <accelerator id="previous_object_a" name="previous_object" />
+    <accelerator id="next_object_a" name="next_object" />
+</accelerators>
+
+  <toolbar name="form">
+    <action name="set_defaults" source="field_lister" />
+    <action name="clear_selected_proposed_values" source="field_lister" />
+  </toolbar>
+
+  <toolbar name="transaction">
+    <action name="ok" source="ok_cancel"/>
+    <action name="cancel" source="ok_cancel"/>
+  </toolbar>
+
+  <toolbar name="other">
+    <action name="highlight_on_selection" source="field_lister" />
+    <pulldown mode="simple" execute="yes">
+      <action name="select_geometry" source="field_lister" />
+      <action name="select_geometry" source="field_lister" />
+      <action name="add_geometry_to_selection" source="field_lister" />
+      <action name="remove_geometry_from_selection" source="field_lister" />
+    </pulldown>
+    <pulldown mode="simple" execute="yes">
+      <action name="select_spatial_context_and_goto" />
+      <action name="select_spatial_context_and_goto" />
+      <action name="select_spatial_context_and_goto_new_window" />
+    </pulldown>
+    <action name="help" />
+  </toolbar>
+
+  <toolbar name="custom" >
+    <pulldown mode="simple" caption="specials" role="rwo_specials" >
+    </pulldown>
+  </toolbar>
+
+  <dock name="top">
+    <toolbar name="transaction" />
+    <toolbar name="form" />
+    <toolbar name="other"/>
+	<!-- <toolbar name="cu"/> -->
+    <toolbar name="custom"/>
+  </dock>
+
+  <work_area>
+    <paned_window side_by_side="no" dynamic="yes">
+      <self stretch="0"/>
+	  <plugin plugin_name="object_lister" stretch="10"/>
+      <plugin plugin_name="field_lister" /> <!-- no stretch="80" here! -->
+    </paned_window>
+  </work_area>
+
+</gui>
+
+
+

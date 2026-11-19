@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<export_config>	 
+<feature_type name="Connector Segment Installation" internal_name="eo_connector_segment_inst" geom="route" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Measuring Equipment Installation" internal_name="eo_measuring_eqpt_inst" geom="source_location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Tower" internal_name="et_tower" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Energy Source" internal_name="eo_energy_source" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Cable Segment" internal_name="eo_cable_segment_inst" geom="route" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Meter" internal_name="eo_meter" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Composite Switch" internal_name="eo_composite_switch" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Distribution Automation Controller" internal_name="eo_dac" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Pullbox" internal_name="ed_pullbox" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Wire Segment" internal_name="eo_wire_segment_inst" geom="route" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Cabinet" internal_name="ed_cabinet" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Connector Point Installation" internal_name="eo_connector_point_inst" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Customer Station" internal_name="ed_customer_station" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Map Grid" internal_name="eo_map_grid" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Map Grid" internal_name="map_grid" geom="gp_grid_boundary_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Transformer Installation" internal_name="eo_power_xfrmr_inst" geom="source_location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Comms Device" internal_name="eo_comms_device" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Secondary Bus Enclosure" internal_name="ed_secondary_bus_enclosure" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Isolating Equipment Installation" internal_name="eo_isolating_eqpt_inst" geom="connector" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Bay" internal_name="eo_bay" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Manhole" internal_name="ed_manhole" geom="location" dataset="electric"></feature_type>
+<feature_type name="Substation" internal_name="sub_substation" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Protective Equipment Installation" internal_name="eo_protective_eqpt_inst" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Pad" internal_name="ed_pad" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Guy" internal_name="ed_guy" geom="route" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Junction" internal_name="ed_junction" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Pole" internal_name="ed_pole" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Operational Group" internal_name="eo_operational_group" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Service Point" internal_name="eo_service_point" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Service Connection" internal_name="eo_service_connection" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Vault" internal_name="ed_vault" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="3-Winding Transformer Installation" internal_name="eo_3w_power_xfrmr_inst" geom="source_location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Pit" internal_name="ed_pit" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Building" internal_name="eo_building" geom="extent" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Riser" internal_name="ed_riser" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Handhole" internal_name="ed_handhole" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="CP Test Station" internal_name="eo_cp_test_station" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Energy Storage Installation" internal_name="eo_energy_storage_inst" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Network Hypernode" internal_name="eo_network_hypernode" geom="pin1" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Regulating Equipment Installation" internal_name="eo_regulating_eqpt_inst" geom="location" dataset="electric" ace_name="EO"></feature_type>
+<feature_type name="Beach" internal_name="beach" geom="gp_geographic_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Building" internal_name="building" geom="building_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Landmark" internal_name="landmark" geom="centre_point" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Footpath" internal_name="footpath" geom="foot_path_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Road Centreline" internal_name="road_centreline" geom="centreline" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Forest" internal_name="forest" geom="gp_forest_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="GED Property" internal_name="ged_property" geom="gp_building_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Town Boundary" internal_name="town_boundary" geom="geographic_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Road Edge" internal_name="road_edge" geom="gp_road_line" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Flyover" internal_name="flyover" geom="gp_flyover_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Transportation Facilities" internal_name="transportation_facilities" geom="gp_transit_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Rails" internal_name="rails" geom="rails_line" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Water Bodies" internal_name="water_bodies" geom="water_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Built-Up" internal_name="built_up" geom="built_up_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Non Built-Up" internal_name="non_built_up" geom="non_build_up_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="GED Property" internal_name="ged_property" geom="gp_building_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Division Boundary" internal_name="division_boundary" geom="geographic_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Sub Division Boundary" internal_name="sub_division_boundary" geom="geographic_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Agricultural" internal_name="Agricultural" geom="agricultural_area" dataset="land" ace_name="EO"></feature_type>
+<feature_type name="Green Area" internal_name="green_area" geom="green_area" dataset="land" ace_name="EO"></feature_type>
+</export_config>

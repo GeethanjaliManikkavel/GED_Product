@@ -1,0 +1,218 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : pseudo_field_type
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : To define a class pseudo_field_type
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, usage={redefinable})
+def_slotted_exemplar(:pseudo_field_type,
+		     {
+			     {:species, _unset, :writable},
+			     {:type, _unset, :writable},
+			     {:size, _unset, :writable},
+			     {:enumerator, _unset, :writable}
+		     })
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.new_physical_type(ftype, fsize)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init(:physical, ftype, fsize)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.new_enumerated_type(dbname, enum_name)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init_enumerated(dbname, enum_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.new_geometry_type(ftype)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init(:geometry, ftype)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.init(fspecies, ftype, _optional fsize)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	.species << fspecies
+	.type << _self.check_type(ftype)
+	.size << fsize
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.init_enumerated(dbname, enum_name)
+	# -------------------------------------------------------
+	## 
+	## Description: Create a new pseudo enumerated field type
+	## 
+	## Arguments:
+	## 
+	## Return:
+
+	.species << :physical
+
+	.enumerator << pseudo_field_type_enumerator.new(dbname, enum_name)
+
+	.type << enum_name
+	.size << _unset 
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.check_type(typ)
+	##
+	## Check that typ is valid for self
+	## 
+	## Arguments:
+	## Return Values:
+
+	_if .species _is :physical _andif
+	    typ _is :ds_char16_vec _orif
+	    typ _is :ds_int _orif
+	    typ _is :ds_float _orif 
+	    typ _is _unset 
+	_then
+		_return typ
+	_elif .species _is :geometry _andif
+		(typ _is :area _orif
+		 typ _is :chain _orif
+		 typ _is :point)
+	_then
+		_return typ
+	_endif
+
+	condition.raise(:user_error, :string, "Unsupported field type " + typ.write_string + " for " + _self.class_name)
+	
+_endmethod
+$
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.phys_type
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.phys_size
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .size.default(1)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.type_parameters()
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type, .size
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.is_physical?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .species _is :physical
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.is_geometry?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .species _is :geometry
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_type.define_shared_constant(:is_join?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_type.define_shared_constant(:is_derived?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.element_class
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_if .type _is :string
+	_then
+		_return character
+	_endif
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type.name
+
+	_return .type
+	
+_endmethod
+$

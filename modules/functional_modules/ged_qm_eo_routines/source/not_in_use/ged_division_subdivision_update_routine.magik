@@ -1,0 +1,210 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_division_subdivision_update_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates division and subdivision codes across circuit segments and connected equipment.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+##
+## Runs to Update Trunk Feeder name to all wire and line
+## sgements of HT Circuit
+##
+def_slotted_exemplar(:ged_division_subdivision_update_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_division_subdivision_update_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_division_subdivision_update_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	can_run_on? << _false
+	write("giii",a_record)
+	#Check Record is a Circuit object
+	_if a_record.source_collection.name = :eo_circuit
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_division_subdivision_update_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_division_subdivision_update_routine.run( a_record )
+	## 
+	## Args: a_record is Circuit
+	
+	_local l_name << a_record.name
+	_local transactions_to_process << rope.new()
+	write("+++ tpddl_zone_district_update_routine.run( a_record ) +++" , a_record)
+
+	# Fetch Line and Cable segments from circuit 
+	
+	ckt_src << a_record.circuit_sources.an_element().asset
+	
+	#FIXME
+	_local l_zone_code << ckt_src.gp_sub_division_number
+	
+	_local l_dist_code << ckt_src.gp_division_number
+
+	_if l_zone_code _is _unset _andif l_dist_code _is _unset 
+	_then
+		_self.create_flag_for({a_record},
+				      :no_zone_district_codes, :error,
+				      _self.message(:ck_src_no_zone_district_code ,  ckt_src ))
+	_endif
+	
+	# Run the Routine to update the feeders with Zone and district codes
+	l_segs << a_record.get_line_segments()
+	
+	#loop over segments
+	_for i_seg _over l_segs.fast_elements()
+	_loop @level1 
+		# Update the segments with zone and district codes using record
+		# transactions
+
+		# Check segment first node is connected to hypernode of Grid
+		# and update the District & Zone of the first Isolating
+		# Equipment Installation connected to the internal of the Grid
+		# Hypernode  with segement code
+
+		_local l_first_node << i_seg.route.first_node
+		_local l_hn_geom
+		_for i_geom  _over l_first_node.top_level_geoms()
+		_loop
+			_if i_geom.rwo_type _is :eo_network_hypernode 
+			_then
+				l_hn_geom <<  i_geom
+			_endif
+		_endloop
+		
+		_if l_hn_geom _is _unset 
+		_then
+			pv << property_list.new_with(:gp_sub_division_number ,l_zone_code , :gp_division_number , l_dist_code) 
+			rt << record_transaction.new_update( i_seg , pv )
+			transactions_to_process.add( rt )
+			write("+++added  +++")
+			
+			_continue @level1
+		_endif
+		
+		#Get Internal geom of Hypernode
+		l_hn_pin << l_hn_geom.rwo.internal_pin
+		l_start_node << l_hn_pin.node
+
+		# Trace till Busbar to get first Isolating equipment and update
+		# the dist, zone and feeder name with Cable segment values
+		
+		_local tr_eng << eo_trace_engine.new()
+		_local b_state << cs_network_trace_state.new()
+		b_state.manifold_names<<{:elec_trans}
+		b_state.direction << :upstream
+		b_state.network_state << :future
+		b_state.obey_normal_status? << _false
+		
+		tr_eng.parameters[:direction]<< :upstream
+		tr_eng.parameters[:end_nodes] << _unset 
+		tr_eng.parameters[:trace_type] << :trace_out
+		tr_eng.parameters[:mounting] << :all
+		tr_eng.parameters[:network_state] << :current
+		tr_eng.parameters[:obey_normal_status?] <<_false            
+		tr_eng.parameters[:work_order_number] << :all 
+		tr_eng.parameters[:manifolds] << {:elec_trans,:elec_dist_primary}
+		tr_eng.parameters[:max_cost] << _unset
+		tr_eng.parameters[:phasing] << "RYBN" 
+		tr_eng.parameters[:state] << b_state
+		predicate1 << predicate.eq(:device_type , "Busbar") 
+		stop_preds << equality_hash_table.new_with(:eo_connector_segment_inst,{predicate1})
+		start_node << l_hn_pin.node #a_feeder.route.first_node
+		tr_eng.parameters[:start_node] <<  {start_node}
+		tr_eng.parameters[:stop_predicates]  <<  stop_preds
+		tr_eng.launch_trace()
+		
+		traced_dt_set << tr_eng.result_rwo_set().select_collection({:eo_isolating_eqpt_inst})
+
+		write("+++ _if traced_dt_set.empty? _orif traced_dt_set.size > 1 +++")
+		_if traced_dt_set.empty? _orif traced_dt_set.size > 1
+		_then
+			write("+++ _self.create_flag_for({i_seg}, +++")
+			_self.create_flag_for({i_seg},
+					      :no_isolating_equipment, :error,
+					      _self.message(:no_isolating_equipment_dtls  ))
+		_endif
+		
+		
+		l_eqip << traced_dt_set.an_element()
+
+		# Update Equipment with Cable Segement 
+		zone_code << i_seg.gp_sub_division_number
+		dist_code << i_seg.gp_division_number
+		name << i_seg.name
+		write("+++  transac+++" , i_seg , %tab , zone_code , dist_code)
+		
+		pv << property_list.new_with(:gp_sub_division_number ,zone_code , :gp_division_number ,dist_code,
+					     :name , name) 
+		rt << record_transaction.new_update(l_eqip  , pv )
+		write("+++ transactions_to_process.add( rt )l_eqip +++" ,l_eqip )
+		transactions_to_process.add( rt )
+		
+	_endloop
+	
+	#Run the Transactions
+	_if _not transactions_to_process.empty?
+	_then
+		res_dt << dataset_transaction.new(transactions_to_process, "Zone & District Update")
+		res_dt.run()
+		write("runned")
+	_endif
+	
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_division_subdivision_update_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

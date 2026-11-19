@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Raster data" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Loading rasters</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Loading rasters</h1>
+                        <p><b>Note: </b>An object's data model specifies the type of raster
+geometry file that may be loaded. Where this is Group4, the raster
+loading process is handled differently to other raster types. Further
+more, after loading a Group4 raster, there are additional options for
+editing and filtering, which do not apply to other raster types. For
+more information about raster formats see <a href="AboutRasters.htm">About
+rasters</a>.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="LoadingGroup4Rasters"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Loading
+Group4 raster files</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>This procedure is relevant for objects whose raster field has been
+described as <b>Group4</b> in the data model. An example in the
+Smallworld Cambridge database being the <b>Raster Map</b> object.</p>
+                                <ol>
+                                    <li value="1">Display the editor for the object, and create a
+new object. Click <b>Insert</b> to enter the object into the database.</li>
+                                    <li value="2">Click to select the raster attribute in the
+editor, then click <b>Load Raster</b><img src="../../Icons/bttnRasterLoad.gif" />.</li>
+                                    <li value="3">In the <b>Select raster file</b> dialog box,
+navigate to the file you wish to load. Click <b>Open</b> to select the
+file.</li>
+                                    <li value="4">Depending on the raster type, you may be offered
+load options:
+    <ul><li>Monochrome rasters: <i>invert</i> the light
+values of the image</li><li>Greyscale rasters: <i>number of layers</i> in
+which the data should be stored&lt;</li></ul></li>
+                                    <li value="5">Click <b>OK</b> to start loading the file. Click <b>Cancel</b>
+at any time to stop the load.</li>
+                                </ol>
+                                <p>Group4 rasters can be edited and trimmed. See <a href="RasterEditor.htm">Editing Group4 rasters</a>.</p>
+                                <p>Group4 rasters are loaded with their bottom left coordinate at 0,0
+and at scale 1:1. You can alter the raster position after loading,
+using the <b>Align</b> tab of the <b>Raster</b> dialog box. See <a href="AligningRasters.htm">Aligning rasters</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="LoadingRasters"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Loading raster files with automatic
+positioning</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>
+
+You should use an object with similar properties to the <b>Full Colour Air Photo</b> object in the Smallworld Cambridge database for loading raster files with automatic positioning.
+The relevant file types are GeoTIFF, or plain TIFF files with associated world (<i>.TFW</i>) files. The procedure does <i>not</i>
+apply when loading raster geometry to objects whose raster field has
+been described as Group4 in the data model.<b>Note:</b> Plain TIFF files and their associated <i>.TFW</i> files, must reside in the same directory.
+</p>
+                                <ol>
+                                    <li value="1">Display the editor for the object, and create a
+new object. Click <b>Insert</b> to enter the object into the database.</li>
+                                    <li value="2">Click to select the raster attribute in the
+editor, then click <b>Load Raster</b><img src="../../Icons/bttnRasterLoad.gif" />.</li>
+                                    <li value="3">The <b>Raster Loader</b> dialog box appears.</li>
+                                    <li value="4">Click <b>Filename: ?</b> and navigate to the file
+you wish to load. Click <b>Open</b> to select the file.</li>
+                                    <li value="5">Select the format of the raster file from the <b>Input
+format</b> list. For more information on supported raster file formats,
+see <a href="AboutRasters.htm">About rasters</a>. When loading files with GeoTIFF fomatting, select <b>TIFF</b> from the <b>Input format</b> list.</li>
+                                    <li value="6">Click <b>Read file header</b> to read positioning
+information automatically from the file. The <b>Raster Loader</b>
+dialog box displays the data type, the image size (the pixel bounds),
+the Z-value units (if the file contains elevation values), and the
+colour mapping values.</li>
+                                    <li class="continuation">A trail appears in the map view showing an outline
+of the raster.</li>
+                                    <li class="continuation"><b>Note:</b> The raster data is not automatically converted to the database
+projection on loading; you must ensure that your raster data is
+supplied in, or resampled to, a suitable projection before loading.</li>
+                                    <li class="continuation">To display more information about the raster file,
+click <b>More</b>. The <b>Additional File Information</b> dialog box
+is displayed. See <a href="AboutRasters.htm">About rasters</a>.</li>
+                                    <li value="7">If the data type is <i>byte</i>, the <b>Monochrome</b>
+and <b>Inverted</b> check boxes are available. Select either or both
+to ensure that the colours of monochrome and inverted rasters are
+mapped appropriately.</li>
+                                    <li value="8">You can optionally make adjustments to colours
+using the <b>Map white to transparent </b>and
+    <b>Apply gamma correction factor </b>options. For some file formats you can also use <b>Map colours to style</b>.</li>
+                                    <li value="9">Click <b>Load</b>. During loading, you can click <b>Interrupt</b>
+to abort the load process.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="LoadingRasters"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Loading raster files without automatic
+positioning</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>This procedure is relevant for scanned photographs, bitmaps or other
+data files where there is no positioning information in the file. It
+does <i>not</i> apply when loading raster geometry to objects whose
+raster field has been described as Group4 in the data model.</p>
+                                <p>
+Relevant objects in the Smallworld Cambridge database are the <b>Air
+Photo</b> and <b>Full Colour Air Photo</b> objects.
+</p>
+                                <p class="note-info"> JPEG files using lossless compression are not
+supported.</p>
+                                <p>For files without georeferencing information, you must
+create a trail to indicate the size and position of the raster.</p>
+                                <ul>
+                                    <li>You can use a two-point trail to define the size and position of the raster by mapping its diagonal. The first trail point (A)
+defines the bottom left corner of the raster, and the second trail point (B), the top right corner like this: <img src="images/TrailDiag.gif" /><li class="continuation"><b>Note</b> drawing the trail in the reverse direction would cause the image to be flipped.</li></li>
+                                    <li>You can also use a four-point enclosed trail to define the size and position of the raster. The first trail point (A)
+defines the bottom left corner of the raster, and the second trail point (B), the bottom right corner. The trail line (B) to (C) defines the raster height like this: <img src="images/Trailbox.gif" /><li class="continuation"><b>Note</b> drawing the trail in the reverse direction, (B) to (A), would cause the image to be flipped. Starting the trail from a different point would cause the image to be rotated.</li></li>
+                                </ul>
+                                <p>You can alter the raster position after loading, using the <b>Raster
+Alignment</b> dialog box. See <a href="AligningRasters.htm">Aligning
+rasters</a>.</p>
+                                <ol>
+                                    <li value="1">Display the editor for the object, and create a
+new object. Click <b>Insert</b> to enter the object into the database.</li>
+                                    <li value="2">Click to select the raster attribute in the
+editor, then click <b>Load Raster </b><img src="../../Icons/bttnRasterLoad.gif" />.</li>
+                                    <li value="3">In the <b>Raster Loader</b> dialog box, click <b>Filename:
+?</b> and then navigate to the file to load. Click <b>Open</b> to
+select the file.
+    <li class="continuation">Select the format of the raster file from the <b>Input
+format</b> list.</li><li class="continuation">For more information on supported raster file
+formats, see <a href="AboutRasters.htm">About rasters</a>.</li></li>
+                                    <li value="4">Click <b>Read file header</b> to read information
+automatically from the file. The header information is used to enable
+or disable various options in the <b>Raster Load </b> dialog box,
+depending on the file properties. You can also click the <b>More </b>
+button to display the <b>Additional File Information</b> list. </li>
+                                    <li value="5">If the data type is <i>byte</i>, the <b>Monochrome</b>
+and <b>Inverted</b> check boxes are available. Select either or both
+to ensure that the colours of monochrome and inverted rasters are
+mapped appropriately.</li>
+                                    <li value="6">You can optionally make adjustments to colours
+using the <b>Map white to transparent </b>and
+    <b>Apply gamma correction factor </b>options. For some file formats you can also use <b>Map colours to style</b>.</li>
+                                    <li value="7">Create a trail to indicate the position and size
+of the raster. </li>
+                                    <li value="8">Click <b>Load</b>. During loading, you can click <b>Interrupt</b>
+to abort the load process.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="RasterColours"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Specifying raster colours</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The colours of a raster may be modified on the <b>Raster Loader</b> dialog box prior to loading. This
+operation is not available for rasters with Group4 compression. The
+following options are available:</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Map colours to style</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>This option is only available for certain file formats. It is used to convert the file's colours to the values used
+by an existing style in the database. Clear this to store the colour
+map of the raster file in the database. This gives better colour
+fidelity in complex colour images, but may increase plot file sizes and
+plotting times.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Map white to transparent</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Select this to display white colours in the image as
+transparent.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>Apply gamma correction factor</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p>Select this to apply a gamma correction factor to the image.
+Either click <b>Default</b> to select the default gamma correction
+factor, or enter a value between 0.1 and 10.0. A value less than 1
+makes the image darker; a value greater than 1 makes the image lighter.</p>
+                                                <p>The raster may initially be selected and displayed in its highlight
+style. De-select the raster and refresh the view to see the new image.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Working with objects" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Working with GNSS data</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Working with GNSS data</h1>
+                        <p class="note-info">This functionality is not configured as standard in all Smallworld desktop applications, so it may not be available in your own application.</p>
+                        <p>Global Navigation Satellite Systems (GNSS) provide high-precision location data. Using mobile applications, field users can capture GNSS data and associate it with network objects from a Smallworld database. This GNSS data can be sent back to the Smallworld desktop application where you can query and review the data and its associations with Smallworld network data.</p>
+                        <h5>Access to GNSS data</h5>
+                        <p>GNSS data is stored in a different location than the Smallworld network object data, and is accessed via a GNSS service. Your system administrator will have configured your Smallworld session to access the endpoint for this data, but you will also need appropriate credentials to access the data from your desktop. Normally, you will have to supply these credentials only on the first occasion that you use the GNSS service from your desktop; you should consult your system administrator for guidance on the credentials you need to supply.</p>
+                        <p>The GNSS objects, GNSS&#160;Location and GNSS Route, are listed in the Object Control tab. If required, you can alter the settings for visibility, hittability and selectability in your session.</p>
+                        <h2>Viewing the GNSS data</h2>
+                        <p>To view the GNSS&#160;data associated with network records:</p>
+                        <ol>
+                            <li value="1">Select the network objects<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">, for example, Poles or conductors,</MadCap:conditionalText> in the map.</li>
+                            <li value="2">Click <b>Show GNSS Data</b><img src="../../Icons/buttonGNSS.png" class="icon" />.</li>
+                            <li class="note-tip"> If present in your application, this button is usually configured on the toolbars below the map.</li>
+                        </ol>
+                        <p>
+                            <img src="images/GNSSLocationSelectedPole.png" class="floatleft" data-mc-conditions="swPrimaryUser.sweoUser" />
+                        </p>
+                        <div class="clearfix_pic">
+                            <p>If your selection has associated GNSS data, this data is displayed in the map, and the Explorer opens to show details of the <i>GNSS&#160;Locations</i> associated with your selection.</p>
+                        </div>
+                        <p>If you clicked <b>Show GNSS&#160;Data</b> <i>before</i> selecting network objects, the Explorer is not displayed automatically, but you can open it from the task bar or the <b>Tools</b> menu. </p>
+                        <p>The Explorer shows details of the GNSS&#160;Locations associated with the <i>current</i> map selection so, if you change your selection and the new selection also has GNSS&#160;data associated, the list of GNSS Locations in the Explorer is updated.</p>
+                        <p>The nature of the GNSS data returned from the field will vary for specific requirements, so for linear objects the GNSS data may consist of a series of GNSS Locations rather than, or as well as, GNSS&#160;Routes. </p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">In this picture, we have selected two poles and a conductor. This time, <i>GNSS Locations</i> and a <i>GNSS&#160;Route</i> are displayed.  In this example, the GNSS data associated with the conductor comprises two GNSS Locations and a GNSS Route; and there is a GNSS Location for each of the selected poles. Because the Explorer only lists GNSS Locations, you can see that four GNSS&#160;Locations are listed: one for each of the poles, and also two GNSS Locations associated with the conductor.</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/GNSSinExplorer.png" />
+                        </p>
+                        <p class="note-warning">There can only be one current selection set of GNSS data in a session so, in the unlikely event that if you have two applications running in the same session and have selected different network objects in each, the GNSS data relating to the most recent selection is displayed in <i>both</i> applications; this doesn't affect the older map selection so it is possible that one application may display GNSS data that is not related to the currently selected network objects.</p>
+                        <h2>Exploring the associations between GNSS&#160;data and network objects</h2>
+                        <p>You can view the available information about a GNSS Location. To do this, you can either select a GNSS&#160;Location directly in the view, or you can select it from the list in Explorer and then click <b>Edit</b> <img src="../../Icons/buttonEditObject.gif" class="icon" /> to display the object editor.</p>
+                        <p>In the GNSS&#160;Location editor, you can see the details of the GNSS Location. The format of this information will depend on the nature of the device and application used to capture the GNSS&#160;data, but will probably include items such as:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">Associations</td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                        <p>The number of network objects associated with this GNSS Location: click in this field to see a list of the associated network objects. </p>
+                                        <p>See <a href="#Followin" class="MCXref xref">Following the associations</a>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">Extras</td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                        <p>Extra information included when the GNSS data was captured: click in this field to see the extra information.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">User Entered Items</td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">Information entered by the user, such as the name of the field worker who captured the data: click in this field to see this information.</td>
+                                </tr>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">Routes</td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                        <p>The number of GNSS Routes associated with this GNSS Location: click to see a list of the associated GNSS&#160;Routes.</p>
+                                        <p>In the picture above, you can see that two of the GNSS Locations are associated with a GNSS Route.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5><a name="Followin"></a>Following the associations</h5>
+                        <p>The <i>Associations</i> field in the GNSS Location editor shows the number of associations this GNSS&#160;Location has with network objects. You can click in the field to display a list of the associated network objects.</p>
+                        <p>Because the GNSS data is accessed via a web service, the association between the GNSS Location and the network object is made via a Uniform Resource Name (URN). To view the details of the associated network object:</p>
+                        <ol>
+                            <li value="1">Double-click an item (or select the item and click <b>Edit</b><img src="../../Icons/buttonEditObject.gif" class="icon" />) in the <b>Associated Objects</b> list.</li>
+                            <li value="2">The GNSS Association editor displays the details of the GNSS-network object association.</li>
+                            <li class="continuation"> To display the editor for the associated network object, in the <i>Associated Object (URN)</i> field, click <b>Edit Associated Object</b> <img src="../../Icons/buttonEditObject.gif" class="icon" />.</li>
+                        </ol>
+                        <h2>Validating the GNSS data</h2>
+                        <p>GNSS Locations  in the Smallworld desktop application must be:</p>
+                        <ul>
+                            <li>Associated with an existing network object.</li>
+                            <li>Within an acceptable distance of the geometry of the associated network object. </li>
+                            <li class="continuation">This will depend on your company drafting standards, for example if your usual practice is to offset object geometries from their actual positions to aid clarity in the map, it is very likely that the GNSS Locations may not align with the geometry of the network objects when displayed on the map, so the concept of an 'acceptable' distance allows for this. </li>
+                        </ul>
+                        <p>Your application may be configured with a quality check, <i>RWO and GNSS record verification</i>, that you can use to check the GNSS data and its associations with network objects. You can use the quality check to ensure data quality and report any issues back to the field user. For example, if a GNSS Location is beyond an acceptable distance (configurable according to your drafting standards), there may be an issue with the way the GNSS data was originally captured, or the digitisation of the network object geometry is incorrect. You can use the quality check to ensure data quality and report any issues back to the field user.</p>
+                        <h2>Updating network record geometry</h2>
+                        <p>Sometimes, subject to your company's drafting standards, you many need to update network record geometry to match the GNSS Locations. </p>
+                        <p>For example, if a Pole location was captured some time ago, but new GNSS data indicates that the Pole location as indicated by the object geometry is not correct, you can update the Pole Location geometry to reflect the more accurate position. In this case, you can:</p>
+                        <ol>
+                            <li value="1">Select the Pole in the map, and then switch on <b>Show GNSS&#160;Data</b> <img src="../../Icons/buttonGNSS.png" class="icon" /> so that you can see the GNSS&#160;Location associated with the pole.</li>
+                            <li value="2">Place a trail point on the GNSS Location. (The trail will snap to the GNSS Location.)</li>
+                            <li value="3">In the Pole editor, in the <i>Location</i> field, click click <b>Create Geometry from Trail</b> <img src="../../Icons/buttonCreateGeomFromTrail.gif" class="icon" />.</li>
+                            <li value="4">Click <b>Update</b> <img src="../../Icons/ObjEdButtonUpdate.gif" class="icon" /> to update the Pole record with the updated geometry.</li>
+                        </ol>
+                        <p class="note-tip">Alternatively, you can use the <b>Move by Dragging</b> <img src="../../Icons/TransformMovebutton.gif" class="icon" /> transform tool to drag the location geometry to the GNSS Location. </p>
+                        <p>Similarly, for a linear object such as a conductor, you can place a series of trail points on the GNSS Locations representing the conductor route, and then update the <i>Route</i> geometry of the conductor.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

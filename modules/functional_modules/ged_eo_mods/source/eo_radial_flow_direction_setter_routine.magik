@@ -1,0 +1,78 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_radial_flow_direction_setter_routine_base
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates phase flow directions transactions 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+_pragma(classify_level=restricted)
+_private _method eo_radial_flow_direction_setter_routine_base.flow_direction_transactions( installation, web_thread, reversed? )
+	## 
+	## Return a rope of flow direction updates to INSTALLATION's
+	## phase records, based upon traced WEB_THREAD, and traced link
+	## direction, REVERSED?. 
+	##
+	transactions << rope.new()
+
+	phases << _if _self.build_view _is :future
+		  _then
+			  >> installation.get_relevant_phases()
+		  _else # should be current
+			  >> installation.get_relevant_phases(:existing).default(rwo_set.new())
+		  _endif
+	
+	_for a_phase_rec _over phases.elements()
+	_loop
+		## GED update 
+#		_if _not web_thread.includes_supplement?( a_phase_rec.phase ) _andif
+#		    ( _not installation.treat_unknown_phase_as_any? _orif
+#		      a_phase_rec.untranslated_value_for( :phase ) <> "Unknown" )
+#		_then
+#			_continue
+#		_endif
+
+		new_value      << _unset 
+		flow_dir_value << a_phase_rec.untranslated_value_for( :flow_direction )
+		
+		_if _not reversed? _andif (flow_dir_value <> "Forward") 
+		_then
+			new_value << a_phase_rec.translated_value_for( :flow_direction, "Forward" )
+			
+		_elif reversed? _andif (flow_dir_value <> "Backward") 
+		_then
+			new_value << a_phase_rec.translated_value_for( :flow_direction, "Backward" )
+		_endif
+
+		_if new_value _isnt _unset 
+		_then 
+			props << property_list.new_with(:flow_direction, new_value )
+			transactions.add_last(record_transaction.new_update(a_phase_rec, props))
+		_endif
+	_endloop
+
+	>> transactions
+_endmethod
+$
+

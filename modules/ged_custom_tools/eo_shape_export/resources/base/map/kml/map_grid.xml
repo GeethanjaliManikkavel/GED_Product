@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="source_id" external_name="Source Id" out_name="source_id" type="String"/>
+	<field internal_name="gp_map_grid_250" external_name="Map Grid 250" out_name="gp_map_grid_250" type="String"/>
+	<field internal_name="annotation" external_name="Annotation" out_name="annotation" type="String"/>
+	<field internal_name="map_grid_250_code" external_name="Map Grid 250 Code" out_name="map_grid_250_code" type="String"/>
+	<field internal_name="map_name" external_name="Map Name" out_name="map_name" type="String"/>
+	<field internal_name="gp_map_grid_1000" external_name="Map Grid 1000" out_name="gp_map_grid_1000" type="String"/>
+	<field internal_name="source_data" external_name="Source Data" out_name="source_data" type="String"/>
+	<field internal_name="gp_sub_grid_no" external_name="Sub Grid No" out_name="gp_sub_grid_no" type="String"/>
+	<field internal_name="gp_grid_no" external_name="Grid No" out_name="gp_grid_no" type="String"/>
+	<field internal_name="gp_block_no" external_name="Block No" out_name="gp_block_no" type="String"/>
+	<field internal_name="gp_grid_boundary_area" external_name="Grid Boundary Area" out_name="gp_grid_boundary_area" type="String"/>
+	<field internal_name="map_grid_1000_code" external_name="Map Grid 1000 Code" out_name="map_grid_1000_code" type="String"/>
+</schema>
+
+
+
+
+
+
+
+
+
+
+
+

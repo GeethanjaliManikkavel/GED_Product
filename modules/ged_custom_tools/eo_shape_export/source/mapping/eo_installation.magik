@@ -1,0 +1,276 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_installation
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : To deine eo_installation class fields
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.spec_name
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.spec_name
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.obsolete
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.obsolete
+	_else
+		_return _false 		
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.lv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.lv
+	_else
+		_return _false 			
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.mv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.mv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.hv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.hv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.ehv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.ehv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.sub
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.sub
+	_else
+		_return _false 		
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.real_spec
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.real_spec
+	_else
+		_return _false 	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.phase
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.phase
+	_else
+		_return _self.message(:ryb)	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.date_manufactured
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_manufactured.write_string
+	_else
+		_return date.now().write_string
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.date_acquired
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_acquired.write_string
+	_else
+		_return date.now().write_string	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.sapequipid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_sap_equpment_id.write_string
+	_else
+		_return 	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.serialno
+	## 
+	## 
+	
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.equip_id
+	## 
+	
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_isolating_eq_id.write_string
+	_else
+		_return 	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.sub_type
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_sub_type
+	_else
+		_return _self.message(:unknown)
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.dtype
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.device_type
+	_else
+		_return _self.message(:unknown)
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.serialno
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.serial_number
+	_else
+		_return _self.message(:unknown)
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.assetid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.asset_id
+	_else
+		_return 
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.nor_status
+	## 
+	## 
+	_if (phs << _self.existing_phases.an_element()) _isnt _unset 
+	_then
+		_return phs.normal_status
+	_else
+		_return _self.message(:unknown)
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.abandoned
+	## 
+	## 
+	_if (phs << _self.existing_phases.an_element()) _isnt _unset 
+	_then
+		_return phs.abandoned
+	_else
+		_return _false
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_installation.dtype_spec
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.device_type
+	_else
+		_return _self.message(:unknown)	
+	_endif
+_endmethod
+$
+
+

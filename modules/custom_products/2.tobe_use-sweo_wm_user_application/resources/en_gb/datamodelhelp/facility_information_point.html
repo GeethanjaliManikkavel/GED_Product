@@ -1,0 +1,802 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Facility Information Point</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Facility Information Point</td> </tr>
+	<tr><td> Internal Name </td> <td>facility_information_point</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a facility_information_point</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Status </td>
+ <td>
+<a href="fip_status_type.html">
+Enumerator: fip_status_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: New<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 13<br/>
+Internal Name: fip_status<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Type </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 40<br/>
+Internal Name: type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Severity </td>
+ <td>
+<a href="fip_severity_type.html">
+Enumerator: fip_severity_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Warning<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: severity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> View </td>
+ <td>
+<a href="fip_view_type.html">
+Enumerator: fip_view_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Detail<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: view<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Technician </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(30) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 30<br/>
+Internal Name: technician<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Owner </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(20) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: owner<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Job Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(30) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 30<br/>
+Internal Name: job_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Job Status </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(30) <br/>
+Mandatory? True<br/>
+Default Value: N/A<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 30<br/>
+Internal Name: job_status<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Timestamp </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? True<br/>
+Default Value: proc date_time_now<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: timestamp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Completed Timestamp </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1900 12:00:00<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: completed_timestamp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Modified Timestamp </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? True<br/>
+Default Value: proc date_time_now<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: modified_timestamp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Autogenerated? </td>
+ <td>
+<a href="new_yes_no_unk.html">
+Enumerator: new_yes_no_unk<br/>
+</a>
+Mandatory? True<br/>
+Default Value: No<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: autogenerated_ind<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Routine Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: routine_name_desc<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Disregarded By </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(30) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 30<br/>
+Internal Name: disregarded_by<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Disregarded Timestamp </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1900 12:00:00<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: disregarded_timestamp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Description
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: description<br/>
+ </td>
+	<td>Text on a spec record which clarifies the use or purpose of the object represented by that spec, where this is not obvious from the Spec Name assigned by the company</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="fip_object_relshp.html">
+Objects
+</a>
+</td> <td>
+<a href="fip_object_relshp.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="fip_object_relshp.html">
+FIP / Object Relationship
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(fip_object_relshp.facility_information_points)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: fip_object_relshps<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 237<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation<br/>
+ </td>
+	<td>Object which will display on the map the annotation defined via Annotation Manager</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 237<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Disregarded Reason
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: disregarded_reason<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Leader Line </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_chain<br/>
+Priority: 25<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: leader_line<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_geom_field" > <td> All Completed Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_com_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> All Disregarded Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_dis_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> All Field Check Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_fie_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> All In Progress Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_inp_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> All New Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_new_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> All Review Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: all_rev_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Completed Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: com_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Disregarded Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: dis_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Field Check Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: fie_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> In Progress Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: inp_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> New Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: new_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary Completed Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_com_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary Disregarded Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_dis_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary Field Check Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_fie_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary In Progress Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_inp_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary New Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_new_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Primary Review Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: pri_rev_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Review Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: rev_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Routine Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: routine_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown Completed Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_com_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown Disregarded Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_dis_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown Field Check Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_fie_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown In Progress Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_inp_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown New Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_new_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unknown Review Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 237<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unk_rev_location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> description_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: description_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> disregarded_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: disregarded_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> remarks_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

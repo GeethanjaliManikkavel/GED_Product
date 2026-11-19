@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="tab">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="status" external_name="Status" out_name="Status" type="String"/>
+	<field internal_name="usage" external_name="Usage" out_name="Usage" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="Number" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="Asset ID" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="Date Installed" type="String"/>
+	<field internal_name="date_manufactured" external_name="Date Manufactured" out_name="Date Manufactured" type="String"/>
+	<field internal_name="date_removed" external_name="Date Removed" out_name="Date Removed" type="String"/>
+	<field internal_name="material" external_name="Material" out_name="Material" type="String"/>
+	<field internal_name="depth" external_name="Depth" out_name="Depth" type="String"/>
+	<field internal_name="height" external_name="Height" out_name="Height" type="String"/>
+	<field internal_name="strength" external_name="Strength" out_name="Strength" type="String"/>
+	<field internal_name="reduced_level" external_name="Reduced Level" out_name="Reduced Level" type="String"/>
+	<field internal_name="receptacle" external_name="Receptacle" out_name="Receptacle" type="String"/>
+	<field internal_name="reinforcement_type" external_name="Reinforcement Type" out_name="Reinforcement Type" type="String"/>
+	<field internal_name="treatment" external_name="Treatment" out_name="Treatment" type="String"/>
+	<field internal_name="class" external_name="Class" out_name="Class" type="String"/>
+	<field internal_name="frame_type" external_name="Frame Type" out_name="Frame Type" type="String"/>
+	<field internal_name="type" external_name="Type" out_name="Type" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="Location Description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+	<field internal_name="ed_pole_structure" external_name="Pole Structure" out_name="Pole Structure" type="String"/>
+</schema>

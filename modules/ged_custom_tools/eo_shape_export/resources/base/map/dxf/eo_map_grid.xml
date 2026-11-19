@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="dxf">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="map_name" external_name="Map Name" out_name="map_name" type="String"/>
+	<field internal_name="map_type" external_name="Map Type" out_name="map_type" type="String"/>
+	<field internal_name="latitude" external_name="Latitude" out_name="latitude" type="String"/>
+	<field internal_name="longitude" external_name="Longitude" out_name="longitude" type="String"/>
+	<field internal_name="grid_position" external_name="Grid Position" out_name="grid_position" type="String"/>
+	<field internal_name="grid_size" external_name="Grid Size" out_name="grid_size" type="String"/>
+	<field internal_name="parent_grid_id" external_name="Parent Grid ID" out_name="parent_grid_id" type="String"/>
+	<field internal_name="plot_date" external_name="Plot Date" out_name="plot_date" type="String"/>
+	<field internal_name="update_flag" external_name="Update Flag" out_name="update_flag" type="String"/>
+	<field internal_name="update_count" external_name="Update Count" out_name="update_count" type="String"/>
+</schema>

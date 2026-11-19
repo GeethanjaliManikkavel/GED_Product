@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="source_id" external_name="Source Id" out_name="source_id" type="String"/>
+	<field internal_name="source_data" external_name="Source Data" out_name="source_data" type="String"/>
+	<field internal_name="gp_circle" external_name="Circle" out_name="gp_circle" type="String"/>
+	<field internal_name="gp_name" external_name="Name" out_name="gp_name" type="String"/>
+	<field internal_name="gp_no_of_division" external_name="No Of Division" out_name="gp_no_of_division" type="String"/>
+	<field internal_name="gp_town_code" external_name="Town Code" out_name="gp_town_code" type="String"/>
+	<field internal_name="geographic_area" external_name="Area" out_name="geographic_area" type="String"/>
+</schema>

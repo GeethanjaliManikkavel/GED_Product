@@ -1,0 +1,188 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : eo_installation_editor_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To define shared constant for
+# status value
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=deprecated)
+## -------Deprecated------
+## Reason     : Business Operations have been moved to Asset Viewer
+## Use instead: asset_viewer_plugin
+## Action     : Removed at next release.
+## Deprecated : 22 January 2014
+## -----------------------
+## A property list keyed elements of logical status names (see
+## i_status_mixin.logical_status_metadata) which contains
+## a property list keyed with actions name for which depending on
+## status the value is true (enabled) or false (disabled).
+eo_installation_editor_plugin.define_shared_constant(
+	:action_manage_list,
+	property_list.new_with(
+		:removed,          property_list.new_with( :create_new_assets,      _true,
+							   :add_existing_assets,    _true,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _true,
+							   :propose_remove_assets,  _false,
+							   :propose_abandon_assets, _false,
+							   :make_current,           _false,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		:proposed_remove,  property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _false,
+							   :propose_remove_assets,  _true,
+							   :propose_abandon_assets, _false,
+							   :make_current,           _true,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		:abandoned,        property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _true,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _true,
+							   :propose_remove_assets,  _true,
+							   :propose_abandon_assets, _false,
+							   :make_current,           _false,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		:proposed_abandon, property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _false,
+							   :propose_install_existing, _false,
+							   :propose_replace_assets, _false,
+							   :propose_remove_assets,  _false,
+							   :propose_abandon_assets, _true,
+							   :make_current,           _true,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+
+		:existing,         property_list.new_with( :create_new_assets,      _true,
+							   :add_existing_assets,    _true,
+							   :replace_assets,         _true,
+							   :remove_assets,          _true,
+							   :abandon_assets,         _true,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _true,
+							   :propose_remove_assets,  _true,
+							   :propose_abandon_assets, _true,
+							   :make_current,           _false,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		:proposed_install, property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _false,
+							   :propose_remove_assets,  _false,
+							   :propose_abandon_assets, _false,
+							   :make_current,           _true,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		#temp value. Will be worked out for real in a new user story
+		:proposed_relocate, property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _false,
+							   :propose_install_existing, _false,
+							   :propose_replace_assets, _false,
+							   :propose_remove_assets,  _false,
+							   :propose_abandon_assets, _true,
+							   :make_current,           _true,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),
+		
+		:proposed_replace, property_list.new_with( :create_new_assets,      _false,
+							   :add_existing_assets,    _false,
+							   :replace_assets,         _false,
+							   :remove_assets,          _false,
+							   :abandon_assets,         _false,
+							   :propose_install_assets, _false,
+							   :propose_install_existing, _false,
+							   :propose_replace_assets, _true,
+							   :propose_remove_assets,  _false,
+							   :propose_abandon_assets, _false,
+							   :make_current,           _true,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true),	
+		:inactive,         property_list.new_with( :create_new_assets,      _true,
+							   :add_existing_assets,    _true,
+							   :replace_assets,         _true,
+							   :remove_assets,          _true,
+							   :abandon_assets,         _true,
+							   :propose_install_assets, _true,
+							   :propose_install_existing, _true,
+							   :propose_replace_assets, _true,
+							   :propose_remove_assets,  _true,
+							   :propose_abandon_assets, _true,
+							   :make_current,           _false,
+							   :open_current,           _true,
+							   :close_current,          _true,
+							   :open_future,            _true,
+							   :close_future,           _true)
+	
+		      ),		
+	:public )
+$
+

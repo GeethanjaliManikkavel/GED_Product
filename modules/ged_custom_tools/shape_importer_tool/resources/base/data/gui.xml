@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<gui>
+	<!-- MENUBAR -->
+	<menu name="menubar" type="menubar">
+	<submenu name="file" mnemonic_id="file_m">
+		<action name="shape_importer_tool.exit" />	
+	</submenu>
+
+	<submenu name="actions" mnemonic_id="actions_m">
+	  <action name="shape_importer_tool.interrupt"/>
+	  <separator/>
+	  <action name="shape_importer_tool.mapping" />
+	  <action name="shape_importer_tool.validate" />
+	  <action name="shape_importer_tool.import" />
+	  <separator/>
+	  <action name="shape_importer_tool.rollback"/>
+	  <action name="shape_importer_tool.commit"/>
+	  <separator/>
+	  <action name="shape_importer_tool.open_log"/>
+	</submenu>
+
+	  <submenu name="help" mnemonic_id="help_m">
+	    <action name="shape_importer_tool.about" />
+	    <action name="shape_importer_tool.help" />
+	</submenu>
+
+    </menu>
+
+    <toolbar name="actions">
+      <action name="shape_importer_tool.interrupt"/>
+    </toolbar>
+
+    <!-- <toolbar name="functions">
+      <action name="shape_importer_tool.mapping" />
+      <action name="shape_importer_tool.validate" />
+      <action name="shape_importer_tool.import" />
+    </toolbar> -->
+
+    <toolbar name="extra">
+	<action name="shape_importer_tool.rollback"/>
+	<action name="shape_importer_tool.commit"/>
+    </toolbar>
+
+    <toolbar name="log">
+      <action name="shape_importer_tool.open_log"/>
+    </toolbar>
+
+    <toolbar name="general">
+	<action name="shape_importer_tool.exit" />
+	<action name="shape_importer_tool.help" />
+    </toolbar>
+    
+    <dock name="top">
+      <toolbar name="actions"/>
+      <!-- <toolbar name="functions"/> -->
+      <toolbar name="extra"/>
+      <toolbar name="log"/>
+      <toolbar name="general"/>
+    </dock>
+
+    <work_area>
+	<paned_window side_by_side="no" dynamic="no">
+	    <plugin plugin_name="shape_importer_tool"/>
+	</paned_window>
+    </work_area>
+
+    <statusbar name="default">
+	<pane id="status" style="innie" width="3" springy="true"/>
+    </statusbar>
+	
+</gui>
+

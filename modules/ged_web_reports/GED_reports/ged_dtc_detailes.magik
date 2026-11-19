@@ -1,0 +1,190 @@
+#% text_encoding = iso8859_1
+_package user
+$
+remex(:ged_dtc_details)
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={pole_details})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_dtc_details,
+	{
+		{:ed_view, _unset},
+
+		{:lb_view, _unset},
+
+		{:lstrm3, _unset},
+
+		{:details, _unset}
+	},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_dtc_details.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_dtc_details.init()
+	## 
+	##
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	#.lb_view << gis_program_manager.cached_dataset(:land)	
+	
+	
+	
+	>> _self
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={pole_details})
+_method ged_dtc_details.get_zones_in_district()
+	
+	write("dtc_details")
+
+	write("+++ Start Time +++",date_time.now())
+	zone_coll << gis_program_manager.cached_dataset(:land).collection(:sub_division_boundary).select(predicate)
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+
+	_for i_zone _over zone_coll.elements()
+	_loop
+
+		_protect
+			_try _with cond	
+				_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\DTC_Details")
+				_then
+					system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\DTC_Details")
+				_endif
+				
+				f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\DTC_Details\"+i_zone.gp_sub_division_no.write_string
+				
+				
+				_if _not (system.file_exists? (f_path))
+	                        _then 	
+					system.mkdir(f_path)	
+				_endif
+
+				
+				report_name3 << i_zone.gp_sub_division_no.write_string+ "_" + "DTC_Details" + ".csv"
+				
+				
+				.lstrm3 << external_text_output_stream.new(f_path+"\"+report_name3)
+				
+				.lstrm3.write("ID",",","NAME",",","Status",",","Number",",","Owner Name",",","SAP ID",",","CLASS",",","TYPE",",","CIRCLE",",","LOCALITY NAME",",","DIVISION NUMBER",",","SUB DIVISION NUMBER",",","NO OF INCOMING FEEDERS",",","NO OF OUTGOING FEEDERS",",","STATION VOLTAGE",",","TOTAL CAPACITY BANK",",","LOCATION")
+				
+				.lstrm3.newline()
+
+				
+				_self.get_dtc_in_zone(i_zone)
+			_when error
+				.lstrm3.write(cond.report_contents_string,%newline)
+			_endtry
+		_protection
+			.lstrm3.close()			
+		_endprotect
+	_endloop 
+
+	write("+++ End Time +++",date_time.now())
+
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dtc_details.get_dtc_in_zone(i_zone)
+	## 
+	##
+	
+	dtc_in_zone<< gis_program_manager.databases[:electric].collections[:sub_substation].select(predicate.eq(:gp_sub_division_number,i_zone.gp_sub_division_no.write_string))
+
+	
+	_for i_dtc _over dtc_in_zone.fast_elements()
+	_loop
+		_if i_dtc.gp_station_voltage ="33/11KV"
+		_then 
+			_self.dt_details(i_dtc)
+		_endif 
+	_endloop
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dtc_details.dt_details(dt_rec)
+	## 
+	## 
+	
+
+	pl_id<<dt_rec.id.default("--").write_string.substitute_string(",","|")
+	sub_division_name<<dt_rec.gp_sub_division_name.default("--").write_string.substitute_string(",","|")
+	pl_status<<dt_rec.status.default("--").write_string.substitute_string(",","|")
+	number<<dt_rec.number.default("--").write_string.substitute_string(",","|")
+	owner<<dt_rec.owner_name.default("--").write_string.substitute_string(",","|")
+	asset<<dt_rec.asset_id.default("--").write_string.substitute_string(",","|")
+	_if asset = " "
+	_then
+		asset <<"--"
+	_endif
+	class <<dt_rec.class.default("--").write_string.substitute_string(",","|")	
+	#	l_commissioned_date << dt_rec.date_installed
+	#		_if l_commissioned_date _isnt _unset
+	#		_then
+	#			l_commissioned_date << l_commissioned_date.safe_write_string()
+	#			
+	#		_endif
+	#	l_commissioned_date.default("--").write_string.substitute_string(",","|")
+	type<<dt_rec.type.default("--").write_string.substitute_string(",","|")
+	circle<<dt_rec.gp_circle.default("--").write_string.substitute_string(",","|")
+	locality_name<<dt_rec.gp_locality_name
+	_if locality_name = " " 
+	_then
+		locality_name << "--"
+	_else
+		
+		locality_name<<dt_rec.gp_locality_name.default("--").write_string.substitute_string(",","|")
+
+	_endif
+	division_number<<dt_rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+	sub_division_number<<dt_rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+	no_of_incoming_feeders<<dt_rec.gp_no_of_incoming_feeders.default("--").write_string.substitute_string(",","|")
+	no_of_outgoing_feeders<<dt_rec.gp_no_of_outgoing_feeders.default("--").write_string.substitute_string(",","|")
+	station_voltage<<dt_rec.gp_station_voltage.default("--").write_string.substitute_string(",","|")
+	total_capacity_bank<<dt_rec.gp_total_capacity_bank.default("--").write_string.substitute_string(",","|")
+	
+	_if dt_rec _isnt _unset _andif dt_rec.extent _isnt _unset 
+	_then
+		trans << transform.new_converting_cs_to_cs(dt_rec.extent.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+		secs << trans.convert(dt_rec.extent.a_coord())
+		a_ss_loc << secs.y.write_string + "|" + secs.x.write_string
+		
+	_endif
+	
+	rep  << {pl_id,sub_division_name,pl_status,number,owner,asset,class,type,circle,locality_name,division_number,sub_division_number,no_of_incoming_feeders,no_of_outgoing_feeders,station_voltage,total_capacity_bank,a_ss_loc}
+	
+	details << rep.join_as_strings(",")
+	
+	.lstrm3.write(details)
+	.lstrm3.newline()
+	
+_endmethod
+$
+
+
+
+
+

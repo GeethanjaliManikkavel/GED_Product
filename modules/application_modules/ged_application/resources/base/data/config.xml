@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!--  config.xml for Electric Office Design Application  -->
+<config base="sweo_dm_user_application.config">
+	<!-- Inherit framework section from base config. -->
+	<plugins>
+		<!-- Set of displayed actions is extended (points and spans, design summary)-->
+		<plugin name="task_bar" class_name="task_bar_plugin">
+			<property name="initial_visibility?" value="false"/>
+			<actions>
+				<action name="explorer.start_explorer" label_id="explorer"/>
+				<action name="quality_management.activate_quality_check_dialog" label_id="quality_manager"/>
+				<action name="network_trace.activate_eo_network_trace_dialog" label_id="electric_trace"/>
+				<action name="design_summary.activate_dialog" label_id="design_summary"/>
+				<action name="dm!point_span_editor.activate" label_id="points_spans"/>
+				<action name="construction_pack.activate_construction_pack" label_id="construction_pack"/>
+				<action name="schematics.validate_schematic" label_id="validate_schematic"/>
+			</actions>
+		</plugin>
+
+	<plugin name="eo_colour_by" class_name="colour_by_plugin">
+			<properties>
+				<property name="config_module_name" value="ged_application" />
+				<property name="config_file_name" value="colour_by_config" />
+			</properties>
+		</plugin>	
+	
+    <!-- Redefined for EO so thdocument_manager at the gui could be configured for EO.-->
+    <plugin name="document_manager" class_name="document_manager">
+      <!-- display_mode can be "single" or "multiple_tabbed" -->
+      <property name="display_mode"     value="single"/>
+      <property name="map_manager_name" value="maps" />
+
+      <!-- default document to be displayed at startup -->
+      <document source_plugin_name="maps">
+	<gui_properties>
+	  <property name="class_name"                        value="eo_map_gui_framework"/>
+	  <property name="resource_module_name"              value="ged_application"/>
+	  <property name="floating_gui_definition_file_name" value="floating_map_gui.xml"/>
+	  <property name="embedded_gui_definition_file_name" value="embedded_map_gui.xml"/>
+		<property name="config_definition_file_name"       value="map_config.xml"/>
+		<property name="title_message_id"                  value="main_map_title"/>
+	</gui_properties>
+
+	<document_properties>
+	  <property name="ace_name"    value="EO"/>
+	  <property name="world_id"    value="0"/>
+	  <property name="universe_id" value="0"/>
+	  <property name="centre_x"    value="548000000"/>
+	  <property name="centre_y"    value="260000000"/>
+	  <property name="scale"       value="10000"/>
+	</document_properties>
+      </document>
+    </plugin>
+		
+		<!-- No Project or group of DLT's neet to be excluded in DM application. So reconfigure the plugin.-->
+		<plugin name="dlt_app_plugin" class_name="dm_dlt_app_plugin">
+			<property name="map_manager_name" value="maps"/>
+			<property name="transform_plugin_name" value="emst_transform_plugin"/>
+			<property name="core_transform_plugin_name" value="transform"/>
+			<property name="editor_manager_name" value="editor_manager"/>
+			<property name="dw!cu_suggestor_name" value="dw!cu_suggestor"/>
+			<property name="pseudo_grs_name" value="pseudo_grs"/>
+			<property name="multi_editor_manager_name" value="wiz_multi_editor_manager"/>
+			<property name="definition_module_name" value="gens_wizard_manager"/>
+			<property name="config_definition_file_name" value="dlt_config.xml"/>
+			<property name="embedded_gui_definition_file_name" value="dlt_embedded_gui.xml"/>
+			<property name="floating_gui_definition_file_name" value="dlt_floating_gui.xml"/>
+		</plugin>
+		<!-- Adding CU section in editor.-->
+		<plugin name="editor_manager" class_name="emst_editor_manager">
+			<!-- <property name="configuration_file_name" value="sweo_dm_user_application.collection_config"/> -->
+			<property name="configuration_file_name" value="ged_application.collection_config"/>
+			<property name="editor_config_definition_module_name" value="ged_application"/>
+			<property name="editor_config_definition_file_name" value="cu_object_editor_config.xml"/>
+			<property name="editor_gui_definition_module_name" value="ged_application"/>
+			<property name="editor_gui_definition_file_name" value="cu_object_editor_gui.xml"/>
+			<property name="map_manager_name" value="maps"/>
+			<property name="default_editor_class" value="emst_object_editor"/>
+			<property name="show_collection_chooser?" value="true"/>
+		</plugin>
+		
+		<!-- Specific EO custmisation of gui and actions.-->
+		<plugin name="explorer" class_name="explorer_plugin">
+			<property name="model_config_definition_module_name"    value="ged_application"/>
+			<property name="model_config_definition_file_name"      value="explorer_model_config.xml"/>
+			<property name="floating_config_definition_module_name" value="sweo_base_user_application"/>
+			<property name="floating_config_definition_file_name"   value="floating_explorer_view_config.xml"/>
+			<property name="floating_gui_definition_module_name"    value="sweo_base_user_application"/>
+			<property name="floating_gui_definition_file_name"      value="floating_explorer_view_gui.xml"/>
+			<property name="embedded_config_definition_module_name" value="office_base_application"/>
+			<property name="embedded_config_definition_file_name"   value="embedded_explorer_view_config.xml"/>
+			<property name="embedded_gui_definition_module_name"    value="office_base_application"/>
+			<property name="embedded_gui_definition_file_name"      value="embedded_explorer_view_gui.xml"/>
+			<property name="expose_embedded_selection"              value="true"/>
+			<property name="expose_floating_selection"              value="true"/>
+			<property name="editor_manager_name"                    value="editor_manager"/>
+			<export>
+			<toolbar source_name="find"/>
+			<toolbar source_name="advanced_find"/>
+			</export>
+			<find_engine>
+			<categories>
+			<category name="asset_id" default="yes"/>
+			</categories>
+			<engine plugin_name="search_engine"/>
+			<default_text id="find_text"/>
+			</find_engine>
+		</plugin>
+	
+		<plugin name="options" class_name="options_plugin">
+			<panels>
+				<panel name="gui_options.defaults"/>
+				<panel name="ipa_options.annotation"/>
+				<panel name="business_rules.business_rules"/>
+				<panel name="add_conduits.add_conduit_options"/>
+				<panel name="ipa_options.connection_display"/>
+				<panel name="constructions.constructions"/>
+				<panel name="versions.datasets_status"/>
+				<panel name="dm!design_tab_plugin.phases_tab_options"/>
+				<panel name="dlt_app_plugin.dlt_options"/>
+				<panel name="dimensioning.dimension"/>
+				<panel name="drafting.drafting"/>
+				<panel name="eo_trans_options.eo_trans_options"/>
+				<panel name="maps.geometry_calculations"/>
+				<panel name="maps.grid_and_snaps"/>
+				<panel name="job_server_activation_plugin.job_options"/>
+				<panel name="map_grid_plotting.map_grid_plotting"/>
+				<panel name="object_control.object_control"/>
+				<panel name="plotting.pdf"/>
+				<panel name="dm!point_span_editor.point_span_editor_options"/>
+				<panel name="plotting.layout"/>
+				<panel name="eo_options.eo_options"/>
+				<panel name="maps.topology"/>
+				<panel name="maps.trail"/>
+				<panel name="maps.view_defaults"/>
+				<panel name="maps.view_interaction"/>
+				<panel name="swo_location_tool.swo_location_tool_options"/>
+			</panels>
+		</plugin>
+		
+		<!-- Added by Hexamap Solutions - Kavin - 11th March 2025 -->
+		<plugin name="pole_highlight" class_name="pole_highlight_plugin"/>
+		<plugin name="land_alternative" class_name="ged_land_activation_tool"/>
+		<!-- <plugin name="cw_highlight" class_name="cw_highlight_plugin"/> -->
+		<plugin name="constructions" class_name="constructions_plugin"/>
+		<plugin name="current_object_notifier" class_name="current_object_notifier_plugin" />
+		<!-- Changes End -->
+		
+		<plugin name="wiz_multi_editor_manager" class_name="multi_editor_manager">
+			<property name="map_manager_name" value="maps"/>
+			<property name="default_editor_class" value="dw_object_editor"/>
+			<property name="editor_config_definition_module_name" value="dmo_multi_object_editor"/>
+			<property name="editor_config_definition_file_name" value="config.xml"/>
+			<property name="editor_gui_definition_module_name" value="cu_multi_object_editor"/>
+			<property name="editor_gui_definition_file_name" value="gui.xml"/>
+		</plugin>
+		
+		<plugin name="swg_dm" class_name="swg_dm_plugin">
+			<property name="pseudo_grs_name" value="pseudo_grs"/>
+		</plugin>
+		
+		<plugin name="find" class_name="find_plugin">
+			<property name="configuration_file_name" value="ged_application.find_config"/>
+		</plugin>
+		
+		<plugin name="construction_pack" class_name="dm_construction_pack_plugin">
+			<property name="plot_tool_resource_module_name" value="eo_construction_pack"/>
+			<property name="plot_tool_class_name" value="dm_construction_pack_tool"/>
+			<property name="show_material_list_creation" value="true"/>
+		</plugin>
+		
+		<plugin name="versions" class_name="version_management_plugin"/>
+
+		<!-- Google Configuration -->
+		<!-- <plugin name="map_tiles" class_name="map_tile_plugin">
+			<properties>
+				<property name="licence_owner" value="Goa_Electricity_Live"/>
+				<property name="licence_key" value="5YD6tUDfDnY1tWwl+d4zBMmh7nURqnxRFvwhKbqgiGI="/> -->
+		
+				<!-- configure and uncomment this line
+				if you require an HTTP proxy to access the Internet
+				<property name="http_proxy"
+				value="http://myHttpProxyHostName:myPort"/> -->
+		<!-- 
+				<property name="tile_render_priority" value="-10"/>
+				<property name="language_mappings" value="el_gr,el"/>
+			</properties>
+		</plugin>
+
+		<plugin name="swaf_address_search" class_name="swaf_address_search_plugin">
+			<properties>
+				<property name="address_search_plugin_name" value="address_search"/>
+			</properties>
+		</plugin>
+
+		<plugin name="address_search" class_name="google_address_search_plugin">
+			<properties>
+				<property name="region_code" value="gb"/>
+				<property name="map_tile_plugin_name" value="map_tiles"/>
+				<property name="bias_search_to_map_bounds?" value="false"/>
+			</properties>
+		</plugin> -->
+		
+		<!-- GED Custom Tools
+		<plugin> Ged plugins </plugin> -->
+		<!-- Added by Redplanet Spatial Solutions - Geethanjali - 18th Feb 2026 -->
+		<!-- <plugin name="ged_bulk_update_tool" class_name="ged_bulk_update_activate_plugin"/> 
+		<plugin name="common_attribute_update_tool" class_name="ged_common_attribute_update_activate_plugin"/> 
+		<plugin name="ged_consumer_mapping" class_name="ged_consumer_mapping_tool_activation_plugin"/> 
+		<plugin name="consumer_upation" class_name="sw_eo_excel_migration_activation_plugin"/> -->
+		<plugin name="export_tool" class_name="eo_shape_export_activation_plugin"/>
+		<plugin name="shape_import_tool" class_name="shape_importer_activation_plugin"/>
+		<plugin name="ged_consumer_mapping" class_name="ged_consumer_mapping_tool_activation_plugin"/> 
+		<plugin name="object_history_tool" class_name="ged_conflict_locator_activation_plugin"/>
+		<!-- <plugin name="land_alternative_tool" class_name="ged_land_alternative_activation_plugin"/> -->
+		<!--<plugin name="pole_insertion_tool" class_name="ged_pole_insertion_tool_activation_plugin"/>--> 
+		<!-- Changes End -->
+		<!-- Specific EO DM customisation -->
+		
+		<plugin name="quality_management" class_name="ipa_qm_plugin">
+			<property name="dialog_as_sub_window?" value="false"/>
+			<property name="routines_config_file" value="ged_application.qm_routine_config">
+		</property>
+			<property name="dialog_config_file" value="sweo_base_user_application.qm_tool_config">
+		</property>
+		</plugin>
+				
+		<plugin name="cs_audit_history" class_name="cs_audit_history_plugin">
+      <property name="audit_collection_name" value="cs_audit_history" /> 
+      <property name="editor_manager_name"   value="editor_manager" /> 
+      <property name="dataset_name"          value="land" /> 
+    </plugin>		
+		
+	</plugins>
+</config>

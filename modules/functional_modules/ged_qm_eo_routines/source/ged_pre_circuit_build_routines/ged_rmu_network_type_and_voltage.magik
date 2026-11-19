@@ -1,0 +1,91 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_rmu_network_type_and_voltage
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the mismatch rmu network
+# type and voltage
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_rmu_network_type_and_voltage, {}, {:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_rmu_network_type_and_voltage.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_network_type_and_voltage.can_run_on?(a_record)
+	## 
+	##   Returns _true if A_RECORD is an .
+	##   Otherwise returns _false.
+	can_run_on? << _false
+	_if a_record _isnt _unset _andif a_record.source_collection.name _is :eo_composite_switch
+	_then
+		can_run_on? << _true 
+	_endif
+
+	>> can_run_on?
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_network_type_and_voltage.init( a_manager )
+	## 
+	##  Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_network_type_and_voltage.run(a_record)
+	## 
+	## Paramter : a_record to get the composite switch record
+	rec_comp << a_record.components
+	
+	_if rec_comp.empty?
+	_then
+		_self.create_flag_for({a_record},:error_description,:error,_self.message(:no_components,a_record))
+	_endif
+	
+	_for rec _over rec_comp.fast_elements()
+	_loop
+		_if a_record.network_type <> rec.network_type
+		_then
+			_self.create_flag_for({a_record},:no_network,:error,_self.message(:no_network))
+		_elif a_record.nominal_voltage <> rec.nominal_voltage
+		_then 
+			_self.create_flag_for({a_record},:no_volt,:error,_self.message(:no_volt))
+		_elif a_record.network_type <> rec.network_type _andif a_record.nominal_voltage <> rec.nominal_voltage
+		_then
+			_self.create_flag_for({a_record},:no_match,:error,_self.message(:no_match))
+		_endif
+	_endloop
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_network_type_and_voltage.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod

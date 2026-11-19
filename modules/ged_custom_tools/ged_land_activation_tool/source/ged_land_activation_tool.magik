@@ -1,0 +1,252 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : ged_land_activation_tool
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : For Handling Land Dataset through
+#                             User respective alternatives
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex( :ged_land_activation_tool )
+$
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_land_activation_tool,
+	## 
+	## 
+	## 
+	{
+		{ :values,_unset }
+	},
+	{ :plugin })
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.init_actions()
+	## Initialise my actions
+	##
+	
+	_super.init_actions()
+
+	_self.add_action(sw_action.new(:go_to_alt,
+				   :engine, _self,
+				   :action_message,:|open_land_alternative()|,
+				   :enabled?,_true,
+				   :image, {:open, _self.module_name},
+				   :external_name,_self.message(:go_to_alt),
+				   :caption,_self.message(:go_to_alt),
+				   :tooltip,_self.message(:go_to_alt),
+				   :short_help_text,_self.message(:go_to_alt)))
+
+	_self.add_action(sw_action.new(:commit_alt,
+				 :engine, _self,
+				 :action_message,:|commit_land_alternative()|,
+				 :enabled?,_false,
+				 :image, {:commit, _self.module_name},
+				 :external_name,_self.message(:commit_alt),
+				 :caption,_self.message(:commit_alt),
+				 :tooltip,_self.message(:commit_alt),
+				 :short_help_text,_self.message(:commit_alt)))
+
+	_self.add_action(sw_action.new(:revert,
+				 :engine, _self,
+				 :action_message,:|revert_land_changes()|,
+				 :enabled?,_false,
+				 :image, {:rollback, _self.module_name},
+				 :external_name,_self.message(:revert),
+				 :caption,_self.message(:revert),
+				 :tooltip,_self.message(:revert),
+				 :short_help_text,_self.message(:revert)))
+
+	_self.add_action(sw_action.new(:post_alt,
+				 :engine, _self,
+				 :action_message,:|post_land_alternative()|,
+				 :enabled?,_false,
+				 :image, {:merge_post, _self.module_name},
+				 :external_name,_self.message(:post_alt),
+				 :caption,_self.message(:post_alt),
+				 :tooltip,_self.message(:post_alt),
+				 :short_help_text,_self.message(:post_alt)))
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.open_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+
+	_self.get_slot_values()
+
+	_self.get_alternative_details()
+	
+	.values[:app].show_message(_self.message(:opened))
+	_self.action(:go_to_alt).enabled? << _true
+	_self.action(:commit_alt).enabled? << _true
+	_self.action(:revert).enabled? << _true
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.commit_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+	_if .values[:land_coll].has_uncommitted_changes?
+	_then
+		.values[:land_coll].commit()
+
+		_self.action(:post_alt).enabled? << _true
+
+		.values[:app].show_message(_self.message(:saved))		
+	_else
+		.values[:app].show_message(_self.message(:no_changes))
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.revert_land_changes()
+	## 
+	##
+	
+	_if .values[:land_coll].has_uncommitted_changes?
+	_then
+		.values[:land_coll].rollback()
+		.values[:app].show_message(_self.message(:changes_are_reverted))
+	_else
+		.values[:app].show_message(_self.message(:no_changes))
+	_endif 
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.post_land_alternative()
+	## 
+	## Description    : 
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+
+	_if .values[:land_coll].has_uncommitted_changes?
+	_then
+		.values[:app].show_message(_self.message(:uncommit_changes))
+	_else
+		_self.get_checkpoint_details()
+	
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+
+		.values[:land_coll].merge_and_post()
+		.values[:app].show_message(_self.message(:mgr_post_completed))
+		.values[:land_coll].switch(:readonly)
+		.values[:land_coll].go_to_alternative("|DM Top")
+
+		_self.action(:go_to_alt).enabled? << _true
+		_self.action(:commit_alt).enabled? << _false
+		_self.action(:revert).enabled? << _false
+		_self.action(:post_alt).enabled? << _false
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.get_slot_values()
+	## 
+	##
+	
+	.values << property_list.new()
+	_if smallworld_product.application(:sweo_wm_dm_user) _isnt _unset 
+	_then
+		.values[:app] << smallworld_product.application(:sweo_wm_dm_user)
+	_elif smallworld_product.application(:ged_tm_integrated_application) _isnt _unset 
+	_then
+		.values[:app] << smallworld_product.application(:ged_tm_integrated_application)
+	_endif
+	
+	.values[:land_coll] << gis_program_manager.databases[:land]
+
+	_local l_pred << predicate.eq(:name,gis_program_manager.authorisation_view.current_username)
+	_local l_current_user << gis_program_manager.authorisation_view.all_users.select(l_pred).an_element()
+	.values[:alt_name] << l_current_user.fullname.split_by(" ")[1]
+	
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.get_alternative_details()
+	## 
+	##
+	.values[:land_coll].go_to_alternative("|DM Top")
+	
+	_if .values[:land_coll].has_alternative?(.values[:alt_name])
+	_then
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+	_else
+		.values[:land_coll].create_alternative(.values[:alt_name])
+		.values[:land_coll].go_to_alternative(.values[:alt_name])
+	_endif
+
+	_if _not .values[:land_coll].writable?
+	_then
+		.values[:land_coll].switch(:write)
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_land_activation_tool.get_checkpoint_details()
+	## 
+	##
+	
+	.values[:land_coll].go_to_alternative("|DM Top")
+	_local l_dt << date.now().write_string.substitute_string("/","")
+	_local l_chk_pnt << write_string("BFR_POST_",.values[:alt_name],"_",l_dt,"_1")
+
+	_loop@find_checkpoint
+		_if .values[:land_coll].has_checkpoint?(l_chk_pnt)
+		_then
+			l_split << l_chk_pnt.split_by("_")
+			_local l_num << l_split.last.as_number()
+			
+			l_chk_pnt << write_string({l_split[1],l_split[2],l_split[3],l_split[4],l_num+1}.join_as_strings("_"))
+		_else
+			.values[:land_coll].checkpoint(l_chk_pnt)
+			_leave@find_checkpoint
+		_endif
+	_endloop
+	.values[:land_coll].checkpoint(l_chk_pnt)
+_endmethod
+$

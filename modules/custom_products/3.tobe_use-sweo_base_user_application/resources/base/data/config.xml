@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!--  config.xml for Smallworld GNM for Electric Application  -->
+<config base="swo_wm_application.config">
+  
+  <plugins>
+    <plugin name="eo_dist" class_name="eo_dist_plugin" >
+      <property name="rephase_config_definition_file_name"     value="rephase_config.xml"/>
+      <property name="rephase_gui_definition_file_name"        value="rephase_gui.xml"/>
+      <property name="reposition_config_definition_file_name"  value="reposition_config.xml"/>
+      <property name="reposition_gui_definition_file_name"     value="reposition_gui.xml"/>
+      <property name="reconductor_config_definition_file_name" value="reconductor_config.xml"/>
+      <property name="reconductor_gui_definition_file_name"    value="reconductor_gui.xml"/>
+    </plugin>
+
+	
+	<plugin name="bulk_accurate_route_associations" class_name="eo_bulk_accurate_route_associations_plugin"/>
+	
+	<plugin name="map_selection_viewer" class_name="sw_map_selection_viewer_app_plugin">
+		<property name="gui_definition_module_name"    value="eo_ape_gui"/>
+		<property name="gui_definition_file_name"      value="eo_map_selection_viewer_gui.xml"/>
+	</plugin>
+	
+	
+    <plugin name="dm_phase_manager" class_name="dm!phase_manager"/>
+
+    <plugin name="visibility_override" class_name="visibility_override_plugin"/>
+    <plugin name="eo_colour_by" class_name="colour_by_plugin"/>
+
+    <!-- Need to extend Template Manager base funcinality-->
+    <plugin name="template_manager" class_name="cs_template_manager_plugin">
+      <property name="config_definition_module_name" value="eo_template_gui"/>
+      <property name="config_definition_file_name"   value="config.xml"/>
+      <property name="gui_definition_module_name"    value="eo_template_gui"/>
+      <property name="gui_definition_file_name"      value="gui.xml"/>
+    </plugin>
+    
+    <!-- Additional spatial context definitions (:location, :route, :extent)-->
+    <plugin name="eo_spatial_context_provider"        class_name="eo_spatial_context_provider" />
+    <plugin name="eo_ape_spatial_context_provider"    class_name="eo_ape_spatial_context_provider" />
+    <plugin name="schematic_spatial_context_provider" class_name="schematic_spatial_context_provider">
+      <property name="ace_name" value="EO Schematics"/>
+    </plugin>
+
+    <!-- Specific EO custmisation of gui and actions.-->
+    <plugin name="explorer" class_name="explorer_plugin">
+      <property name="model_config_definition_module_name"    value="sweo_base_user_application"/>
+      <property name="model_config_definition_file_name"      value="explorer_model_config.xml"/>
+      <property name="floating_config_definition_module_name" value="sweo_base_user_application"/>
+      <property name="floating_config_definition_file_name"   value="floating_explorer_view_config.xml"/>
+      <property name="floating_gui_definition_module_name"    value="sweo_base_user_application"/>
+      <property name="floating_gui_definition_file_name"      value="floating_explorer_view_gui.xml"/>
+      <property name="embedded_config_definition_module_name" value="office_base_application"/>
+      <property name="embedded_config_definition_file_name"   value="embedded_explorer_view_config.xml"/>
+      <property name="embedded_gui_definition_module_name"    value="office_base_application"/>
+      <property name="embedded_gui_definition_file_name"      value="embedded_explorer_view_gui.xml"/>
+      <property name="expose_embedded_selection"              value="true"/>
+      <property name="expose_floating_selection"              value="true"/>
+      <property name="editor_manager_name"                    value="editor_manager"/>
+      <export>
+	<toolbar source_name="find"/>
+	<toolbar source_name="advanced_find"/>
+      </export>
+      <find_engine>
+	<categories>
+	  <category name="asset_id" default="yes"/>
+	</categories>
+	<engine plugin_name="search_engine"/>
+	<default_text id="find_text"/>
+      </find_engine>
+    </plugin>
+
+    <!-- Specific electric network tracing plugin -->
+    <plugin name="network_trace" class_name="eo_network_trace_plugin"/>
+
+    <!-- This plugin need to be configured to use electric dataset -->
+    <plugin name="cs_audit_history" class_name="cs_audit_history_plugin">
+      <property name="audit_collection_name" value="cs_audit_history" /> 
+      <property name="editor_manager_name"   value="editor_manager" /> 
+      <property name="dataset_name"          value="electric" /> 
+    </plugin>
+    
+    <plugin name="dim_int" class_name="dim_toolkit_interaction_mode_provider_plugin" />
+    
+    <plugin name="dim_toolkit" class_name="dim_toolkit_editor_manager">
+      <properties>
+        <property name="editor_manager_name" value="editor_manager"/>
+        <property name="map_manager_name" value="maps"/>
+        <property name="render_priority" value="60"/>
+        <property name="select_after_insert_update" value="true" />
+      </properties>
+    </plugin>
+	
+    <!--  This plugin need to be configured to use electric dataset -->
+    <plugin name="map_grid_plotting" class_name="map_grid_plotting_swaf_plugin">
+      <property name="map_definitions_path"    value="sweo_base_user_application.map_grid_definitions"/>
+      <property name="infrastructure_types"    value="Electric"/>
+      <property name="grid_sizes"              value="50,100,200,400,800"/>
+      <property name="map_grid_dataset_name"   value="electric"/>
+      <property name="grid_tables_for_dataset" value="property_list.new_with(
+						      :electric, :eo_map_grid )"/>
+    </plugin>
+
+    <!-- <plugin name="data_graph"  class_name="cs_data_graph"/> -->
+
+    <!-- Specific EO custmisation -->
+    <plugin name="swo_location_tool" class_name="swo_location_tool_plugin">
+      <property name="map_manager_name"                    value="maps"/>
+      <property name="list_configuration_file_name"        value="eo_where_am_i"/>
+      <property name="list_configuration_file_module_name" value="sweo_base_user_application"/>
+      <!-- By Default, display all locators- even ones that do not reurn a value-->
+      <property name="display_empty_values"                value="true"/>
+    </plugin>
+    
+    <!-- Specific EO customisation -->
+    <plugin name="help_plugin" class_name="cs_help_plugin">
+      <!-- <property name="help_id" value="533000"/> -->
+      <property name="html_help_file_name"            value="Default.htm"/>
+      <property name="html_help_resource_module_name" value="sweo_wm_user_application"/>
+    </plugin> 
+
+    <!-- Specific EO customisation -->
+    <plugin name="quality_management" class_name="ipa_qm_plugin">
+      <property name="dialog_as_sub_window?" value="false"/>
+
+      <property name="routines_config_file" 
+		value="sweo_base_user_application.qm_routine_config">
+      </property>
+
+      <property name="dialog_config_file"
+		value="sweo_base_user_application.qm_tool_config">
+      </property>
+    </plugin> 
+    
+    
+    <!-- Specific electric spatial context viewer plugin -->
+    <plugin name="spatial_context_viewer" class_name="eo_spatial_context_viewer_plugin">
+      <interaction_modes>
+	<mode name="select"/>
+	<mode name="geometry"/>
+	<mode name="dim_int.dim_geometry"/>
+	<mode name="zoom_in"/>
+	<mode name="zoom_out"/>
+	<mode name="pan"/>
+	<cycle_sequence modes="select,geometry,dim_geometry,zoom_in,zoom_out,pan"/>
+      </interaction_modes>
+      <property name="resource_module_name"       value="eo_spatial_context_viewer_plugin"/>
+      <property name="gui_definition_module_name" value="eo_spatial_context_viewer_plugin"/>
+      <property name="document_manager_name"      value="document_manager"/>
+    </plugin>
+    
+    <!-- Inspect object functionality in EO -->
+    <plugin name="inspect" class_name="object_inspect_plugin">
+      <property name="spatial_context_viewer_name" value="spatial_context_viewer" /> 
+      <property name="editor_manager_name"         value="editor_manager" /> 
+    </plugin>
+
+    <!-- This plugin adds a task bar to launch frequently used dialogs. -->
+    <plugin name="task_bar" class_name="task_bar_plugin">
+      <property name="initial_visibility?" value="true"/>
+      <actions>
+	<action name="explorer.start_explorer"                          label_id="explorer"/>
+	<action name="quality_management.activate_quality_check_dialog" label_id="quality_manager"/>
+	<action name="network_trace.activate_eo_network_trace_dialog"   label_id="electric_trace"/>
+	<action name="construction_pack.activate_construction_pack"     label_id="construction_pack"/>
+	<action name="schematics.validate_schematic"                    label_id="validate_schematic"/>
+      </actions>
+    </plugin>
+
+    <!-- DM plugin allowing to shadow all map except crrent design area. -->
+    <plugin name="area_of_interest" class_name="area_of_interest_plugin" >
+      <property name="hide_colour_rgb"        value="0.9, 0.9, 0.5"/>
+      <property name="wash_percent"           value="50"/>
+      <property name="use_scheme_areas?"      value="false"/>
+      <property name="use_project_areas?"     value="true"/>
+      <property name="use_build_phase_areas?" value="false"/>
+      <property name="always_shade?"          value="false"/>
+      <!--<property name="map_manager_name" value="maps"/>-->
+    </plugin> 
+    
+    <!-- Redefined for EO so that the editor plugin could have EO specific  look and actions. -->
+    <plugin name="editor_manager" class_name="emst_editor_manager"> 
+      <!-- Reconfigure to remove CU selector for  work flow manager application  and add  embedded soft join plugin -->
+      <property name="configuration_file_name"              value="sweo_base_user_application.collection_config"/>
+      <property name="editor_config_definition_module_name" value="sweo_base_user_application"/>
+      <property name="editor_config_definition_file_name"   value="cu_object_editor_config.xml"/>
+      <property name="editor_gui_definition_module_name"    value="sweo_base_user_application"/>
+      <property name="editor_gui_definition_file_name"      value="cu_object_editor_gui.xml"/>
+      <property name="map_manager_name"                     value="maps"/>
+      <property name="default_editor_class"                 value="emst_object_editor"/>
+      <property name="show_collection_chooser?"             value="true"/>
+    </plugin>
+
+    <!-- Redefined for EO so that the transform manager could have EO specific actions. -->
+    <plugin name="transform" class_name="transform_plugin" >
+      <property name="transform_manager_class_name" value="eo_transform_manager"/>
+      <export>
+	<toolbar source_name="transform"/>
+      </export>
+    </plugin>
+
+
+    <!-- Redefined for EO so thdocument_manager at the gui could be configured for EO.-->
+    <plugin name="document_manager" class_name="document_manager">
+      <!-- display_mode can be "single" or "multiple_tabbed" -->
+      <property name="display_mode"     value="single"/>
+      <property name="map_manager_name" value="maps" />
+
+      <!-- default document to be displayed at startup -->
+      <document source_plugin_name="maps">
+	<gui_properties>
+	  <property name="class_name"                        value="eo_map_gui_framework"/>
+	  <property name="resource_module_name"              value="sweo_base_user_application"/>
+	  <property name="floating_gui_definition_file_name" value="floating_map_gui.xml"/>
+	  <property name="embedded_gui_definition_file_name" value="embedded_map_gui.xml"/>
+	  <property name="config_definition_file_name"       value="map_config.xml"/>
+	  <property name="title_message_id"                  value="main_map_title"/>
+	</gui_properties>
+	
+	<document_properties>
+	  <property name="ace_name"    value="EO"/>
+	  <property name="world_id"    value="0"/>
+	  <property name="universe_id" value="0"/>
+	  <property name="centre_x"    value="548000000"/>
+	  <property name="centre_y"    value="260000000"/>
+	  <property name="scale"       value="10000"/>
+	</document_properties>
+      </document>
+    </plugin>
+
+    <!--  Specific eo plugin and configuration allows to customise project/design tab. -->
+    <plugin name="dm!design_tab_plugin"       class_name="dm!design_tab_plugin">
+      <property name="framework_class_name"   value="eo_design_tab_framework"/>
+      <property name="definition_module_name" value="sweo_base_user_application"/>
+      <property name="gui_file_name"          value="project_and_design_gui.xml"/>
+      <property name="config_file_name"       value="project_and_design_config.xml"/>
+      <!-- Changing the value for dm_design_browser_name requires making the same change 
+	   in project_and_design_gui.xml-->
+      <property name="dm_design_browser_name" value="dm_design_browser"/>			
+    </plugin>
+
+    <!-- Redefined for EO so that the structure office tabs can be managed as well -->
+    <plugin name="panes" class_name="pane_manager">
+      <!-- list of role names which, when assigned to elements of the gui, 
+	   will put them under the control of the pane_manager -->
+      <property name="role_names" value="navigation, object_control_tab, editor_manager, cu_editor,
+					 point_span_editor, layout_tools, object_and_overview,
+					 templates, object_viewer, geocoder"/>
+    </plugin>
+    
+    <!-- Redefined for EO so cad tools can be displayed independenly. -->
+    <plugin name="cad_tools_plugin" class_name="dmo_cad_tools_plugin">
+      <property name="map_manager_name" value="maps"/>
+    </plugin>
+
+    <!-- CAD tools plugin from DM -->
+    <plugin name="dm_cad_tools_plugin" class_name="cad_tools_plugin"/>
+
+    <plugin name="dimensioning" class_name="dimension_plugin">
+      <export>
+	<toolbar source_name="dimensioning"/>
+	<property name="editor_toolbar_name" value="dimensioning"/>
+      </export>
+    </plugin>
+    
+    <!-- Defined for structure nodes options panel. -->
+    <plugin name="eo_options" class_name="eo_options_plugin">
+    </plugin>
+    
+    <!-- Defined for electric transmission options panel. -->
+    <plugin name="eo_trans_options" class_name="eo_trans_options_plugin">
+    </plugin>
+
+    <plugin name="gui_options" class_name="gui_options_plugin"/>
+
+    <plugin name="options" class_name="options_plugin">
+      <panels>
+	<panel name="gui_options.defaults"/>
+	<panel name="ipa_options.annotation"/>
+	<panel name="business_rules.business_rules"/>
+	<panel name="add_conduits.add_conduit_options"/>
+	<panel name="ipa_options.connection_display"/>
+	<panel name="constructions.constructions"/> 
+	<panel name="versions.datasets_status"/>
+	<panel name="dm!design_tab_plugin.phases_tab_options"/>
+	<panel name="dimensioning.dimension"/>
+	<panel name="drafting.drafting"/> 
+	<panel name="eo_trans_options.eo_trans_options"/>
+	<panel name="maps.geometry_calculations"/>
+	<panel name="maps.grid_and_snaps"/>
+	<panel name="job_server_activation_plugin.job_options"/>
+	<panel name="map_grid_plotting.map_grid_plotting"/>
+	<panel name="object_control.object_control"/>
+	<panel name="plotting.layout"/>
+	<panel name="plotting.pdf"/>
+	<panel name="eo_options.eo_options"/>
+	<panel name="maps.topology"/>
+	<panel name="maps.view_defaults"/>
+	<panel name="maps.view_interaction"/>
+	<panel name="swo_location_tool.swo_location_tool_options" />
+      </panels>
+    </plugin>
+
+    <!-- EO customisation of dpc_manager plugin -->
+    <plugin name="dpc_manager" class_name="dm!dpc_manager">
+      <property name="phase_manager_name"    value="phase_manager" />
+
+<!--       Configurable list of names of tables for which changes are
+    	   not to be reported by this tool for display by the GUI.
+
+           This should ONLY include tables, such as soft join tables,
+           and the contents of these tables should be forced to be
+           partially posted by correctly configuring the soft join
+           methods for partial posting.
+
+           The format of this is a hash_table with keys being the
+           partition name and elements being simple_vector's of the
+           table names to exclude.
+          
+           Example:
+           <property name="tables_to_exclude_from_gui"
+                     value="hash_table.new_with(:electric, {:sj!pole_transformer,
+                                                            :sj!pole_regulator},
+                                                :gas,      {:sj!valve_pipe}"
+                           )"/>
+          
+           NOTE: This list will be appended to any tables that have been
+           internally specified by the shared variable:
+           dm!dpc_manager.tables_to_exclude_from_diffs
+      -->
+    </plugin>
+    
+    <!--  This plugin need to be configured to use defined map_manager plugin-->
+    <plugin name="wiz_multi_editor_manager" class_name="multi_editor_manager">
+      <property name="map_manager_name"                     value="maps"/>
+      <property name="default_editor_class"                 value="dw_object_editor"/>
+      <property name="editor_config_definition_module_name" value="dmo_multi_object_editor"/>
+      <property name="editor_config_definition_file_name"   value="config.xml"/>
+      <property name="editor_gui_definition_module_name"    value="cu_multi_object_editor"/>
+      <property name="editor_gui_definition_file_name"      value="gui.xml"/>
+    </plugin>
+
+    <!--  This plugin need to be configured to use defined map_manager plugin-->
+    <plugin name="plotting" class_name="layout_plugin">
+      <property name="map_manager_name"                       value="maps"/>
+      <property name="preview_gui_definition_file_name"       value="publish_gui.xml"/>
+      <property name="preview_config_definition_file_name"    value="publish_config.xml"/>
+      <property name="designer_config_definition_module_name" value="office_elec_map_plugins"/>
+      <property name="designer_config_definition_file_name"   value="layout_designer_config.xml"/>
+    </plugin>
+
+    <plugin name="construction_pack" class_name="dm_construction_pack_plugin">
+      <property name="plot_tool_resource_module_name" value="eo_construction_pack"/>
+      <property name="plot_tool_class_name"           value="dm_construction_pack_tool"/>
+    </plugin>
+
+    <plugin name="drafting"  class_name="drafting_plugin">
+      <export>
+	<toolbar source_name="drafting"/>
+	<property name="editor_toolbar_name" value="drafting"/>
+      </export>
+      <property name="default_dataset_name" value="electric"/>
+    </plugin>
+    <plugin name="constructions" class_name="constructions_plugin">
+      <export>
+	<toolbar source_name="constructions"/>
+	<property name="editor_toolbar_name" value="constructions"/>
+      </export>
+      <property name="render_priority"      value="80"/>
+      <property name="default_dataset_name" value="electric"/>
+    </plugin>
+
+    <plugin name="tile_factory" class_name="object_tile_factory">
+      <property name="show_spatial_contexts?"  value="false"/>
+      <property name="description_method_name" value="short_description()"/>
+      <property name="action_names"            value="goto, inspect, edit, send_to_google"/>
+      <property name="default_action_name"     value="inspect"/>
+    </plugin>
+
+    <plugin name="map_thumbnail_provider" class_name="map_thumbnail_provider"/>
+
+    <plugin name="find" class_name="find_plugin">
+      <property name="configuration_file_name" value="sweo_base_user_application.find_config"/>
+    </plugin>
+
+    <plugin name="google" class_name="google_plugin"/>
+
+    <plugin name="circuit_viewer" class_name="circuit_viewer_plugin"/>
+
+    <plugin name="conduit_trace" class_name="eo_conduit_trace_plugin" />
+
+    <plugin name="cable_treatment_plugin" class_name="eo_object_operation_plugin">
+      <property name="operation_component_name" value="eo_cable_treatment_component"/>
+    </plugin>
+
+    <plugin name="reconductor_plugin" class_name="eo_object_operation_plugin">
+      <property name="operation_component_name" value="eo_reconductor_component"/>
+      <property name="dialog_height"            value="900"/>
+    </plugin>
+
+    <plugin name="hop_over_plugin" class_name="eo_hop_over_plugin"/>
+    <plugin name="topology_split_plugin" class_name="eo_topology_split_plugin"/>
+
+    <plugin name="schematics" class_name="schematic_plugin">
+      <property name="schematic_validator_config_file" 
+		value="sweo_base_user_application.schematic_validator_config"/>
+    </plugin>
+	
+    <plugin name="select_circuits_app" class_name="record_selector_app_plugin">
+      <property name="config_definition_file_name" value="eo_select_circuits.select_circuits_config.xml"/>
+      <property name="gui_definition_file_name"    value="eo_select_circuits.select_circuits_gui.xml"/>
+    </plugin>
+    
+    <plugin name="add_conduits" class_name="eo_conduit_layout_app_plugin">
+      <property name="saved_arrangements_module"    value="sweo_base_user_application"/>
+    </plugin>
+
+  </plugins>
+</config>

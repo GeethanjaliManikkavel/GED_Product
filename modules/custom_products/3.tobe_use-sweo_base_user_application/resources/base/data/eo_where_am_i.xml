@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+
+<!--
+    garretjo - 22/10/2010
+    Removed config for ed_circuit object as it was producing a warning error when the application
+    is started. This config has been moved to the upgraded customer application (dpr_sweo_wm_user_application).
+-->
+
+<where_am_i_configuration base="office_base_application.where_am_i">
+    <locators>	
+	<locator name="collection.external_name" locator_class_name="swo_predicate_locator_component">
+	    <properties>
+		<property name="dataset_name" value="electric"/>
+		<property name="collection_name" value="eo_map_grid"/>
+		<property name="geometry_fields" value="extent"/>
+		<property name="display_fields" value="map_name, grid_size"/>
+	    </properties>
+	</locator>
+    
+	<locator name="nearest_substation" locator_class_name="swo_distance_locator_component">
+	<properties>
+	    <property name="dataset_name" value="electric"/>
+	    <property name="collection_name" value="sub_substation"/>
+	    <property name="geometry_fields" value="location, extent"/>
+	    <property name="display_fields" value="name"/>
+	
+	    <!-- Approximately 1 mile -->
+ 	    <property name="max_scan_distance" value="160934"/>
+	    <property name="enabled" value="true"/>
+	    <property name="spatial_predicate_operator" value="on"/>
+	</properties>
+	</locator>
+
+	<locator name="world_owner" locator_class_name="swo_world_owner_locator_component">
+	    <properties>
+		<property name="dataset_name" value="electric"/>
+	    </properties>
+	</locator>
+
+    </locators>
+</where_am_i_configuration>

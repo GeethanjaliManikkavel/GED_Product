@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<conduit_arrangement width="605" height="1210">
+	<conduit centrepoint_relative_to_arrangement="150,1010 " spec_name="Rectangle"/>
+	<conduit centrepoint_relative_to_arrangement="455,1010 " spec_name="Rectangle"/>
+	<conduit centrepoint_relative_to_arrangement="150,605 " spec_name="Rectangle"/>
+	<conduit centrepoint_relative_to_arrangement="455,605 " spec_name="Rectangle"/>
+	<conduit centrepoint_relative_to_arrangement="150,200 " spec_name="Rectangle"/>
+	<conduit centrepoint_relative_to_arrangement="455,200 " spec_name="Rectangle"/>
+</conduit_arrangement>

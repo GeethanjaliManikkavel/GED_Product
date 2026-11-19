@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Filtering rasters</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Filtering rasters</h1>
+                        <p class="note-info"> The filtering operation is available only for binary images stored in <b>Group4</b> format.</p>
+                        <p>A raster image may have unwanted stipple. Removing it clarifies the image, reduces the storage space required and increases drawing speed. You can use the <b>Filtering</b> tab to remove stipple from Group4 raster maps.</p>
+                        <p>To determine how much stipple is removed from the raster, you set two parameters:</p>
+                        <ul>
+                            <li><i>Filter size</i>: determines the size in cells of the stipple to remove.</li>
+                            <li><i>Threshold</i>: determines the fineness of the filter. The higher the threshold, the coarser the filter, and the more cells are removed.</li>
+                        </ul>
+                        <p>If the filter is too fine, the stipple remains; if the filter is too coarse, useful data is lost. Sometimes better results are achieved by running the same filter twice, than by making the filter coarser.</p>
+                        <p>If the threshold is lower than the square of the filter size (for example, with a filter size of 5, the threshold is 24 or less), cells are inserted as well as removed. A threshold of 0 produces a map which is entirely black; a very large threshold produces a map which is entirely white.</p>
+                        <p>Selecting the best values is best done by trial and error on a typical map, but the following table sets out some guidelines for suitable threshold values for each permitted filter size:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <thead>
+                                <tr class="TableStyle-GreyBasic-Head-Header1">
+                                    <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Filter size</th>
+                                    <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Threshold value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <p>3</p>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                        <p>12</p>
+                                    </td>
+                                </tr>
+                                <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <p>5</p>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                        <p>33</p>
+                                    </td>
+                                </tr>
+                                <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <p>7</p>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                        <p>64</p>
+                                    </td>
+                                </tr>
+                                <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                        <p>9</p>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                        <p>126</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Like any other editing operation, the stipple filter does not automatically commit the
+changes to the database. Thus if a particular parameter setting has produced a poor
+result (for example, wiping out too much data), you can simply rollback to undo what has been done. Note that raster filtering operations are too large to permit the use of <b>Undo</b>; you must use <b>Rollback</b> to restore the previous state of the database.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="FilteringRasters"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Filtering a raster</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Select the raster. For example, on the <b>Select</b> menu, click <b>By Type</b> then <b>Raster</b> and then click it.</li>
+                                    <li value="2">Start the raster's object editor. In the object editor, select the raster field and click <b>Edit</b><img src="../../Icons/buttonDotDotDot.gif" /> to open the <b>Raster</b> dialog box, then click the <b>Filter</b> tab.</li>
+                                    <li value="3">Create a checkpoint: you cannot undo the filter operations, so if the result is not as you want, you can go back to the checkpoint and filter again (see Checkpoints).</li>
+                                    <li class="continuation">Alternatively, you can rollback to undo the latest changes.</li>
+                                    <li value="4">Select the required filter from the list:</li>
+                                    <ul>
+                                        <li><b>destipple</b> sets filter values in a range of typical sizes</li>
+                                        <li><b>negate</b> inverts the cells of the image, producing a negative image</li>
+                                        <li><b>Easterfield</b> removes grey, hazy areas of extensive fine stipple, typically caused by errors in scanning.</li>
+                                    </ul>
+                                    <li value="5">Enter the <b>Threshold value</b>.</li>
+                                    <li value="6">Apply the filter: click <b>Apply</b>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="FilteringRasters"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Comparing the effects of different filter size and threshold settings</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">Checkpoint the original raster (see Checkpoints).</li>
+                                    <li value="2">Filter the raster.</li>
+                                    <li value="3">Checkpoint the result of the filter operation.</li>
+                                    <li value="4">Go back to the original checkpoint as a writer.</li>
+                                    <li value="5">Filter the raster again with different settings, and checkpoint the result.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

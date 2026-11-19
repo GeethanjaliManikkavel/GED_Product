@@ -1,0 +1,694 @@
+#% text_encoding = iso8859_1
+
+########################################################################
+##
+##  
+##
+## Created By:  Aravindh, Redplanet
+## Date: 01/04/2021
+##
+## Description:
+##
+## 
+##
+## 
+########################################################################
+_package sw
+$
+remex(:generate_map_files)
+$
+_pragma(classify_level=advanced, topic={export_layers})
+def_slotted_exemplar(:generate_map_files
+	,
+	{
+	 {:log_file,_unset,:writable}
+	},
+	:export_layers)
+$
+
+
+generate_map_files.define_shared_variable( :map_out_path, _unset, :public)
+$
+
+generate_map_files.define_shared_variable( :vis_flds, _unset, :public)
+$
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.new()
+	## 
+	## 
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.init()
+	## 
+	##
+	
+	_super.init()
+	_self.map_out_path <<  _self.module_directory+"\resources\base\map\"
+	_self.vis_flds << _self.set_visisble_field_names()
+	
+	>> _self 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.write_map_files()
+	## 
+	## 
+	
+
+	_for i_format,i_config _over _self.driver_configuration.fast_keys_and_elements()
+	_loop
+
+		_self.perform(i_format+"()".as_symbol(),i_format)
+	_endloop
+	
+	
+_endmethod
+$
+
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.set_visisble_field_names()
+	##
+	##
+
+	l_vis_fld_names << property_list.new()
+	
+	_for  i_exp_ext_name,p_config_props _over _self.export_configuration.fast_keys_and_elements()
+	_loop
+		_local l_ace << gis_program_manager.ace(p_config_props["ace_name"])
+
+
+		_if  l_ace _isnt _unset 	
+		_then
+			
+
+			_local l_names
+			
+			_try _with cond 
+				
+				l_names << l_ace.table_visible_field_names_with_defaults( p_config_props["dataset"].as_symbol(), p_config_props["internal_name"].as_symbol(),:browser)
+				_if l_names.empty?
+				_then
+					l_names << l_ace.table_visible_field_names( p_config_props["dataset"].as_symbol(), p_config_props["internal_name"].as_symbol(), :default)
+				_endif
+
+			_when error
+				
+				write(cond)
+			_endtry 
+
+
+			_if l_names.empty?
+			_then
+				l_vis_fld_names[p_config_props["internal_name"].as_symbol()] << rope.new()
+				
+			_else
+				l_vis_fld_names[p_config_props["internal_name"].as_symbol()]  << _self.get_vis_fld(l_names,p_config_props)
+			
+			_endif
+
+			
+			
+
+			
+		_endif
+	_endloop
+	
+
+	_return l_vis_fld_names
+	
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.get_vis_fld(p_names,p_config_props)
+	## 
+	##
+
+
+	l_ds << gis_program_manager.databases[p_config_props["dataset"].as_symbol()]
+	l_coll << l_ds.collections[p_config_props["internal_name"].as_symbol()]
+
+	l_fld_rp << rope.new()
+
+		_if l_ds _isnt _unset _andif
+		    l_coll _isnt _unset 
+		_then
+
+			l_fld_rp.add_last(l_coll.field( :id ))
+			_for field _over p_names.fast_elements()
+			_loop
+				_if field _is :id 
+				_then
+					_continue 
+				_endif
+				
+				_local a_fd << l_coll.field( field )
+
+				_if _not a_fd.is_geometry? _andif
+				    _not a_fd.is_join?
+				_then
+					l_fld_rp.add_last(a_fd)
+				_elif _self.is_text_join_field?( a_fd ) _orif
+				      _self.is_usable_join_field?( a_fd )
+				_then
+					l_fld_rp.add_last(a_fd)
+				_endif
+			_endloop
+			
+		_endif
+
+
+	_return l_fld_rp
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.is_text_join_field?( p_field )
+	
+	>> p_field.is_join? _andif
+	   p_field.join_type _is :text
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.is_usable_join_field?( a_field )
+
+	>> a_field.is_join? _andif
+	   a_field.simple_result? _andif
+	   a_field.join_type _isnt :text _andif
+	   (l_remote_field_name << a_field.join_aspect) _isnt _unset _andif
+	   a_field.a_result_table.has_field?(l_remote_field_name)
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.check_dir_and_path(p_format)
+	## 
+	##
+
+	_local l_out_path << _self.map_out_path+p_format
+	_if _not system.file_exists?(l_out_path)
+	_then
+		system.mkdir(_self.map_out_path+p_format)
+	_endif
+
+	_if system.file_exists?(l_map_xml << _self.map_out_path+p_format)
+	_then
+		_return _true,l_map_xml
+	_endif
+
+	_return _false,""
+	
+_endmethod
+$
+
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.shp(p_format)
+	## 
+	##
+
+	(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string.truncate(10),:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.kml(p_format)
+	## 
+	##
+
+	(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+
+_endmethod
+$
+
+
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.gml(p_format)
+	## 
+	## 
+
+	(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.geojson(p_format)
+	## 
+	## 
+	(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name, i_fld.external_name,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.tab(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.external_name,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.mif(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.external_name,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.gpx(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.jml(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.fgb(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.dxf(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.csv(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.external_name,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.db(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.xlsx(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.external_name,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.gpkg(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.kmz(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={export_layers})
+_method generate_map_files.gdb(p_format)
+	## 
+	## 
+		(l_mk_dir_check?,l_map_xml) << _self.check_dir_and_path(p_format)
+
+	_if l_mk_dir_check?
+	_then
+
+		
+		_for i_coll_name,i_fld_rp _over _self.vis_flds.fast_keys_and_elements()
+		_loop
+			_local outer_fld << simple_xml_thing.new(:schema,_unset,property_list.new_with(:name,p_format))
+
+			_for i_fld _over i_fld_rp.fast_elements()
+			_loop
+				_local pr << property_list.new_with(:internal_name,i_fld.name,:external_name, i_fld.external_name,:out_name,i_fld.name.write_string,:type,"String")
+				_local lv << simple_xml_thing.new(:field,_unset,pr)
+			       	outer_fld.xml_elements.add(lv)
+			_endloop
+			
+			simple_xml.write_element_file(l_map_xml+"\"+i_coll_name+".xml",outer_fld)
+		_endloop
+
+
+	_endif
+_endmethod
+$
+
+
+

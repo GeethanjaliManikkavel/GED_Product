@@ -1,0 +1,58 @@
+#% text_encoding = iso8859_1
+_package sw 
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_pragma(classify_level=restricted, topic={swg_design})
+_method swg_dsn_design_manager.ged!owner?( a_sch )
+	## 
+	## This method returns the boolean value true/false. If the
+	## current user is the owner of the design, root or
+	## CGIS-Administrator then return true otherwise false.
+	
+	l_owner << a_sch.owner
+	_local l_authorised? << _false
+	l_user           << gis_program_manager.login_name
+	l_current_grps   << gis_program_manager.authorisation_view.current_user.groups
+	l_valid_grp      << simple_vector.new_with("GED_Approver","GED_Datamanager","system_admin")
+	
+	_for a_grp _over l_current_grps.fast_elements()
+	_loop
+		_if l_valid_grp.eq_includes?( a_grp.name)
+		_then
+			l_authorised? << _true
+			_leave
+		_endif 
+	_endloop
+
+	_if l_owner.eq?( l_user ) _orif {"root"}.eq_includes?(l_user)
+	_then
+		l_authorised? << _true
+	_endif
+
+	_return l_authorised?
+	
+_endmethod 
+$

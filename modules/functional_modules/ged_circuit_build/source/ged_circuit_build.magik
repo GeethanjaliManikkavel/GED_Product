@@ -1,0 +1,135 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_circuit_build
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates feeder code and dt no of
+# the circuit record.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+_pragma(classify_level=basic, topic={ged_circuit_build})
+def_slotted_exemplar(:ged_circuit_build,{},{})
+
+$
+
+_pragma(classify_level=basic, topic={ged_circuit_build})
+_method ged_circuit_build.new()
+	## 
+	## 
+	>> _self.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_circuit_build})
+_method ged_circuit_build.init()
+	## 
+	## 
+	>> _self
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_circuit_build})
+_method ged_circuit_build.run_circuit_build()
+	## arguments : csv file path
+	##ged_circuit_build("\\GEDGISAPP1R7\d$\Working\RPS\Suresh\Circuit Build\Circuit_build_list.csv")
+
+	#inp_file << "D:\RPS_working\Geethanjali\Circuit_build_list.csv"
+	inp_file << "\\gis-dev\GED_shared_space\Circuit_Build\Circuit_build_list.csv"
+	log_dir << "\\gis-dev\GED_shared_space\Circuit_Build\Logs\"
+	#inp_file << "D:\RPS_Working\Suresh\Circuit_Build\Circuit_build_list.csv"
+	#log_dir << "D:\RPS_Working\Suresh\Circuit_Build\Logs\"
+	
+	write("Process Started : ",date_time.now())
+	
+	l_ds << gis_program_manager.databases[:electric]
+	l_ckt_coll << l_ds.collection(:eo_circuit)
+
+	ckt_list << external_text_input_stream.new(inp_file)
+	file_sep << inp_file.split_by("\").last.split_by(".csv")[1]
+	l_date << date_time.now().ymd_hms_string
+	op_write << external_text_output_stream.new(write_string(log_dir,file_sep,"_log_",l_date,".csv"))
+	eo_ckt_bld << eo_circuit_builder_engine.new()
+	
+	#Added for skipping the title row from input file
+	ckt_list.get_line()
+
+	op_write.write("S.no,Circuit ID,Status,Reason",%newline)
+	_protect
+		_self.ged_ckt_bld_alternative(l_ds)
+		_loop@file_read
+			a_ckt_name << ckt_list.get_line()
+			_if a_ckt_name _is _unset 
+			_then
+				_leave@file_read
+			_endif
+			
+			_local l_cnt << a_ckt_name.split_by(",")[1]
+			_local l_ckt_id << a_ckt_name.split_by(",")[2]
+			
+			_try _with cond							     
+				write(l_cnt,".Circuit Build Started for : ",l_ckt_id)
+				l_ckt << l_ckt_coll.select(predicate.eq(:circuit_id,l_ckt_id)).an_element()
+				eo_ckt_bld.run(l_ckt)
+
+				write("Updating DT Number for ",l_ckt_id)
+				#dt_no_update(l_ckt)
+				write("Updating Feeder Code for ",l_ckt_id)
+				#feeder_code_update(l_ckt)
+				write("Updating DT in Service Point for ",l_ckt_id)
+				l_update_feeder << ged_feeder_code_and_dt_no_update.new()
+				l_update_feeder.run_update(l_ckt)
+				
+				op_write.write(l_cnt,",",l_ckt_id,",Completed,",%newline)
+				Write(l_cnt,".Circuit Build Completed for ",l_ckt_id)
+			_when error
+				Write(l_cnt,".Issue in Circuit Build for ",l_ckt_id," Check the Log File!!!")
+				op_write.write(l_cnt,",",l_ckt_id,",Not Completed,",cond.report_contents_string,%newline)
+			_endtry
+		_endloop
+	_protection
+		ckt_list.close()
+		op_write.close()
+	_endprotect
+
+	l_ds.commit()
+	l_ds.merge_and_post()
+	l_ds.switch(:readonly)
+	l_ds.checkpoint("AFTER_CKT_BLD")
+	l_ds.go_to_alternative("|DM Top")
+	write("Process Completed : ",date_time.now()) 	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_circuit_build})
+_method ged_circuit_build.ged_ckt_bld_alternative(l_ds)
+	## 
+	## 
+	l_ds.go_to_alternative("|DM Top|CIRCUIT_BUILD")
+	#l_ds.go_to_alternative("|DM Top|test_CIRCUIT_BUILD")
+	l_ds.switch(:write)
+	l_ds.merge()
+	l_ds.checkpoint("BFR_CKT_BLD")
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,Circuit_build})
+_method date_time_mixin.ymd_hms_string
+	>> write_string(_self.year, "_", _self.month_number, "_", _self.day_of_month_number, "_",
+			_self.hours, "_", _self.minutes,"_", _self.seconds)	
+_endmethod
+$

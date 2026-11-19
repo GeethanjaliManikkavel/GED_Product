@@ -1,0 +1,137 @@
+﻿/** This style defines basic CSS for all of our style sheets **/
+/** This consists mainly of colour definitions, some base font specifications, and scrollbar definitions **/
+
+/*******************************************/
+/*** FONTS **/
+/*******************************************/
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+
+
+/*****************************************************************************************************************/
+/* CSS VARIABLES */
+/*****************************************************************************************************************/
+
+:root
+{
+/* Colour palette */
+/** TRIM THIS DOWN WHEN WE HAVE SETTLED ON WHICH COLOURS WILL BE USED **/
+
+/** GE Vernova Brand Colours **/
+--day: #ffffff;
+--night: #212121;
+
+--evergreen: #005e60; /* evergreen-800 */
+--urgency-green: #c8ff08;
+--vernova-grey1: #fafafa; /*neutral-100*/
+--vernova-grey2: #e3e3e3;
+--vernova-grey3: #cccccc;
+--vernova-grey4: #696969;
+--vernova-grey5: #484848;
+
+--sky: #59c3c9;
+--dark-sky: #439297;
+--forest: #75ca64;
+--dark-forest: #58984b;
+--earth: #bfa682;
+--dark-earth: #8f7d62;  
+
+--alert1: #ec642b;
+--alert2: #ea5315;
+--alert3: #f19f39; /*alert2 in reduced palette */
+--alert4: #f5c147; /*alert3 in reduced palette */
+--alert5: #bd8c17;
+
+--evergreen-tint1: #439297;
+--evergreen-tint2: #96bdbd;
+--evergreen-tint3: #c7dbdb;
+
+--evergreen-100: #f5fbfb;
+--evergreen-200: #e3f1f1;
+--evergreen-1000: #012d2f;
+
+--neutral-200: #eaebeb;
+--neutral-300: #d7dbdb;
+--neutral-400: #bdc2c2;
+--neutral-500: #979898;
+--neutral-600: #737373;
+--neutral-700: #4d4d4d;
+
+
+/* GridOS palette */
+
+--gridos-navbackground: #ebeced;
+--gridos-text: #121f26;
+	
+
+/* Structure */
+
+--maximum-content-width: 1048px;
+--resp-max-content-width: 1100px;
+--minimum-content-width: 900px;
+--resp-min-content-width: 720px;
+
+/* Fonts */
+--mainfont: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+--navfont:  Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+--basefontsize: 1rem;
+--main-text-colour: var(--gridos-text);
+
+/* Scrollbars */
+--scrollbar-width: 8px;
+--scrollbar-radius: 4px;
+
+/* Breadcrumbs height - must be the same as tab depth, if using */
+--breadcrumbs-min-height: 36px;
+
+}
+
+/*****************************************************************************************************/
+
+
+
+body 
+{
+	font-family: var(--mainfont);
+	font-size: var(--basefontsize);
+	color: var(--main-text-colour);
+	padding: 0;
+	margin: 0;
+}
+
+
+
+/******************************************************************************************************/
+/* SCROLLBARS */
+/******************************************************************************************************/
+
+/* width */
+::-webkit-scrollbar {
+  width: var(--scrollbar-width);
+  height: var(--scrollbar-width);
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: var(--vernova-grey2);
+  border-radius: var(--scrollbar-radius);
+
+}
+
+/* Corner */
+::webkit-scrollbar-corner {
+	background: var(--vernova-grey2);
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: var(--vernova-grey4); 
+  border-radius: var(--scrollbar-radius);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--evergreen); 
+}
+	

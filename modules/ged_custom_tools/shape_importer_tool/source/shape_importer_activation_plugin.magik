@@ -1,0 +1,83 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+remex(:shape_importer_activation_plugin)
+$
+## This file creates a class inherited from plugin
+## which is intended to be registered in the main application
+## and provides the means of communication between the main
+## application and the framework.
+##
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================
+
+def_slotted_exemplar(:shape_importer_activation_plugin,
+	## 
+	## 
+	{
+	},
+	:plugin)
+$
+## =========================================================
+##	         DEFINING METHODS
+## =========================================================
+_pragma(classify_level=basic, topic={import_tool})
+_method shape_importer_activation_plugin.init_actions()
+	## Description: Activates the GUI dialog in floating format 
+	## 
+	## Parameters : <None>
+	## 
+	## Returns    : <Nothing> 
+	##
+	
+	_self.add_action(sw_action.new(:activate_shape_importer_tool,
+				       :action_message, :activate_shape_importer_tool|()|,
+				       :engine,_self,
+				       :caption,"Data Import Tool",
+				       :menu_control,:button_item))
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={import_tool})
+_method shape_importer_activation_plugin.activate_shape_importer_tool()
+	## 
+	## Description: Activates the GUI dialog in floating format 
+	## 
+	## Parameters : <None>
+	## 
+	## Returns    : <Nothing> 
+	##
+	
+	_if ( a_dlg << _self.get_dialog(:shape_importer_tool) ) _is _unset
+	_then		
+		a_dlg << shape_importer_framework.new(:shape_importer_tool,
+						      
+						      # Self is the owner/parent for the new instance
+						      _self,
+						      
+						      # Specify where does the resource file exist
+						      :resource_module_name,:shape_file_importer,
+						      #:resource_module_name,_self.module_name,
+
+						      # What is the configuration file name
+						      :config_definition_file_name, "config.xml",
+
+						      # What is the gui file name. 
+						      # Note: gui_definition_file_name may be used instead of
+						      # :floating_gui_definition_file_name 
+						      :gui_definition_file_name,  "gui.xml",
+
+						      :title, "Data Import Tool")
+
+		_self.cache_dialog(:shape_importer_tool, a_dlg )
+		
+	_endif
+	
+	a_dlg.maximizable? << _false
+
+	a_dlg.activate()
+	
+_endmethod
+$

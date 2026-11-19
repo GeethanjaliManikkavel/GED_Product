@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="dxf">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="network_type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="status" type="String"/>
+	<field internal_name="style" external_name="Style" out_name="style" type="String"/>
+	<field internal_name="annotation_type" external_name="Annotation Type" out_name="annotation_type" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+</schema>

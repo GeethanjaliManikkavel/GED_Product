@@ -1,0 +1,215 @@
+<map_definitions>
+
+  <!-- Template Definitions for 8.5x11 (Scales 50, 100, 200, 400) -->
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 8.5x11 50 Scale"/>
+    <map_type value="electric_50"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_8_5x11_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 8.5x11 100 Scale"/>
+    <map_type value="electric_100"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_8_5x11_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 8.5x11 200 Scale"/>
+    <map_type value="electric_200"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_8_5x11_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 8.5x11 400 Scale"/>
+    <map_type value="electric_400"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_8_5x11_map.xml"/>
+  </map_definition>
+
+  <!-- Template Definitions for 11x17 (Scales 50, 100, 200, 400) -->
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 11x17 50 Scale"/>
+    <map_type value="electric_50"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_11x17_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 11x17 100 Scale"/>
+    <map_type value="electric_100"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_11x17_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 11x17 200 Scale"/>
+    <map_type value="electric_200"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_11x17_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 11x17 400 Scale"/>
+    <map_type value="electric_400"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_11x17_map.xml"/>
+  </map_definition>
+
+  <!-- Template Definitions for 17x22 (Scales 50, 100, 200, 400) -->
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 17x22 50 Scale"/>
+    <map_type value="electric_50"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_17x22_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 17x22 100 Scale"/>
+    <map_type value="electric_100"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_17x22_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 17x22 200 Scale"/>
+    <map_type value="electric_200"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_17x22_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 17x22 400 Scale"/>
+    <map_type value="electric_400"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_17x22_map.xml"/>
+  </map_definition>
+
+  <!-- Template Definitions for 22x34 (Scales 50, 100, 200, 400, 800) -->
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 22x34 50 Scale"/>
+    <map_type value="electric_50"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_22x34_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 22x34 100 Scale"/>
+    <map_type value="electric_100"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_22x34_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 22x34 200 Scale"/>
+    <map_type value="electric_200"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_22x34_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 22x34 400 Scale"/>
+    <map_type value="electric_400"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_22x34_map.xml"/>
+  </map_definition>
+
+  <map_definition class_name="map_definition">
+    <infrastructure_type value="Electric"/>
+    <map_name value="Electric 22x34 800 Scale"/>
+    <map_type value="electric_800"/>
+    <ace value="Electric" value_list="dynamic"/>
+    <display_style value="Medium" value_list="dynamic"/>
+    <style_group value="Default" value_list="dynamic"/>
+    <theme value="None" value_list="dynamic"/>
+    <thematic value="None" value_list="dynamic" />
+    <layout_template_name value="sweo_base_user_application.EDO_22x34_map.xml"/>
+  </map_definition>
+
+</map_definitions>

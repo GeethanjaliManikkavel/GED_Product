@@ -1,0 +1,161 @@
+#% text_encoding = iso8859_1
+$
+
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_xfrmr_hanging_status_and_corrupted_geom
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the corrupted geometry
+# transformer and hanging transformer with exisitng status
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_xfrmr_hanging_status_and_corrupted_geom, {}, {:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_xfrmr_hanging_status_and_corrupted_geom.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_xfrmr_hanging_status_and_corrupted_geom.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	can_run_on? << _false
+	
+	_if a_record _isnt _unset _andif a_record.source_collection.name _is :eo_power_xfrmr_inst 
+	_then
+		can_run_on? << _true 
+	_endif
+	
+	>> can_run_on?
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_xfrmr_hanging_status_and_corrupted_geom.init( a_manager )
+	## 
+	## Initialize various slots.
+	
+	>> _super.init( a_manager )
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_xfrmr_hanging_status_and_corrupted_geom.run( a_record )
+	## 
+	##  Parameter : a_record to get the transformer record
+	i_trf << a_record
+	cbls_wirs << rope.new()
+	_if i_trf.location _is _unset
+	_then
+		# Raise QM flag here 
+		_self.create_flag_for({i_trf},:no_location,:error,i_trf, " ",i_trf.status," ",_self.message(:no_location))
+	_else
+		_try _with cond1
+			cbls_wirs_cont << "Unknown"
+			_if i_trf.location.world.universe_name <> "internals"
+			_then
+				_if (cbls_wirs << i_trf.line_segments()).empty?
+				_then
+					ps_area << pseudo_area.new_for_world(i_trf.location.buffer(300),ev.world)
+					cbls << ev.collections[:eo_cable_segment_inst].select(predicate.interacts(:route,ps_area))
+					wirs << ev.collections[:eo_wire_segment_inst].select(predicate.interacts(:route,ps_area))
+					
+					cbls_wirs << rope.new()
+					_if cbls.empty? _andif _not wirs.empty?
+					_then
+						cbls_wirs <<  wirs
+					_elif _not cbls.empty? _andif wirs.empty?
+					_then
+						cbls_wirs << cbls
+					_elif _not cbls.empty? _andif _not wirs.empty?
+					_then
+						cbls_wirs << rope.new_from_iter(cbls,:fast_elements|()|)
+						_for i_wir _over wirs.fast_elements()
+						_loop
+							cbls_wirs.add_last(i_wir)
+						_endloop
+					_else
+						_if _not {"Inactive","Removed"}.eq_includes?(i_trf.status)
+						_then
+							_self.create_flag_for({i_trf},:hang_xfrmr, :error, write_string(i_trf," ",i_trf.status," ", _self.message(:hang_xfrmr)))
+						_endif
+					_endif
+				_else
+					cbls_wirs_cont << cbls_wirs.size
+				_endif
+			_endif 
+		_when error
+			_self.create_flag_for({i_trf},:geom_error, :error, write_string(i_trf," ",i_trf.status," ","Error in geometry"," ",cond1.report_contents_string))
+		_endtry 
+	_endif 
+	_for i_cblwir _over cbls_wirs.fast_elements()
+	_loop
+		_try _with cond
+			_if _not {"Inactive","Removed"}.eq_includes?(i_cblwir.status)
+			_then
+				_if _not (eqpmts << i_cblwir.equipment()).includes?(i_trf)
+				_then
+					is_nearest_node_cbl? << _false 
+					_for i_side _over {:first_node,:last_node}.fast_elements() 
+					_loop
+						_if i_cblwir.route.perform(i_side) _is _unset
+						_then
+							_self.create_flag_for({i_trf},:cable_node, :error, write_string(i_trf," ",i_trf.status," ",i_cblwir, " ",i_cblwir.status," ",_self.message(:cable_node)," ",i_side))
+						_endif 
+						_if i_cblwir.route.perform(i_side).distance_to_within?(i_trf.location,300)
+						_then
+							is_nearest_node_cbl? << _true
+							_leave 
+						_endif										     
+					_endloop
+					_if is_nearest_node_cbl?
+					_then
+						_if cbls_wirs_cont <> "Unknown"
+						_then 
+							_self.create_flag_for({i_trf},:not_connect,:error,
+									      write_string(i_trf,tab_char,i_trf.status,tab_char,i_cblwir,tab_char,i_cblwir.status,tab_char,_self.message(:not_connect),tab_char,cbls_wirs_cont))
+						_else
+							_self.create_flag_for({i_trf},:not_connect,:error,
+									      write_string(i_trf,tab_char,i_trf.status,tab_char,i_cblwir,tab_char,i_cblwir.status,tab_char,_self.message(:not_connect)))
+						_endif 
+					_endif
+				_endif 
+			_endif 
+		_when error
+			_self.create_flag_for({i_trf},:geom_error, :error, write_string(i_trf, tab_char,i_trf.status,tab_char,i_cblwir,tab_char,i_cblwir.status,tab_char,"Error in geometry",tab_char,cond.report_contents_string))
+		_endtry 
+	_endloop
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_xfrmr_hanging_status_and_corrupted_geom.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

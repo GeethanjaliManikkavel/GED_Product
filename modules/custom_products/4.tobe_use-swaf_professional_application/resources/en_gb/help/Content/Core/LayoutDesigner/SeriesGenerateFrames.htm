@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Layout Designer|Creating a layout series" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Defining frames and coverage</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!-- This object holds all the keywords for this topic
+<object type="application/x-oleobject" classid="clsid:1e2a7bd0-dab9-11d0-b93a-00c04fc99f9e">
+	
+	<param name="ALink Name" value="Defining frames and coverage">
+	
+	<param name="Keyword" value="layout series">
+</object> -->
+                        <h1>Defining frames and coverage</h1>
+                        <ol>
+                            <li value="1">Activate the <b>Layout Series Frames</b> pane in the main window: in the Layout Designer, on the <b>Tools</b> menu, point to <b> Layout Series</b> and then click <b>Define Frames and Coverage</b>.</li>
+                            <li value="2">In your application main view, identify the data that you want to cover in the layout series by doing one of the following:</li>
+                            <ul>
+                                <li>Select one or more linear, area or point objects.</li>
+                                <li>Create a trail in the map view around the area you're interested in.</li>
+                                <li>Copy a selection of objects to the scrapbook.</li>
+                            </ul>
+                            <li value="3">On the Setup tab of the Layout Series Frames pane, specify how you have identified the objects which you want to include in the series. Under <b>Coverage</b>, choose one of:</li>
+                            <ul>
+                                <li><b>Current selection</b>: the objects currently selected in the view</li>
+                                <li><b>Trail</b>: a line or an area boundary</li>
+                                <li><b>Scrapbook</b>: the current scrapbook set</li>
+                            </ul>
+                            <li class="continuation">When a trail is used to define frames for the layout series, the trail itself will not appear in generated frames. In all other cases, the trail visibility is set by the <b>Show trail</b> option on the <b>Viewport Properties</b> sheet. </li>
+                            <li value="4">Under <b>Data display</b>, set the <b>View scale</b> and <b>Display style</b> to use when the frames are mapped to viewports in the layout series document.</li>
+                            <li value="5">To adjust frame parameters, under <b>Frames</b> click <b>Frame Settings</b> to display the <b>Frame Settings</b> dialog box, change the values you want, and then click <b>OK</b>.</li>
+                            <li value="6">Click <b>Generate Frames</b>.</li>
+                            <li class="continuation">To interrupt the operation, in the progress dialog box click <b>Interrupt</b>.</li>
+                            <li class="continuation">A frame set covering the feature(s) you have specified appears in the map view, and in the Layout Series pane, the <b>Frames</b> tab is displayed showing a list of the generated frames and enabling you to add, modify, zoom to or remove frames—see <a href="SeriesModifyFrames.htm">Modifying frames</a>.</li>
+                        </ol>
+                        <h2>Frame parameters</h2>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Prefix</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Each frame in the series is automatically given a unique name when the frame set is generated (frame names can be changed later—see <a href="SeriesModifyFrames.htm">Modifying frames</a>). By default, the name is simply the sequential number of the frame in the set, but you can add a prefix. For example, specifying a prefix <i>CAM051-</i> will result in frames labelled <i>CAM051-01</i>, <i>CAM051-02</i>, <i>CAM051-03</i> and so on.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Horizontal overlap and Vertical overlap</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>For each frame, you can specify how much (as a percentage of the overall frame size) it should overlap with its neighbouring frames, providing continuity across frame boundaries. In a map book, for example, this can making it easier to navigate from one page to the next.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_frame_overlap1.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <img src="images/series_frame_overlap2.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>No overlap</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Horizontal and vertical overlap of 20%</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Frame angle</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The angle of the frames generated can be set explicitly, or be calculated automatically from the target geometry or trail. </p>
+                                <ul>
+                                    <li>To set the angle for all of the frames generated, clear the <b>Automatic</b> check box next to the <b>Frame angle</b> box and then click in the <b>Frame angle</b> box and enter an angle, or select one from the list.</li>
+                                    <li>To have the angle of each frame calculated automatically, select the <b>Automatic</b> check box next to the <b>Frame angle</b> box.</li>
+                                </ul>
+                                <h3>Area features</h3>
+                                <p>For a layout series covering an area feature, the frame angle will usually be set to 0 degrees:</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_Angle-Area1.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <img src="images/series_Angle-Area2.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>Frame angle = Auto</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Frame angle = fixed, 0 degrees</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <h3>Linear features</h3>
+                                <p>For a layout series covering a linear feature, for example, a cable installation, frames may be oriented to grid north but are more often aligned to the local axis of the linear feature, so as to reduce paper use. </p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_Angle-Linear1.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <img src="images/series_Angle-Linear2.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>Frame angle = Auto</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Frame angle = fixed, 0 degrees</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Direction</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Linear geometry has a direction which is determined by the order in which the points are entered when the geometry is created. When a set of frames covering a linear feature are generated, you can control the order in which frames are generated along the line using these options. In the <b>Direction</b> box:</p>
+                                <ul>
+                                    <li>Select <b>Auto</b> to generate frames from left to right along the linear geometry. </li>
+                                    <li>Select <b>As Created</b> to generate frames along the linear feature in the same direction as the source geometry. This is the default.</li>
+                                    <li>Click <b>Reversed</b> to generate frames in the opposite direction from the direction of the source geometry.</li>
+                                </ul>
+                                <table cellspacing="0" cellpadding="4" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_Direction1.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_Direction2.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <img src="images/series_Direction3.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>Direction = Auto</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>Direction = As created</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Direction = Reversed</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Area buffer</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To include a buffer around an area feature, in the <b>Area buffer</b> box type the distance and units you want to use, for example, 10m, 100', 1 km, 1 mile. To change the display units, select from the units list.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <img src="images/series_AreaBuffer1.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <img src="images/series_AreaBuffer2.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>Area buffer = 0</p>
+                                        </td>
+                                        <td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area buffer = 50 metres</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Area tiling method</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Three different area tiling methods are available to allow you to optimise paper usage.</p>
+                                <ul>
+                                    <li><b>Neatest</b> is the default option. </li>
+                                    <li><b>Fewest</b> covers the target area with the fewest number of frames (or <i>tiles</i>) possible, using less paper to print the series.</li>
+                                    <li><b>Rectangular</b> covers the target area with a complete rectangular grid of frames, and can be used when producing a series of layouts for display or presentation purposes.</li>
+                                </ul> <table cellspacing="0" cellpadding="4" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder"><col class="TableStyle-SimpleNoBorder-Column-Column1" /><col class="TableStyle-SimpleNoBorder-Column-Column1" /><col class="TableStyle-SimpleNoBorder-Column-Column1" /><tr class="TableStyle-SimpleNoBorder-Body-Body1"><td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1"><img src="images/series_TilingMethod1.gif" /></td><td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1"><img src="images/series_TilingMethod2.gif" /></td><td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1"><img src="images/series_TilingMethod3.gif" /></td></tr><tr class="TableStyle-SimpleNoBorder-Body-Body1"><td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1"><p>Neatest</p></td><td align="center" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1"><p>Fewest</p></td><td align="center" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1"><p>Rectangular</p></td></tr></table></div>
+                        </div>
+                        <!-- Related Topics
+<p><object id="hhctrl" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+	<param name="Command" value="ALink,menu">
+	<param name="Button" value="">
+	<param name="Flags" value="1">
+	<param name="Item1" value="">
+	<param name="Item2" value="Understanding layout series">
+	<param name="Item3" value="Setting up a layout series document">
+	<param name="Item4" value="Modifying frames">
+</object> -->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

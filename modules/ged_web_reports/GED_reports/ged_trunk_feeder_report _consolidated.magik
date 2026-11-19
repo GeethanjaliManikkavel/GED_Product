@@ -1,0 +1,186 @@
+#% text_encoding = iso8859_1
+_package user
+$
+## =============================================================================
+remex(:ged_trunk_feeder_report)
+$
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_trunk_feeder_report,
+{
+	{:ed_view, _unset},
+	{:lstrm3, _unset},
+	{:details, _unset}
+
+	
+},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+_method ged_trunk_feeder_report.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+_method ged_trunk_feeder_report.init()
+	## 
+	##
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+		
+	>> _self
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+_method ged_trunk_feeder_report.get_segments()
+	## Performs a trace on all all HT Lines and Cables upstream
+	## from Distribution Transformer.
+
+	
+	write("HT Feeder report")
+	write("+++ Start Time +++",date_time.now())
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+	
+	_protect
+		_try _with cond	
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\Trunk_Feeder_Details")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\Trunk_Feeder_Details")
+			_endif
+			
+			f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\Trunk_Feeder_Details\Trunk_feeder_details.csv"
+			
+			.lstrm3 << external_text_output_stream.new(f_path)
+			
+			.lstrm3.write("DT ID",",","HT ID",",","NAME",",","STATUS",",","NETWORK TYPE",",","CONDUCTOR TYPE",",","DIVISION NO.",",","SUB DIVISION NO.",",","Longitude",",","Latitude")
+			
+			.lstrm3.newline()
+
+			trans << gis_program_manager.cached_dataset(:electric).collection(:eo_power_xfrmr_inst)
+			all_dts << trans.select(predicate.eq(:device_type,"Distribution Transformer"))
+			
+			_for i _over all_dts.fast_elements()
+			_loop
+				_if i.source_location _is _unset 
+				_then
+					_continue
+				_else
+					dt_id << i.gp_dt_no
+					_self.get_ht_details(i,dt_id)	
+				_endif
+				
+			_endloop
+		_when error
+			.lstrm3.write(cond.report_contents_string,%newline)
+		_endtry
+
+	_protection
+		.lstrm3.close()		
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+_method ged_trunk_feeder_report.get_ht_details(trans,dt_id)
+	## Performs a trace on all all HT Lines and Cables upstream and checks presence of Transformer.
+	## In case a transformer is not found, the HT segments get reported.
+	##
+
+		start_node << trans.source_location.node	
+		
+		nfw << eo_trace_engine.new()
+		a_state << property_list.new()
+		a_state[:phasing] << "RYB"
+		a_state[:direction] << :upstream
+		a_state[:network_state] << :current
+		nfw.notify_others << _false 
+		nfw.parameters[:mounting] << :all
+		nfw.parameters[:network_state] << :current
+		nfw.parameters[:obey_normal_status?] << _true
+		nfw.parameters[:nominal_voltage] << :all
+		nfw.parameters[:work_order_number] << :all 
+		nfw.parameters[:state] << a_state
+		nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+		nfw.parameters[:via_node_rwo?] << _false
+		nfw.parameters[:phasing] << "RYB"
+		nfw.parameters[:network_id ] << :all
+		nfw.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary}
+		a_state[:manifolds] << {:elec_dist_primary}
+		nfw.parameters[:direction] << :upstream
+		nfw.parameters[:start_node] << {start_node}
+		
+		
+		nfw.launch_trace()
+		traced_dt_set << nfw.result_rwo_set()
+
+		_for ht _over traced_dt_set.fast_elements()
+		_loop
+			_if ht.rwo_type = :eo_wire_segment_inst _orif
+			    ht.rwo_type = :eo_cable_segment_inst _andif
+			    ht.network_type = "HV"
+			_then
+				_self.get_details(ht,dt_id)
+			_endif
+		_endloop
+
+		
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_trunk_feeder_report})
+_method ged_trunk_feeder_report.get_details(rec,dt_id)
+	## 
+	## Fetches the argument values of the rec and writes to csv
+	
+	hv_dt_id << dt_id.default("--").write_string.substitute_string(",","|")
+	hv_id << rec.id.default("--").write_string.substitute_string(",","|")
+	hv_name << rec.external_name.default("--").write_string.substitute_string(",","|")
+	hv_status << rec.status.default("--").write_string.substitute_string(",","|")
+	hv_network_type << rec.network_type.default("--").write_string.substitute_string(",","|")
+	hv_cond_type << rec.gp_conductor_type.default("--").write_string.substitute_string(",","|")
+	hv_div << rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+	hv_sub_div << rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+	
+
+	_if rec _isnt _unset 
+	_then
+		trans << transform.new_converting_cs_to_cs(rec.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+		secs << rec.location.sectors.deep_copy().transform_in_situ(trans)[1][1]
+		x << secs.x.write_string.substitute_string(",","|")
+		y << secs.y.write_string.substitute_string(",","|")
+		
+	_endif
+	
+	report << {hv_dt_id,hv_id,hv_name,hv_status,hv_network_type,hv_cond_type,hv_div,hv_sub_div,x,y}
+
+	details << report.join_as_strings(",")
+	.lstrm3.write(details)
+	.lstrm3.newline()
+	
+	
+_endmethod
+$
+
+
+
+

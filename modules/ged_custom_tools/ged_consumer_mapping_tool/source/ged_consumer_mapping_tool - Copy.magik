@@ -1,0 +1,2408 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_consumer_mapping_tool
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Provides a GUI plugin for the Consumer Mapping Tool that lets users select XML input and log directories, choose run/delete modes, execute or interrupt processing, and monitor engine status within the Smallworld mapping application.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_consumer_mapping_tool)
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+def_slotted_exemplar(:ged_consumer_mapping_tool,
+	{
+		{:cis_view ,_unset,:readable},
+		{:cus_coll ,_unset,:readable},
+		{:electric_view, _unset,:readable},
+		{:service_conn_coll,_unset,:readable},
+		{:sp_coll,_unset,:readable},
+		{:pole_coll,_unset,:readable},
+		{:xfrmr_coll,_unset,:readable},
+		{:land_view,_unset,:readable},
+		{:log_data, _unset,:readable},	
+		{:csv_values ,_unset,:readable},
+		{:valid_fdrs,_unset,:readable},
+		{:cabinet_coll,_unset,:readable},
+		{:build_coll,_unset,:readable},
+		{:tran_fac_coll,_unset,:readable},
+		{:built_up_coll,_unset,:readable},
+		{:ged_prop_coll,_unset,:readable},
+		{:footpath_coll,_unset,:readable},
+		{:row_count,_unset,:writable},
+		{:cid_no,_unset,:writable},
+		{:pole_no,_unset,:writable},
+		{:dt_cde,_unset,:writable},
+		{:bld_id,_unset,:writable},
+		{:l_cst_inst_no,_unset,:writable},
+		{:multi_fdr,_unset,:writable},
+		{:validate_path, _unset ,:writable},
+		{:log_path,_unset,:writable},
+		{:valid_flag, _unset, :writable},
+		{:val_report, _unset, :writable}
+	}
+	,:engine_model)
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.new()
+	##  Description : Creation of object
+	##
+	_return _clone.init()
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.init()
+	## Description : Initialization of slots
+	##
+	_super.init()
+	.electric_view     << gis_program_manager.cached_dataset(:electric)
+	.land_view         << gis_program_manager.cached_dataset(:land)
+	.cis_view          << gis_program_manager.cached_dataset(:cis)	
+	.pole_coll         << .electric_view.collection(:ed_pole)
+	.cus_coll          << .cis_view.collection(:gp_consumer)
+	.service_conn_coll << .electric_view.collection(:eo_service_connection)
+	.sp_coll           << .electric_view.collection(:eo_service_point)
+	.cabinet_coll      << .electric_view.collection(:ed_cabinet)
+	.xfrmr_coll        << .electric_view.collection(:eo_power_xfrmr_inst)
+	.build_coll        << .land_view.collection(:building)
+	.tran_fac_coll     << .land_view.collection(:transportation_facilities)
+	.built_up_coll     << .land_view.collection(:built_up)
+	.ged_prop_coll     << .land_view.collection(:ged_property)
+	.footpath_coll     << .land_view.collection(:footpath)
+	.log_data          << rope.new()
+	_return _self 	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.run_data()
+	## Descriprion : Map excel based customers
+	##
+	
+	_self.run_engine(_thisthread.background_priority,
+			 :run_consumer_mapping|()|)
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.validate_data(csv_file_path,log_file_path,plugin_class)
+	## 
+	##
+	_self.run_engine(_thisthread.background_priority,
+			 :validate|()|,
+			 csv_file_path,log_file_path,plugin_class)
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.validate(csv_file_path,log_file_path,plugin_class)
+	## 
+	##
+
+	_protect
+		_self.log_validate_path(csv_file_path,log_file_path)
+		##Reading CSV file
+		input_csv_cvrt_rp << _self.read_csv_file(csv_file_path)
+
+		.val_report << external_text_output_stream.new(.validate_path)
+		.val_report.write(_self.message(:header))
+		.val_report.newline()
+		
+		_self.changed(:status,_self.message(:validate))
+		val_res << _self.validate_input(plugin_class)
+		
+		_for a_val _over val_res.fast_elements()
+		_loop
+			details << a_val.join_as_strings(",")
+			.val_report.write(details)
+			.val_report.newline()
+		_endloop
+		_self.changed(:status,_self.message(:validate_com))
+	_protection
+		
+		.val_report.close()
+		
+	_endprotect	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.log_validate_path(csv_file_path,log_file_path)
+	## 
+	##
+	
+	_if  _not system.file_exists?(csv_file_path)
+	_then
+		_return
+	_endif
+	
+	output_dir << log_file_path
+
+	l_date << date_time.now().ymd_hms_string		
+	l_csv_split << csv_file_path.split_by("\")
+	l_split_sze << l_csv_split.size
+	l_file_name << l_csv_split.last.split_by(_self.message(:csv_type))[1]
+	
+	.log_path << output_dir+"\"+l_file_name.write_string+_self.message(:log_report)+l_date+_self.message(:csv_type)
+	.validate_path << output_dir+"\"+l_file_name.write_string+_self.message(:validtae_report)+l_date+_self.message(:csv_type)
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_installation_no(l_inst_no,plugin_class)
+	## 
+	## 
+	_local l_http << http.new()
+	l_http.url("https://vhoyggepci.sap.goaelectricity.gov.in:44300/zsap_gis/get_consumer_data_api1?sap-client=600")
+
+	_local l_headers << {
+				    "Content-Type", "application/json",
+				    "Accept", "application/json",
+				    "Authorization", "Basic V0VCX1VTRVI6JEhidDA3MDQyMDI2QEdlZCM="
+			    }
+
+	_local l_data_hash << concurrent_hash_map.new_with(:request_id, "",
+							   :installation_number, l_inst_no.write_string,
+							   :ca_number, "")
+
+	_local l_body << json_encoder.new().generate_string(l_data_hash)
+	_local l_response
+
+	_try _with cond
+		l_response << l_http.post(l_headers, l_body)
+		
+	_when error
+		plugin_class.show_message("API call failed: ", cond.report_contents_string)
+		_return "API call failed: " + cond.report_contents_string
+	_endtry
+
+	_local l_json << json_decoder.new().parse_string(l_response)
+	_return _self.get_customer_info(l_json,plugin_class)
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_customer_info(response_val,plugin_class)
+	##
+	## Parses the CPI response (ET_OUTPUT.item) and inserts it
+	## into the cis database gp_consumer table
+	##
+	#	_local response << hash_table.new()
+	
+	
+	_if response_val _is _unset _then
+		plugin_class.show_message("Missing :data in request body")
+		_return "Missing :data in request body"
+	_endif
+
+	_if response_val[:|ET_OUTPUT|].empty?
+	_then
+		plugin_class.show_message("Installation not found (no item in response)")
+		_return "Installation not found (no item in response)"
+	_endif
+	
+	_local l_json_val << response_val[:|ET_OUTPUT|][:item]
+	
+	_if l_json_val _is _unset _then
+		plugin_class.show_message("Installation not found (no item in response)")
+		_return "Installation not found (no item in response)"
+	_endif
+
+	_local l_data << hash_table.new()
+	_for key, val _over l_json_val.fast_keys_and_elements()
+	_loop
+		l_data[key.write_string.lowercase.as_symbol()] << val
+	_endloop
+
+	_local c_vw << gis_program_manager.databases[:cis]
+	_if c_vw _is _unset _then
+		plugin_class.show_message("Database cis is not open")
+		_return "Database cis is not open"
+	_endif
+	_local l_coll << c_vw.collections[:gp_consumer]
+
+	
+	# Assign installation number
+	_if l_data[:gp_inst_no] _is _unset _orif l_data[:gp_inst_no] = ""
+	_then
+		plugin_class.show_message("Installation not found (no item in response)")
+		_return "Installation not found (no item in response)"
+	_else
+		 l_data[:gp_inst_no]
+	_endif
+	
+
+	# Assign divsion name and sub division name
+	_local div_enum << l_coll.field(:gp_div_name).type.enumerator.sorted_values
+	
+
+	_if l_data[:gp_div_name] <> ""  _andif l_data[:gp_div_name] <> "III (R) PONDA"
+	_then
+		_local div_name << l_data[:gp_div_name].split_by(" ")[2]
+		
+		_for enum _over div_enum.fast_elements()
+		_loop
+			_if enum = div_name
+			_then
+				l_data[:gp_div_name] << enum.uppercase	
+			_endif
+		_endloop
+	_elif l_data[:gp_div_name] = "III (R) PONDA"
+	_then
+		enum << l_data[:gp_div_name].split_by(" ")[3]
+		l_data[:gp_div_name] << enum.uppercase	
+	_else
+		l_data[:gp_div_name].uppercase	
+		
+	_endif
+
+	_if l_data[:gp_s_div_name] <> ""
+	_then
+		l_data[:gp_s_div_name] << l_data[:gp_s_div_name].split_by(" ")[2].uppercase	
+	_else
+		l_data[:gp_s_div_name].uppercase	
+	_endif
+	
+
+	# Assign division number and subdivision number
+	_local gis_col << gis_program_manager.cached_dataset(:gis).collection(:ged_usernames)
+	_local pred << gis_col.select(predicate.eq(:sd_office_id,l_data[:gp_s_division_no])).an_element()
+
+	_if pred _is _unset 
+	_then
+		plugin_class.show_message("There is GED Username record found with id to get division and sub division number")
+		_return "There is GED Username record found with id to get division and sub division number"
+	_endif
+	
+	l_data[:gp_division_no] << pred.division_number
+	l_data[:gp_s_division_no] << pred.sub_division_number
+	
+	## Connection Tariff
+	_if l_data[:gp_trif_type] = "NON-GOVT"
+	_then
+		l_data[:gp_trif_type] << "NON GOVT"
+	_elif l_data[:gp_trif_type] = "GOVT"
+	_then
+		l_data[:gp_trif_type] << "GOVT"
+	_else
+		l_data[:gp_trif_type] << ""
+	_endif
+
+	##Metering Type
+	_if l_data[:gp_typ_metering] = "POSTPAID"
+	_then
+		l_data[:gp_typ_metering] << "POST PAID"
+	_else
+		l_data[:gp_typ_metering]
+	_endif
+
+	## Town
+	_if l_data[:gp_town] = "MARGAON"
+	_then
+		l_data[:gp_town] << "MARGAON"
+	_else
+		l_data[:gp_town].uppercase	
+		
+	_endif
+
+	_if l_data[:gp_typ_meter] = "ELECTRONICS"
+	_then
+		l_data[:gp_typ_meter] << "ELECTRONIC"
+	_else
+		l_data[:gp_typ_meter].uppercase	
+	_endif
+
+	
+	_local nm << equality_set.new_with("NDS-III-T", "HTS-II-T", "LTDS-III-T", "LTDS-II-T", "LTPS-II", "NDS-II-T", "NDS-I-T", "NDS-IV-T", "NDS-V-T")
+
+	_local trif_cat << _unset
+	_if l_data[:gp_trif_cat] _isnt _unset 
+	_then
+		_if _not l_data[:gp_trif_cat].eq_includes?(nm)
+		_then
+			trif_cat << l_data[:gp_trif_cat]
+			_leave
+		_endif
+		
+	_endif
+	
+	
+#	_if trif_cat _is _unset
+#	_then
+#		plugin_class.show_message("This Tariff category is not allowing for mapping, please check the date field. The date field must be grater than present date.")
+#		_return "This Tariff category is not allowing for mapping, please check the date field. The date field must be grater than present date."
+#	_endif
+
+
+	_local l_props << property_list.new_with(
+				  :gp_division_no,   l_data[:gp_division_no],
+				  :gp_mru,           l_data[:gp_mru],
+				  :gp_area_name,     l_data[:gp_area_name],
+				  :gp_town,          l_data[:gp_town],
+				  :gp_seal_stats,    l_data[:gp_seal_stats],
+				  :gp_fat_hus_nm,    l_data[:gp_fat_hus_nm],
+				  :gp_email_id,    l_data[:gp_email_id],
+				  :gp_sply_volt,     l_data[:gp_sply_volt].write_string,
+				  :gp_dgts_disp,    l_data[:gp_dgts_disp],
+				  :gp_circle,        l_data[:gp_circle],
+				  :gp_mke_meter,    l_data[:gp_mke_meter],
+				  :gp_sply_type,   l_data[:gp_sply_type],
+				  :gp_consumer_segment,    l_data[:gp_consumer_segment],
+				  :gp_solar_consumer?,    l_data[:gp_solar_consumer?],
+				  :gp_mobile_no2,    l_data[:gp_mobile_no2],
+				  :gp_trif_type,      l_data[:gp_trif_type],
+				  :gp_ca_no,         l_data[:gp_ca_no],
+				  :gp_lnd_lne_no,     l_data[:gp_lnd_lne_no],
+				  :gp_clny_lclty,     l_data[:gp_clny_lclty],
+				  :gp_s_division_no,  l_data[:gp_s_division_no],
+				  :gp_bld_apt_nm,     l_data[:gp_bld_apt_nm],
+				  :gp_sanctioned_load,     l_data[:gp_sanctioned_load],
+				  :gp_house_no,     l_data[:gp_house_no],
+				  :gp_sanctioned_load_kv,    l_data[:gp_sanctioned_load_kv],
+				  :gp_shop_no,     l_data[:gp_shop_no],
+				  :gp_typ_metering,  l_data[:gp_typ_metering],
+				  :gp_typ_meter,     l_data[:gp_typ_meter],
+				  :gp_cstmer_nme,     l_data[:gp_cstmer_nme],
+				  :gp_seal_no,     l_data[:gp_seal_no],
+				  :gp_phy_lc_mtr,     l_data[:gp_phy_lc_mtr],
+				  :gp_plot_no,    l_data[:gp_plot_no],
+				  :gp_div_name,      l_data[:gp_div_name],
+				  :gp_moved_date,     l_data[:gp_moved_date],
+ 				  :gp_mobile_no1,     l_data[:gp_mobile_no1],
+				  :gp_customer_no,     l_data[:gp_customer_no],
+				  :gp_trif_cat,      trif_cat,
+				  :gp_cntion_sts,    l_data[:gp_cntion_sts],
+				  :gp_s_div_name,     l_data[:gp_s_div_name],	  
+				  :gp_inst_no,       l_data[:gp_inst_no],
+				  :gp_meter_no,     l_data[:gp_meter_no],
+				  :gp_cpt_pwr_p,     l_data[:gp_cpt_pwr_p],
+				  :gp_nme_ocupnt,     l_data[:gp_nme_ocupnt],
+				  :gp_pin_code,     l_data[:gp_pin_code])
+
+	# Check if the record already exists
+	_local l_pred << predicate.eq(:gp_inst_no, l_data[:gp_inst_no])
+	_local l_existing_rec << l_coll.select(l_pred).an_element()
+	c_vw.switch(:write)
+	_protect
+		_try _with cond
+			_if l_existing_rec _is _unset _then
+				rc << record_transaction.new_insert(l_coll,l_props).run()
+				c_vw.commit()
+			_else
+				plugin_class.show_message("Found existing record with installation no: " + l_data[:gp_inst_no].write_string)
+				_return "Found existing record with installation no: " + l_data[:gp_inst_no].write_string
+			_endif
+			
+			
+		_when error
+			c_vw.rollback()
+			plugin_class.show_message("Database transaction failed","(", cond.report_contents_string, ")") 
+			_return "Database transaction failed" + "(" +  cond.report_contents_string + ")"
+		_endtry
+	_protection
+		c_vw.switch(:readonly)
+	_endprotect	
+	_return 
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.validate_input(plugin_class)
+	## 
+	## 
+
+	validate_rec << hash_table.new()
+	_local l_count << 1
+	_local l_has_error << _false 
+	_for a_row _over .csv_values.fast_elements()
+	_loop
+		_local val_rec << rope.new()
+		
+		val_rec.add_all_last(a_row)
+		l_status << _unset			
+		l_res << _unset 
+
+		## check the circuit id
+		
+		rec << .xfrmr_coll.select(predicate.eq(:gp_dt_no,a_row[3])).an_element()
+		_if rec _isnt _unset 
+		_then
+			cs_rec << rec.circuit_source_stopper
+			
+			_if cs_rec _isnt _unset  
+			_then
+				_if cs_rec.circuit_id = rec.circuit_id _orif cs_rec.circuit_id = rec.circuit_id2
+				_then
+					l_status << "Failure"	  
+					l_res << _self.message(:circuit_mapped)
+				_endif
+			_else
+				l_status << "Failure"		 
+				l_res << _self.message(:circuit_empty)
+			_endif
+		_else
+			l_status << "Failure"			
+			l_res << _self.message(:dt_found)
+		_endif
+
+		_if l_res _isnt _unset 
+		_then
+			val_rec.add_last(l_res)
+			validate_rec[l_count] << val_rec
+			l_count +<< 1
+			l_has_error << _true 
+			_continue
+		_endif
+		
+		## check the Build UID is same or not
+
+		#b_coll << .build_coll.select(predicate.eq(:gp_source_uid_no,a_row[4])).an_element()
+		b_rec << .build_coll.select(predicate.eq(:gp_source_uid_no,a_row[4]))
+		_if b_rec.size > 1
+		_then
+			l_status << "Failure"
+			l_res << "Duplicate records found with same building UID no."	
+		_endif
+		
+		b_coll << b_rec.an_element()			
+		_if b_coll _isnt _unset 
+		_then
+			b_uid << b_coll.gp_source_uid_no.split_by("-")
+			_if b_uid.size > 1
+			_then
+				new_id << b_uid[1] + "-" + b_uid[2] + "-" + b_uid[3]
+				
+				map_grid_col << .land_view.collection(:map_grid)
+				
+				_if _not  b_uid.empty? _andif b_uid _isnt _unset 
+				_then
+					mg_rec << map_grid_col.select(predicate.eq(:gp_sub_grid_no,new_id)).an_element()
+					
+					_if mg_rec _is _unset 
+					_then 
+						l_status << "Failure"   
+						l_res << _self.message(:build_id)
+					_endif
+				_endif
+			_endif
+		_else
+			l_status << "Failure"			
+			l_res << _self.message(:build_num)
+		_endif
+
+		_if l_res _isnt _unset 
+		_then
+			val_rec.add_last(l_res)
+			validate_rec[l_count] << val_rec
+			l_count +<< 1
+			l_has_error << _true 
+			_continue 
+		_endif
+
+		
+		## Check the consumer record based on installation number
+		cis_pred << predicate.eq(:gp_inst_no,a_row[5])
+		cis_rec << .cus_coll.select(cis_pred).an_element()
+		_if cis_rec _is _unset
+		_then
+			_local inst_no << a_row[5]
+			l_err << _unset
+			l_err << _self.get_installation_no(inst_no,plugin_class)
+			#_self.get_installation_no(inst_no,plugin_class)
+			
+			cis_rec << .cus_coll.select(predicate.eq(:gp_inst_no,inst_no)).an_element()
+			
+			_if cis_rec _is _unset
+			_then
+				l_status << "Failure"
+#				_if l_err _is _unset
+#				_then
+#					l_err << "Having issue to insert the consumer record. Please, fix the error."
+#				_endif
+				bb << l_err
+				val_rec.add_last(l_status)
+				val_rec.add_last(l_err)
+				validate_rec[l_count] << val_rec
+				l_count +<< 1
+				l_has_error << _true 
+				_continue
+#			_else
+#				_if cis_rec.gp_moved_date <= date_now()
+#				_then
+#					l_status << "Failure"
+#					l_res << "This is inactive consumer record, so not allow to do mapping."
+#					val_rec.add_last(l_res)
+#					validate_rec[l_count] << val_rec
+#					l_count +<< 1
+#					l_has_error << _true 
+#					_continue	
+#				_endif
+			_endif
+			
+		_endif
+		
+		## check the service connection have record based on input
+		## premise id
+
+		pred << predicate.eq(:premise_id,a_row[5])
+		sc_coll << .service_conn_coll.select(pred).an_element()
+		_if sc_coll _isnt _unset _andif cis_rec _isnt _unset 
+		_then
+			l_status << "Failure"			
+			l_res << write_string(_self.message(:install_num),sc_coll.id)
+			val_rec.add_last(l_res)
+			validate_rec[l_count] << val_rec
+			l_count +<< 1
+			l_has_error << _true 
+			_continue 
+		_endif
+		
+		## check the record we have based on the input pole no in pole
+		## or cabinet collection
+		_if a_row[2]  = a_row[3]
+		_then
+			l_status << "Success"			
+			l_res << _self.message(:dt_map)
+		_else
+			pred << predicate.eq(:id,a_row[2].as_number())
+			p_coll << .pole_coll.select(pred).an_element()
+			cab_coll << .cabinet_coll.select(pred).an_element()
+			
+			_if p_coll _isnt _unset 
+			_then
+				l_status << "Success"		 
+				l_res << _self.message(:dt_pole)
+				
+			_elif cab_coll _isnt _unset 
+			_then
+				l_status << "Success"		 
+				l_res << _self.message(:dt_cabinet)
+			_else
+				l_status << "failure"		 
+				l_res << write_string("Pole/Cabinet ", a_row[2], " record not found")
+				val_rec.add_last(l_res)
+				validate_rec[l_count] << val_rec
+				l_count +<< 1
+				l_has_error << _true 
+				_continue
+			_endif	
+			
+		_endif
+
+		## Check the record have voltage level
+
+		_if l_res = _self.message(:dt_map)
+		_then
+			pred << predicate.eq(:gp_dt_no,a_row[2])
+			xfrmr_rec << .xfrmr_coll.select(pred).an_element()
+			
+			cis_pred << predicate.eq(:gp_inst_no,a_row[5])
+			cis_rec << .cus_coll.select(cis_pred).an_element()
+			_if xfrmr_rec _isnt _unset _andif cis_rec _isnt _unset 
+			_then
+				_if cis_rec.gp_sply_volt.as_number() < xfrmr_rec.load_nominal_voltage_pp.value
+				_then
+					l_status << "Failure"	  
+					l_res << _self.message(:conusmer_volt)
+					l_has_error << _true 
+				_endif
+			_endif
+			
+		_elif l_res =  _self.message(:dt_pole)
+		_then
+			pred << predicate.eq(:id,a_row[2].as_number())
+			p_coll << .pole_coll.select(pred).an_element()
+
+			
+			_if (l_kv << p_coll.gp_voltage_level.index_of_seq("KV")) _isnt _unset 
+			_then
+				p_volt << p_coll.gp_voltage_level.slice(1,l_kv-1).substitute_string(" ","").as_number()*1000
+			_else
+				p_volt << p_coll.gp_voltage_level.as_number()
+			_endif
+			
+			#p_volt << p_coll.gp_voltage_level.as_number()
+			line_volt << p_coll.line_segments()
+			
+			_for line_rec _over line_volt.fast_elements()
+			_loop
+				_if line_rec _isnt _unset  _andif
+				    p_volt _isnt _unset _andif
+				    line_rec.gp_conductor_type _isnt _unset _andif 
+				    line_rec.gp_conductor_type ~= "LT Line" _andif
+				    line_rec.network_type = "LV" 
+				_then
+					_if p_volt < line_rec.nominal_voltage_pp.value 
+					_then
+						l_status << "Failure"   
+						l_res << _self.message(:pole_volt)
+						l_has_error << _true 
+					_endif
+				_endif
+			_endloop
+		_elif l_res = _self.message(:dt_cabinet)
+		_then 
+			pred << predicate.eq(:id,a_row[2].as_number())
+			cab_coll << .cabinet_coll.select(pred).an_element()
+			
+			_if (l_kv << cab_coll.rated_voltage.index_of_seq("KV")) _isnt _unset 
+			_then
+				cab_volt << cab_coll.rated_voltage.slice(1,l_kv-1).substitute_string(" ","").as_number()*1000
+			_else
+				cab_volt << cab_coll.rated_voltage.as_number()
+			_endif
+			#cab_volt << cab_coll.rated_voltage.as_number()
+			line_volt << cab_coll.line_segments()
+			
+			_for line_rec _over line_volt.fast_elements()
+			_loop
+				_if line_rec _isnt _unset  _andif
+				    cab_volt _isnt _unset _andif
+				    line_rec.gp_conductor_type _isnt _unset _andif 
+				    line_rec.gp_conductor_type ~= "LT Line" _andif
+				    line_rec.network_type = "LV" 
+				
+				_then
+					_if cab_volt < line_rec.nominal_voltage_pp.value 
+					_then
+						l_status << "Failure"   
+						l_res << _self.message(:cabinet_volt)
+						l_has_error << _true 
+					_endif
+				_endif
+			_endloop
+		
+		_endif
+		val_rec.add_last(l_status)
+		val_rec.add_last(l_res)
+		validate_rec[l_count] << val_rec
+		l_count +<<1
+	_endloop
+	_if l_has_error 
+	_then
+		# errors exist, block run
+		.valid_flag << _false   
+	_else
+		# all clear, allow run
+		.valid_flag << _true    
+	_endif
+
+	_return validate_rec
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method date_time_mixin.ymd_hms_string
+	>> write_string(_self.year, "_", _self.month_number, "_", _self.day_of_month_number, "_",
+			_self.hours, "_", _self.minutes,"_", _self.seconds)	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.read_csv_file(file_path)
+	##  Description : Read data from CSV input file with inputs
+	## order CID,Pole No,Dt code,Building ID,Installation No
+	##
+	
+	.valid_flag << _unset
+	
+	msg << _self.message(:file_read)+file_path.write_string
+	_self.changed(:status,msg)
+	
+	.csv_values << property_list.new()
+	_protect
+		a_stream << external_text_input_stream.new(file_path)		
+		row << 0				
+		_loop
+			_if (a << a_stream.get_line()) _isnt _unset 
+			_then
+				_if row = 0
+				_then
+					row +<< 1
+					_continue
+				_endif					
+				r << a.split_by(",",_true)	
+				.csv_values[row] << r.default("")			
+				row +<< 1
+			_else 
+				_leave 
+			_endif			
+		_endloop		
+	_protection
+		a_stream.close()
+	_endprotect
+	_self.changed(:status,_self.message(:file_read_com))
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.run_consumer_mapping()
+	## 
+	##
+	_dynamic !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif
+
+
+	_if .valid_flag _isnt _true
+	_then
+		_self.changed(:error,_self.message(:validate_error))
+		_return 
+	_else
+		_protect
+			log_report << external_text_output_stream.new(.log_path)
+			
+			log_report.write(_self.message(:log_header))	
+			log_report.newline()
+			#To Handle the count of inputs
+			.row_count << .csv_values.size
+			l_count << 0
+			_self.changed(:status,_self.message(:running))
+			_for a_row _over .csv_values.fast_elements()
+			_loop
+				
+				l_count << l_count+1
+				_self.changed(:status,"+++ Processing..+++"+l_count.write_string+" of "+.row_count.write_string)
+				
+				_try _with cond
+					(.cid_no,.pole_no,.dt_cde,.bld_id,.l_cst_inst_no) << ""
+					.cid_no << a_row[1]
+					.pole_no << a_row[2]
+					.dt_cde << a_row[3]
+					.bld_id << a_row[4]
+					.l_cst_inst_no << a_row[5]
+					cr_rec << gis_program_manager.cached_dataset(:electric).collection(:eo_power_xfrmr_inst).select(predicate.eq(:gp_dt_code,.dt_cde)).an_element().circuit_id
+					l_err << _self.find_sp_and_sl()
+					a_details << {.cid_no,.pole_no,.dt_cde,.bld_id,.l_cst_inst_no}.join_as_strings(",")
+					log_report.write(a_details,",",l_err,",",cr_rec)
+					log_report.newline()	
+				_when error
+					a_details << {.cid_no,.pole_no,.dt_cde,.bld_id,.l_cst_inst_no}.join_as_strings(",")
+					log_report.write(a_details,",",cond.report_contents_string,",",cr_rec)
+					log_report.newline()
+				_endtry
+			_endloop
+			_self.changed(:status,_self.message(:completed))
+		_protection
+			log_report.close()
+		_endprotect
+	_endif
+	
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.find_sp_and_sl()
+	## 
+	## 
+	_local build_col << .build_coll.select(predicate.eq(:gp_source_uid_no,.bld_id))
+
+	_if (build_rec << build_col.an_element()) _isnt _unset 
+	_then
+		a_sp << _unset
+		l_start_pt << _unset 
+		_if .pole_no = .dt_cde
+		_then
+			l_xfrmr << .xfrmr_coll.select(predicate.eq(:gp_dt_no,.dt_cde)).an_element()
+			_if l_xfrmr _isnt _unset _andif
+			    (a_line << l_xfrmr.line_segments().an_element()) _isnt _unset 
+			_then
+				l_start_pt << l_xfrmr.location.a_coord()
+				a_sp << _self.int!insert_sp(a_line,build_rec,l_start_pt)
+			_else
+				l_err << _self.message(:msg1)
+				_return l_err
+			_endif
+		_else
+			_local pred << predicate.eq(:id,.pole_no.as_number())
+			p_coll << .pole_coll.select(pred)
+			cab_coll << .cabinet_coll.select(pred)
+			
+			_if (p_rec << p_coll.an_element()) _isnt _unset 
+			_then
+				_if p_rec.line_segments() _isnt _unset
+				_then
+					a_pred <<  p_rec.line_segments().select(predicate.eq(:network_type,"LV"))
+					_if (a_line << a_pred.an_element()) _isnt _unset 
+					_then
+						l_start_pt << p_rec.location.a_coord()
+						a_sp << _self.int!insert_sp(a_line,build_rec,l_start_pt)
+					_else
+						l_err << _self.message(:lv_type)
+						_return l_err
+					_endif
+				_endif	
+			_elif (c_rec << cab_coll.an_element()) _isnt _unset 
+			_then
+				_if (a_line << c_rec.line_segments().an_element()) _isnt _unset 
+				_then
+					l_start_pt << c_rec.location.a_coord()
+					a_sp << _self.int!insert_sp(a_line,build_rec,l_start_pt)
+				_else
+					l_err << _self.message(:msg2)
+					_return l_err
+				_endif
+			_endif
+		_endif
+		a_sc << _self.int!insert_sc(a_sp,build_rec)
+		_return _self.message(:sucess)
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.int!insert_sp(p_cable,build_rec,l_start_pt)
+	## 
+	##
+
+	_local xfrmr_rec, pole_rec, cab_rec
+	cnt << 0
+	l_sp << _unset 
+	b_area << build_rec.building_area
+	ps_area << pseudo_area.new_for_world(b_area,.electric_view.world)
+	a_sp_recs << .sp_coll.select(predicate.overlays(:location,ps_area))
+	
+	_if .pole_no = .dt_cde
+	_then
+		xfrmr_rec << .xfrmr_coll.select(predicate.eq(:gp_dt_no,.dt_cde)).an_element()
+	_else
+		pred << predicate.eq(:id,.pole_no.as_number())
+		pole_rec << .pole_coll.select(pred).an_element()
+		cab_rec << .cabinet_coll.select(pred).an_element()
+	_endif
+	
+	_if (a_sp << a_sp_recs.an_element()) _isnt _unset 
+	_then
+		a_recs << a_sp_recs.select(predicate.eq(:gp_dt_no,.dt_cde))
+		_if a_recs.an_element() _isnt _unset 
+		_then
+			l_sp << a_recs.an_element()
+		_else
+			cnt +<< 1
+		_endif
+	_else
+		cnt +<< 1	
+	_endif
+
+	_if cnt <> 0 _andif l_sp _is _unset
+	_then
+		_loop@out_coord
+			a_point << _self.find_coord_to_atch(build_rec,:building_area)
+			_if a_point.within?(b_area)
+			_then
+				cnt +<< 1
+				_leave@out_coord
+			_endif
+		_endloop
+		
+		l_network_type << "LV"
+		l_divison      << p_cable.gp_division_number
+		l_sub_div      << p_cable.gp_sub_division_number	
+		l_phasing      << p_cable.phasing
+		l_point        << pseudo_point.new_for_world(a_point.coord,.electric_view.world )
+		l_town         << p_cable.gp_town	
+		l_circle       << p_cable.gp_circle
+		l_div_name     << p_cable.gp_division_name
+		l_alias_nam    << p_cable.alias
+		l_sub_div_name << p_cable.gp_sub_division_name
+		l_voltage <<  _unset
+		_if pole_rec _isnt _unset 
+		_then
+			#rec_volt << pole_rec.gp_voltage_level.as_number().as_float
+			l_voltage << p_cable.nominal_voltage_pp
+			#l_voltage << unit_value.new(rec_volt, :V)
+		_elif cab_rec _isnt _unset
+		_then
+			#cab_volt << cab_rec.rated_voltage.as_number().as_float
+			#l_voltage << unit_value.new(cab_volt, :V)
+			l_voltage << p_cable.nominal_voltage_pp
+		_elif xfrmr_rec _isnt _unset
+		_then 
+			l_voltage << xfrmr_rec.load_nominal_voltage_pp
+		_endif
+		values  << property_list.new_with(:gp_division_name,l_div_name,:status,"Existing",:network_type,l_network_type,:owner_type,"Company Owned",:owner_name,"GED",:phasing,"R",:location,l_point,:gp_circle,l_circle,:gp_town,l_town,:gp_division_number,l_divison,:gp_sub_division_number,l_sub_div,:source_id,1,:gp_dt_no,.dt_cde,:gp_spare_field1,.pole_no,:gp_sub_division_name,l_sub_div_name,:alias,l_alias_nam,:phase_context,"Unknown",:nominal_voltage_pp,l_voltage)
+		_self .check_for_writable()
+		rt << record_transaction.new_insert(.sp_coll,values)
+		l_sp <<  rt.run()
+		a_sl << _self.int!insert_sl(p_cable,l_sp,l_start_pt)
+	_endif
+
+	_return l_sp
+_endmethod
+$
+
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.int!insert_sl(p_cable,a_sp,l_start_pt)
+	## 
+	##
+	l_cable_coll      << .electric_view.collection(:eo_cable_segment_inst)
+	l_assert_coll     << .electric_view.collection(:eo_cable)
+	l_phase_coll      << .electric_view.collection(:eo_cable_exi_phase)
+	l_network_type    << "LV"
+	l_div_no          << p_cable.gp_division_number
+	l_sub_div_no      << p_cable.gp_sub_division_number
+	l_town            << p_cable.gp_town	
+	l_circle          << p_cable.gp_circle
+	l_div_name        << p_cable.gp_division_name	
+	l_sub_div_name    << p_cable.gp_sub_division_name
+	l_alias_nam       << p_cable.alias
+	l_station_name    << p_cable.gp_station_name
+	l_name            << p_cable.name
+	l_phasing         << p_cable.existing_phasing
+	coord_rope        << rope.new_with(l_start_pt,a_sp.location.a_coord())
+	l_sec             << sector.new_from(coord_rope)
+	a_chain           << pseudo_chain.new(l_sec)
+	a_chain.world     << l_cable_coll.source_view.world
+	l_voltage         << a_sp.nominal_voltage_pp
+	
+	
+	values            <<  property_list.new_with(:gp_division_name,l_div_name,:gp_conductor_type,"Service Line",:status,"Existing",:network_type,l_network_type,:owner_type,"Company Owned",:owner_name,"GED",:mounting,"Unknown",:nominal_voltage_pp,l_voltage,:route,a_chain,:gp_circle,l_circle,:gp_town,l_town,:gp_division_number,l_div_no,:gp_sub_division_number,l_sub_div_no,:name,l_name,:alias,l_alias_nam,:gp_sub_division_name,l_sub_div_name,:gp_station_name,l_station_name)
+	_self.check_for_writable()
+	rt << record_transaction.new_insert(l_cable_coll,values)	
+	l_service_inst << rt.run()
+	db_view << eo_spec_manager.new(.electric_view)
+	spec_col << db_view.get_spec_tables_for(:eo_cable).an_element()
+	spec_table << db_view.get_valid_specs(spec_col)
+	spec_pred << spec_table.select(predicate.eq(:description,l_service_inst.gp_conductor_type)).an_element()
+				       
+	l_assert_values << property_list.new_with(:specification,spec_pred)
+	l_assert_rt << record_transaction.new_insert(l_assert_coll,l_assert_values)
+	l_assert << l_assert_rt.run()
+
+	
+	l_phase_values << property_list.new_with(:phase,l_phasing,:asset,l_assert,:installation,l_service_inst,:abandoned,_false,:normally_energised,_true,:owned,_false,:installation_id,l_service_inst.id,:equipment_id,l_service_inst.id)	
+	l_phase_rt <<  record_transaction.new_insert(l_phase_coll,l_phase_values)
+	l_phase << l_phase_rt.run()
+
+	_return l_service_inst
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.int!insert_sc(a_sp,build_rec)
+	## 
+	##
+	cnt << 0
+	b_area << build_rec.building_area
+	_loop@coord
+		a_point << _self.find_coord_to_atch(build_rec,:building_area)
+		_if a_point.within?(b_area)
+		_then
+			cnt +<< 1
+			_leave@coord
+		_endif
+	_endloop
+	l_point << pseudo_point.new_for_world(a_point.coord,.electric_view.world)
+	values << property_list.new_with(:service_point_id,a_sp.id,:location,l_point,:premise_id,.l_cst_inst_no)
+	_self .check_for_writable()
+	rt << record_transaction.new_insert(.service_conn_coll,values)
+	_return rt.run()	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.find_coord_to_meter(sel_bldg,obj_type)
+	## 
+	## 
+		init_counter << 500
+		obj_geometry << sel_bldg.location.buffer(3*1000)
+		elec_coll << {:eo_service_point,:eo_service_connection,:ed_pole,:eo_power_xfrmr_inst,:eo_cable_segment_inst,:eo_wire_segment_inst,:eo_connector_segment_inst,:eo_connector_point_inst,:ed_cabinet}
+		land_coll << {:building,:transportation_facilities,:ged_property,:transportation_facilities,:road_centreline}
+			specified_area << obj_geometry.area.as_rational
+	
+	specified_area << specified_area/1000000.00
+
+	_if specified_area.default(0.0) < 40.0
+	_then 
+		dst_frm_bndry << 0.6
+		overlap_buffer << 600
+	_elif specified_area.default(0.0) >= 40.0 _andif
+	    specified_area.default(0.0) < 80.0
+	_then
+		dst_frm_bndry << 1.0
+		overlap_buffer << 1000
+	_elif specified_area.default(0.0) >= 80.0 _andif
+	      specified_area.default(0.0) < 120.0
+	_then
+		dst_frm_bndry << 1.5
+		overlap_buffer << 1500
+	_elif specified_area.default(0.0) >= 120.0
+	_then 
+		dst_frm_bndry << 2.0
+		overlap_buffer << 2000
+	_endif
+
+	_if obj_type _isnt :ed_customer
+	_then
+		dst_frm_bndry << dst_frm_bndry - 0.3
+		overlap_buffer << overlap_buffer - 300
+	_endif
+		
+	is_manual? << _true  
+	_if sel_bldg.annotation _is _unset
+	_then
+		build_anno_area << obj_geometry.bounds.centre.buffer(1)
+	_else 
+		_if sel_bldg.annotation.string_buffer="" _orif
+		    sel_bldg.annotation.string_buffer _is _unset 
+		_then
+			build_anno_area << sel_bldg.annotation.buffer(1)
+		_else
+			build_anno_area << sel_bldg.annotation.buffer(300)
+		_endif
+	_endif
+	a_first_coordinate << obj_geometry.sectors[1][1]
+	coord_dist << init_counter
+	_loop@outer		
+		a_second_coordinate  << obj_geometry.sectors.coordinate_for_distance(coord_dist)	
+
+		_if a_second_coordinate _is _unset
+		_then
+			_leave
+		_endif
+
+		_for a_coord _over obj_geometry.sectors[1].fast_elements()
+		_loop
+			a_buffer << a_coord.buffer(init_counter)
+			_if a_second_coordinate.within?(a_buffer)
+			_then
+				a_first_coordinate << a_coord
+				_leave 
+			_endif 
+		_endloop
+		
+		a_pseudo_chain << pseudo_chain.new_with( sector.new_with(a_first_coordinate ,a_second_coordinate ))
+		a_pseudo_chain.world << .electric_view.world					
+		off_set_counter << init_counter			
+		_loop
+			right_offset << a_pseudo_chain.offset_right(off_set_counter,:square)					
+			_if right_offset _is _unset _orif
+			  _not obj_geometry.interacts_with?(pseudo_chain.new_with(right_offset))
+			_then
+				right_offset << a_pseudo_chain.offset_left(off_set_counter,:square)
+				_if right_offset _is _unset _orif
+				    _not obj_geometry.interacts_with?(pseudo_chain.new_with(right_offset))
+				_then 
+					_leave
+				_endif
+			_endif			
+			_for a_coord _over right_offset.sectors[1].fast_elements()
+			_loop
+				_if a_coord.interacts_with?( obj_geometry) 
+				_then
+					a_pseudo_pt << pseudo_point.new( a_coord)
+					##check overlap of pseudo point with other customer			
+					buffer_area_for_cust << a_pseudo_pt.buffer(overlap_buffer)
+				
+					_for each_coll _over elec_coll.fast_elements()
+					_loop
+						buffer_area_for_cust.world << .electric_view.world
+						l_coll << .electric_view.collection(each_coll)
+						pred << predicate.interacts(l_coll.an_element().get_default_geometry_field_name(),buffer_area_for_cust)
+						a_cust_overlap << l_coll.select(pred)
+						_if a_cust_overlap _isnt _unset _then
+							_continue
+						_endif 						
+					_endloop
+					_for each_land_coll _over  land_coll.fast_elements()
+					_loop
+						buffer_area_for_cust.world << .land_view.world
+						l_coll << .land_view.collection(each_land_coll)
+						_if l_coll.an_element() _isnt _unset _then 
+							pred << predicate.interacts(l_coll.an_element().get_default_geometry_field_name(),buffer_area_for_cust)
+							a_cust_overlap << l_coll.select(pred)
+						_endif 
+						_if a_cust_overlap _isnt _unset _then
+							_continue
+						_endif 	
+					_endloop
+					
+					#To check distance of point from boundary				
+					dist1 << obj_geometry.boundary_distance_to(a_pseudo_pt)
+				
+					_if dist1/1000 < dst_frm_bndry
+					_then
+						_continue
+					_endif
+				
+					_if  a_pseudo_pt.within?(build_anno_area)
+					_then
+						_continue 
+					_endif
+				
+					is_manual? << _false 
+					_leave @outer
+				_endif 
+			_endloop
+			off_set_counter +<< init_counter
+		_endloop		
+		coord_dist +<< init_counter		
+	_endloop 
+	_if is_manual?
+	_then 
+		bldg_centre << sel_bldg.bounds.centre
+		_if  bldg_centre.within?(obj_geometry)
+		_then
+			cust_x << bldg_centre.x 
+			cust_y << bldg_centre.y
+			
+			a_coord << coordinate.new(cust_x ,cust_y)
+			a_pseudo_pt << pseudo_point.new_with( a_coord,:world, .electric_view.world)
+			
+			_return a_pseudo_pt,_self.message(:center_buff),is_manual? 
+		_else
+			_return a_pseudo_pt,_self.message(:out_buff),is_manual?
+		_endif
+	_endif
+	_return a_pseudo_pt,"",is_manual?
+
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_end_coord(l_final_bld,pole_rec)
+	## 
+	##
+	##Handle on the end point of service line i.e. building bounds center	
+	l_rwo_type << l_final_bld.rwo_type	
+	_if l_rwo_type _is :building _then 
+		l_end_pnt << l_final_bld.building_area.bounds.centre
+	_elif l_rwo_type _is :transportation_facilities _then
+		l_end_pnt << l_final_bld.gp_transit_area.bounds.centre
+	_elif l_rwo_type _is :built_up _then
+		l_end_pnt << l_final_bld.built_up_area.bounds.centre
+	_elif  l_rwo_type _is :ged_property _then
+		l_end_pnt << l_final_bld.gp_building_area.bounds.centre
+	_elif  l_rwo_type _is :footpath _then
+		l_end_pnt << l_final_bld.foot_path_area.bounds.centre
+	_endif
+
+	###Chec whether end point lies within building or not else take
+	## the coordinate handle within building
+	ps << pseudo_point.new(l_end_pnt)
+	ps.world << .land_view.world
+	pred << predicate.within(l_final_bld.get_default_geometry_field_name(),ps)
+	req_pred << l_final_bld.source_collection.select(pred)
+	
+	_if (final_bld << req_pred.an_element())  _is _unset _then
+		geom_area << l_final_bld.perform(l_final_bld.get_default_geometry_field_name())
+		l_ps_pnt << pseudo_point.new_for_world(pole_rec.perform(pole_rec.get_default_geometry_field_name()),.electric_view.world)
+		l_end_pnt << geom_area.segpoint_near(l_ps_pnt)		
+
+	_endif
+	_return l_end_pnt	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.hanlde_sp_point(srvc_line,log_report,dt_rec,l_input_string)
+	## 
+	## 
+	l_eqpt_set << srvc_line.equipment()
+	connt_set << l_eqpt_set.select(predicate.eq(:rwo_type,:eo_connector_point_inst))
+	spnt_set << l_eqpt_set.select(predicate.eq(:rwo_type,:eo_service_point))
+	l_start_pnt << srvc_line.route.first_coord
+	_if (connt_inst_rec << connt_set.an_element()) _is _unset   
+	_then
+		l_start_coord << srvc_line.route.first_coord
+		_self.insert_connector_point_inst(l_start_pnt,dt_rec)
+	_endif 
+	_for l_service_point _over spnt_set.fast_elements()
+	_loop @int							
+		l_bld << _self.get_building_for_service_point(l_service_point)
+		
+		_if l_bld _is _unset _then
+			l_src_conn << l_service_point.service_connections.an_element()
+			l_bld << _self.get_building_for_service_point(l_src_conn)
+			_if l_bld _is _unset _then
+				_continue @int
+			_endif 
+		_endif
+		l_final_sp << l_service_point				
+	_endloop
+	_self.insert_service_connection(.l_cst_inst_no,l_bld,l_final_sp)
+	log_report.write(l_input_string+_self.message(:msg3)+","+l_bld.id.write_string)
+	log_report.newline()
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.check_data_validation(log_report,pole_rec,bld_rec,dt_rec,l_input_string)
+	## 
+	##
+	_if  pole_rec _is _unset _then
+		_if bld_rec _is _unset _then				
+			_if dt_rec _is _unset _then
+				log_report.write(l_input_string+_self.message(:msg4))
+				log_report.newline()
+				_return _false 
+			_else
+				log_report.write(l_input_string+_self.message(:msg5))
+				log_report.newline()
+				_return _false 
+			_endif
+		_else
+			log_report.write(l_input_string+_self.message(:msg6))
+			log_report.newline()
+			_return _false 				
+		_endif
+	_else
+		_if dt_rec _is _unset 
+		_then
+			_if bld_rec _isnt _unset 
+			_then
+				log_report.write(l_input_string+_self.message(:msg7))
+				log_report.newline()
+				_return  _false
+			_else
+				log_report.write(l_input_string+_self.message(:msg8))
+				log_report.newline()
+				_return  _false						
+			_endif				
+		_endif				
+	_endif
+	_return _true  
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.draw_service_line_spoint(l_final_bld,l_start_pnt,pole_rec,dt_rec)
+	## 
+	##
+	
+	###check whether any connector point present in relation with
+	## pole or else insert connector poit record.
+	con_pt_exist << _self.fetch_cp_on_pole(pole_rec)
+	
+	_if con_pt_exist _is _unset _then 
+		_self.insert_connector_point_inst(l_start_pnt,dt_rec)
+	_endif
+	
+	##Insert service point at given coord l_end_point
+	(l_service_point,srvc_line_bool) << _self.insert_service_point(pole_rec, l_final_bld,.dt_cde)
+
+	_if srvc_line_bool _is _true _then 
+		##Handle on service point coordinate and insert service line
+		_if l_service_point _isnt _unset _then
+			l_final_pnt << l_service_point.location.coord		
+		_endif
+		srvc_line_dist << l_final_pnt.distance_to(l_start_pnt)
+
+		##Check whether service line start coord and end coord distance
+		## is less than 100 m
+		_if srvc_line_dist < (200*1000)
+		_then 
+			_self.insert_service_line(l_start_pnt,l_final_pnt)
+		_endif
+	_endif 
+	_return l_service_point
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_service_line_within_buff(pole_rec)
+	## 
+	##	
+	l_cable_coll      <<  .electric_view.collection(:eo_cable_segment_inst)
+	buffer_set << {30,60,90,150}	
+	_for l_buff _over buffer_set.fast_elements()
+	_loop
+		pseudo_buffer << pole_rec.location.buffer(l_buff*1000)		
+		pseudo_buffer.world << .electric_view.world
+		cable_within_buff << l_cable_coll.select(predicate.within(:route,pseudo_buffer))
+		srvc_line_within_buff << cable_within_buff.select(predicate.eq(:gp_conductor_type,"Service Line"))
+		_if (req_service_line << srvc_line_within_buff.an_element()) _isnt _unset
+		_then		
+			_return req_service_line
+		_endif 
+	_endloop
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_nearset_building(pole_rec)
+	## 
+	## 
+	buffer_set << {30,60,90,150}
+	l_coll_set << .land_view.collection(:building)
+	point_coord << pole_rec.location.a_coord()
+	_local init_dist,prev_bld
+	
+	_for l_buff _over buffer_set.fast_elements()
+	_loop
+		pseudo_buffer << pole_rec.location.buffer(l_buff*1000)
+		pseudo_buffer.world << .land_view.world
+		build_within_buffer << l_coll_set.select(predicate.overlays(:building_area,pseudo_buffer))
+		_for l_bld_rec _over build_within_buffer.fast_elements()
+		_loop
+			bld_cnter << l_bld_rec.building_area.bounds.centre
+			bl_coord << bld_cnter.a_coord()
+			dist << point_coord.distance_to(bl_coord)
+			_if init_dist _is _unset _then
+				init_dist << dist
+				prev_bld << l_bld_rec
+				_continue 
+			_endif
+			_if (dist < init_dist) _then 	
+				init_dist << dist
+				prev_bld << l_bld_rec	      
+			_endif 		
+		_endloop 
+	_endloop 
+	_return prev_bld
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_dt_rec(dt_no)
+	##Input:DT No
+	##Output:DT or feeder(cable/wire/connector segment) record based on the given input.
+	l_coll << {:eo_power_xfrmr_inst,:eo_cable_segment_inst,:eo_wire_segment_inst}
+	elec_coll << .electric_view.collections
+	#Added on 12/05/2016 to handle the DT rec if Dt code pased in
+	#Dt code or handle on the cable/wire/connector if DT Code is
+	#feeeder ID.	
+	_for coll _over l_coll.fast_elements()
+	_loop
+		final_coll << elec_coll[coll]
+		_if coll _is :eo_power_xfrmr_inst _then
+			dt_set << final_coll.select(predicate.eq(:gp_dt_no,dt_no))
+			dt_rec << dt_set.an_element()
+			_if dt_rec _isnt _unset _then 
+				_return dt_rec
+			_endif
+		_else
+			l_fdr_no << dt_no.as_number()
+			_if l_fdr_no _isnt _unset _then 
+				line_rec << final_coll.at(l_fdr_no)
+				_if line_rec _isnt _unset _then
+					_return line_rec
+				_endif
+			_endif 
+		_endif			
+	_endloop
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_building_for_service_point(p_service_point)
+	## 
+	##
+	pa     <<  pseudo_point.new(p_service_point.location)
+	pa.world   << .land_view.world	
+	l_tp_fc << .land_view.collection(:transportation_facilities)
+	l_blt_up << .land_view.collection(:built_up)
+	l_ged_property << .land_view.collection(:ged_property)
+	l_ft_pth << .land_view.collection(:footpath)
+	l_coll << {.build_coll,l_tp_fc,l_blt_up,l_ged_property,l_ft_pth}
+
+	_for l_coll_set _over l_coll.fast_elements()
+	_loop
+		pr  << predicate.overlays(l_coll_set.an_element().get_default_geometry_field_name(),pa)
+		l_build_set << l_coll_set.select(pr)
+		_if (l_req_build << l_build_set.an_element()) _isnt _unset
+		_then
+			_return l_req_build		
+		_endif
+	_endloop
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.check_mapping()
+	## 
+	##
+	pred << predicate.eq(:premise_id,.l_cst_inst_no)
+	l_req_pred << .service_conn_coll.select(pred)
+	_if (l_srv_cnnt_rec << l_req_pred.an_element()) _is _unset
+	_then
+		_return _false 
+	_endif	
+	l_srv_pnt << l_srv_cnnt_rec.service_point
+
+	_if l_srv_pnt _isnt  _unset _then 
+		l_srvc_line << l_srv_pnt.line_segments().an_element()
+		_if l_srvc_line _is _unset _then			
+			l_no_of_connections << l_srv_pnt.service_connections
+			_if l_no_of_connections.size =1 _then
+				l_srv_pnt.delete()
+			_else
+				  l_srv_cnnt_rec.delete()
+			_endif 
+			  
+			_return _false
+		_endif 
+	_else
+		l_srv_cnnt_rec.delete()
+		_return _false 
+	_endif	
+
+	#Handle on previous data i.e pole number,Dt code and building ID	
+	old_dt_no << l_srv_pnt.gp_dt_no
+	old_pole_no << l_srv_pnt.gp_spare_field1
+	old_bld_rec << _self.get_building_for_service_point(l_srv_pnt)
+	old_bld_id << old_bld_rec.gp_source_uid_no
+
+
+	#Check whether pole number or building ID mismatch then delete
+	# the entire newtork
+
+	_if .pole_no <> old_pole_no _orif .bld_id <> old_bld_id _then		
+		_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+		_return _false
+	_elif .pole_no = old_pole_no _then		
+		dt_or_fdr_rec << _self.get_dt_rec(.dt_cde)
+		#if pole number matching with the old number but feeder ID
+		# given in place od DT code not matching with the service line
+		# connected feeders then delete entire service network and
+		# remao consumer		
+		_if dt_or_fdr_rec.rwo_type <> :eo_power_xfrmr_inst _then
+			l_cndtrs_id << rope.new()
+			_for a_line _over l_srvc_line.route.all_connected_geometry().fast_elements()
+			_loop
+				_if a_line.rwo.responds_to?(:gp_conductor_type) _andif a_line.rwo.gp_conductor_type <> "Service Line" _then
+					l_cndtrs_id.add(a_line.id)
+				_endif 
+			_endloop
+			_if _not r.includes?(.dt_cde) _then
+				_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+				_return _false
+			_endif			
+		#if if pole number matching with the old pole number and Dt
+		# code not matching then delete the service network
+		_else
+			_if old_dt_no <> .dt_cde _then
+				_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+				_return _false 
+			_endif		
+		_endif
+	_endif	
+	_return _true 
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+	## 
+	##
+	_dynamic !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif
+
+	
+        r << rope.new()
+	l_no_of_connections << l_srv_pnt.service_connections
+	_if l_no_of_connections.size = 1 _then 
+		r.add_last(record_transaction.new_delete(l_srv_pnt))
+	
+		_if l_srvc_line _isnt _unset _then
+			r.add_last(record_transaction.new_delete(l_srvc_line))
+			_for l_asset _over l_srvc_line.existing_assets.fast_elements()
+			_loop
+				r.add_last(record_transaction.new_delete(l_asset))
+			_endloop
+			_for l_phase _over l_srvc_line.existing_phases.fast_elements()
+			_loop
+				r.add_last(record_transaction.new_delete(l_phase))
+			_endloop
+		_endif 
+		dataset_transaction.new(r).run()
+	_elif l_no_of_connections.size > 1 _then 
+		l_srv_cnnt_rec.delete()
+		
+	_endif
+
+	
+	pole_cab_rec << _self.fetch_pole_or_cabinet_rec()
+
+	
+	 record_transaction.new_update(pole_cab_rec, property_list.new_with(:location ,pseudo_point.new_with(pole_cab_rec.location)) ).run()
+	
+
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.fetch_cp_on_pole(pole_rec)
+	## 
+	##
+	l_connector_point << pole_rec.equipment().select(predicate.eq(:rwo_type,:eo_connector_point_inst))
+	
+	_if  l_connector_point.empty?
+	_then
+		_return _unset 
+	_endif
+	
+	l_mcb << l_connector_point.select(predicate.eq(:device_type ,"Service"))
+	
+	l_lines << rope.new()
+	
+	_if l_mcb.size =1 
+	_then
+		_return l_mcb.an_element()
+	_elif l_mcb.size >1
+	_then
+		_for a_mcb  _over l_mcb.fast_elements()
+		_loop
+			l_segments << a_mcb.line_segments().select(predicate.eq(:rwo_type,:eo_wire_segment_inst))
+			l_line << l_segments.select(predicate.eq(:gp_conductor_type ,"Service Line"))
+			_if l_line.an_element() _isnt _unset 
+			_then
+				_return a_mcb
+			_endif	
+		_endloop
+	_endif	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.insert_service_connection(l_id,l_building,l_service_point)
+	## 
+	##
+	_dynamic !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif
+	l_rwo_type << l_building.rwo_type
+	_if {:building,:transportation_facilities,:built_up,:ged_property,:footpath}.includes?(l_rwo_type) _then 
+		l_point << _self.find_coord_to_atch(l_building,:ed_customer)
+	_else
+		l_point << _self.find_coord_to_meter(l_building,:ed_customer)
+	_endif 
+	_if l_point _is _unset _then
+		geom << l_service_point.get_default_geometry_field_name()
+		l_point << l_service_point.perform(geom).coord
+	_endif
+	ps << pseudo_point.new(l_point)
+	ps.world << .electric_view.world
+	values << property_list.new_with(:service_point_id,l_service_point.id,:location,l_point,:premise_id,l_id)
+	_self .check_for_writable()
+	rt << record_transaction.new_insert(.service_conn_coll,values)
+	l_service_conn << rt.run()
+
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.find_coord_to_atch(sel_bldg,obj_type)
+	## 
+	## 
+
+	init_counter << 500
+
+	l_rwo_type << sel_bldg.rwo_type
+
+	_if l_rwo_type _is :building _then
+		obj_geometry << sel_bldg.perform(:building_area)	
+	_elif l_rwo_type _is :transportation_facilities _then
+		obj_geometry << sel_bldg.perform(:gp_transit_area)	
+	_elif l_rwo_type _is :built_up	_then
+		obj_geometry << sel_bldg.perform(:built_up_area)	
+	_elif  l_rwo_type _is :ged_property _then
+		obj_geometry << sel_bldg.perform(:gp_building_area)	
+	_elif  l_rwo_type _is :footpath _then
+		obj_geometry << sel_bldg.perform(:foot_path_area)	
+	_endif 
+
+	
+	specified_area << obj_geometry.area.as_rational
+	
+	specified_area << specified_area/1000000.00
+
+	_if specified_area.default(0.0) < 40.0
+	_then 
+		dst_frm_bndry << 0.6
+		overlap_buffer << 600
+	_elif specified_area.default(0.0) >= 40.0 _andif
+	    specified_area.default(0.0) < 80.0
+	_then
+		dst_frm_bndry << 1.0
+		overlap_buffer << 1000
+	_elif specified_area.default(0.0) >= 80.0 _andif
+	      specified_area.default(0.0) < 120.0
+	_then
+		dst_frm_bndry << 1.5
+		overlap_buffer << 1500
+	_elif specified_area.default(0.0) >= 120.0
+	_then 
+		dst_frm_bndry << 2.0
+		overlap_buffer << 2000
+	_endif
+
+	_if obj_type _isnt :ed_customer
+	_then
+		dst_frm_bndry << dst_frm_bndry - 0.3
+		overlap_buffer << overlap_buffer - 300
+	_endif
+		
+	is_manual? << _true  
+	_if sel_bldg.annotation _is _unset
+	_then
+		build_anno_area << obj_geometry.bounds.centre.buffer(1)
+	_else 
+		_if sel_bldg.annotation.string_buffer="" _orif
+		    sel_bldg.annotation.string_buffer _is _unset 
+		_then
+			build_anno_area << sel_bldg.annotation.buffer(1)
+		_else
+			build_anno_area << sel_bldg.annotation.buffer(300)
+		_endif
+	_endif
+
+	a_first_coordinate << obj_geometry.sectors[1][1]
+	coord_dist << init_counter
+	
+	_loop@outer
+		a_second_coordinate  << obj_geometry.coordinate_for_distance(coord_dist)
+		_if a_second_coordinate _is _unset
+		_then
+			_leave
+		_endif
+
+		_for a_coord _over obj_geometry.sectors[1].fast_elements()
+		_loop
+			a_buffer << a_coord.buffer(init_counter)
+			_if a_second_coordinate.within?(a_buffer)
+			_then
+				a_first_coordinate << a_coord
+				_leave 
+			_endif 
+		_endloop
+		
+		a_pseudo_chain << pseudo_chain.new_with( sector.new_with(a_first_coordinate  ,a_second_coordinate  ))
+		a_pseudo_chain.world << .electric_view.world
+					
+		off_set_counter << init_counter
+			
+		_loop
+			right_offset << a_pseudo_chain.offset_right(off_set_counter,:square)
+					
+			_if right_offset _is _unset _orif
+			  _not obj_geometry.interacts_with?(pseudo_chain.new_with(right_offset))
+			_then
+				right_offset << a_pseudo_chain.offset_left(off_set_counter,:square)
+				_if right_offset _is _unset _orif
+				    _not obj_geometry.interacts_with?(pseudo_chain.new_with(right_offset))
+				_then 
+					_leave
+				_endif
+			_endif
+			
+			_for a_coord _over right_offset.sectors[1].fast_elements()
+			_loop
+				_if a_coord.interacts_with?( obj_geometry) 
+				_then
+					a_pseudo_pt << pseudo_point.new_with( a_coord,:world, .electric_view.world)
+					##check overlap of pseudo point with other customer					
+					buffer_area_for_cust << a_pseudo_pt.buffer(overlap_buffer)
+				
+					buffer_area_for_cust.world << .electric_view.world
+					
+					pred << predicate.interacts(:location,buffer_area_for_cust)
+					a_cust_overlap << .electric_view.collections[:eo_service_connection].select(pred).an_element()
+				
+					_if a_cust_overlap _isnt _unset 
+					_then
+						_continue
+					_endif
+					
+					a_sp << .electric_view.collections[:eo_service_point].select(pred).an_element()
+				
+					_if a_sp _isnt _unset
+					_then
+						_continue
+					_endif 
+					
+					#To check distance of point from boundary
+					
+					dist1 << obj_geometry.boundary_distance_to(a_pseudo_pt)
+				
+					_if dist1/1000 < dst_frm_bndry
+					_then
+						_continue
+					_endif
+				
+					_if  a_pseudo_pt.within?(build_anno_area)
+					_then
+						_continue 
+					_endif
+				
+					is_manual? << _false 
+					_leave @outer
+				_endif 
+			_endloop
+			off_set_counter +<< init_counter
+		_endloop
+		
+		coord_dist +<< init_counter
+		
+	_endloop 
+
+	_if is_manual?
+	_then 
+		bldg_centre << sel_bldg.bounds.centre
+		_if  bldg_centre.within?(obj_geometry)
+		_then
+			cust_x << bldg_centre.x 
+			cust_y << bldg_centre.y
+			
+			a_coord << coordinate.new(cust_x ,cust_y)
+			a_pseudo_pt << pseudo_point.new_with( a_coord,:world, .electric_view.world)
+			
+			_return a_pseudo_pt,_self.message(:center_build),is_manual? 
+		_else
+			_return a_pseudo_pt,_self.message(:out_build),is_manual?
+		_endif
+	_endif
+
+	_return a_pseudo_pt,"",is_manual?
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.insert_service_point(p_pole, p_bldg,l_dt_code)
+	## 
+	##
+	
+	_dynamic !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif	
+	p_cable << .valid_fdrs	
+	_if p_pole.rwo_type _is :ed_pole _then		
+		pole_numb << p_pole.gp_source_pole_no
+	_elif p_pole.rwo_type _is :ed_cabinet _then
+		pole_numb << p_pole.gp_cabinet_number
+	_elif p_pole.rwo_type _is :eo_power_xfrmr_inst _then
+		pole_numb << .pole_no
+		p_cable_set  << p_pole.line_segments()
+		p_cable << p_cable_set.an_element()
+		.valid_fdrs << p_cable
+	_endif 
+	
+	l_service_coll <<  .electric_view.collection(:eo_service_point)
+	l_rwo_type << p_bldg.rwo_type	
+	_if  l_rwo_type _is :building _then 
+		p_area << p_bldg.building_area
+	_elif l_rwo_type _is :transportation_facilities _then
+		p_area << p_bldg.gp_transit_area
+	_elif l_rwo_type _is :built_up	_then
+		p_area << p_bldg.built_up_area
+	_elif  l_rwo_type _is :ged_property _then
+		p_area << p_bldg.gp_building_area
+	_elif  l_rwo_type _is :footpath _then
+		p_area << p_bldg.foot_path_area
+	_elif l_rwo_type _is :ed_pole _orif l_rwo_type _is :ed_cabinet _then
+		p_area << pseudo_area.new_for_world(p_bldg.location.buffer(3*1000),.electric_view.world)
+		p_cable << p_bldg.line_segments().an_element()
+		.valid_fdrs  << p_cable
+	_elif l_rwo_type _is :eo_power_xfrmr_inst _then
+	
+		p_area << pseudo_area.new_for_world(p_bldg.location.buffer(3*1000),.electric_view.world)
+		p_cable << p_bldg.line_segments().an_element()
+		.valid_fdrs  << p_cable
+	_endif
+
+	#Handle of existing service point within building
+	l_pred << predicate.overlays(:location,p_area)
+	l_ser_pt_set << l_service_coll.select(l_pred)
+	l_ser_pt << l_ser_pt_set.an_element()
+	
+	_if l_ser_pt _is _unset
+	_then
+		###Handle on the end point of service line i.e. building bounds center		
+		_if {:building,:transportation_facilities,:built_up,:ged_property,:footpath}.includes?(l_rwo_type) _then 
+			sp_coord  << p_area.bounds.centre
+			l_end_pnt << sp_coord.a_coord()
+			
+			###Chec whether end point lies within building or not else take
+			## the coordinate handle within building
+			ps << pseudo_point.new(l_end_pnt)
+			ps.world << .land_view.world
+			pred << predicate.within(p_bldg.get_default_geometry_field_name(),ps)
+			req_pred << p_bldg.source_collection.select(pred)	
+			_if (final_bld << req_pred.an_element())  _is _unset _then
+				l_ps_pnt << _self.find_coord_to_atch(p_bldg,:ed_building)
+				sp_coord  << l_ps_pnt.coord
+			_endif	
+			
+		_else
+			stlt_point << _self.find_coord_to_meter(p_bldg,:streetmeter)
+			sp_coord  << stlt_point.coord	
+		_endif
+	
+		l_service_point << _self.int!insert_service_point(p_cable,sp_coord,p_pole,l_dt_code,pole_numb)			
+		_return (l_service_point,_true)
+	_endif
+
+	
+	#Check whether any existing service point match with same
+	#pole number.
+	pole_pred << predicate.eq(:gp_spare_field1,pole_numb)
+	sp_with_pl << l_ser_pt_set.select(pole_pred).an_element()
+	
+	_if sp_with_pl _isnt _unset 
+	_then
+		_return (sp_with_pl,_false)		
+	_endif
+	
+	###If service point not present with pole number then new
+	##service point will be inserted.
+	
+	_if l_ser_pt.gp_spare_field1 <> pole_numb
+	_then
+		_if {:building,:transportation_facilities,:built_up,:ged_property,:footpath}.includes?(l_rwo_type) _then 		
+			l_end_psedo_pnt << _self.find_coord_to_atch(p_bldg,:ed1_customer)
+			_if l_end_psedo_pnt _is _unset _then
+				geom_area << p_bldg.perform(p_bldg.get_default_geometry_field_name())
+				l_ps_pnt << pseudo_point.new_for_world(p_pole.perform(p_pole.get_default_geometry_field_name()),.electric_view.world)
+				l_end_pt << geom_area.segpoint_near(l_ps_pnt)
+			_else
+				l_end_pt << l_end_psedo_pnt.a_coord()
+			_endif
+		_else
+			l_end_psedo_pnt  << _self.find_coord_to_meter(p_bldg,:streetmeter)
+			l_end_pt << l_end_psedo_pnt.a_coord()
+			
+		_endif 
+		l_service_point << _self.int!insert_service_point(p_cable,l_end_pt,p_pole,l_dt_code,pole_numb)	
+		_return (l_service_point,_true)
+	_endif 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.int!insert_service_point(p_cable,sp_coord,p_pole,l_dt_code,pole_numb)
+	## 
+	##sp_coord
+
+	_local xfrmr_rec, pole_rec, cab_rec
+	_if .pole_no = .dt_cde
+	_then
+		xfrmr_rec << .xfrmr_coll.select(predicate.eq(:gp_dt_no,.dt_cde)).an_element()
+	_else
+		pred << predicate.eq(:id,.pole_no.as_number())
+		pole_rec << .pole_coll.select(pred).an_element()
+		cab_rec << .cabinet_coll.select(pred).an_element()
+	_endif
+	
+	l_network_type << "LV"	
+	l_service_coll << .electric_view.collection(:eo_service_point)
+	l_divison << p_cable.gp_division_number
+	l_sub_div << p_cable.gp_sub_division_number	
+	l_phasing      << p_cable.phasing
+	l_point        << pseudo_point.new_for_world(sp_coord,.electric_view.world )
+	l_point.world  << l_service_coll.source_view.world
+	l_town << p_cable.gp_town	
+	l_circle << p_cable.gp_circle
+	l_div_name << p_cable.gp_division_name
+	l_alias_nam << p_cable.alias
+	l_sub_div_name << p_cable.gp_sub_division_name
+	l_voltage << _unset
+	_if pole_rec _isnt _unset 
+	_then
+		rec_volt << pole_rec.gp_voltage_level.as_number().as_float
+		l_voltage << unit_value.new(rec_volt, :V)
+	_elif cab_rec _isnt _unset
+	_then
+		cab_volt << cab_rec.rated_voltage.as_number().as_float
+		l_voltage << unit_value.new(rec_volt, :V)
+		
+	_elif xfrmr_rec _isnt _unset
+	_then 
+		l_voltage << xfrmr_rec.load_nominal_voltage_pp
+	_endif
+	values  << property_list.new_with(:gp_division_name,l_div_name,:status,"Existing",:network_type,l_network_type,:owner_type,"Company Owned",:owner_name,"GED",:phasing,"R",:location,l_point,:gp_circle,l_circle,:gp_town,l_town,:gp_division_number,l_divison,:gp_sub_division_number,l_sub_div,:source_id,1,:gp_dt_no,l_dt_code,:gp_spare_field1,pole_numb,:gp_sub_division_name,l_sub_div_name,:alias,l_alias_nam,:phase_context,"Unknown",:nominal_voltage_pp,l_voltage)
+	_self .check_for_writable()
+	rt << record_transaction.new_insert(l_service_coll,values)
+	rec << rt.run()
+	_return rec
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.insert_connector_point_inst(coord,dt_rec)
+	## 
+	##
+	
+	##Set current application or else missing preference issue will
+	## be raised.
+	_dynamic   !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif
+	
+	p_cable << .valid_fdrs
+	##Handle if the connector point connected to DT
+	_if p_cable _is _unset _then
+		p_cable_set << dt_rec.line_segments()
+		p_cable << p_cable_set.an_element()
+		.valid_fdrs << p_cable
+	_endif
+	
+	l_divison << p_cable.gp_division_number
+	l_sub_div << p_cable.gp_sub_division_number
+	l_div_name << p_cable.gp_division_name
+	l_phase << p_cable.existing_phasing
+	l_circle << p_cable.gp_circle
+	l_mnt << p_cable.mounting
+	l_town << p_cable.gp_town	
+	netwk_type << "LV"	
+	alias_nam << p_cable.alias
+	l_sub_div_name << p_cable.gp_sub_division_name
+	
+	
+	conn_pint_inst_coll << .electric_view.collection(:eo_connector_point_inst)
+	conn_point_coll << .electric_view.collection(:eo_connector_point)
+	
+	p << property_list.new_with(:device_type,"Service")
+	rt << record_transaction.new_insert(conn_point_coll,p)
+	con_point_rec << rt.run()
+	
+	ps_pnt << pseudo_point.new_with(coord,:world,.electric_view.world)	
+	p_int << property_list.new_with(:gp_circle,l_circle,:gp_town,l_town,:gp_division_number,l_divison,:gp_sub_division_number,l_sub_div,:owner_type,"Company Owned",:owner_name,"GED",:status,"Existing",:network_type,netwk_type,:gp_locality_name,"ABC",:gp_joint_voltage_type,"LT",:mounting,l_mnt,:gp_joint_type,"No Record Available",:gp_division_name,l_div_name,:location,ps_pnt,:gp_sub_division_name,l_sub_div_name,:alias,alias_nam)
+	rt_inst << record_transaction.new_insert(conn_pint_inst_coll,p_int)
+	con_pint_inst_rec << rt_inst.run()
+	exi_phase_coll << .electric_view.collections[:eo_connector_point_exi_phase]
+
+	prop_conn_point << property_list.new_with(:phase,"R",
+						 :installation,con_pint_inst_rec,
+						 :abandoned,_false ,
+						 :asset,con_point_rec,
+					         :normally_energised, _true)
+	rt_inst_phs << record_transaction.new_insert(exi_phase_coll,prop_conn_point)
+	con_pint_phs << rt_inst_phs.run()
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.insert_service_line(strt_cord,end_cord)
+	## 
+	##
+	_local xfrmr_rec, pole_rec, cab_rec
+	_dynamic !current_application!
+	_if !current_application! _is _unset 
+	_then
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+	_endif
+	
+	_if .pole_no = .dt_cde
+	_then
+		xfrmr_rec << .xfrmr_coll.select(predicate.eq(:gp_dt_no,.dt_cde)).an_element()
+	_else
+		pred << predicate.eq(:id,.pole_no.as_number())
+		pole_rec << .pole_coll.select(pred).an_element()
+		cab_rec << .cabinet_coll.select(pred).an_element()
+	_endif
+	p_cable << .valid_fdrs
+	l_cable_coll      <<  .electric_view.collection(:eo_cable_segment_inst)
+	l_assert_coll   <<  .electric_view.collection(:eo_cable)
+	l_phase_coll   << .electric_view.collection(:eo_cable_exi_phase)
+	l_network_type << "LV"
+	l_div_no << p_cable.gp_division_number
+	l_sub_div_no << p_cable.gp_sub_division_number
+	l_town << p_cable.gp_town	
+	l_circle << p_cable.gp_circle
+	l_div_name << p_cable.gp_division_name	
+	l_sub_div_name << p_cable.gp_sub_division_name
+	l_alias_nam << p_cable.alias
+	l_station_name << p_cable.gp_station_name
+	l_name << p_cable.name
+	l_phasing << p_cable.existing_phasing
+	coord_rope << rope.new_with(strt_cord,end_cord)
+	l_sec             <<  sector.new_from(coord_rope)
+	a_chain           <<  pseudo_chain.new(l_sec)
+	a_chain.world     << l_cable_coll.source_view.world
+	l_voltage << _unset
+	_if pole_rec _isnt _unset 
+	_then
+		rec_volt << pole_rec.gp_voltage_level.as_number().as_float
+		l_voltage << unit_value.new(rec_volt, :V)
+	_elif cab_rec _isnt _unset
+	_then
+		cab_volt << cab_rec.rated_voltage.as_number().as_float
+		l_voltage << unit_value.new(rec_volt, :V)
+	_elif xfrmr_rec _isnt _unset
+	_then 
+		l_voltage << xfrmr_rec.load_nominal_voltage_pp
+	_endif
+	
+	values            <<  property_list.new_with(:gp_division_name,l_div_name,:gp_conductor_type,"Service Line",:status,"Existing",:network_type,l_network_type,:owner_type,"Company Owned",:owner_name,"GED",:mounting,"Unknown",:nominal_voltage_pp,l_voltage,:route,a_chain,:gp_circle,l_circle,:gp_town,l_town,:gp_division_number,l_div_no,:gp_sub_division_number,l_sub_div_no,:name,l_name,:alias,l_alias_nam,:gp_sub_division_name,l_sub_div_name,:gp_station_name,l_station_name)
+	_self.check_for_writable()
+	rt << record_transaction.new_insert(l_cable_coll,values)	
+	l_service_inst << rt.run()
+
+	db_view << eo_spec_manager.new(.electric_view)
+	spec_col << db_view.get_spec_tables_for(:eo_cable).an_element()
+	spec_table << db_view.get_valid_specs(spec_col)
+	spec_pred << spec_table.select(predicate.eq(:description,l_service_inst.gp_conductor_type)).an_element()
+				       
+	l_assert_values << property_list.new_with(:specification,spec_pred)
+	l_assert_rt << record_transaction.new_insert(l_assert_coll,l_assert_values)
+	l_assert << l_assert_rt.run()
+	
+	l_phase_values << property_list.new_with(:phase,l_phasing,:asset,l_assert,:installation,l_service_inst,:abandoned,_false,:normally_energised,_true,:owned,_false,:installation_id,l_service_inst.id,:equipment_id,l_service_inst.id)	
+	l_phase_rt <<  record_transaction.new_insert(l_phase_coll,l_phase_values)
+	l_phase << l_phase_rt.run()
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.check_for_writable()
+	## 
+	## 
+	_if .electric_view.mode _is :readonly 
+	_then
+		write(_self.message(:dataset_view))	
+	_endif
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.check_building_within_buffer(build_rec,pole_rec)
+	## 
+	##	
+	_if build_rec _isnt _unset 
+	_then
+		l_rwo_type << build_rec.rwo_type
+		l_coll_set << .land_view.collection(l_rwo_type)
+		pseudo_buffer << pole_rec.location.buffer(300*1000)
+		pseudo_buffer.world << .land_view.world
+		
+		_if l_rwo_type _is :building _then
+			build_within_buffer << l_coll_set.select(predicate.interacts(:building_area,pseudo_buffer))
+		_elif l_rwo_type _is :transportation_facilities _then
+			build_within_buffer << l_coll_set.select(predicate.interacts(:gp_transit_area,pseudo_buffer))
+		_elif l_rwo_type _is :built_up _then
+			build_within_buffer << l_coll_set.select(predicate.interacts(:built_up_area,pseudo_buffer))
+		_elif l_rwo_type _is :ged_property _then
+			build_within_buffer << l_coll_set.select(predicate.interacts(:gp_building_area,pseudo_buffer))
+		_elif l_rwo_type _is :footpath _then
+			build_within_buffer << l_coll_set.select(predicate.interacts(:foot_path_area,pseudo_buffer))			
+		_endif 			
+		_if  build_within_buffer.includes?(build_rec) _then 			
+			
+			_return _true 
+		_else	
+			_return _false 
+
+		_endif	
+	_endif 		
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_building_rec()
+	## 
+	##
+
+	    
+		pred << predicate.eq(:gp_source_uid_no,.bld_id.write_string)
+		l_tp_fc << .land_view.collection(:transportation_facilities)
+		l_blt_up << .land_view.collection(:built_up)
+		l_ged_property << .land_view.collection(:ged_property)
+		l_ft_pth << .land_view.collection(:footpath)	
+		l_coll << {.build_coll,l_tp_fc,l_blt_up,l_ged_property,l_ft_pth}
+		_for l_coll_set _over l_coll.fast_elements()
+		_loop
+			l_build_set << l_coll_set.select(pred)
+			_if (l_req_build << l_build_set.an_element()) _isnt _unset
+			_then
+				_return l_req_build		
+			_endif
+		_endloop
+ 
+	_return l_req_build
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.get_service_line_start_location(dt_code,pole_rec,log_report)
+	## 
+	##
+	###Check the validation of network related to pole
+	valid_check  << _self.check_dt_on_pole(dt_code,pole_rec,log_report)
+
+	
+	 _if valid_check _is _true _then
+		 _if .valid_fdrs _isnt _unset _then 
+			 (a_coord,distance,index,a_link,t_val) << .valid_fdrs.route.segpoint_near(pole_rec.location)		 
+			 _return a_coord
+		 _endif 
+	_endif
+
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.check_dt_on_pole(dt_code,l_pole,log_report)
+	## 
+	##
+
+	_local  prev_rec
+	line_recs << rwo_set.new()
+
+	#Handle on the count to check whether multiple feeders are
+	##present in pole network.
+	l_count << 0
+	
+	#Take handle on the pole related feeders with their respective
+	# dt recs which are not service lines
+	l_line_segments << l_pole.line_segments().select(predicate.eq(:network_type,"LV"))
+	
+	_for l_line _over l_line_segments.fast_elements()
+	_loop
+		
+		_if l_line.gp_conductor_type <> "Service Line"
+		_then
+ 			
+			l_dt_temp << _self.trace_upstream_dt(l_line)
+			_if l_dt_temp _isnt _unset _then 			
+				line_recs.add(l_line)
+			_endif 
+		_endif 
+	_endloop
+	
+	_if (line_recs.an_element()) _isnt _unset
+	_then 
+		#Checking whether for pole network multiple feeders are
+		#feeding that means no two feeders which are same DT and not
+		# connected need not to be mapped.And connected feedres must
+		#have same DT.Otherwise log will reported with More thand two
+		#feeders feeding the pole network.
+		_for l_line_rec _over line_recs.fast_elements()
+		_loop
+			
+			_if prev_rec _is _unset _then
+				prev_rec << l_line_rec
+				.valid_fdrs << l_line_rec
+				l_count << l_count+1
+				_continue 
+			_endif		
+			_if _not prev_rec.route.connected_to?(l_line_rec.route) _then 
+				l_count << l_count+1			
+			_else
+				.valid_fdrs << l_line_rec	
+			_endif		
+			prev_rec << l_line_rec
+		_endloop
+	_else
+		#Added to handle pole mounted trasnformer
+		l_con_rec << l_pole.line_segments().an_element()
+		_if l_con_rec _isnt _unset _then 
+			equip_set << l_pole.equipment().select(predicate.eq(:rwo_type,:eo_power_xfrmr_inst))
+			dt_rec << equip_set.an_element()
+			_if dt_rec _isnt _unset _then 
+				_if dt_rec.gp_dt_no = .dt_cde _then
+					l_count <<  l_count+1
+					.valid_fdrs << l_con_rec
+				_endif 
+			_endif
+		_endif 
+	_endif 
+	#Raise the report in Log whether pole network is valid or not is valid or not	
+	_if  l_count = 1 _then
+		_return _true
+		
+	_elif l_count > 1 _then
+		l_final_id << "" 
+		_for i _over line_recs.fast_elements()
+		_loop
+			l_id << i.id.write_string
+			#Added on 12/05/2016 to map the consumer to any of the feeder
+			# id in case of more than 2 feeders of same DT on given pole.
+			.multi_fdr.add_last(l_id)	
+		_endloop
+		.valid_fdrs << line_recs.an_element()	
+		_return _true
+		
+	_elif l_count = 0 _then
+		log_report.write(.cid_no.write_string+ ","+.pole_no.write_string+","+.dt_cde.write_string+","+.bld_id.write_string+","+.l_cst_inst_no.write_string+","+_self.message(:msg9))
+		log_report.newline()
+		_return _false
+		
+	_endif
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.trace_upstream_dt(l_line)
+	## 
+	##
+	_if l_line.rwo_type _is :eo_wire_segment_inst
+	_then
+		l_asset_rec << l_line.existing_assets.an_element()
+		_if l_asset_rec _isnt _unset _then 
+			asset_dt_no << l_asset_rec.gp_dt_no
+		
+		_endif 
+	_elif l_line.rwo_type _is :eo_cable_segment_inst
+	_then		
+		asset_dt_no << l_line.gp_dt_no	
+	_endif
+	_if asset_dt_no = .dt_cde _then 	
+		l_dt_temp << _self.get_dt_rec(asset_dt_no)
+	_endif 
+	_return l_dt_temp
+	
+
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.fetch_pole_or_cabinet_rec()
+	## Handle on pole/cabinet record based on given pole number and
+	## Dt No.
+	##Inputs:Pole No,Dt Code
+	##Return Pole/Cabinet record
+	#Added on 03/05/2016 to fetch the pole records based on only
+	#pole numnber if duplicates exist then take the combination of
+	# pole no and Dt no.
+	
+	l_coll << {:ed_pole,:ed_cabinet}
+	_for a_coll _over l_coll.fast_elements()
+	_loop
+		_if a_coll _is :ed_pole _then			
+			l_fld << :gp_source_pole_no
+			req_coll << .pole_coll 
+		_else
+			l_fld << :gp_cabinet_number		
+			req_coll << .cabinet_coll
+		_endif	
+		l_pred << predicate.eq(l_fld,.pole_no)
+		l_pole_set << req_coll.select(l_pred)
+		l_sze << l_pole_set.size
+		
+		_if l_sze = 1 _then
+			_return l_pole_set.an_element()
+		_elif l_sze > 1 _then			
+			pred2 << predicate.eq(:gp_dt_no,.dt_cde.write_string)
+			req_pole_set << req_coll.select(l_pred _and pred2)
+			_if (pole_rec << req_pole_set.an_element()) _isnt _unset  _then
+				_return pole_rec
+			_endif
+		_endif		
+	_endloop 	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+_method ged_consumer_mapping_tool.delete_data(excel_file_path,log_file_path,l_toggle_value)
+	## 
+	##
+
+	
+	_protect
+		self.changed(:status,_self.message(:running))
+		output_dir << log_file_path
+		l_date << date_time.now().ymd_hms_string
+		l_xcel_split << excel_file_path.split_by("/")
+		l_split_sze << l_xcel_split.size
+		l_file_name << l_xcel_split[l_split_sze].split_by(_self.message(:csv_type))[1]
+		log_file_name << l_file_name.write_string+_self.message(:log_report)+l_date+_self.message(:csv_type)
+		log_report << external_text_output_stream.new(log_file_name)
+		log_report.write(_self.message(:msg10))
+		log_report.newline()
+		_if  _not system.file_exists?(excel_file_path)
+		_then	
+			write(excel_file_path,%tab,_self.message(:file_not_exist))
+			_return
+		_endif		
+		_if l_toggle_value _is _true _then
+		
+			_if _not .cis_view.writable? _then
+				condition.raise(:map_tool_view_read,:view_dataset,.cis_view.name.write_string)
+			_endif 
+		_endif 
+		input_csv_cvrt_rp << _self.read_csv_file(excel_file_path)
+		.row_count << .csv_values.size		
+		.service_conn_coll.descriptor.record_exemplar << _unset
+		.service_conn_coll.descriptor.record_exemplar << eo_service_connection
+		l_count << 0
+		_for a_rwo _over .csv_values.fast_elements()
+		_loop
+			_try _with cond 
+			l_count << l_count+1
+			_self.changed(:status,_self.message(:process)+l_count.write_string+" of "+.row_count.write_string)
+			l_inst_no  << a_rwo[1]
+			.pole_no << a_rwo[2] 
+			pred << predicate.eq(:premise_id,l_inst_no) 			
+			l_req_pred << .service_conn_coll.select(pred)			
+
+			_if  (l_srv_cnnt_rec << l_req_pred.an_element()) _is _unset
+			_then
+				log_report.write(l_inst_no.write_string+","+","+","+_self.message(:no_record))
+			
+				
+				log_report.newline()
+				_continue 
+			_endif
+			l_srv_pnt << l_srv_cnnt_rec.service_point
+			_if l_srv_pnt _isnt _unset _then 
+				l_srvc_line << l_srv_pnt.line_segments().an_element()
+			_endif
+			
+			l_srvc_customers << l_srv_cnnt_rec.customers()
+			_if l_srv_pnt _is _unset _then 			
+				l_srv_cnnt_rec.delete()
+				log_report.write(l_inst_no.write_string+","+","+","+_self.message(:msg11)) 
+				log_report.newline()
+				_continue
+				
+			_endif
+			l_no  << l_srv_pnt.gp_dt_no
+			l_p_no << l_srv_pnt.gp_spare_field1
+			l_dt_no << l_no.write_string
+			l_pole_no << l_p_no.write_string
+			_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+		
+			
+			_if l_toggle_value _is _true _then					
+				_for l_cust _over l_srvc_customers.fast_elements()
+				_loop
+					write(_self.message(:toggle))
+					
+					l_cust.delete()
+				_endloop 
+			_endif
+			log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:consumer_deleted))
+			log_report.write(l_inst_no.write_string+","+","+","+_self.message(:consumer_deleted))
+			log_report.newline()
+
+			_when error		
+				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:traceback)+cond.report_contents_string)
+					log_report.newline()
+			_endtry 
+				_endloop 		
+				_self.changed(:completed,"")
+				
+	_protection
+		_if log_report _isnt _unset _then			
+			log_report.close()
+		_endif 
+	_endprotect 
+	
+_endmethod
+$
+consumer_mapping << _proc @consumer_mapping(csv_file_path)
+
+	    _local consumer_mapping_inst <<  ged_consumer_mapping_tool.new()
+	    consumer_mapping_inst.run(csv_file_path)
+		    _endproc
+
+
+
+

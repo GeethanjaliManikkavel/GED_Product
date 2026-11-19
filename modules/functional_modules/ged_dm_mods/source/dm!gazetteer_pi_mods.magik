@@ -1,0 +1,122 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_DM_DIR\emst\modules\dm!gazetteer\source\editors\dm!gazetteer_pi.magik
+
+_pragma(classify_level=restricted, topic={report})
+_method dm!gazetteer_pi.init_actions()
+	## 
+	## Define DM!GAZETTEER plugin's actions
+	##
+
+	mh << message_handler.new(:dm!gazetteer)
+	msg << mh.text_for_message(:run_thelp)	
+	_self.add_action(sw_action.new(:run,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, {:|run_engine()|,
+							 _thisthread.background_priority,
+							 :|run_query()|},
+				       :image, {:start, _self.module_name},
+				       :help_id, _self.help_id))
+
+	msg << mh.text_for_message(:interrupt_thelp)
+	_self.add_action(sw_action.new(:interrupt,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|interrupt_query()|,
+				       :image, {:interrupt, _self.module_name},
+				       :help_id, _self.help_id,
+				       :enabled?, _false))
+	
+	msg << mh.text_for_message(:select_all)
+	_self.add_action(sw_action.new(:select_all,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|select_all()|,
+				       :image, {:select_all, _self.module_name},
+				       :help_id, _self.help_id))
+	
+	msg << mh.text_for_message(:select_clear)
+	_self.add_action(sw_action.new(:select_clear,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|deselect_all()|,
+				       :image, {:select_clear, _self.module_name},
+				       :help_id, _self.help_id))
+	
+	msg << mh.text_for_message(:select_others)
+	_self.add_action(sw_action.new(:select_others,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|select_others()|,
+				       :image, {:select_others, _self.module_name},
+				       :help_id, _self.help_id))
+
+	msg << mh.text_for_message(:goto_selection)
+	_self.add_action(sw_action.new(:goto_selection,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|goto_selection()|,
+				       :image, {:goto_selection, _self.module_name},
+				       :help_id, _self.help_id))
+
+	msg << mh.text_for_message(:highlight_selection)
+	_self.add_action(sw_action.new(:highlight_selection,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, {:|highlight_selection()|, _true},
+				       :image, {:highlight_selection, _self.module_name},
+				       :help_id, _self.help_id))
+
+	msg << mh.text_for_message(:edit_selection)
+	_self.add_action(sw_action.new(:edit_selection,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|edit_selection()|,
+				       :image, {:edit_selection, _self.module_name},
+				       :help_id, _self.help_id))
+
+	# GED Upgrade - RPS , Added two additional actions for opening
+	# & closing the selected design
+	msg << mh.text_for_message(:open_design)
+	_self.add_action(sw_action.new(:open_design,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|ged!open_design()|,
+				       :image, {:open_design, _self.module_name},
+				       :help_id, _self.help_id))
+
+	msg << mh.text_for_message(:close_design)
+	_self.add_action(sw_action.new(:close_design,
+				       :caption, msg,
+				       :engine, _self.gazetteer_dialog,
+				       :action_message, :|ged!close_design()|,
+				       :image, {:open_design, _self.module_name},
+				       :help_id, _self.help_id))
+	# End Change
+
+_endmethod
+$

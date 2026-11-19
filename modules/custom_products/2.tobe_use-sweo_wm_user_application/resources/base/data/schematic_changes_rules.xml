@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<ChangedRules>
+
+    <IgnoreTable dataset_name="electric" collection_name="eo_map_grid" > </IgnoreTable>
+    <IgnoreTable dataset_name="electric" collection_name="cs_audit_history" > </IgnoreTable>
+
+    <ChangedRule getter="records_for_schematic_change_detection()" name="Returns network records associated with schematic changes" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+
+    <ChangedRule getter="connected_records_for_schematic_change_detection()" name="Returns connected network records to changed records and associated schematic records" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_network_hypernode" source="installation()" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_network_hypernode" source="installation()" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_network_hypernode" source="installation()" rule_type="remove">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+	
+	<ChangedRule getter="yourself" name="Returns installation changes - that may result in schematic changes" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_installation" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="eo_asset" source="installation()" rule_type="remove">
+	    </ChangedRuleUsage>
+		<ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="schematic_record" source="yourself" rule_type="remove">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+
+</ChangedRules>

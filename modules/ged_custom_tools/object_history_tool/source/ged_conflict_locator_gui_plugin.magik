@@ -1,0 +1,912 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+def_slotted_exemplar(:ged_conflict_locator_gui_plugin,
+	{
+		{:items, _unset, :writable},
+		{:engine,_unset},
+		{:ds_view,_unset}
+	},
+	:plugin)
+$
+
+ged_conflict_locator_gui_plugin.define_slot_access(:engine, :readable, :public)
+$
+ged_conflict_locator_gui_plugin.define_shared_constant(:format_info,
+	property_list.new_with(:object_id,"Object Id",
+			       :rwo_table_name,"Object Name",
+			       :operation, "Operation",
+			       :changed_design_name, "Changed Design Name",
+			       :owner, "Owner",
+			       :design_status, "Design Status",
+			       :design_last_updated, "Design Last Updated",
+			       :record_last_updated, "Record Last Updated")
+	,_true )
+$
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.init_actions()
+	##              
+	## DESCRIPTION : This method will initiate actions
+	##
+	## PARAMETER : <None>
+	## 
+	## RETURNS: <None>
+
+	# Get Record Details
+	_self.add_action(sw_action.new(:get_record_details,
+				       :engine, _self,
+				       :menu_control,:button_item,
+				       :caption,"Get Record Details",
+				       :action_message,:get_record_details|()|,
+				       :enabled?,_true  ))
+	
+	# Got To Object
+	_self.add_action(sw_action.new(:go_to_object,
+				       :engine, _self,
+				       :menu_control,:button_item,
+				       :caption,"Goto Object",
+				       :action_message,:go_to_object|()|,
+				       :enabled?,_false  ))
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.init( name,a_framework,_optional properties )
+	##              
+	## DESCRIPTION : Initialises self's slots and returns self 
+	##
+	## PARAMETER : As required by the super implemenation
+	## 
+	## RETURNS: Plugin instance
+	
+	# call super implementation
+	_super.init(name,a_framework,_scatter  properties)
+
+	.items << property_list.new()
+	.items[:cnflct_alts] << {}
+	.items[:cnflct_ids] << equality_hash_table.new()
+	.items[:cnflct_chg_fld] << {}
+
+	.items[:alt_vs_dsn] << equality_hash_table.new()
+	>> _self
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.build_gui(p_frame)
+	## 
+	## Description: Define and place controls on the frame 
+	## 
+	## Parameters : Frame : Framework in which the controls needs
+	## to be placed 
+	## 
+	## Returns    : <none>
+	##
+
+	# Create top rowcol for placing the controls
+	p_frame.top_frame.height << 300
+	p_frame.top_frame.resizable? << _false 
+	
+	_local top_rc << rowcol.new(p_frame, 3, 1, _unset,
+				  :resize_x?, _true, :resize_y?, _true ,:height, 1000)
+
+	lbl_rc << rowcol.new(top_rc, 1, 6, :pixel, :style, :top_level, :row, 1, :col, 1,:height, 1000)	
+
+	.items[:dsn_name] << "Current Design:  "
+	.items[:dsn_lbl] << label_item.new(lbl_rc, .items[:dsn_name],:col_alignment, :right, :row, 1, :col, 1)
+
+	label_item.new(lbl_rc, "Select Dataset: ",:col_alignment, :right, :row, 1, :col, 2)
+	l_tbl_list << {"Select",:electric,:land}#,:cis}
+
+	_if l_app << smallworld_product.application(:sweo_wm_dm_user) _isnt _unset
+	_then
+		l_tbl_list << {"Select",:electric, :land}#, :cis}
+	_endif
+
+	#Creating Design dropdown list
+	.items[:dsvw_chc_item] << text_choice_item.new(lbl_rc,"",
+						       :row,1,
+						       :col,3,
+						       :items, l_tbl_list,
+						       :col_alignment, :left,
+						       :min_width, 10,
+						       :change_selector,:change_dataset|()|,
+						       :model,_self)
+	l_group_box1 << group_box.new( lbl_rc, "", :row_alignment, :centre, :col_alignment, :left )
+	
+	radio_rc << rowcol.new( l_group_box1, 1, _unset, :pixel, :col_spacing, 15, :top_spacing, 0, :bottom_spacing, 0, :style, :group_box)
+	.items[:rg1] << radio_group.new(radio_rc, :model, _self,:always_one?, _true,:row, 1, :col, 4)
+
+	.items[:current] << radio_item.new(radio_rc,
+					   "Current Design",
+					   :row, 1,
+					   :col, 1,
+					   :value, _true,
+					   :change_selector, :select_toggle|()|,
+					   :model, _self,
+					   :col_alignment, :fill,
+					   :row_alignment, :fill)
+	.items[:all_chg] << radio_item.new(radio_rc,
+					   "All Designs",
+					   :row, 1,
+					   :col, 2,
+					   :value, _false,
+					   :change_selector, :select_toggle|()|,
+					   :model, _self,
+					   :col_alignment, :fill,
+					   :row_alignment, :fill)
+
+	.items[:rg1].manage_child(.items[:current], :one)
+	.items[:rg1].manage_child(.items[:all_chg] , :two)
+
+	tree_list_rc << rowcol.new(top_rc, 1, 3, :pixel, :style, :top_level, :row, 2, :col, 1,:height,1000)
+	
+	#Creating conflict design tree item
+	.items[:change_ids] << 	tree_item.new(tree_list_rc,
+					      :row,1,
+					      :col,1,
+					      :col_alignment,      :fill,
+					      :row_alignment,      :fill,
+					      :model,              _self,
+					      :width,              210,
+					      :height,1000,
+					      :column_headings,   {"Object IDs","Object Name"},
+					      :column_heading_ids,{:ids,:obj_name},
+					      
+					      :column_alignments, {:left,:left},
+					      #:row_headings?, _true,
+					      :row_headings?, _false,
+					      :column_allow_sort?, _true,
+					      :column_sort_selectors,  {{:tree_value,:l_cnflct_ids}},
+					      :cell_selection?, _true,
+					      :column_widths,{70,130},
+					      :column_selectabilities,   {_true  ,_true },
+					      :distribute_spare_width, :always,
+					      :aspect,             :ids_list,
+					      :mode,               :one,
+					      :allow_filtering?,_true,
+					      :grid_lines?,        _true ,
+					      :select_notifier,        :|selected_ids()|,
+					      :resize?,		 _true,
+					      :column_allow_visibility_manage?,_true)
+
+	# Creating pop up menu 'Goto' object
+	l_pop_menu << .items[:change_ids].create_default_popup_menu( _false  )
+	_self.action(:go_to_object).place_control_on(l_pop_menu,:dialog)
+	.items[:change_ids].popup_menu << l_pop_menu
+	
+	#Creating conflict design tree item
+	.items[:change_alts] << 	tree_item.new(tree_list_rc,
+					      :row,1,
+					      :col,2,
+					      :col_alignment,      :fill,
+					      :row_alignment,      :fill,
+					      :model,              _self,
+					      :width,              750,
+					      :height,1000,
+					      :column_headings,   {"Operation","Changed Design Name",
+								   "Owner","Design Status","Design Last Updated",
+								   "Record Last Updated"},
+					      :column_heading_ids,{:opr,:c_dsn_nme,
+								   :c_owner,:c_dsn_status,
+								   :c_dsn_lst_upd,:c_recd_lst_upd},
+					      
+					      :column_alignments, {:left,:left,:left,:left,:left,:left},
+					      :row_headings?, _false,
+					      :column_allow_sort?, _true,
+					      :cell_selection?, _true,
+					      :column_widths,{70,180,60,100,100,120},
+					      :column_selectabilities,   {_true,_true,_true,_true,_true,_true  },
+					      :distribute_spare_width, :always,
+					      :aspect,             :obj_list,
+					      :mode,               :one,
+					      :allow_filtering?,_true,
+					      :grid_lines?,        _true ,
+					      :select_notifier,        :|selected_obj()|,
+					      :resize?,		 _true,
+					      #:resize_x?, _true,
+					      #:resize_y?, _true,
+					      :column_allow_visibility_manage?,_true)
+
+	
+	l_pop_menu2 << .items[:change_alts].create_default_popup_menu( _false  )
+	_self.action(:get_record_details).place_control_on(l_pop_menu2,:dialog)
+	.items[:change_alts].popup_menu << l_pop_menu2
+	
+	#********** Modification Starts ************#
+	#************ by RPC - Vikram **************#.
+
+	button_rc << rowcol.new(top_rc, 1, 9, :pixel, :style, :top_level, :row, 3, :col, 1)
+	
+	#************ Modification Ends *************#
+	
+	.items[:get_btn] << button_item.new(button_rc, "Get Changes", _self,:get_record_changes|()|,:col_alignment, :left, :row, 1, :col, 1)
+	.items[:reset_btn] << button_item.new(button_rc, "Reset", _self,:get_current_design_name|()|,:col_alignment, :left, :row, 1, :col, 2)
+#	.items[:add_display_dsn] << button_item.new(button_rc, "Add To Displayed Designs", _self,:add_to_display_designs|()|,:col_alignment, :left, :row, 1, :col, 3)
+#	.items[:open_display_dsn] << button_item.new(button_rc, "Displayed Designs", _self,:open_display_designs|()|,:col_alignment, :left, :row, 1, :col, 4)
+#	.items[:reset_display_dsn] << button_item.new(button_rc, "Reset Displayed Designs", _self,:reset_display_designs|()|,:col_alignment, :left, :row, 1, :col, 5)
+	.items[:close_btn] << button_item.new(button_rc, "Close", _self,:close_framework|()|,:col_alignment, :left, :row, 1, :col, 3)
+	#********** Modification Starts ************#
+	#************ by RPC - Vikram **************#
+	## Reference Assembla Ticket no #1446 - [DIST] Export to CSV to be added to 'Object History' tool.
+	
+	# Excel icon - image button.
+	.items[:export] <<  image_button_item.new( button_rc, 
+						   smallworld_product.get_raster_image(:export_to_excel, _self.module_name),
+						   _self, :export_to_csv|()|,
+						   :enabled?, _false,
+						   :col_alignment, :right,
+						   :row, 1, :col, 9,
+						   :insensitive_image,smallworld_product.get_raster_image(:export_to_excel_grey, _self.module_name))
+						   
+	#************ Modification Ends *************#
+	
+_endmethod
+$
+
+
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.change_dataset( p_value )
+	## 
+	##
+	.ds_view << gis_program_manager.databases[p_value]
+
+	_if .ds_view _is _unset 
+	_then
+		_if p_value <> "Select"
+		_then
+			_self.show_message(p_value.write_string.titlecase," dataset is not available.")
+			.items[:get_btn].enabled? << _false 
+		_endif
+		
+		.items[:cnflct_ids] << equality_hash_table.new()
+		.items[:current_id] << _unset
+		_if .items[:change_ids] _isnt _unset _andif
+		    .items[:change_alts] _isnt _unset _andif
+		    .items[:dsn_lbl].label _isnt _unset 
+		_then
+			.items[:change_ids].refresh()
+			.items[:change_alts].refresh()
+		_endif 
+		_return
+	_endif
+	_self.get_current_design_name()
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.post_activation()
+	## 
+	##
+	_try
+		.items[:dsvw_chc_item].value << "Select"
+		.items[:current_id] << _unset
+		.items[:get_btn].enabled? << _false
+		.items[:cnflct_ids] << equality_hash_table.new()
+		.items[:change_ids].refresh()
+		.items[:change_alts].refresh()
+		
+		#.items[:add_display_dsn].enabled? << _false
+		#.items[:open_display_dsn].enabled? << _false
+		#.items[:reset_display_dsn].enabled? << _false
+		_self.action(:get_record_details).enabled? << _false
+	_when error
+	_endtry 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.select_toggle()
+	## 
+	## 
+	_try
+		.items[:cnflct_ids] << equality_hash_table.new()
+		.items[:change_ids].refresh()
+		.items[:change_alts].refresh()
+	_when error		
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.get_current_design_name()
+	## 
+	##
+	_if .ds_view _is _unset 
+	_then
+		_return 
+	_endif
+	
+	alt_full_path << .ds_view.current_alternative_details.alternative_name.split_by("|")
+	_if _not alt_full_path.empty?
+	_then
+		alt_path << alt_full_path[alt_full_path.size]
+	_else
+		alt_path << "|"
+	_endif
+	
+	
+	schm_id << swg_dsn_user_alternative_control.alt_name_to_id(.ds_view,alt_path)
+	_if schm_id _isnt _unset _andif
+	  (schm <<   swg_dsn_admin_engine.view.collections[:swg_dsn_scheme].at(schm_id)) _isnt _unset 
+	_then
+		.items[:dsn_name] << "Current Design: ' "+schm.full_design_name+" '"
+		.items[:schm_id] << schm_id
+	_else
+		.items[:dsn_name] << "Current Design: "+"Non-Design - ' "+alt_path +" '"
+		.items[:schm_id] << _unset 
+	_endif
+
+	.items[:cnflct_ids] << equality_hash_table.new()
+	_if .items[:change_ids] _isnt _unset _andif
+	    .items[:change_alts] _isnt _unset _andif
+	    .items[:dsn_lbl].label _isnt _unset 
+	_then
+		.items[:get_btn].enabled? << _true 
+		.items[:change_ids].refresh()
+		.items[:change_alts].refresh()
+		.items[:dsn_lbl].label << .items[:dsn_name]
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.get_record_changes()
+	## 
+	##
+	_if .ds_view.updated?
+	_then
+		_self.show_message("Please commit or rollback the current design changes..")
+		_return 
+	_endif 
+	_self.busy? << _true
+	.items[:dsvw_chc_item].enabled? << _false
+	.items[:current].enabled? << _false
+	.items[:all_chg].enabled? << _false
+	.items[:get_btn].enabled? << _false
+	.items[:reset_btn].enabled? << _false
+	#.items[:add_display_dsn].enabled? << _false
+	#.items[:open_display_dsn].enabled? << _false
+	#.items[:reset_display_dsn].enabled? << _false
+	.items[:close_btn].enabled? << _false
+	_self.action(:get_record_details).enabled? << _false
+	
+	l_report_hash << equality_hash_table.new()
+	.items[:report_engine] << ged_dsn_n_change_rcd_report_engine.new(.ds_view)
+	_self.get_current_design_name()
+	_if .items[:schm_id] _isnt _unset
+	_then
+		l_report_hash << .items[:report_engine].get_design_diffs(.items[:schm_id],.items[:current].value)
+
+		_if l_report_hash.empty?
+		_then
+			_self.show_message("No Object Changes Found..")
+		_endif
+	_else
+		_self.show_message("Please open a design and try again..")
+		l_report_hash << equality_hash_table.new()
+	_endif 
+	.items[:current_id] << _unset 
+	.items[:cnflct_ids] << l_report_hash
+	.items[:change_ids].refresh()
+	.items[:change_alts].refresh()
+	
+	.items[:dsvw_chc_item].enabled? << _true
+	.items[:current].enabled? << _true
+	.items[:all_chg].enabled? << _true
+	.items[:get_btn].enabled? << _true
+	.items[:reset_btn].enabled? << _true
+	.items[:close_btn].enabled? << _true
+	_self.busy? << _false 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.selected_obj(p_sel)
+	## 
+	## 
+
+	_self.busy? << _true
+	
+	_if ( l_selected_item << p_sel.an_element() ) _isnt _unset
+	_then
+		.items[:current_obj] << l_selected_item.key
+
+		#.items[:add_display_dsn].enabled? << _true 
+#		.items[:open_display_dsn].enabled? << _true
+#		.items[:reset_display_dsn].enabled? << _true
+		_self.action(:get_record_details).enabled? << _true
+	_else
+		#.items[:add_display_dsn].enabled? << _false
+#		.items[:open_display_dsn].enabled? << _false
+#		.items[:reset_display_dsn].enabled? << _false
+		_self.action(:get_record_details).enabled? << _false
+	_endif 
+
+	_self.busy? << _false
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.selected_ids(p_sel)
+	##
+	## Description: when user select a item on tree this method
+	##              will fire and this will collect the elements
+	##              ring linkname and stop node elements
+	## 
+	## Parameters : Selected incomplete link on tree item
+	## 
+	## 
+	## Returns    : <none>
+	##
+	
+	_self.busy? << _true
+	
+	_if ( l_selected_item << p_sel.an_element() ) _isnt _unset
+	_then
+		.items[:current_id] << l_selected_item.key
+
+		_self.action(:go_to_object).enabled? << _true 
+	_else
+		.items[:current_id]  << _unset 
+		#.items[:add_display_dsn].enabled? << _false
+		#.items[:open_display_dsn].enabled? << _false
+		#.items[:reset_display_dsn].enabled? << _false
+
+		_self.action(:go_to_object).enabled? << _false
+	_endif 
+
+	.items[:change_alts].renew()
+	.items[:change_alts].sort_column(1)
+	_self.busy? << _false
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.ids_list
+	#### 
+	## Description: This method is used to populate the data to the
+	## tree item 
+	## Parameters : <none> 
+	## 
+	## Returns    : Data to be populated to the tree item 
+	##
+
+	l_tree_data << rope.new()
+
+	_if ( l_cnflct_data << .items[:cnflct_ids] ).empty? 
+	_then
+		#********** Modification Starts ************#
+		#************ by RPC - Vikram **************#.
+		_self.export_button_enable_disable_function(_false)
+		#************ Modification Ends *************#
+		_return l_tree_data
+	_else
+		#********** Modification Starts ************#
+		#************ by RPC - Vikram **************#.
+		_self.export_button_enable_disable_function(_true)
+		#************ Modification Ends *************#
+	_endif
+	
+	l_styled_string << styled_string.new(:value,:l_cnflct_ids,:tab,:value,:l_cnflct_obj_name)
+	
+	_for i_ids,i_infos _over l_cnflct_data.fast_keys_and_elements()
+	_loop
+		l_split_objs << i_ids.split_by("-")
+		l_obj_id   << l_split_objs[1]
+		l_obj_name << .ds_view.collections[l_split_objs[2].as_symbol()].external_name
+		
+		l_pl << property_list.new_with( :l_cnflct_ids,l_obj_id,
+						:l_cnflct_obj_name,l_obj_name)
+
+		l_top_dt << display_tree.new(i_ids,l_pl)
+
+		l_top_dt.styled_string << l_styled_string
+		l_top_dt.expanded? << _true
+		l_tree_data.add(l_top_dt)
+	_endloop
+	_self.busy? << _false
+	
+	>> l_tree_data
+
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.obj_list
+	#### 
+	## Description: This method is used to populate the data to the
+	## tree item 
+	## Parameters : <none> 
+	## 
+	## Returns    : Data to be populated to the tree item 
+	##
+	
+	l_tree_data << rope.new()
+
+	_if ( l_cnflct_alts << .items[:cnflct_ids] ).empty? _orif
+	    .items[:current_id] _is _unset _orif 
+	    l_cnflct_alts[.items[:current_id]] _is _unset
+	_then 
+		_return l_tree_data 
+	_endif
+	
+	l_styled_string << styled_string.new(:value,:opr,
+					     :tab,:value,:c_dsn_nme,
+					     :tab,:value,:c_owner,:tab,:value,:c_dsn_status,
+					     :tab,:value,:c_dsn_lst_upd,:tab,:value,:c_recd_lst_upd)
+	
+	
+	_for l_infos _over l_cnflct_alts[.items[:current_id]].fast_elements()
+	_loop
+		l_data << l_infos.split_by(",")
+		
+		l_pl << property_list.new_with( :opr,l_data[1],
+						:c_dsn_nme,l_data[3],
+						:c_owner,l_data[5],
+						:c_dsn_status,l_data[6],
+						:c_dsn_lst_upd,l_data[7],
+						:c_recd_lst_upd,l_data[8])
+		
+		l_top_dt << display_tree.new(l_data[3]+","+l_data[4],l_pl)
+
+		l_top_dt.styled_string << l_styled_string
+		l_top_dt.expanded? << _true
+		l_tree_data.add(l_top_dt)
+	_endloop
+	>> l_tree_data
+
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.on_deactivation()
+	## 
+	## Description: This method checks the engine is running or not
+	##               before closing the frame
+	##  
+	## 
+	## Parameters : <none> 
+	## 
+	## Returns    : 
+	##
+	
+	_try
+		.items[:dsvw_chc_item].value << "Select"
+		.items[:current_id] << _unset
+		.items[:get_btn].enabled? << _false
+		.items[:cnflct_ids] << equality_hash_table.new()
+		.items[:change_ids].refresh()
+		.items[:change_alts].refresh()
+		
+		#.items[:add_display_dsn].enabled? << _false
+#		.items[:open_display_dsn].enabled? << _false
+#		.items[:reset_display_dsn].enabled? << _false
+		_self.action(:get_record_details).enabled? << _false
+	_when error
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.close_framework()
+	## 
+	## Description: CLoses the framework
+	## 
+	## Parameters : <none> 
+	## 
+	## Returns    : <none>
+	##
+
+	_self.framework.close()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.activate_object_details(p_obj_details,p_dsn_name,p_cnflct_prp,p_obj_dtl_keys)
+	## 
+	## 
+
+	frm_name << :object_details_frm
+	
+	frm << object_details_framework.new(
+		       frm_name,_self,
+		       :resource_module_name,              _self.module_name,
+		       :config_definition_file_name,       "object_details_config.xml",
+		       :floating_gui_definition_file_name, "object_details_gui.xml",
+		       :title,p_dsn_name)
+	
+	
+	frm.minimizable? << _true
+	frm.resizable?   << _true
+	frm.maximizable? << _true
+
+	frm.plugin(:detail_gui).sys!slot(:values) << p_obj_details
+	frm.plugin(:detail_gui).sys!slot(:cnflct_values) << p_cnflct_prp
+	frm.plugin(:detail_gui).sys!slot(:cnflct_keys) << p_obj_dtl_keys
+	frm.plugin(:detail_gui).add_dependent(_self)
+	
+	frm.activate(_self.framework.top_frame  ,p_dsn_name,coordinate.new(300,300),310,280)
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.get_record_details()
+	## 
+	##
+	l_split_dtls << .items[:current_obj].split_by(",")
+	dsn_name << l_split_dtls[1]
+	obj_dtls << hash_table.new()
+	obj_dtls_keys << equality_hash_table.new()
+	
+	_protect
+		obj_ids_splt << .items[:current_id].split_by("-")
+		
+		tmp_rep_vw  << .ds_view.replicate()
+		tmp_rep_vw.go_to_alternative(l_split_dtls[2])	
+		a_chg_rec  << tmp_rep_vw.collections[obj_ids_splt[2].as_symbol()].at(obj_ids_splt[1].as_number())
+
+		# Get record difference
+		a_base_rec << .ds_view.collections[obj_ids_splt[2].as_symbol()].at(obj_ids_splt[1].as_number())
+
+		obj_prp << hash_table.new()
+		_if a_base_rec _isnt _unset _andif a_chg_rec _isnt _unset
+		_then 
+			val_diff << ""
+			_local diffs << property_list.new_with(_scatter a_chg_rec.compare_substructure(a_base_rec, .ds_view)[2])
+
+			_for dtyp , a_dif _over diffs.fast_keys_and_elements() 
+			_loop
+				_if dtyp _is :att
+				_then
+					obj_prp[a_dif[1]] << write_string(a_dif[3] )
+				_elif dtyp _is :geom
+				_then
+					obj_prp[a_dif[1]] << a_dif[2]
+				_endif
+			_endloop
+		_endif
+		
+		_if a_base_rec _isnt _unset _andif a_chg_rec _isnt _unset _andif
+		    obj_prp.empty? _andif .ds_view.current_alternative_details.alternative_name <> l_split_dtls[2]
+		_then
+			_self.show_message("No Physical Attributes Differs / Join Fields Differs..")
+			_return 
+		_elif .ds_view.current_alternative_details.alternative_name = l_split_dtls[2]
+		_then 
+			dsn_name << "** "+dsn_name
+		_elif obj_prp.empty?
+		_then
+			# skip
+		_endif 
+		
+		_if a_chg_rec _isnt _unset 
+		_then			
+			_for i_fld _over a_chg_rec.visible_field_names.fast_elements()
+			_loop
+				l_val << a_chg_rec.perform(i_fld)
+				
+				obj_dtls[a_chg_rec.field(i_fld).external_name] << l_val.write_string
+				obj_dtls_keys[a_chg_rec.field(i_fld).external_name] << i_fld
+			_endloop
+			_self.activate_object_details(obj_dtls,dsn_name,obj_prp,obj_dtls_keys)
+		_else
+			_self.show_message("This record is not exist in this design / Removed")
+		_endif
+	_protection
+		tmp_rep_vw.discard()
+	_endprotect
+	
+_endmethod
+$
+#_pragma(classify_level=basic, topic={ged_conflict_locator})
+#_method ged_conflict_locator_gui_plugin.add_to_display_designs()
+#	## 
+#	##
+#	
+#	l_split_dtls << .items[:current_obj].split_by(",")
+#	alt_full_path << l_split_dtls[2].split_by("|")
+#	_if _not alt_full_path.empty?
+#	_then
+#		alt_path << alt_full_path[alt_full_path.size]
+#	_else
+#		alt_path << "|"
+#	_endif
+#	
+#	schm_id << swg_dsn_user_alternative_control.alt_name_to_id(.ds_view,alt_path)
+#	_if schm_id _is _unset
+#	_then
+#		_self.show_message("The Non-Design cannot be add to the displayed designs ")
+#		_return 
+#	_endif 
+#	schm    << swg_dsn_admin_engine.view.collections[:swg_dsn_scheme].at(schm_id)
+#	
+#	si << swg_dsn_scheme_renderer.scheme_info 
+#
+#	# If already in the presentation, remove from selection here. 
+#	eq << equality_set.new_from({schm}) 
+#	_for i _over si.fast_elements() 
+#	_loop
+#		_if i.scheme.is_valid? _andif  
+#		    eq.includes?(i.scheme) 
+#		_then 
+#			eq.remove(i.scheme)
+#			_self.show_message("This Design Already Added..")
+#		_endif 
+#	_endloop 
+#
+#	schemes << rope.new_for(eq.size)
+#	_for a_scheme _over eq.fast_elements() 
+#	_loop 
+#		schemes.add({a_scheme, _unset, a_scheme.id}) 
+#	_endloop
+#	
+#	swg_dsn_scheme_renderer.add_schemes(schemes)
+#	 
+#_endmethod
+#$
+
+#_pragma(classify_level=basic, topic={ged_conflict_locator})
+#_method ged_conflict_locator_gui_plugin.reset_display_designs()
+#	## 
+#	## 
+#	swg_dsn_scheme_renderer.set_scheme_list({})
+#_endmethod
+#$
+
+#_pragma(classify_level=basic, topic={ged_conflict_locator})
+#_method ged_conflict_locator_gui_plugin.open_display_designs()
+#	## 
+#	##
+#	_for i_app _over {:ged_sweo_dm_eo_dist_user,:ged_sweo_dm_eo_dist_cpp,:ged_sweo_dm_eo_dist_lv_dig,:ged_sweo_dm_eo_cs_user,:ged_sweo_dm_eo_grid_user,:ged_sweo_dm_eo_gen_user}.fast_elements()
+#	_loop
+#		_if (l_app << smallworld_product.application(i_app)) _isnt _unset _then _leave _endif  
+#	_endloop 
+#	
+#	_if l_app _isnt _unset
+#	_then
+#		l_app.plugin("dm_design_browser").design_manager.activate_presentation_menu()
+#	_endif
+#	
+#_endmethod
+#$
+
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.go_to_object()
+	## 
+	##
+	_try
+		l_splt << .items[:current_id].split_by("-")
+		obj_id   << l_splt[1].as_number()
+		obj_coll << l_splt[2].as_symbol()
+		
+		paf << _self.application #smallworld_product.applications.an_element()
+		paf.plugin(:editor_manager).current_embedded_editor.current_record << .ds_view.collections[obj_coll].at(obj_id)
+		paf.plugin(:editor_manager).current_embedded_editor.goto_primary_spatial_context()
+	_when error 
+		
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.export_button_enable_disable_function(p_flag?)
+	## 
+	## button enabling and disabling.
+	
+	_if .items[:export] _isnt _unset _andif p_flag?
+	_then
+		.items[:export].enabled? << _true
+	_elif .items[:export] _isnt _unset _andif _not p_flag?
+	_then 
+		.items[:export].enabled? << _false
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.export_to_csv()
+	## 
+	## Method Write the data to CSV
+
+	_self.busy? << _true
+	
+	tdir << system.getenv("TEMP").default(system.temp_directory_name).default("C:\TEMP")
+
+	t << system.time_now().write_string
+	fname << system.pathname_down(tdir,"Object history_"+t+".csv")
+
+	_catch :file_error
+		_handling error _with
+		_proc(cond)
+			_throw :file_error
+		_endproc
+		a_file << external_text_output_stream.new(fname)
+	_endcatch
+
+	_if a_file _is _unset
+	_then
+		condition.raise(:user_error, :string,
+				"Unable to write to file " + fname +
+					" - make sure that the file is not already in use.")
+	_endif
+
+	header_info << _self.format_info.as_simple_vector()
+	content << _self.list_item_selection()
+	
+	ok? << _false 
+	_protect
+		a_file.write(",,,", "Object history", newline_char)
+		a_file.write_list_with_separator(header_info,",")
+		a_file.write(%newline)
+
+		_for a_record_info _over content.fast_elements()
+		_loop
+			a_file.write_list_with_separator(a_record_info,",")
+			a_file.write(%newline)
+		_endloop
+
+		ok? << _true 
+	_protection
+		a_file.close()
+	_endprotect
+
+	_if ok?
+	_then
+		system.do_command("cmd /c start Explorer " +  " " + %" + fname +%")
+	_endif
+	
+	_self.busy? << _false
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_gui_plugin.list_item_selection()
+	## 
+	## Exporting Informations.
+	##
+	
+	_local value_rope << rope.new()
+	
+	l_cnflct_datas << .items[:cnflct_ids]
+	
+	_for i_ids,i_infos _over l_cnflct_datas.fast_keys_and_elements()
+	_loop		
+		l_split_objs << i_ids.split_by("-")
+		l_obj_id   << l_split_objs[1]
+		l_obj_name << .ds_view.collections[l_split_objs[2].as_symbol()].external_name
+		
+		_for l_infos _over l_cnflct_datas[i_ids].fast_elements()
+		_loop
+			record_info << rope.new()
+			l_data << l_infos.split_by(",")
+			
+			record_info.add_last(l_obj_id)
+			record_info.add_last(l_obj_name)
+			
+			sv << {1, 3, 5, 6, 7, 8}
+			_for a_num _over sv.fast_elements()
+			_loop
+				record_info.add_last(l_data[a_num])
+			_endloop
+			
+			value_rope.add_last(record_info)
+		_endloop
+	_endloop
+
+	_return value_rope
+_endmethod
+$

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?> 
+<search_config>
+  <query name="asset_id_query" class="fields_find_component">
+    <collection name="eo_isolating_eqpt" /> 
+    <collection name="eo_power_xfrmr" /> 
+    <collection name="eo_3w_power_xfrmr" /> 
+    <collection name="eo_protective_eqpt" /> 
+    <collection name="eo_composite_switch" /> 
+    <collection name="ed_pole" /> 
+    <field name="asset_id" /> 
+    <field name="device_type" /> 
+  </query>
+  <query name="circuit_query" class="fields_find_component">
+    <collection name="eo_circuit" /> 
+    <field name="circuit_id" /> 
+    <field name="name" /> 
+    <field name="number" /> 
+    <field name="originating_substations" join_field_name="name" prompt_id="originating_substation" /> 
+    <field name="operating_company" />
+  </query>
+  <query name="coordinate_query" class="coordinate_find_component" /> 
+  <query name="design_query" class="design_find_component">
+    <collection name="swg_dsn_scheme" /> 
+    <field name="project" join_field_name="name" /> 
+    <field name="name" /> 
+  </query>
+  <query name="isolating_equipment_query" class="fields_find_component">
+    <collection name="eo_isolating_eqpt_inst" /> 
+    <field name="device_type" /> 
+    <field name="circuit_id" /> 
+    <field name="name" /> 
+	<field name="network_type" /> 
+	<field name="gp_dt_no" /> 
+	<field name="status" /> 
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="power_xfrm_query" class="fields_find_component">
+    <collection name="eo_power_xfrmr_inst" /> 
+    <field name="device_type" /> 
+    <field name="circuit_id" /> 
+    <field name="name" /> 
+	<field name="alias"/>
+	<field name="gp_dt_no" />
+	<field name="gp_dt_code"/>		
+	<field name="network_type" /> 
+	<field name="status" /> 
+	<field name="gp_feeder_code1"/>
+	<field name="gp_feeder_code2"/>	
+	<field name="gp_usage"/>
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="protective_eqpt_query" class="fields_find_component">
+    <collection name="eo_protective_eqpt_inst" /> 
+    <field name="device_type" /> 
+    <field name="circuit_id" /> 
+    <field name="name" /> 
+	<field name="status" /> 
+	<field name="network_type" />
+	<field name="nominal_voltage_pp"/>	
+  </query>
+  <query name="sub_substation_query" class="fields_find_component">
+    <collection name="sub_substation" /> 
+    <field name="name" /> 
+    <field name="number" /> 
+    <field name="type" /> 
+    <field name="class" /> 
+	<field name="gp_station_code"/>
+	<field name="gp_station_voltage"/>
+  </query>
+  <query name="eo_cable_segment_inst_query" class="fields_find_component">
+    <collection name="eo_cable_segment_inst" /> 
+    <field name="name" /> 
+    <field name="gp_feeder_code" /> 
+    <field name="gp_dt_no" /> 
+    <field name="network_type" /> 
+	<field name="gp_conductor_type"/>
+	<field name="status" />
+	<field name="mounting"/>
+	<field name="circuit_id"/>
+	<field name="nominal_voltage_pp"/>
+  </query>
+   <query name="eo_wire_segment_inst_query" class="fields_find_component">
+    <collection name="eo_wire_segment_inst" /> 
+    <field name="name" /> 
+	<field name="alias"/>
+    <field name="gp_feeder_code" /> 
+    <field name="gp_dt_no" /> 
+    <field name="network_type" /> 
+	<field name="gp_conductor_type"/>
+	<field name="status" /> 
+	<field name="mounting"/>
+	<field name="circuit_id"/>
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="eo_connector_segment_inst_query" class="fields_find_component">
+    <collection name="eo_connector_segment_inst" /> 
+    <field name="status" /> 
+    <field name="gp_type" /> 
+    <field name="gp_station_name" /> 
+    <field name="mounting" /> 
+	<field name="network_type"/>
+	<field name="alias"/>
+	<field name="circuit_id"/>
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="eo_connector_point_inst_query" class="fields_find_component">
+    <collection name="eo_connector_point_inst" /> 
+    <field name="device_type"/>
+	<field name="status"/>
+	<field name="name"/>
+    <field name="network_type" /> 
+	<field name="mounting" />
+	<field name="alias"/>
+	<field name="circuit_id"/>
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="ed_pole_query" class="fields_find_component">
+    <collection name="ed_pole" /> 
+    <field name="number"/>
+    <field name="class" /> 
+	<field name="usage"/>
+	<field name="material"/>
+	<field name="status" /> 
+	<field name="gp_voltage_level"/>
+	<field name="gp_pole_type"/>
+	<field name="gp_dt_no"/>
+	<field name="gp_network_align"/>
+	<field name="gp_pole_assembly"/>
+  </query>
+  <query name="ed_cabinet_query" class="fields_find_component">
+    <collection name="ed_cabinet" /> 
+    <field name="gp_station_name"/>
+	<field name="gp_dt_no"/>
+    <field name="number"/>
+	<field name="type"/>
+	<field name="status"/>
+	<field name="rated_voltage"/>
+	<field name="gp_purpose"/>
+  </query>
+  <query name="eo_composite_switch_query" class="fields_find_component">
+    <collection name="eo_composite_switch" /> 
+    <field name="device_type"/>
+	<field name="status"/>
+	<field name="mounting"/>
+    <field name="network_type" /> 
+	<field name="gp_station_name" />
+	<field name="nominal_voltage_pp"/>
+  </query>
+  <query name="eo_service_point_query" class="fields_find_component">
+    <collection name="eo_service_point" /> 
+    <field name="status"/>
+	<field name="gp_dt_no" />
+	<field name="phasing"/>
+	<field name="circuit_id"/>
+    <field name="network_type" /> 
+  </query>
+  <query name="eo_service_connection_query" class="fields_find_component">
+    <collection name="eo_service_connection" /> 
+    <field name="premise_id" /> 
+  </query>
+  <query name="eo_meter_query" class="fields_find_component">
+    <collection name="eo_meter" /> 
+    <field name="status"/>
+	<field name="network_type"/>
+	<field name="mounting" /> 
+    <field name="device_type" /> 
+    <field name="gp_feeder_name" /> 
+    <field name="gp_station_name" /> 
+	<field name="gp_type" />
+	<field name="gp_dt_no"/>
+	<field name="number"/>
+	<field name="nominal_voltage"/>
+	<field name="serial_number"/>
+  </query>
+  <query name="building_query" class="fields_find_component">
+    <collection name="building" /> 
+    <field name="id" /> 
+	<field name="gp_source_uid_no" /> 
+  </query>
+  
+</search_config>

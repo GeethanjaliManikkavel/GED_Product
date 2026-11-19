@@ -1,0 +1,446 @@
+#% text_encoding = iso8859_1
+# ************************************************************ 
+#							       
+# (c) 2005-2014 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************ 
+
+_package sw
+$
+remex(:eo_service_connection)
+$
+_pragma(classify_level=restricted)
+########################################################################
+##
+## eo_service_connection exemplar - represents a customer in an
+## external database. Premise ID is foreign key to the external
+## Customer table. 
+##
+########################################################################
+def_slotted_exemplar(:eo_service_connection,
+	{},
+	{:cs_rwo_record, :eo_service_usage_mixin, :eo_customer_relationship_mixin})
+$
+
+_pragma(classify_level=advanced)
+_method eo_service_connection.cs_soft_joins
+	## Defines soft join relationships.
+	
+	_local soft_joins << _super(cs_rwo_record).cs_soft_joins
+	
+	soft_joins.add_all_last(_super(eo_customer_relationship_mixin).cs_soft_joins)
+	
+	_return soft_joins
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.has_generation??
+	## 
+	## Return true if the customer associated with self has generation
+	## capacity, false if it hasn't, maybe if unknown.
+	##
+
+	usage          << _self.untranslated_value_for ( :usage )
+	has_generation << equality_property_list.new_with ( "Both", _true,
+							    "Generation", _true,
+							    "Demand", _false,
+							    "Unknown", _maybe )
+
+	>> has_generation[usage]
+	
+_endmethod
+$
+
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.has_demand??
+	## 
+	## Return true if the customer associated with self demands 
+	## capacity, false if it hasn't, maybe if unknown.
+	##
+
+	usage      << _self.untranslated_value_for ( :usage )
+	has_demand << equality_property_list.new_with ( "Both", _true,
+							"Generation", _false,
+							"Demand", _true,
+							"Unknown", _maybe )
+
+	>> has_demand[usage]
+	
+_endmethod
+$
+
+
+#_pragma(classify_level=restricted, usage=redefinable)
+#_method eo_service_connection.critical_customer
+#	##
+#	## This method is meant to be customized for each installation.
+#	## It will provide an API to retrieve the critcal_customer
+#	## field from a Customer table in a separate database.
+#	##
+#	## This default implementation provides an example working
+#	## against the cis_demo_customer table in the EO demonstration
+#	## database.
+#	##
+#	
+#	# In the case of our Demo CIS customer table, there is a
+#	# boolean is_critical field.  The boolean needs to be
+#	# translated to the correct enumerator value for the
+#	# critical_customer field.
+#	
+#	_local customer
+#	_local result << _self.translated_value_for(:critical_customer, "No")
+#	
+#	_if(customer << _self.customers().an_element()) _isnt _unset _andif
+#	   customer.is_critical _is _true
+#	_then
+#		result << _self.translated_value_for(:critical_customer, "Yes")
+#	_endif
+#	
+#	_return result
+#	
+#_endmethod
+#$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.associate_with_service_point ( another_serv_point )
+	## 
+	## Associate SELF with the service point ANOTHER_SERV_POINT,
+	## breaking the association with the current service point
+	##
+	## Return the results of the record transaction
+	##
+
+	data << property_list.new_with( :service_point, another_serv_point )
+	tran << record_transaction.new_update( _self, data,
+					       _self.message(:associate_with_service_point) )
+	>> tran.run()
+_endmethod
+$
+
+#_pragma(classify_level=restricted, usage=redefinable)
+#_method eo_service_connection.usage
+#	##
+#	## This method is meant to be customized for each installation.
+#	## It will provide an API to retrieve the usage from a Customer
+#	## table in a separate database.
+#	##
+#	## This default implementation provides an example working
+#	## against the cis_demo_customer table in the EO demonstration
+#	## datbase.
+#	##
+#	
+#	# In this case, the Demo CIS customer table has the same
+#	# enumerator values.
+#	
+#	_local result << _if _self.gen_capacity _isnt _unset
+#			 _then >> _self.translated_value_for(:usage, "Generation")
+#			 _else >> _self.translated_value_for(:usage, "Unknown")
+#			 _endif 
+#
+#	_local customer_field_name << _self.customer_table_usage_field_name
+#	_local customer << _self.customers().an_element()
+#	
+#	_if customer _isnt _unset
+#	_then
+#		value << customer.untranslated_value_for(customer_field_name)
+#
+#		_if value _isnt _unset
+#		_then 
+#			result << _self.translated_value_for(:usage, value)
+#		_endif 
+#	_endif
+#	
+#	_return result
+#	
+#_endmethod
+#$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method eo_service_connection.type
+	##
+	## This method is meant to be customized for each installation.
+	## It will provide an API to retrieve the type from a Customer
+	## table in a separate database.
+	##
+	## This default implementation provides an example working
+	## against the cis_demo_customer table in the EO demonstration
+	## datbase.
+	##
+	
+	# In this case, the Demo CIS customer table has the same
+	# enumerator values.
+	_local result << _self.connection_type
+	_local customer_field_name << _self.customer_table_connection_type_field_name
+	_local customer << _self.customers().an_element()
+
+	_if customer _isnt _unset 
+	_then
+		value << customer.untranslated_value_for(customer_field_name)
+
+		_if value _isnt _unset
+		_then 
+			result << _self.translated_value_for(:type, value)
+		_endif 
+	_endif
+	
+	_return result
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method eo_service_connection.max_gen_capacity
+	##
+	## This method is meant to be customized for each installation.
+	## It will provide an API to retrieve the type from a Customer
+	## table in a separate database.
+	##
+	## This default implementation provides an example working
+	## against the cis_demo_customer table in the EO demonstration
+	## datbase.
+	##
+	
+	_local customer_field_name << _self.customer_table_max_gen_capacity_field_name
+	_local customer << _self.customers().an_element()
+	_local result
+
+	_for customer _over _self.customers().fast_elements()
+	_loop
+		_local capacity << customer_field_name.send_to(customer)
+
+		_if capacity _isnt _unset
+		_then
+			_if result _is _unset
+			_then
+				result << capacity
+			_else
+				result +<< capacity
+			_endif 
+		_endif 
+	_endloop 
+	
+	_return result.default(_self.gen_capacity)
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method eo_service_connection.cis_profile_class
+	##
+	## Return value provided by customer (if available)
+	##
+	
+	_if _self.premise_id _isnt _unset
+	_then
+		_local customer <<  _self.customers().an_element()
+		_if customer _isnt _unset
+		_then
+			_return customer.cis_profile_class
+		_endif
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.default_class() 
+	##
+	## Return cis_profile_class if not _unset.
+	## If cis_profile_class is _unset, return default_class.
+	## If both are _unset, return default_class of related service_point.
+	##
+	_local result << _self.cis_profile_class
+	
+	_if result _is _unset
+	_then
+		result << _self.default_class
+	_endif
+	
+	_if result _is _unset _andif _self.service_point _isnt _unset
+	_then
+		result << _self.service_point.default_class
+	_endif
+	
+	_return result
+_endmethod
+$
+ 
+_pragma(classify_level=restricted)
+_method eo_service_connection.new_for_customer ( premise_id, service_point, _optional phasing )
+	## 
+	## Insert a new service connection that will represent the
+	## association of SERVICE_POINT with customer PREMISE_ID. If
+	## PHASING is supplied, it will indicate customer is connected
+	## to that phase, otherwise it will default to Unknown
+	##
+	## Return the result of the record transaction
+	##
+
+	col << service_point.source_view.collections[:eo_service_connection]
+	phasing << phasing.default( col.translated_value_for(:phasing, "Unknown") )
+	premise_id_field << _self.eo_customer_foreign_key_field_name
+	data << property_list.new_with( :service_point,         service_point,
+					premise_id_field,       premise_id,
+					:phasing,               phasing )
+	tran << record_transaction.new_insert( col, data, _self.message(:associate_customer) )
+	
+	>> tran.run()	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.service_connections_for_customer ( premise_id, view )
+	## 
+	## Return an rwo_set with any service connections associated with
+	## customer PREMISE_ID, in the database view VIEW
+	##
+
+	premise_id_field   << _self.eo_customer_foreign_key_field_name
+	col                << view.collection(:eo_service_connection)
+	pred               << predicate.eq(premise_id_field, premise_id)
+	serv_conns         << col.select(pred)
+
+	>> rwo_set.new_from(serv_conns)
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_private _method eo_service_connection.update_service_point_style_subcode(_optional p_old_rec)
+	## 
+	## Update the owning service point style subcode field
+	##
+
+	_local l_service_connection << p_old_rec.default(_self)
+	_local l_service_point << l_service_connection.service_point
+	
+	_if l_service_point _isnt _unset
+	_then
+		l_service_point.maintain_style_subcode()
+	_endif 
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.fire_post_insert_actions(_gather p_args)
+	##
+	## This method enables record behaviour to be run on
+	## the record itself after the transaction.
+	## 
+
+	_self.update_service_point_style_subcode()
+	_return _super.fire_post_insert_actions(_scatter p_args)
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.fire_post_update_actions(_gather p_args)
+	##
+	## This method enables record behaviour to be run on the record
+	## itself after the transaction. 
+	##
+
+	_self.update_service_point_style_subcode()
+	_return _super.fire_post_update_actions(_scatter p_args)
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_service_connection.fire_post_delete_actions(_gather p_args)
+	##
+	## This method enables record behaviour to be run on the record
+	## exemplar after the transaction and within the scope of the
+	## transaction.  The method is executed on the examplar for the
+	## deleted record.
+	##
+
+	_self.update_service_point_style_subcode(p_args[1])
+	_super.fire_post_delete_actions(_scatter p_args)
+	
+_endmethod
+$
+
+_pragma(classify_level=basic)
+_method eo_service_connection.get_circuits()
+	##
+	## Return associated circuits
+
+	>> _if ( sp << _self.service_point ) _isnt _unset
+	   _then
+		   >> sp.get_circuits()
+	   _else
+		   >> {}
+	   _endif
+	
+_endmethod
+$
+
+_method eo_service_connection.critical_customer
+	##
+	## This method is meant to be customized for each installation.
+	## It will provide an API to retrieve the critcal_customer
+	## field from a Customer table in a separate database.
+	##
+	## This default implementation provides an example working
+	## against the cis_demo_customer table in the EO demonstration
+	## database.
+	##
+	
+	# In the case of our Demo CIS customer table, there is a
+	# boolean is_critical field.  The boolean needs to be
+	# translated to the correct enumerator value for the
+	# critical_customer field.
+	
+	_local customer
+	_local result << _self.translated_value_for(:critical_customer, "No")
+	
+	_return result
+	
+_endmethod
+$
+_method eo_service_connection.usage
+	##
+	## This method is meant to be customized for each installation.
+	## It will provide an API to retrieve the usage from a Customer
+	## table in a separate database.
+	##
+	## This default implementation provides an example working
+	## against the cis_demo_customer table in the EO demonstration
+	## datbase.
+	##
+	
+	# In this case, the Demo CIS customer table has the same
+	# enumerator values.
+#	_local customer
+#	_local result << _self.translated_value_for(:usage, "Unknown")
+#	_return result
+
+	_if _self.premise_id _isnt _unset 
+	_then
+		l_cis << gis_program_manager.databases[:cis]
+		l_coll << l_cis.collection(:gp_consumer)
+
+		l_pred << l_coll.select(predicate.eq(:gp_inst_no,_self.premise_id))
+		_if (l_rec << l_pred.an_element()) _isnt _unset 
+		_then
+			_if l_rec.gp_solar_consumer? _is _unset 
+			_then
+				result << "Unknown"
+			_elif l_rec.gp_solar_consumer? _is _true 
+			_then
+				result << "PROSUMER"
+			_else
+				result << ""
+			_endif			
+		_endif
+	_endif
+	_return result
+	
+_endmethod
+$
+

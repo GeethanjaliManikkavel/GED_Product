@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<conduit_arrangement width="451" height="450">
+	<conduit spec_name="Duct Bank 1" centrepoint_relative_to_arrangement="225,225 "/>
+	<conduit spec_name="Circle" centrepoint_relative_to_arrangement="122,323 "/>
+	<conduit spec_name="Circle" centrepoint_relative_to_arrangement="328,323 "/>
+	<conduit spec_name="Circle" centrepoint_relative_to_arrangement="123,118 "/>
+	<conduit spec_name="Circle" centrepoint_relative_to_arrangement="328,118 "/>
+</conduit_arrangement>

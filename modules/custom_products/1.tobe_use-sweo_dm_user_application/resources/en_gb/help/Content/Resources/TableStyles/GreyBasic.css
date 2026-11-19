@@ -1,0 +1,706 @@
+/* MadCap Table Style: */
+
+/*<meta Version="9" />*/
+
+mcTableStyle
+{
+	name: GreyBasic;
+	border-collapse: collapse;
+	border-top-style: none;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-bottom-style: solid;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	max-id: 4;
+	cell-padding-left: 12px;
+	cell-padding-right: 12px;
+	cell-padding-top: 8px;
+	cell-padding-bottom: 8px;
+	mc-hide-bottom-ruling: false;
+	margin-left: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	margin-right: 2rem;
+}
+
+mcTableColumnStyle
+{
+	span: 1;
+	name: Column1;
+	id: 0;
+	vertical-align: top;
+}
+
+mcTableHeadStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #ffffff;
+	name: Header1;
+	id: 2;
+	background-color: #2c404d;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #dbe2e9;
+	name: Body1;
+	id: 1;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	id: 4;
+	name: Subsection_Header;
+	type: Manual;
+	background-color: #425666;
+	color: #ffffff;
+	vertical-align: middle;
+	cell-content-style-tag: p;
+	cell-padding-left: 12px;
+	cell-padding-right: 12px;
+	cell-padding-top: 8px;
+	cell-padding-bottom: 8px;
+}
+
+mcTableFootStyle
+{
+	span: 1;
+	separator-style: none;
+	separator-width: 1px;
+	separator-color: #000000;
+	name: Footer1;
+	id: 3;
+}
+
+
+/* Cell Styles: */
+ 
+.TableStyle-GreyBasic
+{
+	border-collapse: collapse;
+	mc-hide-bottom-ruling: false;
+	border-top-style: none;
+	border-top-color: #000000;
+	border-top-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #dbe2e9;
+	border-bottom-width: 1px;
+	margin-left: 2rem;
+	margin-right: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	border-spacing: 0px 0px;
+}
+
+.TableStyle-GreyBasic-Column-Column1
+{
+	
+}
+
+.TableStyle-GreyBasic-Head-Header1
+{
+	
+}
+
+.TableStyle-GreyBasic-HeadI-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadI-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadE-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+	border-bottom-width: 1px;
+	border-bottom-color: #ffffff;
+	border-bottom-style: solid;
+}
+
+.TableStyle-GreyBasic-HeadE-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadF-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+	border-bottom-width: 1px;
+	border-bottom-color: #ffffff;
+	border-bottom-style: solid;
+}
+
+.TableStyle-GreyBasic-HeadF-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadH-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadH-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadD-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+	border-bottom-width: 1px;
+	border-bottom-color: #ffffff;
+	border-bottom-style: solid;
+}
+
+.TableStyle-GreyBasic-HeadD-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadC-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadC-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadB-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadB-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadA-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadA-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-HeadG-Column1-Header1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	color: #ffffff;
+	text-align: left;
+	vertical-align: middle;
+	background-color: #2c404d;
+}
+
+.TableStyle-GreyBasic-HeadG-Column1-Header1 p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-Foot-Footer1
+{
+	
+}
+
+.TableStyle-GreyBasic-FootI-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootI-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootE-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-GreyBasic-FootE-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootF-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-GreyBasic-FootF-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootH-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootH-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootD-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-top-style: none;
+}
+
+.TableStyle-GreyBasic-FootD-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootC-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootC-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootB-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootB-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootA-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootA-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-FootG-Column1-Footer1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-FootG-Column1-Footer1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-Body-Body1
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyI-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyI-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyE-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyE-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyF-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyF-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyH-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyH-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyD-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyD-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyC-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyC-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyB-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyB-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyA-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyA-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyG-Column1-Body1
+{
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyG-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-GreyBasic-Body-Subsection_Header
+{
+	
+}
+
+.TableStyle-GreyBasic-BodyI-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyI-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyE-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyE-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyF-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyF-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyH-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyH-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyD-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyD-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyC-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyC-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyB-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyB-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyA-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyA-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+.TableStyle-GreyBasic-BodyG-Column1-Subsection_Header
+{
+	color: #ffffff;
+	background-color: #425666;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	vertical-align: top;
+}
+
+.TableStyle-GreyBasic-BodyG-Column1-Subsection_Header p
+{
+	color: #ffffff;
+}
+
+

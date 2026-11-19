@@ -1,0 +1,296 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_regulating_eqpt_inst
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Update fields of eo_regulating_eqpt_inst
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.rated_volt
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_rated_voltage.write_string
+	_else
+		_return 
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.rvolt_unit
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_voltage_perunit.write_string
+	_else
+		_return 
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.mfg_year
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_manufactured.write_string
+	_else
+		_return date.now().write_string
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.comm_date
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_acquired.write_string
+	_else
+		_return date.now().write_string	
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.serialno
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.serial_number.write_string
+	_else
+		_return 
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.subtype
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_sub_type
+	_else
+		_return _self.message(:unknown)
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.make
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.manufacturer
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.noofphases
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_no_phases
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.no_capunits
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_no_capacitor_units
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.no_unitpph
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_no_units_perphase
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.no_scappgr
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_no_sc_pergroup
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.no_sreapgr
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_no_sr_pergroup
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.ser_status
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_service_status
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.capid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_capacitor_id
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.kvaratunit
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_kvar_rating_perunit
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.kvarrating
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_kvar_rating
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.r_cappunit
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_rated_capacitance_perunit
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.cur_rating
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_current_rating
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.curra_unit
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_current_rating_per_unit
+	_else
+		_return ""
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.sapequipid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_sap_equipment_id
+	_else
+		_return ""
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_regulating_eqpt_inst.inst_date
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_installation_date.write_string
+	_else
+		_return ""
+	_endif
+_endmethod
+$

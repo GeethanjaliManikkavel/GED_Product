@@ -1,0 +1,23 @@
+#% text_encoding = iso8859_1
+
+_package sw
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+def_slotted_exemplar(:ged_conflict_locator_framework,
+	{},
+	:gui_framework)
+$
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_framework.close()
+	## 
+	## DESCRIPTION : Method to close the framework
+	##
+	## PARAMETERS  : None 
+	##
+	## RETURNS     : None 
+	##
+
+	_super.close()
+_endmethod
+$

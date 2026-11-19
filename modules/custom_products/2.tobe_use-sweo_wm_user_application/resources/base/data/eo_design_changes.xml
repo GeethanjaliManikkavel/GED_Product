@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<ChangedRules>
+
+    <IgnoreTable dataset_name="gis" collection_name="swg_dsn_scheme_relationship" > </IgnoreTable>
+    <IgnoreTable dataset_name="gis" collection_name="cs_audit_history" > </IgnoreTable>
+    <IgnoreTable dataset_name="gis" collection_name="cs_audit_history_alternative" > </IgnoreTable>
+
+    <IgnoreTable dataset_name="electric" collection_name="swg_dsn_scheme_relationship" > </IgnoreTable>
+    <IgnoreTable dataset_name="electric" collection_name="cs_audit_history" > </IgnoreTable>
+    <IgnoreTable dataset_name="electric" collection_name="cs_audit_history_alternative" > </IgnoreTable>
+
+    <ChangedRule getter="yourself" name="Returns object itself" >
+	<ChangedRuleUsages>
+	    <ChangedRuleUsage 
+		dataset_name="gis" collection_name="ds_record" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="gis" collection_name="ds_record" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="ds_record" source="yourself" rule_type="insert">
+	    </ChangedRuleUsage>
+	    <ChangedRuleUsage 
+		dataset_name="electric" collection_name="ds_record" source="yourself" rule_type="update">
+	    </ChangedRuleUsage>
+	</ChangedRuleUsages>
+    </ChangedRule>
+
+</ChangedRules>

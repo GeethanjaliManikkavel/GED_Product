@@ -1,0 +1,3 @@
+#% text_encoding = iso8859_1
+
+:activate_network_analysis_dialog			Analyse Networks...

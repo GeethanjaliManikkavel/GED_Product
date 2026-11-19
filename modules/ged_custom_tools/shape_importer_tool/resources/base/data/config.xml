@@ -1,0 +1,7 @@
+<config>
+  <plugins>
+    
+ <plugin name="shape_importer_tool" class_name="shape_importer_gui_plugin"/>
+
+  </plugins>
+</config>

@@ -1,0 +1,90 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : Network Follower
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To skip the network hypernode
+# record from the circuit viewer and trace(with circuit ID),
+# since the colletcion has the circuit_id field and the
+# internal name refers the the core circuit_id name
+# status value
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=restricted, usage={internal})
+_private _method network_follower.predicated_stop_at_rwo?(rwo)
+	##
+	## If there are predicates, and there is one for RWO, and RWO
+	## passes the test, then return _true, otherwise return _false.
+	##
+
+	# Check for no predicates at all
+	_if .stop_predicates _is _unset _orif _self.pass_rwos.includes?( rwo )
+	_then
+		_return _false
+	_endif
+
+	# Find predicates for this rwo type
+	# Note: rwo_code is for pre- 3.1(0)sp2 compatibility
+	preds << .stop_predicates[rwo.rwo_type]
+	# Changed by Suresh Babu, HMS
+	# FIXME
+	# To skip the network hypernode record from the circuit viewer
+	# and trace(with circuit ID), since the colletcion has the circuit_id field and the
+	# internal name refers the the core circuit_id name status value
+	#_if preds _is _unset
+	_if preds _is _unset _orif {:eo_network_hypernode,:gp_current_transformer,:gp_potential_transformer}.includes?(rwo.rwo_type)
+	_then
+		preds << .stop_predicates[rwo.rwo_code]
+	_endif
+	# End
+	# Evaluate the predicates
+	_if preds _isnt _unset
+	_then
+		_for a_pred _over preds.fast_elements()
+		_loop
+			_if a_pred _is _unset _orif a_pred.test?(rwo)
+			_then
+				_return _true
+			_endif
+		_endloop
+	_endif 
+
+	# Check for global predicates
+	preds << .stop_predicates[:|*|]
+	_if preds _isnt _unset
+	_then
+		_for a_pred _over preds.fast_elements()
+		_loop
+			_try 
+				_if a_pred _isnt _unset _andif a_pred.test?(rwo)
+				_then
+					_return _true
+				_endif
+			_when does_not_understand
+				# ignore
+			_endtry 
+		_endloop
+	_endif
+	
+	_return _false
+	
+_endmethod
+$

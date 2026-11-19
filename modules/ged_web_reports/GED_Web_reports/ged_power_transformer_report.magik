@@ -1,0 +1,146 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+def_slotted_exemplar(:ged_power_transformer_report,{},{ :engine_model })
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_power_transformer_report.new()
+	## 
+	## 
+	>>_clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={task})
+_method ged_power_transformer_report.init()
+	## 
+	## 
+	>>_self 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_power_transformer_report.power_transformer_details()
+	## 
+	## 
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+	_protect 
+		_try _with cond
+			
+			
+			write("ged_power_transformer_report")
+			write("+++ Start Time +++",date_time.now())
+			#handling grid collection
+
+			ev << gis_program_manager.databases[:electric]
+			grid<< ev.collection(:sub_substation).select(predicate.eq(:class,"Transmission/Transmission"))
+			write("+++ grid  +++",grid)
+
+			#creating rope	
+			es<<equality_set.new()
+			#handling ptr specifications
+			
+			ptr_spec << ev.collection(:eo_power_xfrmr_spec).select(predicate.eq(:device_type,"Distribution Transformer"))
+			write("+++ power transfrmr  +++",ptr_spec)
+
+			_for l_ptr_spec _over ptr_spec.fast_elements()
+			_loop
+				write("+++ im in  loop  +++")
+				
+				rap << l_ptr_spec.rated_apparent_power
+				write("+++ reted apprant pwer  +++",rap)
+				
+				_if rap _isnt _unset
+				_then
+					rap_value << rap.value
+					rap_value << rap_value/1000
+					es.add(rap_value)
+				_endif
+			_endloop 	
+			
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Power_Transformer_report")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Power_Transformer_report")
+			_endif
+			
+			file_name << "	\\gis-dev\Development\GED_Reports\GED_Web_Reports\Power_Transformer_report\ged_power_transformer_report.csv"
+
+			
+			l_strm<<external_text_output_stream.new(file_name)
+			
+			l_strm.write("Grid,","Total Count,")
+
+			_for rr _over es.elements()
+			_loop
+				
+				rr1 << rr.write_string + "MVA" + ","
+				l_strm.write(rr1)
+			_endloop
+
+			l_strm.newline()
+			write("+++ ********  +++",grid.size)
+			
+			_for i _over grid.fast_elements()
+			_loop
+				
+				ptr<<i.owned_world_geometries().rwo_set().cs_get_unique_rwo_type(:eo_power_xfrmr_inst)
+				write("+++ 1  +++",ptr)
+				
+				ptr << ptr.select(predicate.eq(:device_type,"Power Transformer"))
+				write("+++ 2  +++",ptr)
+				
+				
+				l_strm.write(i.name.write_string,",",ptr.size.write_string,",")
+				eb<<  equality_bag.new()
+
+				
+				
+				
+
+				_for i_xfrmr _over ptr.elements()
+				_loop
+					
+					capacity << i_xfrmr.existing_assets.an_element().rated_apparent_power
+
+
+					_if capacity _isnt _unset 
+					_then 
+						capacity_value << capacity.value
+
+						capacity_value << capacity_value/1000
+
+
+						
+						eb.add(capacity_value)
+						
+
+					_endif 
+
+				_endloop
+
+
+				
+
+				_for j _over es.fast_elements()
+				_loop
+					l_strm.write(eb.occurrences_of(j),",")
+					
+				_endloop 
+				l_strm.newline()
+				
+			_endloop
+		_when error
+			l_strm.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		l_strm.close()
+	_endprotect
+
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod
+$

@@ -1,0 +1,132 @@
+/* 
+Use standards that work for all browsers. IE & FireFox
+e.g.
+  	background-color:SandyBrown; instead of background-color="SandyBrown";
+*/
+
+/* Styles for form */
+form {
+	max-width:100%; 
+	}
+
+/* Styles for fieldset */
+fieldset {
+	max-width:100%; 
+	}
+
+/* Class styles for tables */
+table.outer {
+	border-width:2px;
+	width:500;
+	border-style:solid;
+	border-color:black;
+	border-collapse:collapse;
+	font-family:arial;
+	font-size:12px;
+	}
+
+table.outer td {
+	border-width:2px;
+	border-style:solid;
+	border-color:black;
+	}
+
+table.enumerator {
+	border-width:2px;
+	width:500;
+	border-style:solid;
+	border-color:black;
+	border-collapse:collapse;
+	font-family:arial;
+	font-size:12px;
+	background-color:SandyBrown;	
+	}
+
+table.enumerator td {
+	border-width:2px;
+	border-style:solid;
+	border-color:black;
+	}
+
+table.field_type {
+	border-width:2px;
+	width:250;
+	border-style:solid;
+	border-color:black;
+	border-collapse:collapse;
+	font-family:arial;
+	font-size:12px;
+	background-color:SandyBrown;	
+	}
+
+th {
+	border-width:2px;
+	font-weight:bold;
+	}
+
+table.field_type td {
+	border-width:2px;
+	border-style:none;
+	border-color:black;
+	}
+
+table.field_type th {
+	border-width:2px;
+	border-style:solid;
+	border-color:black;
+	background-color:Peru;
+	}
+
+table.table_fields {
+	border-width:2px;
+	border-style:solid;
+	border-color:black;
+	border-collapse:collapse;
+	font-family:arial;
+	font-size:12px;
+	}
+
+table.table_fields td {
+	border-width:2px;
+	border-style:solid;
+	border-color:black;
+}
+
+table.inner {
+	border-style:none;
+	font-family:arial;
+	font-size:12px;
+	cellspacing:0;
+	cellpadding:0;
+	}
+
+table.inner td{
+	padding: 0px;
+	border-style:none;
+	}
+
+/* Class styles for dd_*_fields  */
+.dd_phys_field {
+    background-color:Pink;
+}
+
+.dd_geom_field {
+	background-color:SpringGreen;
+}
+
+.dd_join_field {
+	background-color:Yellow;
+}
+
+.dd_derived_field {
+	background-color:orange;
+}
+
+[title=True] {
+	font-weight:bold;
+}
+
+/* The following styles only work in IE 7 */
+[mandatory_field=True] {
+	font-weight:900;
+}

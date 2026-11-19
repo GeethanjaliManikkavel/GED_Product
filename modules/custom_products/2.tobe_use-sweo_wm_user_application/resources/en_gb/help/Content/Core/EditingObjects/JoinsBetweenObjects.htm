@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Editing objects" data-mc-conditions="swPrimaryUser.swUser,swPrimaryAdmin.swCommsAdmin,swCoreConfig.swCaseTool" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Joins between objects</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/gev_BasicTable.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Joins between objects</h1>
+                        <p>Objects can be associated in a join relationship. Join relationships can be used in various ways, for example:</p>
+                        <ul>
+                            <li>To represent hierarchical relationships between objects in the real world. For example, counties can be divided administratively into districts, and the districts into parishes.</li>
+                            <li>To represent an object in the real world which has a variable number of components with their own data. For example, a road may consist of several road segments, each with attributes such as speed limit and carriageway width as well as their own centreline geometry. </li>
+                            <li>To provide easy access between database objects. For example, you may want to find the hotels, restaurants or places of interest located on specific roads; or you may want to access a drawing that provides additional information relating to a specific object. </li>
+                            <li>To provide a variable number of geometry attributes for a single object. For example, some roads require a single annotation, while other roads may require a number of annotations.</li>
+                        </ul>
+                        <h2>
+Types of join</h2>
+                        <p>The details and facilities for join relationships are determined by the data modeller, using one of the object's attributes: a <i>join field</i>. Joins can be single (to one object class) or multiple (to one or more object classes); multiple joins can be ordered; joins can be optional, dependent or mandatory:</p>
+                        <table cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdStatusSingleJoin.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In a single join, an object has zero or one joined object.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, in the Smallworld Cambridge Database Gis dataset, a <i>Place of Interest</i> object can have zero or one <i>Drawing</i>; a <i>Road Works</i> object can have zero or one <i>Parent Road Works</i>; in the Electricity dataset, a <i>Supply Point</i> can have zero or one <i>Customer</i>; a <i>Customer</i> can have zero or one <i>Supply Point</i>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdStatusMultipleJoin.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In a multiple join, an object has zero, one or more joined objects.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, a <i>Pub/Restaurant</i> object can have zero, one or more <i>Access Roads</i> and <i>Car Parks</i>; a <i>Road</i> object can have zero, one or more <i>Pub/Restaurants</i>; a <i>Road Works</i> object can have zero, one or more <i>Dependent Road Works</i>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdStatusMultipleJoinOrdered.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In a multiple, ordered join, the joined objects are listed in a particular order.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, a bus route has a number of bus stops along it, which occur in a particular order. If the route changes, you could change the order of the bus stops accordingly.</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <table cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In an optional join, the parent object and the joined objects can exist independently of each other.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, in the Smallworld Cambridge Database, a <i>Road</i> object can have any number of <i>Pub/Restaurants</i> including none, and a <i>Pub/Restaurant</i> object can have any number of <i>Access Roads</i> including none – the <i>Pub/Restaurant</i> and <i>Road</i> objects exist independently of each other. Similarly in the Electricity dataset, <i>Supply Points</i> and <i>Customers</i> can have zero or one joined objects – they exist independently of each other.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In a dependent join, the joined object cannot exist without a parent object.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, in the Smallworld Cambridge Database, the <i>Office</i> object can exist only as an object joined to a <i>Company</i> object; it must have one (and only one) parent <i>Company</i>; however, the <i>Company</i> object can exist with any number of <i>Office</i> objects joined to it, including none.</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <table cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdStatusMandatory.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>In a mandatory join, the parent object must have objects joined to it.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, in the Smallworld Cambridge Database, <i>Travel Details</i> is used as the object via which <i>Pub/Restaurants</i> and <i>Car Parks</i> are joined (a <i>via join</i>): both <i>Pub/Restaurants</i> and <i>Car Parks</i> are joined to <i>Travel Details</i>; <i>Pub/Restaurants</i> and <i>Car Parks</i> are not joined directly to each other; <i>Travel Details</i> has a mandatory join to both <i>Pub/Restaurants</i> and <i>Car Parks</i>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdStatusReadOnly.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                    <p>You cannot edit a read-only join.</p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>For example, in the Smallworld Cambridge Database, the join between <i>Pub/Restaurants</i> and <i>Car Parks</i> is read-only because it is a <i>via join</i>, using <i>Travel Details</i> as the intermediary object.</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <h2>Editing single joins</h2>
+                        <p>To edit a single join <img src="../../Icons/ObjEdStatusSingleJoin.gif" class="icon" />, select the join field (or attribute) in the editor of the parent object then:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/FieldEdButtonList.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>To change the joined record, click <b>Select Joined Record</b> to display a list of available records, select a record in the list, and click <b>OK</b>. The new record replaces the existing record in the join. Where the parent object can be joined to objects of two or more object classes, first select the object class from the <b>Collections</b> list.</p>
+                                    <p>Alternatively, double-click the object you want to add to the join</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonPaste.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Click <b>Paste Record</b> to add the record in the current scrapbook set. The current scrapbook set must contain only one record, of the appropriate type (see <a href="../Scrapbook/Scrapbook.htm">Using the scrapbook</a>). The new record replaces the existing record in the join.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonDelete.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Click <b>Remove Joined Record</b> to remove the record from the join.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonEditObject.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Click <b>Edit/View Joined Records</b> to display the object editor for the joined record.
+<p>To display the geometry of the joined record in the main view, in its editor click <b>Go To Object</b> <img src="../../Icons/buttonGoto.gif" class="icon" />.  If the geometry is in a different map, that map is displayed in the main view, and <b>Object Control</b> displays the contents of that map's world (see <a href="../WorkingWith/WindowsAndWorlds.htm">Maps and views</a>). To return to the previous map in the main view, click <b>Previous</b> <img src="../../Icons/buttonPrevious.gif" class="icon" />.</p><p>To display the joined record in an additional view, click <b>Go To Object in New View </b> <img src="../../Icons/buttonGoToInNewView.gif" class="icon" />.</p></td>
+                            </tr>
+                        </table>
+                        <p>In a read-only single join, you cannot add, remove or paste records.</p>
+                        <h2><a name="EditMultipleJoins"></a>Editing multiple joins</h2>
+                        <p>To edit a multiple join <img src="../../Icons/ObjEdStatusMultipleJoin.gif" class="icon" />, select the join field in the editor of the parent object, then:</p>
+                        <ul>
+                            <li>Click <b>Create New Object</b><img src="../../Icons/JoinFieldEdCreateNewObject.gif" class="icon" /> to create a new record and add it to the join. An editor for the joined object class is displayed, showing the parent in its title bar and including the value for the parent if this field is visible. Enter values for the new record (see <a href="CreatingAndEditingObjects.htm">Creating and editing objects</a>). When you insert the new record into the database, it is shown in the <b>Joined records</b> list. Where the parent object can be joined to objects of two ore more object classes, first select the joined record type.</li>
+                            <li>Click <b>Edit/View Joined Records</b><img src="../../Icons/FieldEdButtonList.gif" class="icon" /> to list all the records joined to the current record. Where the parent object can be joined to objects of two or more classes, first select the object class from the drop-down list box.</li>
+                        </ul>
+                        <p>When editing or viewing joined records, you can:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonEditObject.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Display the object editor for a joined record: select one record in the <b>Joined records</b> list, then click <b>Edit Object</b>.</p>
+                                    <p>Alternatively, right-click in the <b>Joined records</b> list, then click <b>Edit Object</b> on the shortcut menu</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonHighlight.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Highlight joined records in the view: select one or more records in the <b>Joined records</b> list, then click <b>Highlight Selection</b>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonGoto.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Go to joined records in the view: select one or more records in the <b>Joined records</b> list, then click <b>Go To Selection</b>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/FieldEdButtonList.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Add existing records to the join: click <b>Add Records</b>: a list of available records is displayed. Select one or more records, then click <b>OK</b>. The new records are added to the join in addition to any existing records.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonCopy.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Copy records in the join to the current scrapbook set: click <b>Copy Records</b>.</p>
+                                    <p>Alternatively, right-click in the <b>Joined records</b> list, then click <b>Copy Records</b> on the shortcut menu</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonPaste.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Add records from the current scrapbook set: click <b>Paste Records</b>. If the current scrapbook set contains records of different object classes, only the records of the appropriate class(es) are added to the join (see <a href="../Scrapbook/Scrapbook.htm">Using the scrapbook</a>.) The new records are added to the join in addition to any existing records.</p>
+                                    <p>Alternatively, right-click in the <b>Joined records</b> list, then click <b>Paste Records</b> on the shortcut menu</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdButtonReorderRecords.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>In an ordered join, the position of records in the <b>Joined records</b> list is significant. To change the order, click <b>Reorder Records</b>, then select the record in the <b>New Order</b> list and drag it to the required position. Note that sorting or grouping the records by reformatting the <b>Joined records</b> list will change the order that you have defined. </p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ObjEdButtonClear.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Remove records from the join: select one or more records in the <b>Joined records</b> list, then click <b>Clear Joined Records</b>.</p>
+                                    <p>Alternatively, right-click in the <b>Joined records</b> list, then click <b>Clear Joined Records</b> on the shortcut menu</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <p>In a read-only multiple join, you cannot add, remove or paste records.</p>
+                        <p>To reformat the <b>Joined records</b> list:</p>
+                        <h5>Showing, hiding, and reordering columns</h5>
+                        <p>To hide a column, right-click the column header and click <b>Remove This Column</b> on the shortcut menu. </p>
+                        <p>To reorder columns, drag a column header left or right.</p>
+                        <p>You can also use the <b>Manage Columns</b> dialog box to manage the visibility and order of columns: right-click in any header, then click <b>Manage Columns</b> in the shortcut menu.</p>
+                        <p>Changes to the visibility and order of columns persist for the duration of your session.</p>
+                        <h5>Resizing columns</h5>
+                        <p>To resize all of the columns so that you can read the content clearly, right-click in the column header and click <b>Autosize column widths</b> on the shortcut menu. If the table is empty, this resizes the columns according to the column heading; if the table rows have content, the columns are resized to fit that content. The resized columns persist for the duration of your session.</p>
+                        <p>To resize individual columns manually, drag the vertical bar between the column headers.</p>
+                        <h5>Sorting rows</h5>
+                        <p>To sort the objects alphabetically by a column, click the column header. Click again to reverse the order. </p>
+                        <p class="continuation">Alternatively, right-click the heading, then click <b>Sort Ascending</b> or <b>Sort Descending</b> in the shortcut menu.</p>
+                        <h5>Grouping records</h5>
+                        <p>To group the records by a selected attribute, right-click anywhere in the heading, click <b>Group By</b> on the shortcut menu, then select the attribute you want to group the records by. To interrupt a group that is taking a long time, right-click a column header then click <b>Interrupt Sort/Group</b> on the shortcut menu.</p>
+                        <p>To collapse a section of the grouped list, click <img src="../../Icons/iconCollapse.png" />. To expand a section, click <img src="../../Icons/iconExpand.png" />.</p>
+                        <h5>Displaying different units</h5>
+                        <p>To change the units of length and area attributes, right-click anywhere in the heading, click <b>Format</b> on the shortcut menu, click <b>Length</b> or <b>Area</b>, then select the unit to use.</p>
+                        <h5>Filtering the list</h5>
+                        <p>You can filter the list according to the values of any of the attributes, and you can apply more than one filter if required.</p>
+                        <p>
+                            <img src="../../Resources/Snippets/snippet_pix/TableFiltering.png" />
+                        </p>
+                        <p>To filter the list, right-click in the relevant heading, then create a filter by entering a value.</p>
+                        <p>Filtered results are indicated by the filter icon <img src="../../Icons/icon-Filter.gif" class="icon" /><b>Filter</b> in the relevant column heading(s).</p>
+                        <p>To remove a filter, right-click in the column heading again and click  <img src="../../Icons/swift_close.gif" class="icon" />for the filter.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" style="width: 30%;" />
+                            <thead>
+                                <tr class="TableStyle-gev_BasicTable-Head-Header1">
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Filter on ...</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">How to set the filter</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadD-Column1-Header1">Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>) containing specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the characters you want to filter on. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                        <p class="note-info">In the standard configuration, if you do not explicitly enter the asterisk (*) wildcard, which represents multiple characters, it is assumed at the start and end of the value you enter. Your own application may be configured differently, for example so that no leading wildcard is assumed.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">Dr</b> finds <i>Darwin <b class="bold-italic">Dr</b>ive</i> and <i><b class="bold-italic">Dr</b>ummer Street</i>.</p>
+                                        <p><b class="bold-italic">D?y</b> finds <i>Hoa<b class="bold-italic">dly</b> Road</i> and <i><b class="bold-italic">Dry</b> Drayton Road</i>.</p>
+                                        <p><b class="bold-italic">11</b> finds <b class="bold-italic">11</b>, <i>3<b class="bold-italic">11</b></i>, <i>4<b class="bold-italic">11</b>56</i>.</p>
+                                        <p><b class="bold-italic">2?</b> finds <b class="bold-italic">21</b>, <i><b class="bold-italic">23</b>4</i>, <i>1<b class="bold-italic">23</b>4</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>) <i>starting</i> with specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the characters you want to filter on, followed by the asterisk (<b>*</b>) wildcard. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">Dr*</b> finds <i><b class="bold-italic">Dr</b>ummer Street</i>, but not <i>Darwin Drive</i>.</p>
+                                        <p><b class="bold-italic">D?a*</b> finds <i><b class="bold-italic">Dra</b>yton Road</i> and <i><b class="bold-italic">Dia</b>mond Close</i>.</p>
+                                        <p><b class="bold-italic">11*</b> finds <b class="bold-italic">11</b>, <i><b class="bold-italic">11</b>2</i>, but not <i>311</i>.</p>
+                                        <p><b class="bold-italic">2?*</b> finds <b class="bold-italic">21</b>, <i><b class="bold-italic">23</b>4</i>, but not <i>1234</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>)  <i>ending</i> with specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the asterisk wildcard, followed by the characters you want to filter on. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">*ace</b> finds <i>York Terr<b class="bold-italic">ace</b></i> and <i>Granta Pl<b class="bold-italic">ace</b></i>.</p>
+                                        <p><b class="bold-italic">*a?e</b> finds <i>York Terr<b class="bold-italic">ace</b></i>, <i>King's Par<b class="bold-italic">ade</b></i>, <i>Mill L<b class="bold-italic">ane</b></i>, and so on.</p>
+                                        <p><b class="bold-italic">*11</b> finds <b class="bold-italic">11</b>, <i>3<b class="bold-italic">11</b></i>, but not <i>41156</i>.</p>
+                                        <p><b class="bold-italic">*2?</b> finds <b class="bold-italic">21</b>, <i>3<b class="bold-italic">24</b></i>, but not <i>1234</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Enumerated list values (like <i>Road Type</i>)</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Click <img src="../../Icons/buttonDropDownArrow.gif" /> and select the filter value from the dropdown list. </p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1"><b class="bold-italic">A-Road</b> finds all roads with <i>Road Type</i> value <i>A-Road</i>.</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Geometries (like <i>Centreline</i>)</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Click <img src="../../Icons/buttonDropDownArrow.gif" /> and select <i>Has a value</i> or <i>Has no value</i> from the  list.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1"><b class="bold-italic">Has a value</b> finds all objects where a <i>Centreline</i> geometry has been set.</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">Lengths, areas or other numeric values</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <p>Use the operators <b>&lt;</b> (less than), <b>&lt;=</b> (less than or equal to), <b>&gt;</b> (greater than), <b>&gt;=</b> (greater than or equal to), <b>&lt;&gt;</b> (not equal to).</p>
+                                        <p>You can also specify units other than those currently displayed.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">
+                                        <p><b class="bold-italic">&gt; 1km</b> finds roads where the Length is greater than <i>1km</i>.</p>
+                                        <p><b class="bold-italic">&lt;=1500m</b> finds roads where the Length is less than or equal to <i>1.5km</i>.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2>
+Editing dependent joins</h2>
+                        <p>For a dependent join, select the join field in the editor of the parent object, then click <b>Edit/View Joined Records</b><img src="../../Icons/FieldEdButtonList.gif" class="icon" />. A join editor is displayed, listing all the records joined to the current record. If records of different object classes are available in this join field, you can filter the joined records by selecting the object class from the list.</p>
+                        <p>You can create a new record to add to the join: click <b>Create New Object</b><img src="../../Icons/JoinFieldEdCreateNewObject.gif" class="icon" />. An editor for the joined object class is displayed, including the value for the parent. Enter values for the new record (see <a href="CreatingAndEditingObjects.htm">Creating and editing objects</a>). When you insert the new record into the database, it is shown in the <b>Joined records</b> list.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

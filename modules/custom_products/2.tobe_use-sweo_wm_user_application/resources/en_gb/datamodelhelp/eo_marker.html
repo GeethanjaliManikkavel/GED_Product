@@ -1,0 +1,390 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Marker</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Marker</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_marker</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_marker</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Marker Type </td>
+ <td>
+<a href="eo_marker_type.html">
+Enumerator: eo_marker_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: marker_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Installed </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: date_installed<br/>
+ </td>
+	<td>The date at which this specific asset was installed at this specific location</td> </tr>
+	<tr class="dd_phys_field" > <td> Asset ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_asset_id">
+Type: eo_asset_id <br/>
+</a>
+Physical Type: :ds_char16canon(36) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 36<br/>
+Internal Name: asset_id<br/>
+ </td>
+	<td>Unique ID assigned by the company that unambiguously identifies this specific asset, particularly across different IT systems</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 60<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 97<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_accurate_point.html">
+Associated Objects
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_accurate_point.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_accurate_point.html">
+Accurate Point
+</a>
+,
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+,
+<a href="ed_pit.html">
+Pit
+</a>
+,
+<a href="ed_pole_structure.html">
+Pole Structure
+</a>
+,
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+,
+<a href="ed_riser.html">
+Riser
+</a>
+,
+<a href="ed_secondary_bus_enclosure.html">
+Secondary Bus Enclosure
+</a>
+,
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+,
+<a href="ed_vault.html">
+Vault
+</a>
+,
+<a href="eo_accurate_route.html">
+Accurate Route
+</a>
+,
+<a href="eo_building.html">
+Building
+</a>
+,
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="et_pole.html">
+Transmission Pole
+</a>
+,
+<a href="et_structure.html">
+Structure
+</a>
+,
+<a href="et_tower.html">
+Tower
+</a>
+,
+<a href="sub_substation.html">
+Substation
+</a>
+,
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+,
+<a href="ed_conduit.html">
+Simple Conduit
+</a>
+,
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+,
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+,
+<a href="ed_handhole.html">
+Handhole
+</a>
+,
+<a href="ed_junction.html">
+Junction
+</a>
+,
+<a href="ed_manhole.html">
+Manhole
+</a>
+,
+<a href="ed_pad.html">
+Pad
+</a>
+,
+<a href="ed_pole.html">
+Pole
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_dac.html">
+Distribution Automation Controller
+</a>
+,
+<a href="eo_light_relay.html">
+Light Relay
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero10146)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_accurate_point.markers)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: associated_objects<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero10146.html">
+associated_objects!int
+</a>
+</td> <td>
+<a href="int!hetero10146.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero10146.html">
+int!hetero10146
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero10146.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: associated_objects!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

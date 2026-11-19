@@ -1,0 +1,83 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_pole_insertion_tool_activation_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Script for migrating pole data from csv file to Smallworld
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:ged_pole_insertion_tool_activation_plugin)
+$
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_pole_insertion_tool_activation_plugin,
+	## 
+	## 
+	{
+	},
+	{:plugin})
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool_activation_plugin.init( name, framework, _gather properties )
+	## 
+	## 
+
+	_super.init(name, framework, _scatter properties)
+	
+	>> _self 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool_activation_plugin.init_actions()
+	##
+	## Description  :  This method will initiate actions
+	
+
+	_self.add_action(
+		sw_action.new(
+			:pole_insertion_activate_dialog,
+			:engine,          _self,
+			:caption,         _self.message(:title),
+			:short_help_text, _self.message(:short_help_text),
+			:action_message,  :|pole_insertion_activate_dialog()|))
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool_activation_plugin.pole_insertion_activate_dialog()
+	##              
+	## Description  : This method will activate the framework
+	
+	_if(l_fw << _self.get_dialog(:ged_pole_insertion_tool)) _is _unset 
+	_then
+		l_fw << ged_pole_insertion_tool.new(:ged_pole_insertion_tool,_self,
+						    :resource_module_name,_self.module_name,
+						    :title,_self.message(:title) )
+		
+		_self.cache_dialog(:ged_pole_insertion_tool ,l_fw )
+	_endif	
+	l_fw.activate()
+	
+_endmethod
+$

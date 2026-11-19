@@ -1,0 +1,129 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+_pragma(classify_level=basic, topic=job_detail_gui)
+_method dm!design_tab_framework.transition_state(new_state,st)
+        ## 
+        ## Performs the state transition to NEW_STATE from its current
+        ## status. 
+        ## 
+
+        # Handler for test integration of finished changes confirmation prompt.
+        # This confirmation prompt should only appear on initiation of
+        # a Test Integration, to continue with activation of the Test
+        # Integration dialog to still display the test integration
+        # results for a design set phase with changes that result from
+        # a finished design. This handler returns _unset to signal the
+        # prompt condition is not handled and thus to force the raising
+        # of the :swg_dsn_cant_integrate_finished_only_change error
+        # condition.
+        _handling swg_dsn_confirm_test_integrate_finished_only_change _with _proc() _return _unset _endproc
+
+        # Handle other conditions accordingly
+
+        _handling swg_dsn_confirm_integrate_changes _with st.swg_dsn_continue_cancel_prompter
+        _handling swg_dsn_confirm_post_scheme_with_increments _with st.swg_dsn_continue_cancel_prompter
+        _handling swg_dsn_confirm_clear_tables_for_integration _with st.swg_dsn_continue_cancel_prompter
+        _handling swg_dsn_confirm_integrate_in_use_finished_change _with st.swg_dsn_yes_no_prompter
+        _handling swg_dsn_confirm_finish_design_set_unposted_changes _with st.swg_dsn_yes_no_prompter
+        _handling swg_dsn_confirm_finish_related_design_unposted_changes _with st.swg_dsn_yes_no_prompter
+        _handling swg_dsn_scheme_out_of_date _with st.swg_dsn_scheme_out_of_date_handler
+        _handling swg_dsn_scheme_modified _with st.swg_dsn_scheme_modified_handler
+        _handling swg_dsn_information _with st.swg_dsn_information_handler
+        _handling user_error _with st.user_error_handler
+        _handling error _with st.error_handler
+
+        # This slot gets updated for every latest right click in the
+        # tree item by calling right_click_notifier_in_dsn() and
+        # right_click_notifier_in_phase() methods.
+        sch << .gui_items[:scheme]
+        _if sch.is_kind_of?(swg_dsn_scheme) _andif sch.locked_by_field?
+        _then
+                # This scheme is locked by field and so cannot perform state
+                # transition
+                condition.raise(:locked_by_field_and_cannot_state_transit)
+                
+        _elif sch.is_posted_and_moving_to_cancelled_state?(new_state)
+        _then 
+                _if _not _self.framework.show_question(
+                                 _self.message(:yes),
+                                 _self.message(:no),
+                                 _self.message(:cancel_posted_scheme,
+                                               sch.project_and_scheme_name,
+                                               sch.status, new_state))        
+                _then
+                        _return _false
+                _endif 
+        _elif _not _self.application.show_question(_self.message(:yes), _self.message(:no),
+                                                 _self.message(:confirm_scheme_state_transition,
+                                                               sch.project_and_scheme_name,
+                                                               sch.status, new_state))
+        _then
+                _return _false
+        _endif
+	## GED Upgrade
+	#swg_dsn_admin_engine.validate_system_state()
+        #_self.application.plugin(:dm_scheme_state_transition).transition_state(new_state)
+	## END Changes
+        _protect
+                # set the cursor status to busy
+                _self.application.busy? << _true 
+                src << _self.action(:options).value 
+                swg_dsn_admin_engine.find_and_perform_transition(sch,sch.status,new_state)
+        
+                _if .gui_items[:scheme].is_kind_of?(swg_dsn_scheme)
+                _then
+                        # If it is scheme, no need to refresh phase tree
+                        # There is a need to set the old filter only, even the tree is
+                        # refreshed in the call made to admin engine.
+                        _self.action(:options).value << src
+                        .gui_items[:pull_source] << src
+                        # After setting the filter to old value , then refresh the tree
+                        # with that source.
+                        _self.changed(:design_tree_generator,:renew)
+                        
+                        # Expand the design tree if it has child elements
+                        
+                        # In some cases, the design will be closed as part of state
+                        # transitions. When the design closes, the design tree will be 
+                        # empty.So, the design tree should be checked if it has at least
+                        # one element in it.
+                        _if .gui_items[:result_design_tree].tree_manager.number_of_children >= 1
+                        _then
+                                # Expanding to one level after state change than compressing
+                                # the tree
+                                .gui_items[:result_design_tree].tree_manager.nth_child(1).expanded? << _true
+                        _endif
+                                                
+                _elif .gui_items[:scheme].is_kind_of?(swg_dsn_build_phase)
+                _then # If it is phase, no need to refresh design tree
+                        _self.changed(:phase_tree_generator,:renew)
+                _endif
+        _protection
+                # Set the cursor status back to normal
+                _self.application.busy? << _false        
+        _endprotect
+_endmethod
+$

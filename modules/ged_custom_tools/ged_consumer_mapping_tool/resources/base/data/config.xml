@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<!-- ######################################################################## -->
+<!--                                                                          -->
+<!--        I N F O T E C H    E N T E R P R I S E S    L I M I T E D         -->
+<!--                                                                          -->
+<!--        Product: TREDAS					      -->
+<!--                                                                          -->
+<!--        Copyright (c) 2014 IEL,all rights reserved.   			      -->
+<!--                                                                          -->
+<!--  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --> 
+<!--                                                                          -->
+<!-- Name of the object :   config.xml                                                  -->
+<!-- Creation Date      :  27/02/14                                                  -->
+<!-- Creator Name       :   Meghana                                                 -->
+<!-- Version No.        :  1.0                                                   -->
+<!--                                                                          -->
+<!-- Major changes                                                            -->
+<!-- =============                                                            -->
+<!-- Date          Name               Change description                      -->
+<!--                                                                          -->
+<!--                                                                          -->
+<!-- ######################################################################## -->
+
+<config>
+    <plugins>
+	<plugin name="mapping_plugin" class_name="ged_consumer_mapping_tool_gui_plugin"/>
+    </plugins>
+</config>

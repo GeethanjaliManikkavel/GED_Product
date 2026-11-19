@@ -1,0 +1,6 @@
+#% text_encoding = iso8859_1
+
+:external_name GED RMU Network Type and Voltage
+:no_network    Mismatch Network Type
+:no_volt       Mismatch Voltage
+:no_match      Mismatch record Network Type or Voltage

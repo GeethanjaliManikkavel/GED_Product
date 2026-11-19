@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<config>
+    <plugins>
+	<plugin name="land_activation" class_name="ged_land_activation_tool"/>
+    </plugins>
+</config>

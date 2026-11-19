@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!-- this file configures the plugins that are available to the object_editor -->
+
+<config base ="sweo_dm_user_application.eo_object_editor_config">
+    <plugins>
+		<plugin name="cs_embedded_soft_joins" class_name="eo_light_relay_embedded_soft_joins_plugin" />	
+    </plugins>
+</config>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Circuits" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Building circuits</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+ 
+	<param name="ALink Name" value="Creating and building circuits">
+	<param name="ALink Name" value="Building circuits">
+ -->
+                        <h1><a name="187222"></a>Building circuits</h1>
+                        <p>A circuit is built by tracing downstream from the specified circuit sources until the trace reaches a boundary object. All of the electrically connected objects fed by the circuit source(s), and all the structures that support them, are associated with the circuit. The electrical objects all have a <i>Circuit ID</i> attribute that is automatically populated when the circuit is built.</p>
+                        <p>To create and build a circuit, you need to:</p>
+                        <ol>
+                            <li value="1">Create a <i>Circuit</i> object.</li>
+                            <li value="2">Identify the <i>Circuit Source</i>(s) and associate them with the <i>Circuit</i>.</li>
+                            <li value="3">Optionally, define any additional <i>Circuit Stoppers</i>.</li>
+                            <li class="note_tip" value="4">You can use Circuit Stoppers to resolve any ambiguous circuit associations for de-energised network between two or more circuits.</li>
+                            <li value="5">Build the circuit: you can use the <b>Circuit Builder</b> tool or you can use a Quality Manager activity.</li>
+                        </ol>
+                        <h2>Creating a Circuit</h2>
+                        <p>To create a new Circuit object:</p>
+                        <ol>
+                            <li value="1">Display the Circuit editor.</li>
+                            <li value="2">In the Circuit editor, enter a value for the <i>Circuit ID</i>.</li>
+                            <li value="3">Enter any other details, such as the <i>Operating Company</i> if required, and then click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" />.</li>
+                        </ol>
+                        <p>If you do not specify a value for the <i>Extent Buffer</i>, a default value of <i>25m</i> is supplied. This is used in the creation of the <a targets="circuitExtents" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="circuitExtents"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Circuit Extents that you see in the view</a>. You can change the size of the buffer if required, but you should not delete the value, otherwise the circuit extent will not be created and will not be drawn in the map. If you alter the size of the <i>Extent Buffer</i>, you will only see the new extent when the circuit is rebuilt.</p>
+                        <div class="exp_toggler_white" style="display: none;" data-mc-target-name="circuitExtents">
+                            <img src="images/ExtentBuffer.gif" />
+                        </div>
+                        <h2>Adding a Circuit Source to the Circuit</h2>
+                        <ol>
+                            <li value="1">In the view, select the equipment that you want to use as the circuit source (this might be an Energy Source object in the map, or a Circuit Breaker in the internal world of a substation), then right-click and click <b>Copy to Scrapbook</b> in the shortcut menu.</li>
+                            <li value="2">In the Circuit editor, click in the <i>Circuit Sources</i> field, then click <b>Create New Object</b><img class="icon" src="../../Icons/JoinFieldEdCreateNewObject.gif" />.</li>
+                            <li value="3">In the Circuit Source editor, click in the <i>Asset</i> field then click <b>Paste Record</b></li>
+                            <img class="icon" src="../../Icons/buttonPaste.gif" />.
+<li value="4">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" /> on the toolbar.</li></ol>
+                        <p>You can define more than one circuit source for a circuit, for example if you are creating a meshed network.</p>
+                        <h2>Defining Circuit Stoppers</h2>
+                        <p>The circuit build will stop at configured boundary objects, such as open switches or objects that are circuit sources for downstream circuits. If required, you can also specifically identify an individual  object as a Circuit Stopper if you want to limit the extent of the circuit, or to ensure the correct circuit associations for de-energised network. </p>
+                        <p>To add a Circuit Stopper to the circuit:</p>
+                        <ol>
+                            <li value="1">In the view, select the object that you want to use as the circuit stopper, then right-click and click <b>Copy to Scrapbook</b> in the shortcut menu.</li>
+                            <li value="2">In the Circuit editor, click in the <i>Circuit Stoppers</i> field, then click <b>Create New Object</b><img class="icon" src="../../Icons/JoinFieldEdCreateNewObject.gif" />.</li>
+                            <li value="3">In the Circuit Stopper editor, click in the <i>Asset</i> field then click <b>Paste Record </b><img class="icon" src="../../Icons/buttonPaste.gif" />.</li>
+                            <li value="4">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" /> on the toolbar.</li>
+                        </ol>
+                        <h3><a name="Resolvin"></a>Resolving ambiguous circuit associations for de-energised network</h3>
+                        <p>When de-energised network is located between more than one circuit, and is connected to these circuits via open devices, circuit building will stop at these open devices, and the de-energised network won't be assigned to a circuit.</p>
+                        <p>For example, in this picture, <i>Circuit 1</i> and <i>Circuit 2</i> each have an open switch, and we have de-energised network, which is not associated with either circuit, between the two switches.</p>
+                        <p>
+                            <img src="images/CircuitStopperResolveAssocs_1.png" />
+                        </p>
+                        <p>To resolve this, you can identify the circuit boundaries by placing a Circuit Stopper between the two circuit sources (typically, you would identify one of the open devices as the Circuit Stopper), so that, when the circuits are rebuilt, the de-energised network will be assigned to a circuit. In this example, we have placed the Circuit Stopper on the open switch nearest the <i>Circuit 1</i> source.</p>
+                        <p>
+                            <img src="images/CircuitStopperResolveAssocs_2.png" />
+                        </p>
+                        <p>For more about handling de-energised network, see <a href="eoDeenergised.htm" class="MCXref xref">De-energised network</a>.</p>
+                        <h2><a name="BuildCircuits"></a>Building the circuit</h2>
+                        <p>Circuit building uses a series of quality routines, first to validate the circuit source and boundary objects and to trace the network, then, if that is successful, to validate the network by correcting flow direction, checking for unfed network or network loops and so on. Circuit building also automatically handles de-energised network components and sets the <i>Normally Energised</i> value for phases on de-energised network objects to <i>False</i>.
+</p>
+                        <p>You can build the circuit using the Circuit Builder tool, or by using the Electrical Network activity in Quality Manager: both options run a similar set of validation checks. </p>
+                        <p>Using the Circuit Builder tool</p>
+                        <ol>
+                            <li value="1">In the Circuit editor (or Circuit Source editor), click <b>Circuit Builder</b><img class="icon" src="../../Icons/buttonBuildCircuit.gif" /> on the toolbar.</li>
+                            <li value="2">If you want to create circuit sections as well, under <b>Circuit Sectioning</b>:</li>
+                            <ul>
+                                <li>To create circuit source sections, select the <b>Build Circuit Source Sections</b> check box.</li>
+                                <li>To create isolatable sections, select the <b>Build Isolatable Sections</b> check box.</li>
+                            </ul>
+                            <li class="continuation">Clear the check boxes if you do not want to build circuit sections.</li>
+                            <li value="3">Click <b>Build Circuit</b>.</li>
+                            <li class="continuation">While the circuit is being built, you can see the progress in the <b>Build log</b>. (A copy of the build log is created locally.) You can see which quality checks have been run, and are informed if any flags are created in Quality Manager.</li>
+                            <li class="continuation">To interrupt the process, click <b>Stop</b>.</li>
+                            <li value="4">Close the <b>Circuit Builder</b> dialog box when the circuit build is complete.</li>
+                        </ol>
+                        <p class="note_tip">When you build the circuit in this way, it includes 'future' network in the circuit, that is, equipment, conductors and structures with a <i>Lifecycle Status</i> of <i>Proposed Install</i> or <i>Installed</i>. 'Future' equipment and conductors are included in the <i>Equipment</i> and <i>Line Segments</i> joins. These objects are listed in the <b>Object Relationships</b> of the circuit, under <i>Future Objects</i>. Likewise, the <b>Object Relationships</b> for these future objects list the circuit in the <i>Future Circuits</i> list. </p>
+                        <p>Using Quality Manager:</p>
+                        <ol>
+                            <li value="1">Start the Quality Manager: on the task bar, click <b>Quality Manager</b>.</li>
+                            <li value="2">Select the <i>Electrical Network</i> activity.</li>
+                            <li value="3">In the <b>Source objects</b> list, select <b>Design changes</b> or <b>Circuit</b>. If you select Circuit, choose which circuit you want to build and validate.</li>
+                            <li value="4">Click <b>Run quality checks</b><img class="icon" src="../../Icons/buttonRunQM.gif" />.</li>
+                        </ol>
+                        <p>If the circuit build raises quality flags, you should inspect them in Quality Manager so that you can investigate and resolve any problems.</p>
+                        <p>Depending on your working practices, your application may be configured to include another activity such as <i>Electrical Network (current state)</i>. This also builds the circuit, but specifically on the current state of the network, that is, the network without proposed changes. This circuit build is most likely to be used when you are validating errors that might be raised on a state transition.</p>
+                        <p>For more about using Quality Manager, see <a href="../../Core/QualityManager/swQualityManager.htm" class="MCXref xref">Quality Manager</a>.</p>
+                        <p>If you subsequently make any changes to the network, for example by adding a lateral, replacing the assets at an installation or adding a new circuit source, you need to rebuild the affected circuits. Follow the same procedure for rebuilding.</p>
+                        <p>When you build a circuit or if the rebuild changes the circuit, the <i>Date Last Updated</i> field is updated automatically. (You can also change this directly if required.)</p>
+                        <p class="note_info">If your application is configured to use a <i>Publish Proposed</i> state model, which allows you to publish proposed changes to the top alternative of your database, without making them current, you must rebuild circuits in the future network state before they are built in the current network state. This is usually ensured by state transitions, but if this is not configured in your state model, you must manually rebuild modified circuits in your design before you publish the changes.</p>
+                        <hr class="end-of-article" width="100%" size="0" align="center" />
+                        <p>For a worked example, see <a href="eoExampleCircuitBuild.htm">Example: creating and building a simple circuit</a>.</p>
+                        <p>See <a href="eoMeshedNetworks.htm">Meshed networks</a> for some illustrations of more complex networks.</p>
+                        <!--
+ <object id="ALink1" width="0" height="0" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Quality Manager">
+</object> --> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

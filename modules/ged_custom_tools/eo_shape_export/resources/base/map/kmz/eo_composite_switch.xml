@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kmz">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="device_type" external_name="Device Type" out_name="device_type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="status" type="String"/>
+	<field internal_name="specification" external_name="Specification" out_name="specification" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="network_type" type="String"/>
+	<field internal_name="nominal_voltage_pp" external_name="Nominal Voltage (P-P)" out_name="nominal_voltage_pp" type="String"/>
+	<field internal_name="phasing" external_name="Phasing" out_name="phasing" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="number" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="asset_id" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="date_installed" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="mounting" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="location_description" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+	<field internal_name="design" external_name="Design" out_name="design" type="String"/>
+</schema>

@@ -1,0 +1,36 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Creates and activates a non-resizable EO to Shape export framework GUI with specified configuration.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+#================================================================================
+#                             Activation Procedure
+#================================================================================
+_global eotoshape << _proc @eotoshape()
+			     a_frm << eo_shape_export_framework.new(:export_tool,_unset,
+								    :resource_module_name,:eo_shape_export,
+								    :config_definition_file_name,"config.xml",
+								    :gui_definition_file_name,"gui.xml",
+								    :title,"EO To Shape Export")
+			     a_frm.resizable? << _false 
+			     a_frm.activate()
+			     
+		     _endproc

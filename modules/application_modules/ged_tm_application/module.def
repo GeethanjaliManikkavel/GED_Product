@@ -1,0 +1,12 @@
+ged_tm_application 1
+
+description
+	Task Management EO application
+end
+
+requires
+	task_management_application	1
+	eo_web_tm_int
+	geojson_task_management_engine_extras
+	ged_eo_tm
+end

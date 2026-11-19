@@ -1,0 +1,80 @@
+#% text_encoding = iso8859_1
+$
+
+_package sw
+$
+
+# =========================================================                      
+#    E X E M P L A R   D E F I N I T I O N
+# =========================================================                      
+_pragma(classify_level=basic, topic={mandatory_inputs_framework} )
+##
+## DEFINING A FRAMEWORK FOR THE APPLICATION
+## ON WHICH ALL THE GUI ELEMENTS ARE PLACED.
+## 
+def_slotted_exemplar( :mandatory_inputs_framework,
+	{
+	
+	}
+	, :gui_framework )
+$
+## ========================================================= 
+##     D E F I N E   S H A R E D   C O N S T A N T S
+## =========================================================
+_pragma( classify_level = restricted, topic = {mandatory_inputs_framework} )
+mandatory_inputs_framework.define_shared_constant(:action_definitions ,
+	keyed_set.new_with(
+		# PROVIDES THE ACTION TO QUIT THE APPLICATION. 
+		sw_action_def.new(:quit ,
+				  :image,{:quit,mandatory_inputs_framework.module_name },
+				  :action_message ,:close|()| ,
+				  :toolbar_control ,:image_button_item,
+				  :dialog_control,:button_item,
+				  :menubar_control, :button_item),
+		# PROVIDES THE ACTION TO OPEN HELP DOCUMENT OF THE APPLICATION.
+		sw_action_def.new(:help,
+				  :image, {:help,mandatory_inputs_framework.module_name},
+				  :action_message, :help_wanted|()|,
+				  :toolbar_control ,:image_button_item,
+				  :menubar_control,:button_item,
+				  :help_id,mandatory_inputs_framework.help_id)
+			     		
+		  ) , :public )
+$
+## =========================================================
+##	D E F I N I N G   M E T H O D S
+## =========================================================
+_pragma( classify_level = basic, topic = { mandatory_inputs_framework} )
+_method mandatory_inputs_framework.close()
+	## 
+	## DESCRIPTION : QUITS THE APPLICATION.
+	## CONDITIONS   : <NOTHING> 
+	## RETURNS     : <NOTHING>
+	##
+	
+		_super.close()
+	
+_endmethod
+$
+_method mandatory_inputs_framework.help_wanted( _optional id )
+	##
+	## DESCRIPTION : SHOW THE HELP DOCUMENT FOR THE APPLICATION.
+	## CONDITIONS   : <NOTHING> 
+	## RETURNS     : <NOTHING> 
+	## 
+               
+	_self.show_alert( _self.message( :no_help ) )
+             
+                
+_endmethod
+$
+_pragma( classify_level = basic, topic = { mandatory_inputs_framework} )
+_method mandatory_inputs_framework.change_frame_status(value)
+	## <Description>:Updating the Status bar with the current status of the Application.
+	## <Parameters>: value  to be populated in status Bar
+	## <returns>: None
+	
+	_self.update_statusbar(:status_info,:text,value)
+	
+_endmethod
+$

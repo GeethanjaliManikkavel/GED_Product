@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Mapping>
+	
+	
+    <status>status</status>
+	<network_type>network_ty</network_type>
+	<owner_type>owner_type</owner_type>
+    <owner_name>owner_name</owner_name>
+	<phase_context>phase_con</phase_context>
+	<mounting>mounting</mounting>
+	<remarks_id>remarks_id</remarks_id>
+	<location_description_id>loc_des_id</location_description_id>
+	<reverse_flow_ind>rev_flow</reverse_flow_ind>
+	<gp_town>gp_town</gp_town>
+	<gp_circle>gp_circle</gp_circle>
+	<gp_division_number>gp_div_num</gp_division_number>
+	<gp_sub_division_number>gp_sub_num</gp_sub_division_number>
+	<gp_division_name>gp_div_nam</gp_division_name>
+	<!-- <existing_neutral>existing_n</existing_neutral> -->
+	<future_neutral>future_neu</future_neutral>
+</Mapping>

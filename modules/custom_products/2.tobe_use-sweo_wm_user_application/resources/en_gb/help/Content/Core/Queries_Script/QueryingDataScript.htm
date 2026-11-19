@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Finding objects|Queries" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Creating a script query</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Creating a script query</h1>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Script"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Creating a query</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Script queries are particularly useful for more complex queries with spatial or topological restrictions.</p>
+                                <p>You can either build the query by typing directly, or you can use the <b>Construct</b> options.</p>
+                                <ol>
+                                    <li value="1">In the <b>Query</b> dialog box, click <b>New</b>.</li>
+                                    <li value="2">In the <b>New Query</b> dialog box, select <b>Design View (Script)</b> and click <b>OK</b>.</li>
+                                    <li value="3">In the <b>Design Script</b> dialog box, select a dataset from the <b>Dataset</b> list.</li>
+                                    <li value="4">To build the query by using the <b>Construct</b> options, click <b>Construct</b>.</li>
+                                    <li class="continuation">The <b>Construct Script</b> dialog box lists the next set of elements available, so that you can build the query step-by-step, selecting each element in turn, then clicking <b>Next &gt;</b>. Click <b>&lt; Previous</b> if you want to remove the latest element.</li>
+                                    <li class="continuation">In the step for identifying the object type for the query, you can filter the list by typing the first letter(s) of the object type in the <b>Starts with</b> box.</li>
+                                    <li class="continuation">Click <b>Finish</b> when you have supplied the information that you require for the query.</li>
+                                    <li class="continuation">For example, to list all hotels that are guest houses, in the <b>Construct Script</b> dialog box, select <b>object type</b> then <b>Hotel</b> then <b>where</b> then <b>text attribute</b> then <b>Type</b> then <b>=</b> then <b>Guest House</b>. Click <b>Finish</b>.</li>
+                                    <li value="5">To build the query by typing directly:</li>
+                                    <ul>
+                                        <li>Use double quotes to enclose literal or enumerated alphabetic text attribute values, for example <span class="preform">"Chinese"</span></li>
+                                        <li>Use vertical bars to enclose elements with spaces or punctuation other than an underscore, for example <span class="preform">|Address 1|</span></li>
+                                        <li>You can add comments, preceded by the # character. For example:</li>
+                                        <li class="code"># The following lists all pub/restaurants that are restaurants, <br /># with either Thai or Chinese cuisine, and with easy parking.
+<br />|Pub/Restaurant| where Type = "Restaurant" and ( Cuisine = "Thai" or Cuisine = "Chinese" ) and Parking = "Easy"
+                        </li>
+                                        <li>Click <b>Clear</b> in the <b>Design Script</b> dialog box to clear the query.</li>
+                                    </ul>
+                                    <li value="6">Save and run the query:</li>
+                                    <ul>
+                                        <li>If you do not want to save the query, clear the <b>Save query</b> check box and click <b>OK</b> – the query runs automatically.</li>
+                                        <li>If you want to save the query, select the <b>Save query</b> check box and enter a name for the new query. To run the query automatically when you finish creating it, select the <b>Auto-run query</b> check box. Click <b>OK</b>.</li>
+                                    </ul>
+                                </ol>
+                                <p>For information about the syntax of script queries, see the sections:</p>
+                                <ul>
+                                    <li><a href="#Text">Conditions for text attributes</a>
+                                    </li>
+                                    <li><a href="#Geometry">Conditions for geometry attributes</a>
+                                    </li>
+                                    <li><a href="#Join">Conditions for join relationships</a>
+                                    </li>
+                                    <li><a href="#Multiple">Query with multiple conditions</a>
+                                    </li>
+                                    <li><a href="#MultipleSets">Query multiple sets</a>
+                                    </li>
+                                    <li><a href="#Datasets">Query across datasets</a>
+                                    </li>
+                                    <li><a href="#Units">Query associated units</a>
+                                    </li>
+                                    <li><a href="#scrapbook">Querying and the scrapbook</a>
+                                    </li>
+                                    <li><a href="#Nest">Nest queries</a>
+                                    </li>
+                                    <li><a href="#Case">Treatment of case in field names</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Editing a query</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To edit an existing query, select it in the <b>Query</b> dialog box, and click <b>Edit</b>. The query is then editable in the <b>Design Script</b> dialog box – see <a href="#Script" class="MCXref xref">
+Creating a query</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Text"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Conditions for text attributes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>equals</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Type = "Guest House"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;&gt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>does not equal</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Cuisine &lt;&gt; "Indian"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is greater than</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Name &gt; "Beta"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is greater than or equals</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Length &gt;= 3</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is less than</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">pipe_length &lt; 10</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is less than or equals</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Length &lt;= 3.50</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>matches</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>matches value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Name matches "Ch*"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>is null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>has no value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Nearest Town| is null</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>is not null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>has a value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">Name is not null</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p><a targets="textAttributes" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="textAttributes"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="textAttributes">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Script</b> dialog box, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list all hotels:</li>
+                                    <li class="continuation"><b>object type Hotel</b>
+                                    </li>
+                                    <li class="code">Hotel</li>
+                                    <li>To list all hotels that are guest houses:</li>
+                                    <li class="continuation"><b>object type  Hotel   where  text attribute  Type  =  Guest House</b>
+                                    </li>
+                                    <li class="code">Hotel where Type = "Guest House"</li>
+                                    <li>To list hotels that are not guest houses:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  not  text attribute  Type  =  Guest House</b>
+                                    </li>
+                                    <li class="code">Hotel where not Type = "Guest House"</li>
+                                    <li class="continuation">or</li>
+                                    <li class="continuation"><b>object type  Hotel  where  text attribute  Type  &lt;&gt;  Guest House</b>
+                                    </li>
+                                    <li class="code">Hotel where Type &lt;&gt; "Guest House"</li>
+                                    <li class="continuation">When a text attribute may have no value, the condition &lt;&gt; finds only objects which have an explicit value for the attribute. Thus
+<span class="preform">Hotel where not Type = "Guest House"</span>
+includes Hotels with an unset <i>Type</i> in the result, while
+<span class="preform">Hotel where Type &lt;&gt; "Guest House"</span>
+includes only Hotels with an explicit <i>Type</i> which is not <i>Guest House</i>.</li>
+                                    <li>To list hotels whose name begins with A:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  text attribute  Name matches  A*</b>
+                                    </li>
+                                    <li class="code">Hotel where Name matches "A*"</li>
+                                    <li class="continuation">You use <span class="preform">=</span> for the text attribute <span class="preform">Type = "Guest House"</span>, because you select the value from a case-sensitive enumerated list. You use <span class="preform">matches</span> rather than <span class="preform">=</span> with text attribute <span class="preform">Name matches "A*"</span> so that you can use wildcards and find partial matches. You can use <span class="preform">=</span> but the text must then match exactly.</li>
+                                    <li class="continuation">The Name attribute for the object class Hotel in the Cambridge Database is not case-sensitive, so you can use <span class="preform">A*</span> or <span class="preform">a*</span> to find the hotels. However, if the developer of your application has specified that an attribute is case-sensitive, Query will apply a case-sensitive search when you query that attribute.</li>
+                                    <li>To list hotels that are located on Chesterton Road:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  text attribute  Address1  matches  
+*Ches*</b>
+                                    </li>
+                                    <li class="code">Hotel where |Address 1| matches "*Ches*"</li>
+                                    <li class="continuation">If the query contains an object name or attribute name consisting of words separated by a space or a punctuation character other than an underscore, the name is enclosed between vertical bars in the query script, for example <span class="preform">|Address 1|</span>.</li>
+                                </ul>
+                                <h3>Wildcards</h3>
+                                <p>With the <span class="preform">matches</span> condition, you can use wildcards:</p>
+                                <ul>
+                                    <li><span class="preform">*</span> matches any number of characters</li>
+                                    <li><span class="preform">?</span> matches a single character. For example, to list hotels located at one hundred and something Chesterton Road:</li>
+                                    <ul>
+                                        <li class="continuation"><b>object type  Hotel  where  text attribute  Address1  matches  1??Chesterton Road</b>
+                                        </li>
+                                        <li class="continuation"><span class="preform">Hotel where |Address 1| matches "1??Chesterton Road"</span>
+                                        </li>
+                                    </ul>
+                                    <li><span class="preform">\</span> matches the specified character that follows. For example, <span class="preform">\?</span> matches <span class="preform">?</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Geometry"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Conditions for geometry attributes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>
+                                    <img src="images/SpatialRelations.gif" />
+                                </p>
+                                <h3>Examples and descriptions of geometry conditions</h3>
+                                <table cols="3" cellpadding="4" style="margin-left: 0;margin-right: auto;width: 80%;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>disjoint</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Roundabout where Location disjoint Motorway.Centreline</span>
+                                            </p>
+                                            <p>There can be no interaction, not even the ends of a line or the boundary of an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelDisjointP.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point is not coincident with a point, is not anywhere on a line or an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelDisjointL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line does not touch a point, or any part of another line or an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelDisjointA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area does not touch and has no common material with a point, a line or another area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>interacts</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Hotel where Location interacts selected_geometry</span>
+                                            </p>
+                                            <p>The interaction can be anywhere, including the ends of a line or the boundary of an area.</p>
+                                            <p>Point equals another point, or is anywhere on a line or an area.</p>
+                                            <p>Line touches or interacts with a point, another line or an area in any way.</p>
+                                            <p>Area touches or interacts with a point, a line or another area in any way.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>touches</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Roundabout where Location touches selected_geometry</span>
+                                            </p>
+                                            <p>The interaction must be only with the ends of a line or the boundary of an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelTouchesP.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point touches the end of a line or an area boundary.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelTouchesL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line end touches a point; line touches the end of another line; line touches an area boundary.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelTouchesA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area boundary touches a point, a line or another area boundary (two areas must not share material).</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>divides</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Road where Centreline divides
+|Railway Line|.Centreline</span>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelDividesL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line divides another line (more than just the ends).</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>overlays</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Hotel where Location overlays
+selected_geometry</span>
+                                            </p>
+                                            <p>The interaction must be more than just the ends of a line or the boundary of an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelLiesoverP.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point equals another point; point is within a line or an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelLiesoverL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line contains a point; line is within, contains, overlaps or is equal to another line; line is within or overlaps an area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelLiesoverA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area contains a point; area contains or overlaps a line; area is within, contains, overlaps or is equal to another area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>within</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">|Place of Interest| where
+Location within Town.Coverage</span>
+                                            </p>
+                                            <p>The interaction is that no part of the first geometry is outside the second geometry.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelWithinP.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point is wholly within a line or an area (more than just touching the end of a line or the boundary of an area).</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelWithinL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line is wholly within a line (but not equal to it); line is wholly within an area, and can partially border the area as well.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelWithinA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area is wholly within another area, and their boundaries can interact.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>contains</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Town where Coverage contains
+Hotel.Location</span>
+                                            </p>
+                                            <p>The interaction is that no part of the second geometry is outside the first geometry.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelContainL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line contains a point (not just on its end); line wholly contains another line (but is not equal to it).</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelContainA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area wholly contains a point (not just on its boundary); area wholly contains a line (and the line can partially border the area as well); area wholly contains another area, and their boundaries can interact.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>overlaps</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Park where Coverage overlaps
+selected_geometry</span>
+                                            </p>
+                                            <p>The interaction must be both partially inside and partially outside the geometry.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelOverlapL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Two lines overlap if they have some path in common, but neither contains or is equal to the other.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelOverlapLA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>A line overlaps an area if it is partly inside and partly outside the area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelOverlapA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Two areas overlap if they have some material in common, and both have some material of their own.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>equals</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Park where Coverage equals
+selected_geometry</span>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelEqualP.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point is exactly coincident with another point.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelEqualL.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Line is exactly coincident with another line. The lines may run in opposite directions.</p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelEqualA.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area is exactly coincident with another area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>connected_to</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Road where Centreline
+connected_to selected_geometry</span>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelConnect.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Point, line or area is topologically connected to point, line or area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>adjacent</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">|Place of Interest| where
+Coverage adjacent Park.Coverage</span>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p />
+                                        </td>
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p>
+                                                <img src="../../ImagesCommon/SpatialRelAdjacent.gif" />
+                                            </p>
+                                        </td>
+                                        <td width="60%" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Area topologically shares a boundary with another area.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>is null</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">Hotel where
+Annotation is null</span>
+                                            </p>
+                                            <p>Does not have a value.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td width="20%" class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>is not null</b>
+                                            </p>
+                                        </td>
+                                        <td colspan="2" class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><span class="preform">|Place of Interest| where
+Coverage is not null</span>
+                                            </p>
+                                            <p>Has a value.</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p><span class="preform">connected_to</span> and <span class="preform">adjacent</span> both test for topological relationships (see <a href="../Topology/Topology.htm">Topology</a>). The other conditions test for geometric relationships, and apply to drafting features as well as to object geometry and topological connections.</p>
+                                <p><a targets="geomAttributes" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="geomAttributes"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="geomAttributes">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Script</b> dialog box, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list hotels that are located on Chesterton Road:</li>
+                                    <li class="continuation">Select Chesterton Road in the view, and then:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  geometry attribute  Location  interacts  selected_geometry</b>
+                                    </li>
+                                    <li class="code">Hotel where Location interacts selected_geometry</li>
+                                    <li class="continuation">This gives the same results as:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  text attribute  Address1  matches  
+*Ches*</b>
+                                    </li>
+                                    <li class="code">Hotel where |Address 1| matches "*Ches*"</li>
+                                    <li>To list roundabouts that are located on the centreline of a road:</li>
+                                    <li class="continuation"><b>object type  Roundabout  where  geometry attribute  Location  touches  object type  Road  Centreline</b>
+                                    </li>
+                                    <li class="code">Roundabout where Location on Road.Centreline</li>
+                                    <li class="continuation">In the query script, the object type and its attribute are represented with a full stop: <span class="preform">Road.Centreline</span>. When you select geometry in the view, as in the first example above, you select specific attributes such as coverage or location, so when you use the <span class="preform">selected_geometry</span> element, you do not need to specify geometry attributes by name.</li>
+                                    <li>To list places of interest that are in the town:</li>
+                                    <li class="continuation"><b>object type  Place of Interest  where  geometry attribute  Location  within  object type  Town  Coverage</b>
+                                    </li>
+                                    <li class="code">|Place of Interest| where Location within Town.Coverage</li>
+                                    <li>To list places of interest that are within the trail:</li>
+                                    <li class="continuation">Create a closed trail to define the area within which you want to find places of interest, and then:</li>
+                                    <li class="continuation"><b>object type  Place of Interest  where  geometry attribute  Location  within  trail</b>
+                                    </li>
+                                    <li class="code">|Place of Interest| where Location within trail</li>
+                                    <li>To list hotels that are not located on Chesterton Road:</li>
+                                    <li class="continuation">Select Chesterton Road in the view, and then:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  not  geometry attribute  Location  interacts  selected_geometry</b>
+                                    </li>
+                                    <li class="code">Hotel where not Location interacts selected_geometry</li>
+                                    <li>To list roads whose centrelines are topologically connected to Chesterton Road:</li>
+                                    <li class="continuation">Select Chesterton Road in the view, and then:</li>
+                                    <li class="continuation"><b>object type  Road  where  geometry attribute  Centreline  connected_to  selected_geometry</b>
+                                    </li>
+                                    <li class="code">Road where Centreline connected_to selected_geometry</li>
+                                    <li>To list hotels that do not have a value set for the annotation attribute:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  geometry attribute  Annotation  is  null</b>
+                                    </li>
+                                    <li class="code">Hotel where Annotation is null</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Numeric"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Conditions for numeric attributes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is greater than</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter &gt; 5.6</span> finds pipes with a diameter greater than 5.6 (5.600001 passes but 5.60 does not).</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is greater than or equals</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter &gt;= 5.6</span> finds pipes with a diameter greater than or equal to 5.6.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is less than</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter &lt; 12.3</span> finds pipes with a diameter less than 12.3 (12.299 passes but 12.3 does not).</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is less than or equals</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter &lt;= 12.3</span> finds pipes with a diameter less than or equal to 12.3.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>is null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>has no value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter is null</span> finds all the pipes that do not have a value for the diameter attribute.</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>is not null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>has a value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">PipeDiameter is not null</span> finds all the pipes that have a value for the diameter attribute.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>The conditions = and &lt;&gt; should not be used for numeric values because testing for an exact match between two numbers does not give consistent results. You can use a combination of &gt; and &lt; to test for a numeric value with any required precision. For example, you could use <span class="preform">PipeDiameter &gt; 5.59 AND PipeDiameter &lt; 5.61</span> or <span class="preform">PipeDiameter &gt; 5.5999 AND PipeDiameter &lt; 5.6001</span> depending on the precision of the data and of the match required.</p>
+                                <p>The conditions = and &lt;&gt; can be used for values which are guaranteed to be whole numbers, such as counts of joined objects; see <a href="#Join"> 
+Conditions for join relationships</a></p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Date"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Conditions for date attributes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');margin-left: 0;margin-right: auto;" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is on</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| = date(01/06/2002)</span> finds road works finished on 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;&gt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>does not equal</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| &lt;&gt; date(01/06/2002)</span> finds road works with a defined finishing date which are finished on any other date than 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is after</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| &gt; date(01/06/2002)</span> finds road works finished after 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&gt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is on or after</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| &gt;= date(01/06/2002)</span> finds road works finished on or after 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is before</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| &lt; date(01/06/2002)</span> finds road works finished before 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>&lt;=</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>is on or before</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| &lt;= date(01/06/2002)</span> finds road works finished on or before 1st June 2002</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>is null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>has no value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| is null</span> finds road works with no value for the Date Finished attribute</p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>is not null</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>has a value</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">|Date Finished| is not null</span> finds road works  with a value for the Date Finished attribute</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Join"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Conditions for join relationships</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>joined record</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>finds objects with joins that meet the subsequent condition (for use only when the object type can be joined to only one other object)</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Office where
+|Parent Company|.|Company Name|
+matches "GE*"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>count</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>finds objects with a specified number of joins</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Road where count (
+|Pub/Restaurants| ) = 2</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>any</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p> finds objects with any joins of a specified type</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Pub/Restaurant| where any
+|Access Roads|</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>all</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>finds objects only with joins that meet the subsequent condition</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">Road where all
+|Pub/Restaurants| where
+Parking = "Easy"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p><a targets="joins" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="joins"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="joins">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                </div>
+                                <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                <ul>
+                                    <li>To list pub/restaurants that have an access road:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  any  Access Roads</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where any |Access Roads|</li>
+                                    <li>To list pub/restaurants without access roads:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  not  any  Access Roads</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where not any |Access Roads|</li>
+                                    <li>To list roads that have more than one pub/restaurant:</li>
+                                    <li class="continuation"><b>object type  Road  where  count   Pub/Restaurants  )  &gt;  1</b>
+                                    </li>
+                                    <li class="code">Road where count ( |Pub/Restaurants| ) &gt; 1</li>
+                                    <li class="continuation">You can add further conditions to the query before closing the brackets.</li>
+                                    <li>To list roads that have only pub/restaurants with easy parking:</li>
+                                    <li class="continuation"><b>object type  Road  where  all  Pub/Restaurants  text attribute  Parking  =  Easy</b>
+                                    </li>
+                                    <li class="code">Road where all |Pub/Restaurants| where Parking = "Easy"</li>
+                                    <li>To list offices of the company GE Smallworld:</li>
+                                    <li class="continuation"><b>object type  Office  where  joined record  Parent Company  text attribute  Company Name  matches  GE*</b>
+                                    </li>
+                                    <li class="code">Office where |Parent Company|.|Company Name| matches "GE*"</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Multiple"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Querying with multiple conditions</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>and</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>objects that meet both conditions</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Type = "Restaurant" and Parking = "Easy"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>or</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>objects that meet either condition</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">Cuisine = "Thai" or Cuisine = "Chinese"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p><a targets="multiConditions" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="multiConditions"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler">
+                                    <p style="display: none;" data-mc-target-name="multiConditions">In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list hotels that are guest houses and that are located on Chesterton Road:</li>
+                                    <li class="continuation"><b>object type  Hotel  where  text attribute  Type  =  Guest House  and  text attribute  address1  matches  *Ches*</b>
+                                    </li>
+                                    <li class="code">Hotel where Type = "Guest House" and |Address 1| matches  "*Ches*"</li>
+                                    <li>To list pub/restaurants that are located on Chesterton Road, with Pub Grub cuisine:</li>
+                                    <li class="continuation">Select Chesterton Road in the view, and then:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  geometry attribute  Location  interacts  selected_geometry  and  text attribute  Cuisine  =  Pub Grub</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where Location interacts selected_geometry  and Cuisine = "Pub Grub"</li>
+                                    <li>To list pub/restaurants that are restaurants, with Thai cuisine and easy parking:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  text attribute  Type  =  Restaurant  and  text attribute  Cuisine  =  Thai  and  text attribute  Parking  =  Easy</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where Type = "Restaurant" and  Cuisine = "Thai" and Parking = "Easy"</li>
+                                    <li>To list University places of interest that are in the town:</li>
+                                    <li class="continuation"><b>object type  Place of Interest  where  text attribute  Type of Place  =  University  and  geometry attribute  Location  within  object type  Town  Coverage</b>
+                                    </li>
+                                    <li class="code">|Place of Interest| where |Type of Place| = "University" and  Location within Town.Coverage</li>
+                                    <li>To list villages with a pub/restaurant:</li>
+                                    <li class="continuation"><b>object type  Town  where  text attribute  Class  =  Village  and  geometry attribute  Coverage  surrounds  object type  Pub/Restaurant  Location</b>
+                                    </li>
+                                    <li class="code">Town where Class = "Village" and Coverage surrounds  |Pub/Restaurant|.Location</li>
+                                    <li>To list pub/restaurants with either Thai or Chinese cuisine:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  text attribute  Cuisine  =  Thai  or  text attribute  Cuisine  =   Chinese</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where Cuisine = "Thai" or Cuisine  = "Chinese"</li>
+                                    <li>To list pub/restaurants with any cuisine except Thai, including those with their cuisine unset:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  text attribute  Cuisine  &lt;&gt;  Thai  or  text attribute  Cuisine  is null</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where Cuisine &lt;&gt; "Thai" or Cuisine is null</li>
+                                    <li>To list roads that are shorter than 500 or longer than 1500 units:</li>
+                                    <li class="continuation"><b>object type  Road  where  text attribute  Length  &lt;  500  or  text attribute  Length  &gt;  1500</b>
+                                    </li>
+                                    <li class="code">Road where Length &lt; 500 or Length &gt; 1500</li>
+                                    <li>To list pub/restaurants that are restaurants, with either Thai or Chinese cuisine, and with easy parking:</li>
+                                    <li class="continuation"><b>object type  Pub/Restaurant  where  text attribute  Type  =  Restaurant  and  (  text attribute  Cuisine  =  Thai  or  text attribute  Cuisine  =  Chinese  )  and  text attribute  Parking  =  Easy</b>
+                                    </li>
+                                    <li class="code">|Pub/Restaurant| where Type = "Restaurant" and ( Cuisine = "Thai" or Cuisine = "Chinese" ) and Parking = "Easy"</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="MultipleSets"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Querying multiple sets</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Condition</th>
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Meaning</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>plus</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>objects from both sets</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">Hotel plus |Pub/Restaurant|</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>minus</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p>objects from one set minus another</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p><span class="preform">|Place of Interest| minus |Place of Interest|
+where Location within Town.Coverage</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>intersection</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p>objects that are common to both sets</p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p><span class="preform">|Place of Interest| where Location
+within Town.Coverage intersection
+|Place of Interest| where
+|Type of place| matches "mus*"</span>
+                                                </p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p><a targets="sets" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="sets"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="sets">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list all hotels and all pub/restaurants:</li>
+                                    <li class="continuation"><b>object type  Hotel  plus  object type  Pub/Restaurant</b>
+                                    </li>
+                                    <li class="code">Hotel plus |Pub/Restaurant|</li>
+                                    <li>To list places of interest except those that are in a town:</li>
+                                    <li class="continuation"><b>object type  Place of Interest  minus  object type  Place of Interest  where  geometry attribute  Location  within  object type  Town  Coverage</b>
+                                    </li>
+                                    <li class="code">|Place of Interest| minus |Place of Interest| where Location within Town.Coverage</li>
+                                    <li>To list places of interest that are in a town and that are museums:</li>
+                                    <li class="continuation"><b>object type  Place of Interest  where  geometry attribute  Location  within  object type  Town  Coverage  intersection  object type  Place of Interest  where  text attribute  Type of place  matches  mus*</b>
+                                    </li>
+                                    <li class="code">|Place of Interest| where Location within Town.Coverage  intersection |Place of Interest| where |Type of place| matches "mus*"</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Datasets"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Querying across datasets</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>A query runs on objects within the dataset that you select from the <b>Dataset</b> list. You can run the same query on a different dataset by selecting a different dataset from the list.</p>
+                                <p>To query objects in a dataset other than the one selected in the <b>Dataset</b> list, use <span class="preform">[dataset] object type</span>, and select the required dataset from the prompter.</p>
+                                <p><a targets="acrossDatasets" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="acrossDatasets"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="acrossDatasets">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list raster maps in the Mapbase dataset:</li>
+                                    <li class="continuation"><b>[dataset] object type  Mapbase  Raster Map</b>
+                                    </li>
+                                    <li class="code">[Mapbase] |Raster Map|</li>
+                                    <li>To list raster maps in the Mapbase dataset and towns in the Gis dataset:</li>
+                                    <li class="continuation"><b>[dataset] object type  Mapbase  Raster Map  plus  [dataset] object type  Gis  Town</b>
+                                    </li>
+                                    <li class="code">[Mapbase] |Raster Map| plus [Gis] Town</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Units"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Querying associated units</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can query attributes that have associated units. The units that you specify are automatically converted to the stored units.</p>
+                                <p><a targets="units" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="units"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="units">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list roadworks with a delay of more than 15 minutes:</li>
+                                    <li class="continuation"><b>object type  Road Works  where  text attribute  Delay  &gt;  15 min</b>
+                                    </li>
+                                    <li class="code">|Road Works| where Delay &gt; Units(15 min)</li>
+                                    <li>To list footpaths that are shorter than 1 kilometre:</li>
+                                    <li class="continuation"><b>object type  Footpath  where  text attribute  Length  &lt;  1 km</b>
+                                    </li>
+                                    <li class="code">|Footpath| where Length &lt; Units(1.000 km)</li>
+                                </ul>
+                                <p>For information about associated units, see the document <i>Application Development Techniques: Working with units</i>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="scrapbook"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Querying and the scrapbook</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can copy a collection of objects to the scrapbook and then use the collection in a query. You can copy to the scrapbook from the view, from object collections in the Explorer and from network analyses, and you can use a script query to create a scrapbook set directly – see <a href="../Scrapbook/Scrapbook.htm">Using the scrapbook</a>.</p>
+                                <p><a targets="conventions" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="conventions"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conventions used in the examples</a>
+                                </p>
+                                <div class="exp_toggler" style="display: none;" data-mc-target-name="conventions">
+                                    <p>In the examples in this section, <b>words in bold</b> indicate how to build the query using the <b>Construct</b> options. <span class="preform">Words in brown</span> indicate how to type the query directly, and this is also how the query is displayed in the <b>Design Query</b> panel, whatever entry method you use.</p>
+                                    <p>If you want to print this topic, we recommend you use <b>Landscape</b> format to see the examples.</p>
+                                </div>
+                                <ul>
+                                    <li>To list all the objects in the current scrapbook set:</li>
+                                    <li class="continuation"><b>from scrapbook  current scrapbook</b>
+                                    </li>
+                                    <li class="code">scrapbook.current</li>
+                                    <li>To list all the objects in the saved scrapbook set <i>roads</i>:</li>
+                                    <li class="continuation"><b>from scrapbook  named scrapbook  roads</b>
+                                    </li>
+                                    <li class="code">scrapbook.roads</li>
+                                    <li>To list all the objects in the saved scrapbook set <i>places of interest</i>:</li>
+                                    <li class="continuation"><b>from scrapbook  named scrapbook  places of interest</b>
+                                    </li>
+                                    <li class="code">scrapbook.|places of interest|</li>
+                                    <li>To list roadworks that are located on the saved scrapbook set <i>roads</i>:</li>
+                                    <li class="continuation"><b>object type  Road Works  where  geometry attribute  Location  interacts  scrapbook set  roads  centreline</b>
+                                    </li>
+                                    <li class="code">|Road Works| where Location interacts scrapbook.roads.Centreline</li>
+                                </ul>
+                                <p>You can use a query to create a scrapbook set. You can create a current set <img src="../../Icons/icon-scrapbook-current.gif" /> or a saved set <img src="../../Icons/icon-scrapbook-saved.gif" />.</p>
+                                <ul>
+                                    <li>To create a current scrapbook set of all private parks:</li>
+                                    <li class="continuation"><b>to scrapbook  current scrapbook &lt;&lt; object type  Park  where  text attribute  Class  =  Private</b>
+                                    </li>
+                                    <li class="code">scrapbook.current &lt;&lt; Park 
+where Class = "Private"</li>
+                                    <li>To create a saved scrapbook set of all public parks:</li>
+                                    <li class="continuation"><b>to scrapbook  named scrapbook &lt;&lt;</b> (then enter a name for the saved scrapbook set in the prompter) <b>object type  Park  where  text attribute  Class  =  Public</b></li>
+                                    <li class="code">scrapbook.publicparks &lt;&lt; Park 
+where Class = "Public"</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Nest"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Nesting queries</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <h3>; current</h3>
+                                <p>You can build a query that consists of a series of queries or expressions. This is useful so that you can use the current query as the basis for the next one, creating a subset of the first set. To do this, enter the first query by typing directly in the <b>Design Script</b> dialog box, then <span class="preform">; current</span> , then enter the second query.</p>
+                                <p>For example, to list roads and trunk roads except those shorter than 100 km:</p><pre>Road plus |Trunk Road| ; current minus current where Length &lt; Units(100.000km)</pre>
+                                <h3>Temporary variables</h3>
+                                <p>A temporary variable is a named set that lasts for the duration of the query:</p>
+                                <ol>
+                                    <li value="1">By typing directly in the <b>Design Script</b> dialog box, enter <span class="preform">scrapbook.</span> and the name of the variable.</li>
+                                    <li value="2">Enter <span class="preform">&lt;&lt;</span>.</li>
+                                    <li value="3">Enter the query.</li>
+                                    <li class="continuation">For example, to list all hotels and all pub/restaurants in a temporary variable, enter:</li>
+                                    <li class="code" value="4">scrapbook.hotelsandpubs &lt;&lt; Hotel plus |Pub/Restaurant|</li>
+                                    <li value="5">To use the result of the temporary variable in the query, add the <span class="preform">;</span> separator and then enter the second part of the query.</li>
+                                    <li class="continuation">For example, to create a temporary variable listing all hotels and pub/restaurants, and then to find the hotels and pub/restaurants that are located in a specific area:</li>
+                                    <li class="continuation">
+                                        <div class="code"><pre>scrapbook.hotelsandpubs &lt;&lt; Hotel plus |Pub/Restaurant| ;</pre><pre>scrapbook.hotelsandpubs where location within selected_geometry</pre>
+                                        </div>
+                                    </li>
+                                </ol>
+                                <p>You can use any number of temporary variables within a query.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Case"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Treatment of case in field names</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Within one object, the external names of all fields should be different, and names which differ only in the case of their characters are normally recognised as the same. For example, one object should not have two separate fields with external names id and ID.</p>
+                                <p>However, if this situation has arisen, a query can be written to use either of these fields. When a field name is given in a query, and it matches two or more field names without considering case, the case is taken into account provided that there is an exact match with just one field.</p>
+                                <p>For example: </p>
+                                <ul>
+                                    <li>to test the value of the field id, you can use </li>
+                                    <li class="code">where id = &lt;value&gt;</li>
+                                    <li>to test the value of the field ID, you can use </li>
+                                    <li class="code">where |ID| = &lt;value&gt;</li>
+                                </ul>
+                                <p>Note that you must use vertical bars to enclose the name with uppercase characters. If you use <span class="preform">where ID = &lt;value&gt;</span> then you test the value of the field named id.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

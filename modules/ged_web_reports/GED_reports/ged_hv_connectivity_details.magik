@@ -1,0 +1,238 @@
+#% text_encoding = iso8859_1
+
+_package user
+$
+
+remex(:ged_hv_connectivity_details)
+$
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_hv_connectivity_details,
+	{
+		{:ed_view, _unset},
+		{:lstrm3, _unset},
+		{:details, _unset}
+
+		
+	},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+_method ged_hv_connectivity_details.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+_method ged_hv_connectivity_details.init()
+	## 
+	##
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	
+	>> _self
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+_method ged_hv_connectivity_details.get_segments()
+	## Performs a trace on all all LT Lines and Cables upstream and checks presence of Transformer.
+	## In case a transformer is not found, the LT segments get reported.
+	
+	write("HV_connectivity_details")
+	write("+++ Start Time +++",date_time.now())
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+	
+	_protect
+		_try _with cond
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\HT_Connectivity_Details")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\HT_Connectivity_Details")
+			_endif
+			
+			f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\HT_Connectivity_Details\HT_segment_details.csv"
+			
+			.lstrm3 << external_text_output_stream.new(f_path)
+			
+			.lstrm3.write("ID",",","NAME",",","STATUS",",","NETWORK TYPE",",","CONDUCTOR/TRANSFORMER TYPE",",","DIVISION NO.",",","SUB DIVISION NO.",",","DT LOCATION")
+			
+			.lstrm3.newline()
+
+			wire_coll<< .ed_view.collection(:eo_wire_segment_inst)
+			cable_coll<< .ed_view.collection(:eo_cable_segment_inst)
+			trans << .ed_view.collection(:eo_power_xfrmr_inst)
+
+			line_set << rwo_set.new_from(wire_coll)
+			line_set.add_all(cable_coll)
+			line_set.add_all(trans)
+			
+			_for i  _over line_set.fast_elements()
+			_loop
+				_if i.external_name = "Transformer Installation" _andif 
+				    i.source_location _isnt _unset _andif 
+				    i.source_network_type = "HV"			   
+				_then	
+					f_node << i.source_location.node
+					_self.data_set(i,f_node)
+				_elif  i.external_name <> "Transformer Installation" _andif 
+				       i.route _isnt _unset _andif
+				       i.network_type = "HV"
+				_then
+					f_node << i.route.first_node
+					_self.data_set(i,f_node)
+				_else
+					_continue 
+				_endif
+				
+			_endloop
+		_when error
+			.lstrm3.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		.lstrm3.close()
+		
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+_method ged_hv_connectivity_details.data_set(rec,start_node)
+	## Performs a trace on all all LT Lines and Cables upstream and checks presence of Transformer.
+	## In case a transformer is not found, the LT segments get reported.
+	##
+
+	
+	nfw << eo_trace_engine.new()
+	a_state << property_list.new()
+	a_state[:phasing] << "RYB"
+	a_state[:direction] << :upstream
+	a_state[:network_state] << :current
+	nfw.notify_others << _false 
+	nfw.parameters[:mounting] << :all
+	nfw.parameters[:network_state] << :current
+	nfw.parameters[:obey_normal_status?] << _true
+	nfw.parameters[:nominal_voltage] << :all
+	nfw.parameters[:work_order_number] << :all 
+	nfw.parameters[:state] << a_state
+	nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+	nfw.parameters[:via_node_rwo?] << _true 
+	nfw.parameters[:phasing] << "RYB"
+	nfw.parameters[:network_id ] << :all
+	nfw.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary}
+	a_state[:manifolds] << {:elec_dist_primary}
+	nfw.parameters[:direction] << :upstream
+	nfw.parameters[:start_node] << {start_node}
+	
+	
+	nfw.launch_trace()
+	traced_dt_set << nfw.result_rwo_set()
+	
+	stop_pred << traced_dt_set.select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+	_for stp  _over stop_pred.fast_elements()
+	_loop
+		_if stp.circuit_source_stopper _is _unset 
+		_then
+			_self.get_details(rec)
+			
+		_endif	
+	_endloop
+
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_hv_connectivity_details})
+_method ged_hv_connectivity_details.get_details(rec)
+	## 
+	## Fetches the argument values of the rec and writes to csv
+
+	!print_float_precision! << 10
+	hv_network_type << _unset 
+	hv_cond_type << _unset 
+	a_obj_x << _unset 
+	a_obj_y << _unset
+	hv_id <<  _unset
+	hv_name <<  _unset
+	hv_status << _unset
+	hv_div << _unset
+	hv_sub_div << _unset
+	
+	_if rec _isnt _unset
+	_then	
+		hv_id << rec.id.default("--").write_string.substitute_string(",","|")
+		hv_name << rec.external_name.default("--").write_string.substitute_string(",","|")
+		hv_status << rec.status.default("--").write_string.substitute_string(",","|")
+		hv_div << rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+		hv_sub_div << rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+		
+		_if rec.external_name = "Transformer Installation"
+		_then
+			
+			
+			hv_network_type << rec.source_network_type.default("--").write_string.substitute_string(",","|")
+			hv_cond_type << rec.gp_tranformer_type.default("--").write_string.substitute_string(",","|")
+			
+			_if rec.location _isnt _unset
+			_then
+				trans << transform.new_converting_cs_to_cs(rec.location.world.coordinate_system,
+									   gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+				secs << trans.convert(rec.location.coord)
+				a_trans_loc << secs.y.write_string + "|" + secs.x.write_string
+			_endif
+			
+		_else 
+			hv_network_type << rec.network_type.default("--").write_string.substitute_string(",","|")
+			hv_cond_type << rec.gp_conductor_type.default("--").write_string.substitute_string(",","|")
+		
+		
+			#			_if rec.route _isnt _unset _andif rec.route.name = "world"
+#			_then
+#				trans << transform.new_converting_cs_to_cs(rec.route.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+#				secs << rec.route.sectors.deep_copy().transform_in_situ(trans)[1][1]
+#				a_obj_x << secs.y.write_string.substitute_string(",","|")
+#				a_obj_y << secs.x.write_string.substitute_string(",","|")
+#			_else
+#				sts_rec << rec.structures().an_element()
+#				trans << transform.new_converting_cs_to_cs(sts_rec.extent.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+			#				#secs << sts_rec.extent.sectors.deep_copy().transform_in_situ(trans)[1][1]
+			#				secs << trans.convert(sts_rec.extent.bounds.centre)
+			#				a_obj_x << secs.y.write_string.substitute_string(",","|")
+			#				a_obj_y << secs.x.write_string.substitute_string(",","|")
+			#			_endif
+		_endif 
+	_endif 
+	report << {hv_id,hv_name,hv_status,hv_network_type,hv_cond_type,hv_div,hv_sub_div,a_trans_loc}
+
+	details << report.join_as_strings(",")
+	.lstrm3.write(details)
+	.lstrm3.newline()
+	
+	
+_endmethod
+$
+
+
+
+
+
+
+

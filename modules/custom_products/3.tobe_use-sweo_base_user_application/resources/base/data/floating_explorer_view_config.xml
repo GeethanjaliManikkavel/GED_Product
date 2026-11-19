@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<config base="office_base_application.floating_explorer_view_config">
+ 
+    <plugin name="locator" class_name="swo_locator_plugin">
+	<properties>
+		<property name="locator_config_definition_module_name" value="sweo_base_user_application"/>
+	</properties>
+    </plugin>
+
+<!--    <plugin name="locator_reports" class_name="eo_locator_plugin">
+	<properties>
+	    <property name="locator_gui_definition_file_name" value="eo_reports_gui.xml"/>
+
+	    <property name="locator_config_definition_module_name" value="sweo_base_user_application"/>
+	    <property name="locator_config_definition_file_name" value="swo_locator_report_config.xml"/>
+	    
+	    <property name="locator_id" value="locator_reports"/>
+	    <property name="name_message_id" value="name_tt"/>
+	    <property name="name_sh_message_id" value="name_sh"/>
+	    <property name="icon_name" value="report"/>
+	    <property name="icon_module_name" value="ui_resources"/>
+	    
+	    <property name="locate_icon_name" value="run"/>
+	    <property name="locate_icon_module_name" value="ui_resources"/>
+	</properties>
+    </plugin> -->
+
+    <plugin name="explorer_input_plugin" class_name="explorer_input_plugin">
+	<plugin_data>
+	    <handle plugin_name="explorer_search_input"/>
+	    <handle plugin_name="explorer_navigation_input" default="yes"/>
+	    <!--<handle plugin_name="qaqc_flag_input"/>-->
+	    <handle plugin_name="locator"/>
+	    <!--<handle plugin_name="locator_reports"/>-->
+	</plugin_data>
+    </plugin>
+    
+    <plugin name="explorer_output_plugin"  class_name="explorer_output_plugin">
+       <plugin_data>
+          <handle plugin_name="explorer_group_output" />
+          <handle plugin_name="explorer_rwo_set_output" />
+          <!-- <handle plugin_name="explorer_area_line_output"/> -->
+	  <handle plugin_name="explorer_BUM_output"/>
+       </plugin_data>
+     </plugin>
+
+     <plugin name="explorer_inspect"  class_name="explorer_inspect_plugin"/>
+
+</config>

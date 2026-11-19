@@ -1,0 +1,128 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_update_dt_no_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : GED Routine that update the DT No
+#                             from the circuit source for the circuity connected objects
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level={basic},topic={ged})
+def_slotted_exemplar(:ged_update_dt_no_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level={basic},topic={ged})
+ged_update_dt_no_routine.define_shared_constant(
+	:re_runnabele?,
+	_false,
+	:public)
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_dt_no_routine.can_run_on?(a_record)
+	## 
+	## 
+	can_run_on?<<_false
+	
+	_if a_record.source_collection.name _is :eo_circuit  _andif
+	    (ckt_src << a_record.circuit_sources.an_element()) _isnt _unset _andif
+	    ckt_src.asset _isnt _unset _andif
+	    ckt_src.asset.has_field?(:gp_dt_no) _andif
+	    ckt_src.asset.gp_dt_no _isnt _unset 
+	_then
+		can_run_on?<<_true
+	_elif a_record.source_collection.name _is :eo_circuit_section_extent _andif 
+	      (ckt_src << a_record.circuit_section.get_circuit().circuit_sources.an_element()) _isnt _unset _andif
+	      ckt_src.asset _isnt _unset _andif
+	      ckt_src.asset.has_field?(:gp_dt_no) _andif
+	      ckt_src.asset.gp_dt_no _isnt _unset 
+	_then
+		can_run_on?<<_true
+	_endif
+
+	>>can_run_on?
+	
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_dt_no_routine.init(a_manager)
+	## 
+ 	## 
+	>>_super.init(a_manager)
+	
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_dt_no_routine.run(a_record)
+	## To update the DT No for the circuitly connected objects
+	##
+
+	_local a_cir
+	_if a_record.source_collection.name _is :eo_circuit_section_extent
+	_then
+		a_cir << a_record.circuit_section.get_circuit()
+	_else
+		a_cir << a_record				
+	_endif
+
+	_local transactions_to_process << rope.new()
+	_local con_colls << rope.new_with("equipment","structures","line_segments")
+	_local ckt_src << a_cir.circuit_sources.an_element().asset
+	
+	_for con_col _over con_colls.fast_elements()
+	_loop
+		_for a_obj _over a_cir.perform(con_col.as_symbol()).fast_elements()
+		_loop
+			_if a_obj _isnt _unset _andif
+			    a_obj.has_field?(:gp_dt_no) _andif
+			    a_obj.gp_dt_no <> ckt_src.gp_dt_no
+			_then
+				pv << property_list.new_with(:gp_dt_no,ckt_src.gp_dt_no)
+				rt << record_transaction.new_update( a_obj , pv )
+				transactions_to_process.add( rt )
+			_endif
+		_endloop
+	_endloop
+
+	#Run the Transactions
+	_if _not transactions_to_process.empty?
+	_then
+		res_dt << dataset_transaction.new(transactions_to_process)
+		res_dt.run()
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_dt_no_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+	
+_endmethod
+$

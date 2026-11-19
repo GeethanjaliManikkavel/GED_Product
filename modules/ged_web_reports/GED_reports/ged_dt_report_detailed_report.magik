@@ -1,0 +1,326 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+#################################################################################
+#
+#           C Y I E N T    L I M I T E D
+#
+#           Product: GED Report (For TPDDL)
+#
+#           Copyright (c) 2015 Cyient, all rights reserved.
+#
+#--------------------------------------------------------------------------------
+#
+# Name of the object : 
+# Creation Date      : 11-12-2015
+# Creator Name       : 
+# Version No.        : 
+#
+# Major changes
+# =============
+# Date          Name               Change description
+# 
+#
+##################################################################################
+remex(:ged_dt_report_detailed_report)
+
+$
+def_slotted_exemplar(:ged_dt_report_detailed_report,
+	{
+	}
+)
+$
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.new()
+	## 
+	## 
+	>>_clone.init()
+
+_endmethod
+$
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.init()
+	## 
+	## 
+	>>_self 
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={task})
+_method ged_dt_report_detailed_report.all_dt_details()
+	## 
+	##
+
+	##handle on collectionstp
+	_dynamic !print_float_precision!
+	!print_float_precision!<<10
+	
+	write("ged_dt_report_detailed_report")
+	write("+++ Start Time +++",date_time.now())
+	
+	div_col << gis_program_manager.databases[:land].collections[:division_boundary]
+	_for i_div _over div_col.elements()
+	_loop
+		_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\DT_Report_Detailed")
+		_then
+			system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\DT_Report_Detailed")
+		_endif
+		
+		f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\DT_Report_Detailed\"+i_div.gp_division_number.write_string
+		_if _not (system.file_exists? (f_path))
+		_then 	
+			system.mkdir(f_path)	
+		_endif
+		
+		zone_col << gis_program_manager.databases[:land].collections[:sub_division_boundary]
+		_for i_zone _over zone_col.elements()
+		_loop			
+			_protect 
+				_try _with cond
+					report_name3 << i_zone.gp_sub_division_no.write_string+ "_" + "DT_Details" + ".csv"
+					
+					lstrm1 << external_text_output_stream.new(f_path+"\"+report_name3)
+					
+					lstrm1.write("S.NO,","COLLECTION (EXCLUDES IN-STORE DTS),","COUNT/VALUE")
+					lstrm1.newline()
+
+					a_power <<gis_program_manager.databases[:electric].collection(:eo_power_xfrmr_inst).select(predicate.eq(:gp_division_number,i_div.gp_division_number ) _and predicate.eq(:gp_sub_division_number,i_zone.gp_sub_division_no ))
+					a_pp << property_list.new()
+
+					total_ca << 0.0
+					
+					#				a_power <<  ev.collection(:eo_power_xfrmr_inst).select(predicate.eq(:device_type,"Distribution Transformer"))
+					a_pp[:|TOTAL TRANSFORMERS|] << a_power.size
+					
+					dt<<a_power.select(predicate.eq(:gp_usage,"Distribution"))
+					a_pp[:|DISTRIBUTION TRANSFORMERS |] << dt.size
+					
+					htc_dt<<a_power.select(predicate.eq(:gp_usage,"HTC"))
+					a_pp[:|HTC TRANSFORMERS |] << htc_dt.size
+					
+					aux_dt<<a_power.select(predicate.eq(:gp_usage,"Auxillary"))
+					a_pp[:|AUXILLARY TRANSFORMERS |] << aux_dt.size 
+					
+					HTC_on_DT << a_power.select(predicate.eq(:gp_usage,"HTC"))
+					a_pp[:|HTC ON DT|] << HTC_on_DT.size
+					
+					package_on_dt << a_power.select(predicate.eq(:gp_usage,"Distribution Transformer"))
+					a_pp[:|DISTRIBUTION TRANSFORMERS ON DT|] << package_on_dt.size
+					
+					street_light_on_DT << a_power.select(predicate.eq(:gp_usage,"Street Light"))
+					a_pp[:|STREET LIGHTS ON DT|] << street_light_on_DT.size
+					
+					pwr_trfr_on_DT << a_power.select(predicate.eq(:gp_usage,"Power Transformer"))
+					a_pp[:|POWER TRANSFORMERS ON DT|] << pwr_trfr_on_DT.size
+					
+					hvds_dt<<a_power.select(predicate.eq(:gp_usage,"HVDS"))
+					a_pp[:|HVDS TRANSFORMERS|] << hvds_dt.size
+					
+					
+					NRA_on_DT << a_power.select(predicate.eq(:gp_usage,"No Records Available"))
+					a_pp[:|NO RECORD AVAILABLE ON DT|] << NRA_on_DT.size
+
+					count << 1
+					
+					_for i_key,i_val _over a_pp.fast_keys_and_elements()
+					_loop
+						
+						lstrm1.write(count,",",i_key,",",i_val)
+						lstrm1.newline()
+						count << count + 1
+						write(i_key,"  ",i_val)
+					_endloop
+					rop2<<equality_set.new()
+
+					tt << gis_program_manager.databases[:electric].collection(:eo_power_xfrmr_spec)#.select(predicate.eq(:device_type,"Distribution Transformer"))
+					_for l_tt _over tt.fast_elements()
+					_loop
+						rap << l_tt.rated_apparent_power
+						_if rap _isnt _unset
+						_then
+							rap_value << rap.value.write_with_decimals(0)
+							rop2.add(rap_value.write_string.trim_spaces())
+						_else
+							rop2.add("NOT AVAILABLE")
+						_endif 
+					_endloop
+					
+					r1 <<  equality_bag.new()
+					_for i_xfrmr _over a_power.elements()
+					_loop
+						xfrmr_asset << i_xfrmr.existing_assets.an_element()
+						_if xfrmr_asset _isnt _unset
+						_then 
+							capacity << xfrmr_asset.rated_apparent_power
+							
+							_if capacity _isnt _unset 
+							_then 
+								capacity_value << capacity.value.write_with_decimals(0).trim_spaces()
+								total_ca << total_ca+capacity_value.as_number()
+								
+								r1.add(capacity_value.write_string)
+							_else
+								r1.add("NOT AVAILABLE")
+							_endif
+						_endif 
+					_endloop
+					
+					_for j _over rop2.fast_elements()
+					_loop 
+						
+						lstrm1.write(count,",","NO. of "+j.write_string+" KVA",",",r1.occurrences_of(j).write_string)
+						lstrm1.newline()
+						count << count + 1
+					_endloop
+					
+					lstrm1.write(count,",","TOTAL CAPACIY INSTALLED IN KVA",",",total_ca.write_string)
+					
+					#				_for i_tran _over trans_coll.elements()
+					#				_loop
+					#					_self.dt_details(i_tran,lstrm1)
+					#				_endloop
+				_when error
+					lstrm1.write(cond.report_contents_string,%newline)
+				_endtry
+			_protection
+				lstrm1.close()
+			_endprotect
+		_endloop 
+	_endloop 
+	
+	
+	#lstrm1<<external_text_output_stream.new("\\192.168.101.14\Smallworld\Webapps\ElectricOfficeWeb\eo_web\Custom\GED_Reports\DT_Report_Detailed\ged_dt_report_detailed_report.csv")
+	#lstrm1.
+	
+	#		#lstrm1.write("Division Number",",","Subdivision Number",",","DT Number",",","DT Name",",","Substation Name",",","DT Capacity",",","DT Gis Id",",","DT Usage",",","Geometry",",","Distribution transformer type",",","Phasing Status",",","Commissioned date",",","Manufacturer",",","Owner",",","Maintained by",",","Asse#t no")
+	#		lstrm1.newline()
+	#
+	#			trans_coll <<gis_program_manager.databases[:electric].collection(:eo_power_xfrmr_inst).select(predicate.eq(:device_type,"Distribution Transformer"))
+	#				_for i_tran _over trans_coll.elements()
+	#	_loop
+	#		_self.dt_details(i_tran,lstrm1)
+	#	_endloop
+	#
+	#	_protection
+	#			lstrm1.close()
+	#			
+	#	 _endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+
+#_pragma(classify_level=basic, topic={task})
+#_method ged_dt_report_detailed_report.dt_details(dtrans,lstrm1)
+#	## 
+#	##
+#
+#	sub_name << dtrans.alias
+#
+#			_if sub_name="" _orif sub_name _is _unset _orif sub_name=" " _orif sub_name="unset"
+#		_then
+#	 circuit_id << dtrans.id
+#	 	cir_coll << gis_program_manager.databases[:electric].collections[:eo_circuit]
+#		 
+#
+#		 circuit << cir_coll.select(predicate.eq(:circuit_id,circuit_id.write_string)).an_element()
+#
+#		 _if circuit _isnt  _unset
+#		 _then
+#
+#		 sub_station << circuit.originating_substations.an_element()
+#
+#		_if sub_station _isnt  _unset
+#		_then
+#
+#			sub_name << sub_station.name.default("--").write_string.substitute_string(",","|")
+#		        
+#			
+#		_else
+#
+#			sub_name << "No originating substations for circuit with ID-"+circuit.id.write_string
+#		       
+#
+#		_endif
+#		 _else
+#			 sub_name << "No circuit found with id -"+dtrans.id.write_string
+#
+#		 _endif
+#		_endif
+#		sub_name << sub_name.default("--").write_string.substitute_string(",","|")
+#
+#                i_dis_code << dtrans.gp_division_number.default("--").write_string
+#		i_zone_code << dtrans.gp_sub_division_number.default("--").write_string
+#
+#		dt_name << dtrans.name.default("--").write_string.substitute_string(",","|") 
+#		dt_no << dtrans.gp_dt_no.default("--").write_string 
+#		dt_usage << dtrans.gp_usage.default("--").write_string.substitute_string(",","|") 
+#		dt_gis_id << dtrans.id.default("--").write_string
+#		
+#
+#		location << dtrans.location_description.default("--").write_string
+#		phasing_status << dtrans.existing_phasing.default("--").write_string
+#		commis_date << "--"
+#		manu << "--"
+#		
+#		dis_trs_type << dtrans.device_type.default("--").write_string
+#
+#		struc << dtrans.structures()
+#
+#		trans_geo << dtrans.source_location.write_string.substitute_string(",","|")
+#
+#		pole_no << "--"
+#	
+# _if struc.an_element() _isnt _unset
+# _then 
+# 
+#		pole_no << struc.an_element().number
+#
+#	
+#
+# _else
+#
+#	 pole_no << "No pole for dt"
+#	 
+# _endif
+#
+#		#	super_fuc << dtrans.tp_supr_functional_loc.default("--").write_string
+#			assetno << "--"
+#			owner <<  dtrans.owner_name.default("--").write_string
+#			main << "--"
+#			wbsid << "--"
+#
+#			
+#		dt_asset <<dtrans.existing_assets.an_element()
+#
+#		
+#		dt_capacity_value << "--"
+#		_if dt_asset _isnt _unset
+#		_then
+#			manu <<dt_asset.manufacturer.default("--").write_string
+#                        assetno << dt_asset.alias.default("--").write_string
+#			main << dt_asset.manufacturer.default("--").write_string
+#			# above main initially has maintained_by
+#			# wbsid << dt_asset.gp_wbs_id.default("--").write_string
+#			commis_date << dt_asset.date_manufactured.default("--").write_string
+#			
+#			dt_capacity<<dt_asset.rated_apparent_power
+#			_if dt_capacity _isnt _unset 
+#			_then
+#				dt_capacity_value << dt_capacity.value.write_string + "kVA"
+#			_endif 
+#		_endif
+#		
+#		lstrm1.write(i_dis_code,",",i_zone_code,",",dt_no,",",dt_name,",",sub_name,",",dt_capacity_value,",",dt_gis_id,",",dt_usage,",",trans_geo,",",dis_trs_type,",",phasing_status,",",commis_date,",",manu,",",owner,",",main,",",assetno)
+#		lstrm1.newline()
+#	
+#	
+#_endmethod
+#$
+
+
+

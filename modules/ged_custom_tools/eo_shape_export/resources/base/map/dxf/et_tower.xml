@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="dxf">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+</schema>

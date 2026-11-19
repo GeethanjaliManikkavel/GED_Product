@@ -1,0 +1,128 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+def_slotted_exemplar(:ged_dt_report_consolidated_report,
+	{
+	}
+)
+$
+_pragma(classify_level=basic, topic={htcdts})
+_method ged_dt_report_consolidated_report.new()
+	##
+	##
+
+	_protect
+		_try _with cond
+			write("ged_dt_report_consolidated_report")
+			write("+++ Start Time +++",date_time.now())
+			_dynamic !print_float_precision! 
+			!print_float_precision! << 10
+			ev << gis_program_manager.cached_dataset(:electric)
+			a_pp << property_list.new()
+
+			total_ca << 0.0
+			
+			a_power <<  ev.collection(:eo_power_xfrmr_inst).select(predicate.eq(:device_type,"Distribution Transformer"))
+			a_pp[:|NO. OF DISTRIBUTION TRANSFORMERS|] << a_power.size
+			
+			hvds_dt<<a_power.select(predicate.eq(:gp_usage,"HVDS"))
+			a_pp[:|TOTAL NO. OF HVDS TRANSFORMERS|] << hvds_dt.size
+			
+			dt<<a_power.select(predicate.eq(:gp_usage,"Distribution"))
+			a_pp[:|TOTAL NO. OF DISTRIBUTION TRANSFORMERS |] << dt.size
+			
+			htc_dt<<a_power.select(predicate.eq(:gp_usage,"HTC"))
+			a_pp[:|TOTAL NO. OF HTC TRANSFORMERS |] << htc_dt.size
+			
+			aux_dt<<a_power.select(predicate.eq(:gp_usage,"Auxillary"))
+			a_pp[:|TOTAL NO. OF AUXILLARY TRANSFORMERS |] << aux_dt.size 
+			
+			HTC_on_DT << a_power.select(predicate.eq(:gp_usage,"HTC"))
+			a_pp[:|TOTAL NO. OF HTC ON DT|] << HTC_on_DT.size
+
+			package_on_dt << a_power.select(predicate.eq(:gp_usage,"Package"))
+			a_pp[:|TOTAL NO. OF PACKAGE ON DT|] << package_on_dt.size
+
+			street_light_on_DT << a_power.select(predicate.eq(:gp_usage,"Street Light"))
+			a_pp[:|TOTAL NO. OF STREET LIGHTS ON DT|] << street_light_on_DT.size
+
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Consolidated")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Consolidated")
+			_endif
+			
+			t_stream<<external_text_output_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\DT_Report_Consolidated\dt_report_consolidated_report.csv")
+
+			t_stream.write("SNO,","COLLECTION (EXCLUDES IN-STORE DTS),","VALUE")
+			t_stream.newline()
+			count << 1
+			
+			_for i_key,i_val _over a_pp.fast_keys_and_elements()
+			_loop
+				
+				t_stream.write(count,",",i_key,",",i_val)
+				t_stream.newline()
+				pwr_trfr_on_DT << a_power.select(predicate.eq(:gp_usage,"Power Transformer"))
+				a_pp[:|TOTAL NO. OF POWER TRANSFORMERS|] << pwr_trfr_on_DT.size
+				count << count + 1
+				write(i_key,"  ",i_val)
+			_endloop
+
+			rop2<<equality_set.new()
+
+			tt << ev.collection(:eo_power_xfrmr_spec).select(predicate.eq(:device_type,"Distribution Transformer"))
+			_for l_tt _over tt.fast_elements()
+			_loop
+				rap << l_tt.rated_apparent_power
+				_if rap _isnt _unset
+				_then
+					rap_value << rap.value
+					rop2.add(rap_value.write_string)
+				_else
+					rop2.add("NOT AVAILABLE")
+				_endif 
+			_endloop
+			r1 <<  equality_bag.new()
+			_for i_xfrmr _over a_power.elements()
+			_loop
+				xfrmr_asset << i_xfrmr.existing_assets.an_element()
+				_if xfrmr_asset _isnt _unset
+				_then 
+					capacity << xfrmr_asset.rated_apparent_power
+
+					_if capacity _isnt _unset 
+					_then 
+						capacity_value << capacity.value
+						total_ca << total_ca+capacity_value
+
+						r1.add(capacity_value.write_string)
+					_else
+						r1.add("NOT AVAILABLE")
+					_endif
+				_endif 
+			_endloop
+
+			_for j _over rop2.fast_elements()
+			_loop 
+
+				t_stream.write(count,",","NO. of "+j.write_string+" kVA",",",r1.occurrences_of(j).write_string)
+				t_stream.newline()
+				count << count + 1
+			_endloop
+
+			t_stream.write(count,",","TOTAL CAPACIY INSTALLED IN KVA",",",total_ca.write_string)
+		_when error
+			t_stream.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection 
+		t_stream.close()
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+
+
+

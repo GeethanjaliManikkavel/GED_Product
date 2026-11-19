@@ -1,0 +1,169 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_change_to_uppercase_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : GED routine that updates selected record text fields to uppercase.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level={basic},topic={ged})
+def_slotted_exemplar(:ged_change_to_uppercase_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+_pragma(classify_level={basic},topic={ged})
+ged_change_to_uppercase_routine.define_shared_constant(
+	:re_runnabele?,
+	_false,
+	:public)
+$
+_pragma(classify_level={basic},topic={ged})
+_method ged_change_to_uppercase_routine.can_run_on?(a_record)
+	## 
+	## 
+	can_run_on?<<_true
+
+	>>can_run_on?
+_endmethod
+$
+_pragma(classify_level={basic},topic={ged})
+_method ged_change_to_uppercase_routine.init(a_manager)
+	## 
+ 	## 
+	>>_super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_change_to_uppercase_routine.run(a_record)
+	## 
+	##
+
+	
+	_local table_names  << rope.new_with(	:eo_isolating_eqpt_inst ,:eo_power_xfrmr_inst ,
+					     	:eo_connector_segment_inst, :eo_composite_switch,
+					     	:eo_regulating_eqpt_inst,:eo_wire_segment_inst,
+						:sub_substation,:ed_pole,:eo_cable_segment_inst,:eo_service_point,
+						:eo_power_xfrmr,:eo_regulating_eqpt_inst,:eo_cable,:eo_connector_point,
+						:eo_connector_segment_inst,:eo_circuit,:eo_wire)
+
+	#_local l_name<<a_record.name
+	_local transactions<<rope.new()
+
+
+	_local l_log_path << "\\192.168.3.75\GED_Upgrade\Working\QM_Logs\Change_to_uppercase" #FIXME Remove Hardcoding 
+	_local l_update_cnt << 0
+
+	
+    	_protect
+		_local l_date << date_time.now().write_string
+		log_file_path << write_string( l_log_path ,".log")
+		
+		log_info << external_text_output_stream.new(log_file_path)
+
+		l_msg << write_string( "---------------------------------------------------------------------", %newline,
+				       _self.message(:Updated_elements_log, _unset ,date_time.now()),%newline,
+				       "---------------------------------------------------------------------",%newline )
+
+		log_info.write( l_msg )
+
+		
+		_if a_record.responds_to?(:source_table_name)
+		_then
+			_if table_names.includes?( a_record.source_table_name) 
+			_then
+				
+				_if a_record.responds_to?(:gp_station_name)
+				_then
+					
+					_if a_record.gp_station_name _is  _unset 
+					_then
+						_self.create_flag_for({a_record}, :value_unset,:warning,
+								      _self.message(:no_value_given))
+						
+					_else 
+						pv << property_list.new_with(:gp_station_name,a_record.gp_station_name.uppercase)
+						
+						rt << record_transaction.new_update(a_record , pv )
+						
+						rt.run()
+					_endif
+				_endif 	
+				_if a_record.responds_to?(:alias)
+				_then
+					_if a_record.alias _is  _unset 
+					_then
+						_self.create_flag_for({a_record}, :value_unset,:warning,
+								      _self.message(:no_value_given))
+						
+					_else 
+						pv << property_list.new_with(:alias,a_record.alias.uppercase)
+						
+						rt << record_transaction.new_update(a_record , pv )
+						
+						rt.run()
+					_endif
+					_if a_record.responds_to?(:gp_ivr_no)
+					_then
+						_if a_record.gp_ivr_no _is  _unset 
+						_then
+							_self.create_flag_for({a_record}, :value_unset,:warning,
+									      _self.message(:no_value_given))
+							
+						_else 
+							pv << property_list.new_with(:gp_ivr_no,a_record.gp_ivr_no.uppercase)
+							
+							rt << record_transaction.new_update(a_record , pv )
+							
+							rt.run()
+							
+							
+						_endif
+					_endif
+				_endif
+			_endif
+		_endif
+		log_info.write(  a_record.external_name  , %tab , "is Updated ")
+		log_info.write(%newline)		
+
+	_protection
+		
+		_if log_info _isnt _unset 
+		_then
+			log_info.close()
+		_endif
+	_endprotect
+
+	
+_endmethod
+$
+_pragma(classify_level=basic , topic={ged})
+_method ged_change_to_uppercase_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$
+
+
+

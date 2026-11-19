@@ -1,0 +1,1451 @@
+<!-- This file is used to defines field grouping, ordering, and visibilty and
+      takes precedence over values stored in the ace or the data dictionary.
+      It can also be used to specify that a non default editor class,
+      configuration, or gui be used for a particular collection.
+
+      It is referred to in the applications config file in the
+      configuration_file_name property of the editor_manager.
+-->
+
+<editors base="sweo_dm_user_application.collection_config">
+	<!-- Define the xml files for specific collections -->
+	<!-- All installation objects require extra actions for managing current and future assets. 
+     These actions are defined in the following separate config and gui files. 
+-->
+	<collection	collection_name="eo_connector_point_inst"
+		config_file_name="eo_installation_asset_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+    
+    <collection	collection_name="eo_connector_segment_inst"
+		config_file_name="eo_installation_asset_gui.dm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+	
+    <collection	collection_name="eo_isolating_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_cable_segment_inst"
+		config_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_wire_segment_inst"
+		config_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_regulating_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_protective_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_energy_storage_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+    
+    <collection	collection_name="eo_composite_switch"
+		config_file_name="eo_installation_asset_gui.dm_eo_composite_switch_editor_config"
+		gui_file_name="sweo_dm_user_application.cu_object_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_power_xfrmr_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_2w_xfrmr_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_2w_xfrmr_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_3w_power_xfrmr_inst"
+		config_file_name="eo_controlling_eqpt_gui.dm_eo_3w_xfrmr_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_3w_xfrmr_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_measuring_eqpt_inst"
+		config_file_name="eo_installation_asset_gui.eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+    </collection>
+
+<collection collection_name="eo_equipment_assembly"
+		config_file_name="sweo_dm_user_application.eo_equipment_assembly_editor_config.xml">
+    </collection>
+
+    <collection collection_name="eo_dac"
+		config_file_name="sweo_dm_user_application.eo_dac_editor_config.xml">
+    </collection>
+
+    <collection collection_name="eo_light_relay"
+		config_file_name="sweo_dm_user_application.eo_light_relay_editor_config.xml">
+    </collection>
+	
+    <collection collection_name="eo_circuit" 
+	       gui_file_name="sweo_dm_user_application.eo_circuit_editor_gui">
+    </collection>
+
+    <collection collection_name="eo_circuit_source" 
+	       gui_file_name="sweo_dm_user_application.eo_circuit_editor_gui">
+    </collection>
+	
+	<collection collection_name="eo_circuit_stopper" 
+	       gui_file_name="sweo_dm_user_application.eo_circuit_editor_gui">
+    </collection>
+
+    <!-- These tables should use the eo_embedded_soft_joins plugin as well as the eo_cu_lister plugin -->
+    <collection collection_name="et_tower"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_pole"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_vault"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_pit"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_pullbox"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="et_pole"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_switchgear"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_pole_structure"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_junction"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_secondary_bus_enclosure"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_customer_station"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_decorative_pole"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_handhole"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_cabinet"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_pedestal"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="eo_accurate_point"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config"
+		gui_file_name="sweo_dm_user_application.eo_accurate_point_editor_gui">
+    </collection>
+    <collection collection_name="ed_pad"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="ed_riser"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_manhole"
+		config_file_name="sweo_dm_user_application.eo_accurate_point_editor_config">
+    </collection>
+    <collection collection_name="et_structure"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="eo_service_point"
+		config_file_name="sweo_dm_user_application.eo_service_point_editor_config.xml">
+    </collection>
+    <collection collection_name="eo_marker"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="co_easement"
+        config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+        gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="eo_comms_device"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+	<collection collection_name="ed_insulator"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_insulator"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_building_floor"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="sub_substation"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_crossing"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_antenna"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="ed_cross_arm"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_crossarm"
+		config_file_name="sweo_dm_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_dm_user_application.eo_object_editor_gui.xml">
+    </collection>
+	
+	<!-- Schematics -->
+	<collection collection_name="schematic"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+	<collection collection_name="schematic_node"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+	<collection collection_name="schematic_link"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+	<collection collection_name="schematic_area"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+    <collection collection_name="schematic_link_annotation"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+		<collection collection_name="schematic_node_annotation"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+		<collection collection_name="schematic_area_annotation"
+		gui_file_name="sweo_dm_user_application.eo_schematics_editor_gui.xml">
+    </collection>
+	
+	   <!-- GNSS -->
+    <collection collection_name="gnss_location"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="gnss_association"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="gnss_point"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="gnss_line"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="gnss_extra"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="gnss_user_item"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+	
+	<collection collection_name="eo_isolating_eqpt_inst" dataset_name="electric" config_file_name="eo_controlling_eqpt_gui.dm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="gp_dt_no"/>
+		<field name="gp_dt_name"/>
+		<field name="status"/>
+		<field name="device_type"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="normal_status"/>
+		<field name="mounting"/>
+		<field name="gp_number"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>
+		<field name="circuit_source_stopper"/>
+		<field name="circuit_and_section"/>
+		<field name="source_id"/>
+		<field name="gp_location_type"/>
+		<field name="gp_control"/>
+		<field name="gp_control_type"/>
+		<field name="gp_medium_type"/>
+		<field name="gp_no_of_lv_feeders"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="gp_earth_switch"/>
+		<field name="connector"/>
+		<field name="connector_hv"/>
+		<field name="connector_lv"/>
+		<field name="annotation"/>
+		<field name="phase_context"/>
+		<field name="existing_assets"/>
+		<field name="existing_phases"/>
+		<field name="remarks"/>
+		<field name="markers"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_taluka"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+
+	</collection>
+	
+	<collection collection_name="eo_isolating_eqpt" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="gp_type"/>
+		<field name="gp_sub_type"/>
+		<field name="manufacturer"/>
+		<field name="date_manufactured"/>
+		<field name="date_acquired"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_station_name"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_spare_field1"/>
+		<field name="alias"/>
+		<field name="asset_id"/>
+		<field name="source_id"/>
+		<field name="gp_scheme_no"/>
+		<field name="serial_number"/>
+		<field name="existing_phases"/>
+		<field name="specification"/>
+		<field name="specification_description"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		
+	</collection>	
+	
+	<collection collection_name="sub_substation" dataset_name="electric">
+		<field name="id"/>
+		<field name="name"/>
+		<field name="gp_station_code"/>
+		<field name="number"/>
+		<field name="status"/>
+		<field name="type"/>
+		<field name="design"/>
+		<field name="class"/>
+		<field name="date_installed"/>
+		<field name="asset_id"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="electric_fence_type"/>
+		<field name="source_id"/>		
+		<field name="gp_locality_name"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_tot_num_earth_pit"/>
+		<field name="gp_grid_voltage"/>
+		<field name="gp_total_no_of_power_transformer"/>
+		<field name="gp_total_capacity_dt"/>
+		<field name="gp_substation_operation"/>
+		<field name="gp_asset_no"/>
+		<field name="gp_notification_number"/>
+		<field name="gp_supr_functional_loc"/>
+		<field name="gp_no_of_incoming_feeders"/>
+		<field name="gp_no_of_outgoing_feeders"/>
+		<field name="gp_total_capacity_bank"/>
+		<field name="gp_station_voltage"/>
+		<field name="extent"/>
+		<field name="annotation"/>
+		<field name="markers"/>
+		<field name="bays"/>
+		<field name="operational_group"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_cable_segment_inst" dataset_name="electric" config_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_gui">
+		<field name="id"/>
+		<field name="gp_feeder_code"/>
+		<field name="status"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="gp_station_name"/>
+		<field name="gp_dt_no"/>
+		<field name="mounting"/>
+		<field name="gp_conductor_type"/>
+		<field name="network_type"/>
+		<field name="nominal_voltage_pp"/>
+		<field name="nominal_voltage_locked_ind"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>		
+		<field name="source_id"/>
+		<field name="gp_locality_name"/>		
+		<field name="calculated_length"/>
+		<field name="accurate_route_length"/>
+		<field name="existing_phasing"/>
+		<field name="existing_phases"/>
+		<field name="existing_assets"/>
+		<field name="existing_neutral"/>
+		<field name="future_neutral"/>
+		<field name="route"/>
+		<field name="remarks"/>
+		<field name="markers"/>
+		<field name="reverse_flow_ind"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+
+	</collection>
+	
+	<collection collection_name="eo_cable" dataset_name="electric">
+		<field name="id"/>
+		<field name="asset_id"/>
+		<field name="date_acquired"/>
+		<field name="alias"/>
+		<field name="manufacturer"/>
+		<field name="source_id"/>		
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_nf_no"/>
+		<field name="size_val"/>
+		<field name="specification_description"/>
+		<field name="existing_phases"/>
+		<field name="existing_installation"/>
+		<field name="cross_section_elements"/>
+		<field name="specification"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_wire_segment_inst" dataset_name="electric" config_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_cross_section_parent_inst_editor_gui">
+		<field name="id"/>
+		<field name="gp_feeder_code"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="status"/>
+		<field name="gp_station_name"/>
+		<field name="mounting"/>
+		<field name="gp_conductor_type"/>
+		<field name="network_type"/>
+		<field name="nominal_voltage_pp"/>
+		<field name="nominal_voltage_locked_ind"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>
+		<field name="source_id"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_ivr_no"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>		
+		<field name="calculated_length"/>
+		<field name="existing_neutral"/>
+		<field name="future_neutral"/>
+		<field name="existing_phases"/>
+		<field name="existing_assets"/>
+		<field name="accurate_route_length"/>
+		<field name="route"/>
+		<field name="remarks"/>
+		<field name="reverse_flow_ind"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+		<field name="markers"/>
+				
+	</collection>
+	
+	<collection collection_name="eo_wire" dataset_name="electric">
+		<field name="id"/>
+		<field name="asset_id"/>
+		<field name="date_acquired"/>
+		<field name="alias"/>
+		<field name="source_id"/>		
+		<field name="gp_scheme_no"/>
+		<field name="gp_dt_no"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_nf_no"/>
+		<field name="specification_description"/>
+		<field name="existing_phases"/>
+		<field name="existing_installation"/>
+		<field name="cross_section_elements"/>
+		<field name="specification"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_connector_segment_inst" dataset_name="electric" config_file_name="eo_installation_asset_gui.dm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="status"/>
+		<field name="gp_type"/>
+		<field name="gp_station_name"/>
+		<field name="mounting"/>
+		<field name="network_type"/>
+		<field name="nominal_voltage_pp"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_id"/>
+		<field name="source_id"/>
+		<field name="gp_locality_name"/>
+		<field name="calculated_length"/>
+		<field name="accurate_route_length"/>		
+		<field name="existing_phases"/>
+		<field name="existing_assets"/>
+		<field name="existing_neutral"/>
+		<field name="future_neutral"/>
+		<field name="route"/>
+		<field name="annotation"/>
+		<field name="markers"/>
+		<field name="reverse_flow_ind"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+				
+	</collection>
+	
+	<collection collection_name="eo_connector_segment" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="asset_id"/>
+		<field name="date_acquired"/>
+		<field name="alias"/>
+		<field name="manufacturer"/>
+		<field name="source_id"/>		
+		<field name="gp_scheme_no"/>
+		<field name="gp_current_rating"/>
+		<field name="gp_manufacturing_srl_no"/>
+		<field name="gp_manufacturing_date"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="existing_phases"/>
+		<field name="specification"/>
+		<field name="specification_description"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_connector_point_inst" dataset_name="electric" config_file_name="eo_installation_asset_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="status"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="mounting"/>
+		<field name="network_type"/>
+		<field name="nominal_voltage_pp"/>		
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>
+		<field name="source_id"/>
+		<field name="gp_locality_name"/>
+		<field name="existing_phasing"/>
+		<field name="existing_assets"/>
+		<field name="existing_phases"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="circuit_and_section"/>
+		<field name="markers"/>
+		<field name="gp_joint_type"/>
+		<field name="gp_joint_voltage_type"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_connector_point" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="manufacturer"/>
+		<field name="date_acquired"/>
+		<field name="asset_id"/>
+		<field name="alias"/>
+		<field name="source_id"/>		
+		<field name="gp_scheme_no"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="remarks"/>
+		<field name="existing_phases"/>
+		<field name="specification_description"/>
+		<field name="specification"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_regulating_eqpt_inst" dataset_name="electric" config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="status"/>
+		<field name="gp_station_name"/>
+		<field name="mounting"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_and_section"/>
+		<field name="gp_locality_name"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="existing_phases"/>
+		<field name="existing_assets"/>
+		<field name="markers"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_regulating_eqpt" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="alias"/>
+		<field name="asset_id"/>
+		<field name="manufacturer"/>
+		<field name="date_manufactured"/>
+		<field name="date_acquired"/>
+		<field name="serial_number"/>
+		<field name="source_id"/>		
+		<field name="gp_scheme_no"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_normal_condition"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_operating_voltage"/>
+		<field name="gp_switching"/>
+		<field name="gp_on_setting"/>
+		<field name="gp_off_setting"/>
+		<field name="existing_phases"/>
+		<field name="specification_description"/>
+		<field name="specification"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_protective_eqpt_inst" dataset_name="electric" config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="name"/>
+		<field name="device_type"/>
+		<field name="gp_station_name"/>
+		<field name="status"/>
+		<field name="mounting"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="phase_context"/>
+		<field name="circuit_and_section"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="existing_phases"/>
+		<field name="existing_assets"/>
+		<field name="markers"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_protective_eqpt" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="gp_station_name"/>
+		<field name="asset_id"/>
+		<field name="manufacturer"/>
+		<field name="serial_number"/>
+		<field name="date_acquired"/>
+		<field name="date_manufactured"/>
+		<field name="source_id"/>		
+		<field name="gp_locality_name"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_purpose"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="existing_phases"/>
+		<field name="specification_description"/>
+		<field name="specification"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_power_xfrmr_inst" dataset_name="electric" config_file_name="eo_controlling_eqpt_gui.dm_eo_2w_xfrmr_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_2w_xfrmr_inst_editor_gui">
+		<field name="id"/>	
+		<field name="gp_feeder_code1"/>
+		<field name="gp_feeder_code2"/>		
+		<field name="name"/>
+		<field name="alias"/>
+		<field name="status"/>
+		<field name="device_type"/>
+		<field name="phase_context"/>
+		<field name="gp_usage"/>
+		<field name="gp_dt_code"/>		
+		<field name="gp_dt_no"/>
+		<field name="gp_inst_id"/>
+		<field name="gp_station_name"/>
+		<field name="mounting"/>
+		<field name="structure_mounting"/>
+		<field name="source_network_type"/>
+		<field name="source_nominal_voltage"/>
+		<field name="source_nominal_voltage_pn"/>
+		<field name="source_nominal_voltage_pp"/>
+		<field name="load_network_type"/>
+		<field name="load_nominal_voltage"/>
+		<field name="load_nominal_voltage_pp"/>
+		<field name="load_nominal_voltage_pn"/>
+		<field name="gp_tranformer_type"/>
+		<field name="gp_locality_name"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="gp_lv_feeder_protection"/>
+		<field name="gp_lv_protection"/>
+		<field name="gp_hv_protection"/>
+		<field name="total_apparent_power"/>
+		<field name="location_description"/>
+		<field name="alias_description"/>
+		<field name="source_data"/>
+		<field name="remarks"/>		
+		<field name="source_id"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>
+		<field name="circuit_and_section"/>
+		<field name="circuit_source_stopper"/>
+		<field name="circuit_and_section_boundary"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="special_loading"/>
+		<field name="service_points"/>
+		<field name="scada_type"/>
+		<field name="energy_consumers"/>
+		<field name="style_subcode"/>
+		<field name="parallel_ind"/>
+		<field name="customer_count"/>
+		<field name="leader_line"/>
+		<field name="banked_ind"/>
+		<field name="installation_group"/>
+		<field name="operational_group"/>
+		<field name="dac"/>
+		<field name="bank_configuration"/>
+		<field name="gp_supr_functional_loc"/>
+		<field name="feeding_section"/>
+		<field name="kva_demand"/>
+		<field name="comms_devices"/>
+		<field name="location"/>
+		<field name="source_location"/>
+		<field name="load_location"/>			
+		<field name="annotation"/>
+		<field name="existing_phases"/>
+		<field name="future_phases"/>
+		<field name="past_phases"/>
+		<field name="existing_phasing"/>
+		<field name="future_phasing"/>
+		<field name="existing_assets"/>
+		<field name="past_assets"/>
+		<field name="future_assets"/>
+		<field name="markers"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_power_xfrmr" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="gp_no_of_lt_feeder"/>
+		<field name="asset_id"/>
+		<field name="alias"/>
+		<field name="source_id"/>
+		<field name="manufacturer"/>
+		<field name="date_manufactured"/>
+		<field name="serial_number"/>
+		<field name="gp_no_of_lt_panel"/>
+		<field name="gp_meter_no"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_presence_tap_ind"/>
+		<field name="gp_tap_change_type"/>
+		<field name="gp_min_tap"/>
+		<field name="gp_max_tap"/>
+		<field name="source_data"/>		
+		<field name="gp_tap_change_mfr_name"/>
+		<field name="gp_tap_change_srl_no"/>
+		<field name="gp_xfrmr_catalogue"/>
+		<field name="gp_xfrmr_history"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="date_acquired"/>
+		<field name="specification"/>
+		<field name="specification_description"/>
+		<field name="rated_source_voltage"/>
+		<field name="rated_apparent_power"/>
+		<field name="no_load_loss"/>
+		<field name="vector_group"/>
+		<field name="existing_phases"/>
+		<field name="existing_installation"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_composite_switch" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="status"/>
+		<field name="mounting"/>
+		<field name="phase_context"/>
+		<field name="phasing"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="gp_rmu_name"/>
+		<field name="gp_station_name"/>
+		<field name="date_installed"/>
+		<field name="gp_manufacturing_date"/>
+		<field name="manufacturer_code"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="source_id"/>
+		<field name="asset_id"/>		
+		<field name="location_description"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_scheme_no"/>
+		<field name="design"/>		
+		<field name="gp_locality_name"/>
+		<field name="circuit_and_section"/>
+		<field name="gp_normal_conn_position"/>
+		<field name="specification"/>
+		<field name="extent"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+			
+	</collection>
+	
+	<collection collection_name="ed_pole" dataset_name="electric">
+		<field name="id"/>
+		<field name="number"/>
+		<field name="status"/>
+		<field name="usage"/>
+		<field name="material"/>
+		<field name="strength"/>
+		<field name="class"/>
+		<field name="treatment"/>
+		<field name="height"/>
+		<field name="owner_name"/>
+		<field name="owner_type"/>
+		<field name="gp_rising"/>
+		<field name="gp_cut_point"/>
+		<field name="gp_stay"/>
+		<field name="gp_no_of_stay"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_voltage_level"/>
+		<field name="gp_cross_arm"/>
+		<field name="gp_la_ind"/>
+		<field name="gp_insulator_ind"/>
+		<field name="gp_num_of_insulator"/>
+		<field name="gp_type_of_insulator"/>
+		<field name="source_id"/>
+		<field name="remarks_id"/>
+		<field name="remarks"/>
+		<field name="location_description_id"/>			
+		<field name="gp_pole_type"/>	
+		<field name="gp_type_of_pole"/>
+		<field name="gp_dt_no"/>
+		<field name="gp_source_pole_no"/>
+		<field name="gp_network_align"/>
+		<field name="gp_jumper"/>
+		<field name="gp_dist_box_installed"/>
+		<field name="gp_transformer_inst_ind"/>
+		<field name="gp_second_pole_no"/>
+		<field name="gp_third_pole_no"/>
+		<field name="gp_fourth_pole_no"/>
+		<field name="gp_pole_assembly"/>	
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="gp_total_wattage"/>
+		<field name="gp_road_connectivity"/>
+		<field name="gp_street_light_installed"/>
+		<field name="gp_st_light_switch_inst_ind"/>
+		<field name="gp_no_of_st_lt_fittings"/>
+		<field name="gp_type_of_streetlight"/>
+		<field name="gp_sect"/>
+		<field name="markers"/>
+		<field name="ed_insulators"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+			
+	</collection>
+	
+	<collection collection_name="ed_pole_catalog" dataset_name="electric">
+		<field name="class"/>
+		<field name="height"/>
+		
+	</collection>
+	
+	<collection collection_name="ed_switchgear" dataset_name="electric">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="number"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="design"/>
+		<field name="type"/>
+		<field name="asset_id"/>
+		<field name="manufacturer"/>
+		<field name="date_installed"/>
+		<field name="amp_rating"/>
+		<field name="rated_voltage"/>
+		<field name="leader_line"/>
+		<field name="circuit_and_section"/>
+		<field name="ed_structure_nodes"/>
+		<field name="et_structure_nodes"/>
+		<field name="auto_throwover_ind"/>
+		<field name="remarks"/>		
+		<field name="location_description"/>		
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="remarks_annotation"/>
+		<field name="markers"/>
+		
+	</collection>
+	
+	
+	<collection collection_name="ed_cabinet" dataset_name="electric">
+		<field name="id"/>
+		<field name="gp_station_name"/>
+		<field name="gp_dt_no"/>
+		<field name="number"/>
+		<field name="type"/>
+		<field name="status"/>
+		<field name="date_installed"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_nf_no"/>
+		<field name="asset_id"/>
+		<field name="gp_ivr_no"/>
+		<field name="rated_voltage"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="gp_no_of_ways"/>
+		<field name="gp_purpose"/>
+		<field name="gp_locality_name"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="gp_conn_consumers"/>
+		<field name="gp_road_connectivity"/>
+		<field name="source_id"/>
+		<field name="remarks"/>
+		<field name="location_description"/>		
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="circuit_and_section"/>
+		<field name="gp_cabinet_number"/>
+		<field name="manufacturer"/>
+		<field name="gp_manufactoring_srl_no"/>
+		<field name="gp_manufacturing_date"/>
+		<field name="markers"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_light" dataset_name="electric">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="mounting"/>
+		<field name="mounting_support"/>
+		<field name="mounting_support_length"/>
+		<field name="phasing"/>
+		<field name="phase_context"/>
+		<field name="number"/>
+		<field name="date_installed"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="premise_id"/>
+		<field name="asset_id"/>
+		<field name="circuit_id"/>
+		<field name="circuit_id2"/>
+		<field name="lamp_type"/>
+		<field name="lamp_voltage"/>
+		<field name="lamp_current"/>
+		<field name="power_consumption"/>
+		<field name="light_lumens"/>
+		<field name="tennon_type"/>
+		<field name="fixture_usage"/>
+		<field name="fixture_quantity"/>
+		<field name="fixture_color"/>
+		<field name="fixture_type"/>
+		<field name="fixture_style"/>
+		<field name="contract_type"/>
+		<field name="agreement_number"/>
+		<field name="location_description"/>
+		<field name="remarks"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="remarks_annotation"/>
+		<field name="leader_line"/>
+		<field name="relay"/>
+		<field name="circuit_and_section"/>
+		<field name="circuit_and_section_boundary"/>
+		<field name="circuit_source_stopper"/>
+		<field name="markers"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_service_point" dataset_name="electric">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="phase_context"/>
+		<field name="gp_dt_no"/>
+		<field name="gp_ivr_no"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>		
+		<field name="phasing"/>
+		<field name="alias"/>
+		<field name="remarks"/>
+		<field name="location"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>		
+		<field name="gp_locality_name"/>
+		<field name="source_id"/>
+		<field name="circuit_id"/>
+		<field name="circuit_and_section"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_conn_consumers"/>		
+		<field name="service_connections"/>
+		<field name="transformer"/>
+		<field name="markers"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_taluka"/>
+		<field name="gp_constituency"/>
+		<field name="gp_village"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_service_connection" dataset_name="electric">
+		<field name="id"/>
+		<field name="premise_id"/>
+		<field name="phasing"/>
+		<field name="service_point"/>
+		<field name="service_point_id"/>
+		<field name="location"/>
+		<field name="date_acquired"/>
+		<field name="usage"/>
+	
+	</collection>
+	
+	<collection collection_name="eo_meter" dataset_name="electric">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="number"/>
+		<field name="device_type"/>
+		<field name="gp_dt_no"/>
+		<field name="network_type"/>		
+		<field name="nominal_voltage_pp"/>
+		<field name="mounting"/>
+		<field name="phase_context"/>
+		<field name="gp_feeder_name"/>
+		<field name="gp_station_name"/>
+		<field name="date_installed"/>
+		<field name="date_acquired"/>
+		<field name="date_manufactured"/>
+		<field name="style_subcode"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="source_data"/>
+		<field name="serial_number"/>
+		<field name="gp_scheme_no"/>
+		<field name="source_id"/>		
+		<field name="asset_id"/>
+		<field name="premise_id"/>		
+		<field name="gp_locality_name"/>
+		<field name="gp_can_no"/>
+		<field name="gp_rated_current"/>
+		<field name="gp_multiplying_factor"/>
+		<field name="gp_type"/>
+		<field name="gp_connectivity_type"/>
+		<field name="gp_ct_ratio"/>
+		<field name="gp_pt_ratio"/>
+		<field name="gp_purpose"/>
+		<field name="gp_mdi_kva"/>
+		<field name="gp_power_factor"/>
+		<field name="gp_manufacturer_name"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="annotation_hv"/>
+		<field name="annotation_mv"/>
+		<field name="annotation_lv"/>
+		<field name="annotation_other"/>
+		<field name="annotation_sub"/>
+		<field name="circuit_and_section"/>
+		<field name="circuit_and_section_boundary"/>
+		<field name="circuit_source_stopper"/>
+		<field name="feeding_section"/>
+		<field name="installation_group"/>
+		<field name="remarks"/>
+		<field name="location_description"/>
+		<field name="markers"/>
+		<field name="leader_line"/>
+		<field name="service_connection"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+			
+	</collection>
+	
+	<collection collection_name="eo_energy_storage_inst" dataset_name="electric" config_file_name="eo_controlling_eqpt_gui.dm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.dm_eo_installation_editor_gui">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="phase_context"/>
+		<field name="mounting"/>
+		<field name="network_type"/>
+		<field name="nominal_voltage_pp"/>
+		<field name="date_acquired"/>
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_no_of_cells"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="markers"/>
+		
+	</collection>
+	
+	<collection collection_name="eo_energy_storage" dataset_name="electric">
+		<field name="id"/>
+		<field name="device_type"/>
+		<field name="manufacturer"/>
+		<field name="gp_station_name"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_rated_current"/>
+		<field name="date_manufactured"/>
+		<field name="alias"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="source_id"/>
+		<field name="asset_id"/>		
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		
+	</collection>
+	
+	<collection collection_name="gp_current_transformer" dataset_name="electric">
+		<field name="id"/>
+		<field name="network_type"/>
+		<field name="gp_rated_voltage"/>
+		<field name="gp_type"/>
+		<field name="status"/>
+		<field name="gp_phasing"/>
+		<field name="gp_manufacturing_date"/>
+		<field name="gp_date_commissioned"/>
+		<field name="gp_no_of_cores"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_operating_voltage"/>
+		<field name="gp_construction_type"/>
+		<field name="gp_manufacturer_name"/>
+		<field name="gp_manufacturer_slno"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_asset_id"/>
+		<field name="gp_source_id"/>
+		<field name="gp_source_data"/>
+		<field name="location"/>
+		<field name="location_lv"/>
+		<field name="location_mv"/>
+		<field name="location_hv"/>
+		<field name="location_other"/>
+		<field name="annotation"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_sub_division_number"/>
+		
+	</collection>
+	
+	<collection collection_name="gp_potential_transformer" dataset_name="electric">
+		<field name="id"/>
+		<field name="status"/>
+		<field name="network_type"/>
+		<field name="gp_station_name"/>
+		<field name="gp_type"/>
+		<field name="gp_phasing"/>
+		<field name="gp_manufacture_date"/>
+		<field name="gp_commissioned_date"/>
+		<field name="gp_operating_voltage"/>
+		<field name="gp_construction_type"/>
+		<field name="gp_scheme_no"/>
+		<field name="source_id"/>
+		<field name="gp_asset_id"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_asset_no"/>
+		<field name="gp_nf_no"/>
+		<field name="gp_locality_name"/>
+		<field name="gp_source_data"/>
+		<field name="location"/>
+		<field name="location_lv"/>
+		<field name="location_mv"/>
+		<field name="location_hv"/>
+		<field name="location_other"/>
+		<field name="annotation"/>
+		<field name="gp_purpose"/>
+		<field name="gp_ratio"/>
+		<field name="gp_no_of_cores"/>
+		<field name="gp_manufacturer_slno"/>
+		<field name="gp_manufacturer_name"/>
+		<field name="gp_town"/>
+		<field name="gp_circle"/>
+		<field name="gp_division_name"/>
+		<field name="gp_sub_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_number"/>
+		
+	</collection>	
+
+	<collection collection_name="gp_consumer" dataset_name="cis">
+		<field name="id"/>
+		<field name="gp_inst_no"/>
+		<field name="gp_cstmer_nme"/>
+		<field name="gp_customer_no"/>
+		<field name="gp_house_no"/>
+		<field name="gp_meter_no"/>
+		<field name="gp_sply_volt"/>
+		<field name="gp_pole_no"/>
+		<field name="gp_fat_hus_nm"/>
+		<field name="gp_nme_ocupnt"/>
+		<field name="gp_pin_code"/>
+		<field name="gp_cid"/>
+		<field name="gp_plot_no"/>
+		<field name="gp_shop_no"/>
+		<field name="gp_ca_no"/>
+		<field name="gp_lnd_lne_no"/>
+		<field name="gp_mobile_no1"/>
+		<field name="gp_email_id"/>
+		<field name="gp_mobile_no2"/>
+		<field name="gp_seal_no"/>
+		<field name="gp_cycle_no"/>
+		<field name="gp_source_id"/>
+		<field name="gp_source_data"/>
+		<field name="gp_spare_field1"/>
+		<field name="gp_spare_field2"/>
+		<field name="gp_ht_mount"/>
+		<field name="gp_view_glass"/>
+		<field name="gp_trif_cat"/>
+		<field name="gp_cntion_sts"/>
+		<field name="gp_sply_type"/>
+		<field name="gp_trif_type"/>
+		<field name="gp_typ_meter"/>
+		<field name="gp_typ_metering"/>
+		<field name="gp_mke_meter"/>
+		<field name="gp_phy_lc_mtr"/>
+		<field name="gp_cpt_pwr_p"/>
+		<field name="gp_dgts_disp"/>
+		<field name="gp_seal_stats"/>
+		<field name="gp_bld_apt_nm"/>
+		<field name="gp_clny_lclty"/>
+		<field name="gp_area_name"/>
+		<field name="gp_comment"/>
+		<field name="gp_mru"/>
+		<field name="gp_consumer_segment"/>
+		<field name="gp_sanctioned_load"/>
+		<field name="gp_sanctioned_load_kv"/>
+		<field name="gp_moved_date"/>
+		<field name="gp_solar_consumer?"/>
+		<field name="gp_circle"/>
+		<field name="gp_town"/>
+		<field name="gp_twn_cty_nm"/>
+		<field name="gp_div_name"/>
+		<field name="gp_division_no"/>
+		<field name="gp_s_div_name"/>
+		<field name="gp_s_division_no"/>
+		
+	</collection>
+	
+	<collection collection_name="gp_other_assets" dataset_name="electric">
+		<field name="id"/>
+		<field name="gp_float_voltage"/>
+		<field name="gp_commissioned_date"/>
+		<field name="gp_asset_id"/>
+		<field name="gp_station_name"/>
+		<field name="status"/>
+		<field name="gp_rated_current"/>
+		<field name="gp_manufacturer"/>
+		<field name="gp_manufacturing_date"/>
+		<field name="gp_manufacturer_slno"/>
+		<field name="gp_asset_no"/>
+		<field name="gp_scheme_no"/>
+		<field name="gp_nf_no"/>
+		<field name="source_id"/>
+		<field name="gp_source_data"/>
+		<field name="gp_locality_name"/>
+		<field name="location"/>
+		<field name="annotation"/>
+		<field name="gp_town"/>
+		<field name="gp_circle"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_number"/>
+		<field name="gp_division_name"/>
+		<field name="gp_sub_division_name"/>
+	
+	</collection>
+	
+	<collection collection_name="building" dataset_name="land">
+		<field name="id"/>
+		<field name="name"/>
+		<field name="gp_colony_name"/>
+		<field name="source_data"/>
+		<field name="source_id"/>
+		<field name="gp_source_uid_no"/>
+		<field name="flat_no"/>
+		<field name="floor"/>
+		<field name="gp_usage"/>
+		<field name="gp_block"/>
+		<field name="gp_authority"/>
+		<field name="gp_colony_name"/>
+		<field name="gp_locality_name"/>
+		<field name="building_area"/>
+		<field name="annotation"/>
+		<field name="gp_division_name"/>
+		<field name="gp_division_number"/>
+		<field name="gp_sub_division_number"/>
+	</collection>
+ 
+	<collection collection_name="ged_usernames" dataset_name="gis">
+		<field name="id"/>
+		<field name="sd_office_id"/>
+		<field name="user_id"/>
+		<field name="user_name"/>
+		<field name="head_user_id"/>
+		<field name="head_user_name"/>
+		<field name="town_user_name"/>
+		<field name="user_contact_no"/>
+		<field name="user_mail_id"/>
+		<field name="section_office"/>
+		<field name="circle"/>
+		<field name="division_number"/>
+		<field name="sub_division_number"/>
+	</collection>
+	
+	
+	<collection collection_name="ed_owner_type_name_catalog" dataset_name="electric">
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+	
+	</collection>
+	
+	<collection collection_name="eo_owner_type_name_catalog" dataset_name="electric">
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+		
+	</collection>
+	
+	<collection collection_name="sub_owner_type_name_catalog" dataset_name="electric">
+		<field name="owner_type"/>
+		<field name="owner_name"/>
+	</collection>
+</editors>
+	

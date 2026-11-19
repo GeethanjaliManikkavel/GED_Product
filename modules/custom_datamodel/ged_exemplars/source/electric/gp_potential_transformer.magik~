@@ -1,0 +1,93 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : gp_potential_transformer
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines potential transformer equipment with network-based geometry mapping.
+# Major changes ( Update here if any future changes made )
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+#remex(:gp_potential_transformer)
+def_slotted_exemplar(:gp_potential_transformer,
+	## 
+	## 
+	## 
+	{
+	},
+	#{:sweo_rwo_record,
+	{:eo_conducting_equipment})
+#:i_status_mixin})
+
+$
+
+## source_location geometry mapping values based on internal stored
+## value for the source_network_type enumerated field.
+##
+gp_potential_transformer.define_shared_constant(:network_type_location_geometry_map,
+	property_list.new_with(10, :location_lv,
+			       20, :location_mv,
+			       30, :location_hv,
+			       40, :location_hv,
+			       50, :location_sub),
+	:private)
+$
+_method gp_potential_transformer.location_geometry_mapping
+	## Maps geometry based on SELF's internal value for the network_type
+	## enumerated field.
+	##
+	## @return SYMBOL -- the field name
+	
+	>> _if _self.is_removed?
+	   _then
+		   >> :location_other
+	   _else
+		   >> _self.network_type_location_geometry_map[_self.dsint!network_type].default(:location)
+	   _endif
+	
+_endmethod
+$
+_method gp_potential_transformer.fire_post_insert_actions()
+	## 
+	## 
+	#	write("+++  +++")
+	>> _self 
+_endmethod
+$
+#_pragma(classify_level=, topic={}, usage={})
+_method gp_potential_transformer.structures()
+	## 
+	## 
+	_return property_list.new()
+_endmethod
+$
+
+#_pragma(classify_level=, topic={}, usage={})
+_method gp_potential_transformer.get_phasing_field_name()
+	## 
+	##
+		>> :gp_phasing
+_endmethod
+$
+
+
+_method gp_potential_transformer.nominal_voltage_pp()
+	## 
+	## 
+	_return 
+_endmethod
+$

@@ -1,0 +1,172 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_composite_switch_update_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates composite switch component attributes based on parent switch data.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+##
+## This routine is to update relevant attributes of Isolationg
+## Eqipment and Connector equipment within the composite switch.
+##
+
+# CST BUSbar
+#a_bus_bar.manufacturer<<a_panel.manufacturer_name
+#a_bus_bar.construction_type<<"Flat" ##Dropped in Busbar
+#a_bus_bar.material_type<<"Copper" ## Dropped in Busbar
+#a_bus_bar.type<<"Indoor"
+#a_bus_bar.voltage<<"11kV"
+#a_bus_bar.commissioned_date<<a_panel.commissioned_date
+#a_bus_bar.manuf_country<<a_panel.manuf_country## Dropped in Panel
+#a_bus_bar.construction_year<<a_panel.construction_year## Dropped in Panel
+#a_bus_bar.construction_month<<a_panel.construction_month## Dropped in Panel
+#a_bus_bar.manufacturer_serial_no<<a_panel.manufacturer_sl_no##Dropped in Busbar
+
+#CB
+#a_circuit_breaker.manufacturer<<a_panel.manufacturer_name  
+#a_circuit_breaker.commissioned_date<<a_panel.commissioned_date
+#a_circuit_breaker.manuf_country <<a_panel.manuf_country  ## Dropped in Panel 
+#a_circuit_breaker.construction_year <<a_panel.construction_year ## Dropped in Panel 
+#a_circuit_breaker.construction_month <<a_panel.construction_month ## Dropped in Panel 
+#a_circuit_breaker.voltage<<"11kV"
+#a_circuit_breaker.control_type<<"Others"
+#a_circuit_breaker.manufacturer_serial_no<<a_panel.manufacturer_sl_no 
+
+#Isolator
+#a_isolator.manufacturer<<a_panel.manufacturer_name
+#a_isolator.commissioned_date<<a_panel.commissioned_date
+#a_isolator.manuf_country <<a_panel.manuf_country## Dropped in Panel
+#a_isolator.construction_year <<a_panel.construction_year## Dropped in Panel
+#a_isolator.construction_month <<a_panel.construction_month## Dropped in Panel
+#a_isolator.voltage_rating<<"11kV"
+#a_isolator.manufacturer_serial_no<<a_panel.manufacturer_sl_no	
+
+# Busbar : type(tp_medium_type), voltage(:nominal_voltage_pp),
+# manufacturer name , commisioned date , manufacturer sr no
+# CB: Voltage(:nominal_voltage_pp) , Control Type(:scada_type),
+# manufacturer name , commisioned date , manufacturer sr no
+# Isolator: Volatge(:nominal_voltage_pp),manufacturer name ,
+# commisioned date , manufacturer sr no
+
+def_slotted_exemplar(:ged_composite_switch_update_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_composite_switch_update_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_composite_switch_update_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	_if a_record.source_collection.name = :eo_composite_switch
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_composite_switch_update_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_composite_switch_update_routine.run( a_comp_switch )
+	## 
+	## Checks Composite Switch has components and updates the
+	## relevant attributes of components.
+	
+	_local transactions << rope.new()
+	_local l_fields << rope.new_with(:date_acquired ,:manufacturer, :serial_number )
+	_local l_map_flds << property_list.new_with(:date_acquired , :date_installed ,
+						    :manufacturer , :tp_manufacturer,
+						    :serial_number , :manufacturer_code)
+	
+	
+	_if _not a_comp_switch.has_components?
+	_then
+		_self.create_flag_for({a_comp_switch}, :no_components, :warning,
+				      _self.message(:no_components_details , a_comp_switch))
+	_else
+		
+		#Update the Component attributes as per the rule
+		_for  a_comp _over a_comp_switch.components.fast_elements()
+		_loop
+			#Assuming only one existing asset for record 
+			l_asset << a_comp.get_assets().an_element()
+			
+			_for i_field  _over l_fields.fast_elements()
+			_loop
+				_if l_asset.responds_to?(i_field)
+				_then
+					_local pv << property_list.new()
+					l_comp_fld << l_map_flds[i_field]
+					_if a_comp_switch.responds_to?(l_comp_fld)
+					_then
+						#						pv[i_field.as_symbol()] <<  l_composite_spec.perform(l_comp_fld)
+						#					_else
+						pv[i_field.as_symbol()] <<  a_comp_switch.perform(l_comp_fld)
+					_endif
+					
+					rt << record_transaction.new_update(l_asset  , pv )
+					transactions.add( rt) 
+				_endif
+			_endloop
+		_endloop
+		
+		#Run the Transactions
+		_if _not transactions.empty?
+		_then
+			res_dt << dataset_transaction.new(transactions, _self.message(:composite_updation))
+			res_dt.run()
+		_endif
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_composite_switch_update_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

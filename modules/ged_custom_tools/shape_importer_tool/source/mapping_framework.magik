@@ -1,0 +1,47 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+remex(:mapping_framework)
+$
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================= 
+_pragma(classify_level=basic, topic={import_tool})
+def_slotted_exemplar(:mapping_framework,
+	## 
+	## 
+	## 
+	{
+		{:plugin_handle, _unset, :writable},
+		{:field_list, _unset, :writable},
+		{:data_object, _unset,:writable }
+
+	},
+	:gui_framework)
+$
+## =========================================================
+##	         DEFINING METHODS
+## =========================================================
+
+_pragma(classify_level=basic, topic={import_tool})
+_method mapping_framework.set_plugin_values( pp, vv, ds )
+	## 
+	##
+	
+	.plugin_handle << pp
+	.field_list << vv
+	.data_object << ds
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={import_tool})
+_method mapping_framework.close()
+	## 
+	##
+	_self.plugin_handle.gui_items[:map_opened] << _false
+	_super.close()
+	
+_endmethod
+$

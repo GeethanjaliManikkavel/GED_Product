@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kmz">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="device_type" external_name="Device Type" out_name="device_type" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="status" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="network_type" type="String"/>
+	<field internal_name="nominal_voltage_pp" external_name="Nominal Voltage (P-P)" out_name="nominal_voltage_pp" type="String"/>
+	<field internal_name="existing_phasing" external_name="Existing Phasing" out_name="existing_phasing" type="String"/>
+	<field internal_name="existing_neutral" external_name="Existing Neutral" out_name="existing_neutral" type="String"/>
+	<field internal_name="future_phasing" external_name="Future Phasing" out_name="future_phasing" type="String"/>
+	<field internal_name="future_neutral" external_name="Future Neutral" out_name="future_neutral" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="circuit_id" type="String"/>
+	<field internal_name="circuit_id2" external_name="Circuit ID2" out_name="circuit_id2" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="name" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="alias" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="mounting" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="location_description" type="String"/>
+	<field internal_name="actual_length" external_name="Actual Length" out_name="actual_length" type="String"/>
+	<field internal_name="calculated_length" external_name="Geometric Length" out_name="calculated_length" type="String"/>
+	<field internal_name="accurate_route_length" external_name="Accurate Route Length" out_name="accurate_route_length" type="String"/>
+	<field internal_name="length" external_name="Length" out_name="length" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+	<field internal_name="composite_switch" external_name="Composite Switch" out_name="composite_switch" type="String"/>
+</schema>

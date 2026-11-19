@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Design Layout Tools (DLTs)" data-mc-conditions="swPrimaryUser.swDLTsUser" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Setting object attribute values for DLTs</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/
+
+</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!-- This object holds all the keywords for this topic 
+<object type="application/x-oleobject" classid="clsid:1e2a7bd0-dab9-11d0-b93a-00c04fc99f9e">
+	
+	<param name="ALink Name" value="Setting object attribute values for DLTs">
+	
+	<param name="Keyword" value="design layout tools">
+	<param name="Keyword" value="objects">
+</object>
+
+-->
+                        <h1>Setting object attribute values for DLTs</h1>
+                        <p>When you use a DLT to create an object, you may be prompted to enter or change the object's attribute values. Depending on the configuration of the DLT, this editor might be displayed for each object you create with the DLT in this operation (for example, each time you click to position a new pole), or just for the first one (all the objects you create in this operation will have the same attribute values).</p>
+                        <p>Some values in the editor may already be populated with default values defined for the DLT: you can simply use these default values or change them if required. Click <b>OK</b> when you are happy with the attribute values; this creates a new object. (If you click <b>Cancel</b>, the editor is closed and the object is not created.)</p>
+                        <p>When you are working with DLTs you can choose to always start with the default attribute values when an editor is displayed, or if you are likely to choose something other than the defaults, you can choose to retain the values you set last time you used the DLT. Use <b>Toggle Wizard Value Caching</b> <img src="../../Icons/buttonConfiguration.gif" /> on the Layout Tools toolbar to switch between using default or last-set values for each DLT operation.</p>
+                        <ul>
+                            <li>With <b>Toggle Wizard Value Caching</b> <i>on</i> <img src="images/ButtonToggleValuesOn.png" />, the DLT initially use the values you set when you last used the DLT. For example, if the default value of status of the object is <i>Proposed Install</i>, and you change the value for this instance to <i>Existing</i>, the next time you start the DLT, the status value will be <i>Existing</i>.</li>
+                            <li>With <b>Toggle Wizard Value Caching</b> <i>off</i> <img src="../../Icons/buttonConfiguration.gif" />, the DLT initially uses the default values. In this case, if the default value of status is <i>Proposed Install</i>, and you change the value for this instance to <i>Existing</i>, the next time you start the DLT, the status value will be <i>Proposed Install</i>.</li>
+                        </ul>
+                        <p>Your setting remains for the session; next time you start a session, DLTs will use the default values.</p>
+                        <p>You can also explicitly display the editor for an object and, depending on your application configuration, you can use attribute value sets to provide default attribute values.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Explicitly display the editor for an object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To explicitly display the editor for an object:</p>
+                                <ol>
+                                    <li value="1">Go to the <b>Layout Tools</b> tab.</li>
+                                    <li value="2">Select the DLT in the <b>Open DLTs</b> list.</li>
+                                    <li value="3">Click <b>Edit Object</b><img src="../../Icons/buttonEditObject.gif" /> on the <b>Open DLTs</b> toolbar.</li>
+                                    <li class="continuation">With an active compound DLT, the editor of the selected DLT in the compound is displayed – for information on compound DLTs, see <a href="CompoundDLTs.htm">Using compound DLTs</a>.</li>
+                                    <li value="4">In the editor, edit the attribute values as required.</li>
+                                </ol>
+                                <p data-mc-conditions="swPrimaryUser.swOfficeUser">For more information about using object editors, see <a href="../../Core/EditingObjects/AboutObjectEditors.htm" class="MCXref xref">Object editors</a>. </p>
+                                <p>For information about editing alphanumeric attribute values, see <a href="../../Core/EditingObjects/EditingAlphanumericAttributes.htm" class="MCXref xref">Editing alphanumeric attributes</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Using default attribute values</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Your administrator can configure <i>attribute value sets</i> – sets of default values to assign to object attributes. You can then apply an attribute value set to your current design, and any values defined in the set will automatically be applied to the relevant object types when you work with DLTs.</p>
+                                <p>To apply an attribute value set to the current design:</p>
+                                <ol>
+                                    <li value="1">Go to the <b>Layout Tools</b> tab.</li>
+                                    <li value="2">Click <b>Default Attribute Selector</b><img src="../../Icons/buttonDefaultAttributeSelector.gif" /> to display the <b>Default Attribute Selector</b> dialog box.</li>
+                                    <li value="3">Select the attribute value set you want to apply from the <b>Available Settings</b> list.</li>
+                                    <li class="continuation">Attribute value sets are defined by your administrator. The sets that are available depend on the current status of the active project and design. See your administrator for details of which attribute value set you should use.</li>
+                                    <li class="continuation">When you select a set, the attributes and values it contains are displayed in the <b>Attributes</b> pane, listed by object type. </li>
+                                    <li value="4">Click <b>Apply To Design</b> to apply the attribute value set to the design. A message appears asking whether to refresh wizards (DLTs) – click <b>Yes</b> to refresh DLTs, so that the default attribute values will be used when you next use DLTs.</li>
+                                    <li class="continuation">At the bottom of the dialog box, the active design and active attribute value set are displayed.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Overriding the default attributes</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can supply different values for attributes if you want, to override the defaults defined in the attribute value set. To edit values in an attribute value set:</p>
+                                <ol>
+                                    <li value="1">On the <b>Layout Tools</b> tab, click <b>Default Attribute Selector</b><img src="../../Icons/buttonDefaultAttributeSelector.gif" /> to display the <b>Default Attribute Selector</b> dialog box.</li>
+                                    <li value="2">Select the attribute value set you want to apply from the <b>Available Settings</b> list.</li>
+                                    <li class="continuation">The attributes and values in the set are displayed in the <b>Attributes</b> pane, listed by object type. You can supply different values for attributes if you want, to override the defaults defined in the attribute value set:</li>
+                                    <li value="3">In the <b>Attributes</b> pane, select the attribute whose default value you want to change.</li>
+                                    <li value="4">Enter a different default value:</li>
+                                    <ul>
+                                        <li>For an enumerated value, select a value from the list, then click <b>Set</b>.</li>
+                                        <li class="continuation">Alternatively, double-click the value in the list</li>
+                                        <li>For other attributes, type the value in the <b>Value</b> box, then click <b>Set</b>.</li>
+                                    </ul>
+                                    <li class="continuation">Alternatively, you can set the same default value for all object attributes in the set with a matching attribute name: enter the value, then click <b>Set All</b>. Note that if the value you set is invalid for any of the matching attributes, it will not be applied to those attributes.</li>
+                                    <li class="continuation">To clear default values, select an attribute and click <b>Clear</b>. To clear all default values for all attributes in the set, click <b>Clear All</b>.</li>
+                                    <li value="5">To undo changes to attribute values, and return to the values that are stored in the database, click <b>Refresh</b>. This is not possible if you have applied the changes to the active design.</li>
+                                    <li value="6">Click <b>Save</b> to save your changes to the attribute value set. A message appears asking whether to refresh wizards (DLTs) – click <b>Yes</b> to refresh DLTs, so that the new default attribute values will be used when you next use DLTs.</li>
+                                </ol>
+                                <p>Changes you make to values in the <b>Default Attribute Selector</b> dialog box do not have any effect on the stored attribute value sets that have been defined by your administrator.</p>
+                            </div>
+                        </div>
+                        <!-- Related Topics 
+<p><hr><object id="hhctrl" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+	<param name="Command" value="ALink,menu">
+	<param name="Button" value="">
+	<param name="Flags" value="1">
+	<param name="Item1" value="">
+	<param name="Item2" value="Design Layout Tools">
+</object>
+<span class="label">&nbsp;&nbsp;Related topics</p> -->
+                        <!-- ALinks for cross-references 
+<object width="0" height="0" id="ALink1" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Object editors">
+</object>
+<object width="0" height="0" id="ALink2" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Editing alphanumeric attributes">
+</object>
+--> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

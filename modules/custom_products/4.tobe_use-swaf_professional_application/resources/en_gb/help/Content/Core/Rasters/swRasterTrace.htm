@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Raster data" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Creating a trail from raster data</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Creating a trail from raster data</h1>
+                        <p>You can create a trail from raster data loaded using any of the methods described in <a href="LoadingRasters.htm">Loading rasters</a>. You can:</p>
+                        <ul>
+                            <li>Manually create straight trail segments using the <b>Snap to raster</b> tool which creates one new trail point for every click made in the view. It adjusts previous trail segments as you create new ones, to fit them as well as possible to the raster lines that you indicate.</li>
+                            <li>Automatically create straight trail segments using the <b>Trace raster</b> tool which creates new trail segments until it reaches either the indicated stop point or a gap in the raster data.</li>
+                        </ul>
+                        <p>You cannot create a trail from raster data loaded using <i>Smallworld GNM Translators Suite</i>.</p>
+                        <p>Before you can start you need to calibrate the <b>Create Trail from Raster</b> dialog box for the raster you want to work with. Calibration sets the <b>Calibration width</b>, the average width of the line of pixels found in the sample length. The initial values of the other parameters (apart from <b>Smoothness</b> and <b>Tolerance</b>) are based on this value.</p>
+                        <p><b>Create Trail from Raster</b> works on one raster layer at a time.</p>
+                        <!-- displaying the dialog -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Displaying the Create Trail from Raster dialog box</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <ol>
+                                    <li value="1">On the <b>Tools</b> menu, point to <b>Floating Toolbars</b> and then click <b>Raster Follower</b>.</li>
+                                    <li value="2">On the toolbar, click <b>Create Trail from Raster</b><img src="../../Icons/buttonCreateTrailFromRaster.gif" /> to display the dialog box.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <!-- SETUP -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Calibrating the dialog box</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To calibrate the dialog box, you indicate one or more typical samples of the sort of raster line that you want to work with. You can repeat this step several times in order to calculate an average width for the raster lines. The tools on the toolbar remain inactive until you have completed the calibration.</p>
+                                <ol>
+                                    <li value="1">Display the raster clearly:</li>
+                                    <ol>
+                                        <li class="letter" value="1">Zoom in.</li>
+                                        <li class="letter" value="2">Make the required raster hittable, and other raster data unhittable – see <a href="../ObjectControl/ObjectControl.htm">Object Control</a>.</li>
+                                        <li class="letter" value="3">Make other data invisible.</li>
+                                    </ol>
+                                    <li value="2">Select the raster: from the <b>Select By Geometry Type</b> list, select <b>Raster</b>  and then click the raster geometry in the view.</li>
+                                    <li value="3">In the <b>Create Trail from Raster</b> dialog box, select the raster layer in the <b>Select colour layer</b> box.</li>
+                                    <li value="4">To undo any previous calibration, click <b>Clear Calibration</b>.</li>
+                                    <li value="5">As a sample, indicate a 'typical' piece of straight raster from the selected colour layer:</li>
+                                    <ol>
+                                        <li class="letter" value="1">In Trail mode, create a 3-point trail, with points 1 and 2 on the centre, and point 3 perpendicular to the main segment, off the raster line and in a clear area without other raster pixels.</li>
+                                        <div>
+                                            <img src="images/RasterCalibrate.gif" />
+                                        </div>
+                                        <li class="letter" value="2">Click <b>Calibrate</b>. This analyses the sample area and finds pixels in it, setting the values displayed in the dialog box based on the sample.</li>
+                                    </ol>
+                                    <li value="6">To achieve an average line width, calibrate other samples of raster line as required.</li>
+                                    <li value="7">When you have finished, clear the trail.</li>
+                                </ol>
+                                <p class="note-info"> You should not need to recalibrate the dialog box for each layer in the raster unless the selected layer is significantly different from previous layers in the raster.</p>
+                            </div>
+                        </div>
+                        <!-- SNAP TO RASTER -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Snap to raster <img src="../../Icons/buttonSnapToRaster.gif" /></a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p><b>Snap to Raster</b> creates straight trail segments between pixels in any hittable raster data. It creates one new trail point for every click that you make in the view. It adjusts previous trail segments as you create new ones, to fit them as well as possible to the raster lines that you indicate.</p>
+                                <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+To snap the trail to the raster</a></span>
+                                    <div class="MCDropDownBody dropDownBody">
+                                        <ol>
+                                            <li value="1">Select the colour layer to use.</li>
+                                            <li value="2">Create a trail point for the start point. </li>
+                                            <li value="3">Click <b>Snap to Raster</b> on the toolbar  <img src="../../Icons/buttonSnapToRaster.gif" />.</li>
+                                            <li value="4">Click to create the next point in the trail. When you create a new point, the previous point is adjusted to lie at the intersection of the previous segment and the new segment.</li>
+                                            <li value="5">To close a polygon, click <img src="../../Icons/buttonCloseTrail.gif" />. Both the first and last points may be adjusted.</li>
+                                            <li value="6">If the results are not exactly what you want, create one or two trail points freehand and then continue with the <b>Snap to raster</b> tool. For example, snap to raster is unreliable for very short lines (if the length of the line is less than ten times its width). Zoom in closely to create short lines freehand.</li>
+                                        </ol>
+                                        <p class="divindent">If you get the message <i>Raster fit operation failed</i>, the trail is created to the position that you indicated but without snapping to a position on the raster data.</p>
+                                    </div>
+                                </div>
+                                <!--Tips -->
+                                <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Tips</a></span>
+                                    <div class="MCDropDownBody dropDownBody">
+                                        <p>To edit a parameter while snapping, enter the new value in the relevant box in the <b>Create Trail from Raster</b> dialog box, then press <b>Tab</b>:</p>
+                                        <ul>
+                                            <li><b>Lock first point</b>: If this is selected then the first trail point can be moved when the second point is fitted or when you close a polygon. If <b>Lock first point</b> is cleared, you must position the first point carefully, because the snapping procedure will not move it – use an additional view to zoom in closely to the raster.</li>
+                                            <li><b>Search width</b>: use this box to edit the width calculated during calibration. Check that the width is not set too large.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- TRACE RASTER -->
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Trace raster <img src="../../Icons/buttonTraceRaster.gif" /></a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>We recommend you use the default values set in the <b>Trace raster</b> area when you start to trace the raster line, and then adjust the values as necessary (see <i>Tips</i> below). The tool is unavailable until you create the first trail point.</p>
+                                <!--Steps for trace raster -->
+                                <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+To trace a raster line</a></span>
+                                    <div class="MCDropDownBody dropDownBody">
+                                        <ol>
+                                            <li value="1">Select the colour layer to use. </li>
+                                            <li value="2">Indicate the start and end points:</li>
+                                            <ol>
+                                                <li class="letter" value="1">Create a trail point for the start point.</li>
+                                                <li class="letter" value="2">If necessary, indicate the direction to go by creating a second trail point.</li>
+                                                <li class="letter" value="3">Click <b>Trace Raster</b> on the toolbar  <img src="../../Icons/buttonTraceRaster.gif" /> and then in the map view, click to indicate the stop point.</li>
+                                            </ol>
+                                            <li class="continuation">A trail is created between the start and end points.</li>
+                                            <li value="3">Continue raster tracing:</li>
+                                            <ol>
+                                                <li class="letter" value="1">Pan and zoom the view as necessary.</li>
+                                                <li class="letter" value="2">Create another trail point to indicate the direction.</li>
+                                                <li class="letter" value="3">In the map view, click to indicate the stop point – <b>Trace raster</b> should still be active <img src="../../Icons/pointerRaster.gif" />.</li>
+                                            </ol>
+                                        </ol>
+                                        <p>If the trail goes the wrong way, delete the surplus segments (and then either continue raster tracing or create the difficult segments freehand):</p>
+                                        <ul>
+                                            <li>In the <b>Trail Point</b> dialog box, navigate to the trail point which you want to delete and click <b>Clear point</b>.</li>
+                                        </ul>
+                                        <p>To jump across a gap in the raster:</p>
+                                        <ul>
+                                            <li>Create a trail point after the gap then indicate the stop point again with the <b>Trace Raster</b> tool.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!--Tips -->
+                                <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Tips</a></span>
+                                    <div class="MCDropDownBody dropDownBody">
+                                        <p>For better control over raster tracing, edit the following  parameters:</p>
+                                        <table border="1" cellpadding="5" cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                                            <tr class="TableStyle-GreyBasic-Body-Body1">
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                    <p><b>Search width</b> and <b>Search depth</b></p>
+                                                </td>
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                    <p>Sets the size of the sample box used by <b>Trace raster</b>. The search width calculated by the calibration process is normally satisfactory. However, it is sometimes useful to increase the search depth in order to trace lines with small gaps, such as pecked lines. </p>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-GreyBasic-Body-Body1">
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                    <p><b>Tolerance</b>
+                                                    </p>
+                                                </td>
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                    <p>Determines the number of trail points created. A larger value produces fewer trail points.</p>
+                                                </td>
+                                            </tr>
+                                            <tr class="TableStyle-GreyBasic-Body-Body1">
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                    <p><b>Smoothness</b>
+                                                    </p>
+                                                </td>
+                                                <td valign="top" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                    <p>Smoothes the line. A larger value produces smoother lines, but may fly off at sharp corners. A smaller value manages sharp corners, but may generate more wiggles in the line.</p>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <p>When you need to start a new trail with an accurately positioned probe or to remove unwanted trail points, create an additional view and zoom in closely to the raster. For example, <b>Trace raster</b> may produce an unwanted wiggle where other lines cross the followed line: zoom in closely to delete the surplus points: </p>
+                                        <div>
+                                            <img src="images/RasterWiggle.gif" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,34 @@
+<config>
+    <plugins>
+        <plugin name="document_manager" class_name="document_manager">
+	    <document source_plugin_name="layout_manager">
+	        <gui_properties>
+		     <property name="include_focus_canvas?" value="false"/>
+ 		     <property name="class_name" value="layout_gui_framework"/>
+		     <property name="resource_module_name" value="layout_gui"/>
+		     <property name="floating_gui_definition_file_name" value="floating_preview_layout_gui.xml"/>
+		     <property name="embedded_gui_definition_file_name" value="embedded_preview_layout_gui.xml"/>
+		     <property name="help_id"                           value="31010"/>
+	        </gui_properties>
+
+		<document_properties>
+		     <property name="paper_size" value="a4_landscape"/>
+		</document_properties>
+
+	    </document>
+	</plugin>
+
+        <plugin name="layout_manager" class_name="layout_manager_plugin">
+	    <layout_element class_name="viewport_layout" plugin="viewport_mapper" /> 
+	    <properties>
+		<property name="layout_mode" value="quick_layout"/>
+		<property name="manage_framework_title?" value="false"/>
+	    </properties>
+	</plugin>
+
+        <plugin name="viewport_mapper" class_name="viewport_mapping_plugin">
+	          <action name="map_viewport"/>
+        </plugin>
+
+    </plugins>
+</config>

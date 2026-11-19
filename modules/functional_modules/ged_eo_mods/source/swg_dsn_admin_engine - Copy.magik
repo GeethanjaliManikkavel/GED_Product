@@ -1,0 +1,477 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Handling the Approval and Rejected States
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_package sw
+$
+
+_pragma(classify_level=restricted, topic={swg_design}, usage={redefinable})
+_method swg_dsn_admin_engine.get_auto_transition_state_for(a_design, from_state, to_state)
+        ##
+        ## A_DESIGN has just transition from FROM_STATE to TO_STATE. If
+        ## there is a subsequent state it should be automatically
+        ## transitioned to, return that state name, otherwise return
+        ## _unset.
+        ##
+        ## This backstop implementation always returns _unset.
+        ## Configurers can redefine this method to provide custom behaviour.
+        ##
+
+	
+        #>> _unset
+
+	state_model_name << swo_qm_state_model_transition_engine.state_model_name( a_design )
+
+	>> _if state_model_name = "Electric Digitization"
+	   _then
+		   >> _if to_state = "QAQC Checks"
+		      _then
+			      # Go to the next state
+			      >> "Approval Requested"
+		      _elif to_state = "Circuit Build"
+		      _then
+			      # Go to the next state
+			      >> "Post Pending"
+		      _endif
+	   _endif 
+_endmethod
+$
+_pragma(classify_level=restricted, topic={swg_design})
+_private _method swg_dsn_admin_engine.check_for_auto_transition(a_design, from_state, to_state, auto_transition_to_posted?)
+        ##
+        ## Check for an automatic transition for A_DESIGN, following
+        ## the transition from FROM_STATE to TO_STATE.
+        ##
+        ## If AUTO_TRANSITION_TO_POSTED? is _true, a custom auto
+        ## transition has not been specified and a transition to the
+        ## posted state (specified by self.get_posted_state_string())
+        ## is available, the transition to the posted state is
+        ## attempted.
+        ##
+	
+        next_state << _self.get_auto_transition_state_for(a_design, from_state, to_state)
+        _if next_state _isnt _unset
+        _then
+		#_self.find_and_perform_transition( a_design, to_state, next_state )
+			
+		_if next_state = "Post Pending"
+		_then
+
+			_try _with condn
+				_handling swg_dsn_confirm_integrate_changes _with _proc(cond)>> _true  _endproc
+				_self.activate_scheme(a_design)
+
+				_self.find_and_perform_transition( a_design, to_state, next_state )
+
+				_self.activate_scheme(_unset)
+			_when error
+				write(condn.report_contents_string)
+				_self.find_and_perform_transition( a_design, "Circuit Build", "As Built Changes" )
+			_endtry
+			
+		_else
+			_self.find_and_perform_transition( a_design, to_state, next_state )
+		_endif
+
+        _elif auto_transition_to_posted? _is _true
+        _then
+		_if to_state = "Post Pending"
+		_then
+			_try _with condn
+				#_handling swg_dsn_information _with swg_dsn_design_manager.swg_dsn_information_handler 
+				_self.check_for_and_perform_posted_transition(a_design)
+				_self.find_and_perform_transition( a_design, "Posted", "Completed" )
+				_self.activate_scheme(_unset)
+			_when error
+				write(condn.report_contents_string)
+				_self.find_and_perform_transition( a_design, "Post Pending", "Approval Requested" )
+			_endtry	
+		_else
+			_self.check_for_and_perform_posted_transition(a_design)
+		_endif
+        _endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={swg_design}, usage={external})
+_method swg_dsn_admin_engine.find_and_perform_transition(subject_record, source_state_name, target_state_name)
+	## 
+	## Instruct the state model owning SUBJECT_RECORD (if one exists) to
+	## perform the transition from SOURCE_STATE_NAME to TARGET_STATE_NAME.
+	## If the transition requires it, then we must also perform a
+	## merge to as-built data.
+	##
+	## If the transition is an integration transition then (subject
+	## to the handling of the :swg_dsn_confirm_integrate_changes
+	## warning condition, which will be raised (see below), this
+	## will perform the integration transition to TARGET_STATE_NAME
+	## followed by a merge and post to Design Top. On successful
+	## completion of the merge and post a second transition to the
+	## "posted state" will be performed, if a successor state (from
+	## the state TARGET_STATE_NAME, reached by the integration
+	## transition) matching the "posted state" is found (refer to
+	## method _SELF.POST_PROCESS_MERGE_AND_POST(), invoked when
+	## SUBJECT_RECORD is a scheme, or
+	## _SELF.POST_PROCESS_INTEGRATE_PHASE(), invokde when
+	## SUBJECT_RECORD is a phase, for details).
+	##
+	## If this method fails at any stage, then the transition(s)
+	## will be undone by restoring SUBJECT_RECORD to its initial
+	## state SOURCE_STATE_NAME.
+	##
+	## Returns _TRUE if this transition was successful, _FALSE
+	## otherwise.
+	##
+	## Raises the following possibble warning conditions, which may
+	## be handled by a condition handler that should either return
+	## _TRUE or return _FALSE (which will be the default case if
+	## the condition is not handled by the caller), as indicated
+	## below:
+	##
+	##    :swg_dsn_confirm_post_scheme_with_increments
+	##
+	##         If the transition from SOURCE_STATE_NAME to
+	##         TARGET_STATE_NAME is an integration transition and
+	##         SUBJECT_RECORD is a scheme that contains phases.
+	##
+	##         If _TRUE is returned then this will proceed with the
+	##         transition, otherwise the error condition
+	##         :swg_dsn_scheme_has_increments will be raised,
+	##         causing the transition to fail.
+	##
+	##         If this condition is not handled then the error
+	##         condition :swg_dsn_scheme_has_increments will be
+	##         raised, causing the transition to fail.
+	##
+	##    :swg_dsn_confirm_clear_tables_for_integration
+	##
+	##         If the transition from SOURCE_STATE_NAME to
+	##         TARGET_STATE_NAME is an integration transition and
+	##         temporary design data exists in design work tables,
+	##         which will be cleared.
+	##
+	##         If _TRUE is returned then this will proceed with the
+	##         transition, otherwise the transition will be
+	##         cancelled.
+	##
+	##         If this condition is not handled then the transition
+	##         will be cancelled.
+	##
+	##    :swg_dsn_confirm_integrate_changes
+	##
+	##         If the transition from SOURCE_STATE_NAME to
+	##         TARGET_STATE_NAME is an integration transition,
+	##         which will change the As-Built data.
+	##
+	##         If _TRUE is returned then this will proceed with the
+	##         transition, otherwise the transition will be
+	##         cancelled.
+	##
+	##         If this condition is not handled then the transition
+	##         will be cancelled.
+	##
+	##    :swg_dsn_confirm_finish_design_set_unposted_changes
+	##
+	##         If TARGET_STATE_NAME is the name of a finished state
+	##         and SUBJECT_RECORD is a design set which has
+	##         changes that are unposted.
+	##
+	##         If _TRUE is returned then this will proceed with the
+	##         transition, otherwise the transition will be
+	##         cancelled.
+	##
+	##         If this condition is not handled then the transition
+	##         will be cancelled.
+	##
+	##    :swg_dsn_confirm_finish_related_design_unposted_changes
+	##
+	##         If TARGET_STATE_NAME is the name of a finished state
+	##         and SUBJECT_RECORD is a related design which has
+	##         changes that are unposted.
+	##
+	##         If _TRUE is returned then this will proceed with the
+	##         transition, otherwise the transition will be
+	##         cancelled.
+	##
+	##         If this condition is not handled then the transition
+	##         will be cancelled.
+	##
+	##    :swg_dsn_scheme_out_of_date
+	##
+	##         If SUBJECT_RECORD is a design (ie. a SWG_DSN_SCHEME or
+	##         a SWG_DSN_BUILD_PHASE) that has changed with respect
+	##         to its base version.
+	##
+	##         If _TRUE is returned by the condition handler, then
+	##         SUBJECT_RECORD will be refreshed (by performing an
+	##         interactive merge of SUBJECT_RECORD) and the
+	##         transition will be cancelled, otherwise no
+	##         additional action is taken befiore proceeding with
+	##         the transition.
+	##
+	##         If this condition is not handled, then no merge will
+	##         be performed and the transition will continue.
+	##
+	##    :swg_dsn_scheme_modified
+	##
+	##         If SUBJECT_RECORD has any unsaved changes.
+	##
+	##         If _TRUE is returned by the condition handler, then
+	##         such changes will be auto-saved before proceeding
+	##         with the transition, otherwise the transition will
+	##         be cancelled.
+	##
+	##         If this condition is not handled then the transition
+	##         will be cancelled.
+	##
+	## Raises the following possible error conditions, when
+	## SUBJECT_RECORD is a scheme or build phase: 
+	##
+	##     :swg_dsn_not_authorised
+	##         If the transition is an integration transition and
+	##         integration is not allowed.
+	##
+	##     :swg_dsn_scheme_has_increments
+	##         If the design has phases and integration has not
+	##         been confirmed as ok by a a condition handler for
+	##         the :swg_dsn_confirm_post_scheme_with_increments
+	##         warning condition raised (see above).
+	##
+	##     :swg_dsn_save_or_delete_first)
+	##         If the transition is an integration transition and
+	##         there are unsaved changes that should be saved or
+	##         undone.
+	##
+	##     :swg_dsn_cant_become_singular_state
+	##         If the transition is to a singular state and another
+	##         design within the project is defined as being
+	##         singular.
+	##     :vmds_integrator_busy
+	##     :vmds_integrator_busy_generic
+	##         The vmds integrator engine is busy - transitions
+	##         can be made only when vmds integrator is ready
+	##         (merge operations are finished) 
+	##
+	# ensure any vmds operations like merge are finished before
+	# attempting to perform a state transition 
+	_self.check_vmds_integrator_status()
+	# Ensure source & target state names are strings and not datastore objects.
+
+	source_state_name << source_state_name.as_charvec()
+	target_state_name << target_state_name.as_charvec()
+	
+	# Note: several messages reported here are the same as messages
+	# reported using swg_dsn_design_manager.  So, use that
+	# message handler to report.
+
+	_if (state_model << subject_record.state_model) _is _unset
+	_then
+	# If there is no state model then nothing is left to be done, just return
+		_return _true
+	_elif _not _self.ok_to_perform_transition?(subject_record, source_state_name, target_state_name)
+	_then
+	# Transition is not allowed.
+		_return _false 
+	_endif
+
+	# Now the action is approved, so start.
+	
+	# Handling conflicts before a job request is ever submitted.
+	# Removes the possiblity of a job failure due to conflicts.
+
+	_if _self.merge_if_out_of_date(subject_record)
+	_then
+	# Design was just merged - cancel the transition, the user must
+	# explicitly re-perform it.
+		_return _false 
+	_endif 						
+	
+	# Check if there are any unsaved design changes and if so,
+	# whether it is ok to proceed.
+
+	_if _not _self.check_for_unsaved_design_changes(subject_record)
+	_then 
+		_return _false
+	_elif subject_record.is_design? _andif (sch << subject_record.scheme).has_uncommitted_changes? _andif
+	      _not _self.is_build_plan_scheme?(sch)
+	_then
+		_self.int!save_design_changes(sch)
+	_endif
+
+	undo_data << state_model.pre_find_and_perform_transition(subject_record, source_state_name, target_state_name)
+
+	_block
+
+	# Integration is a transition in itself. Must inform the state
+	# model that we are changing the state of the active scheme and
+	# to perform the transition. lwt happens at this step!!!
+
+		# If we have got this far then the user has already confirmed any
+		# any confirmation warning raised by ok_to_perform_transition?()
+		# above to continue with transitioning a related design with unposted
+		# changes to the finished state, so auto confirm the same warning
+		# confirmation that may be raised by the state model.
+		# Also, auto confirm the warning (Refresh Now/ Later) raised if
+		# the scheme is out of date w.r.t its parent so that it
+		# continues with 'Refresh Later' option.
+		
+		_handling swg_dsn_confirm_finish_related_design_unposted_changes _with  _proc() >> _true _endproc 
+		_handling swg_dsn_scheme_out_of_date _with _proc() >> _false _endproc
+
+		merge_required? << state_model.find_and_perform_transition(subject_record, source_state_name, target_state_name)
+
+		## GED Upgrade - RPS
+		# Handling the Approval and Rejected State
+		_if state_model.name = "Electric Digitization" 
+		_then
+			_if target_state_name = "Design Rejected"
+			_then
+				merge_required? << state_model.find_and_perform_transition(subject_record, target_state_name , "As Built Changes")
+				swg_dsn_admin_engine.activate_scheme(_unset)
+			_elif target_state_name = "Design Approved"
+			_then
+				_try _with condn
+					#merge_required? << state_model.find_and_perform_transition(subject_record, target_state_name , "Circuit Build")
+					merge_required? << state_model.find_and_perform_transition(subject_record, target_state_name , "Post Pending")
+				_when error
+					write(condn.report_contents_string)
+					merge_required? << state_model.find_and_perform_transition(subject_record, target_state_name , "Approval Requested")
+				_endtry
+			_endif
+		_endif
+		# End Change
+		
+		# If an as-built data integration is required by the transition
+		# then check permission and if given just merge the data.
+		dm << _self.swg_dsn_design_manager
+		
+		_if merge_required? _andif subject_record.is_design? _andif dm _isnt _unset 
+		_then
+				parms << property_list.new_with(:initiator,              dm,
+						:message_receiver,       dm.default_initiator,
+							:scheme,                 subject_record.scheme,
+							:project,                subject_record.project,
+							:original_project_state, subject_record.project.untranslated_value_for(:status).as_charvec())
+				
+			_if subject_record.is_build_phase?
+			_then
+				parms[:original_state]       << subject_record.scheme.untranslated_value_for(:status).as_charvec()
+				parms[:phase]                << subject_record
+				parms[:original_phase_state] << source_state_name.untranslated_string
+				success? << dm.int!merge_and_post_phase(parms, subject_record)
+				
+			_else 
+			# Perform a merge and post of the design to Design Top.
+				parms[:original_state] << source_state_name.untranslated_string
+				dm.int!merge_and_post_scheme(parms, subject_record)
+			_endif
+			# End Change
+		_endif 	
+		
+	_endblock
+	
+	_if subject_record.is_build_phase? _andif _self.auto_delete_phase? _andif  subject_record.submitted_job_id _isnt _unset _andif swg_dsn_admin_engine.interactive_conflicts? _is _false 
+	_then
+		_self.activate_design(_unset) 
+	_elif subject_record.is_design?
+	_then
+		# If a design is in penditing transition , set the scheme to readonly
+		_if subject_record.submitted_job_id _isnt _unset 
+		_then
+			_self.switch_design_readonly()
+		_endif
+		_self.changed(:update_active_design,subject_record)
+	_endif 
+	>> _true 
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={swg_design}) 
+_method swg_dsn_admin_engine.transition_ended(a_design, ok?, _optional auto_transition_to_posted?) 
+	##
+	## Called on successful completion (OK? = _TRUE) or termination
+	## (OK? = _FALSE) of a transition of A_DESIGN (either a
+	## SWG_DSN_SCHEME or a SWG_DSN_BUILD_PHASE).
+	##
+	## Updates A_DESIGN for transition end.
+	##
+	## If OK? is _TRUE, add a state transition history record for
+	## A_DESIGN and check for a possible subsequent automatic
+	## transition. If no custom transition is found and
+	## AUTO_TRANSITION_TO_POSTED? is specified as TRUE (default =
+	## _FALSE) and there is a transition moving A_DESIGN on to the
+	## posted state (as defined by self.get_posted_state_string()),
+	## then the design will be automatically transition to the
+	## posted state.
+	##
+	
+	_if a_design _isnt _unset _andif  a_design.is_design?
+	_then
+		from_state  << a_design.status.write_string
+		to_state << a_design.proposed_status.write_string
+ 
+		a_design.update_for_transition_end(ok?)
+		#  Upon a successful state transition of a design, update the design  state  history
+		_if ok? _is _true
+		_then
+			swg_dsn_state_history.insert_record(a_design,from_state, to_state)
+			_self.check_for_auto_transition(a_design, from_state, to_state, auto_transition_to_posted?)
+		_else
+			_if from_state = "Design Approved"
+			_then
+				_self.find_and_perform_transition( a_design, from_state , "As Built Changes" )
+			_elif from_state = "Post Pending"
+			_then 
+				_self.find_and_perform_transition( a_design, from_state , "Approval Requested" )
+			_endif
+		_endif
+	_endif 
+_endmethod  
+$
+#
+#_pragma(classify_level=advanced, topic={swg_design}, usage={external})
+#_method swg_dsn_admin_engine.validate_system_state()
+#	##
+#	## This method validates the state transition. User can not
+#	## transit the state manually from QAQC states.
+#	##
+#	# GED Upgrade - Restrict the user to manually transit
+#	# the states from QAQC states.
+#	l_current_state << _self.get_current_state()
+#
+#	_if l_current_state _isnt _unset
+#	_then
+#		_if l_current_state.name.eq?("Design Rejected") _orif
+#		    l_current_state.name.eq?("Design Approved") _orif
+#		    l_current_state.name.eq?("QAQC Checks") _orif 
+#		    l_current_state.name.eq?("Circuit Build") _orif
+#		    l_current_state.name.eq?("Post Pending") _orif
+#		    l_current_state.name.eq?("Posted")
+#		_then
+#			condition.raise(:user_error, :string, "State can not be transit as its a system state.")
+#		_endif
+#	_endif
+# 
+#_endmethod
+#$

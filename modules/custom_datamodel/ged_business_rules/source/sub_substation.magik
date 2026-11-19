@@ -1,0 +1,78 @@
+_package sw
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={Sub_substation})
+_method sub_substation.br_validate_name_and_station_code()
+	## Business Rule To validate Duplicate Name and Station Code
+	## 
+
+	l_name << _self.source_collection.select(predicate.eq(:name,_self.name) _and predicate.ne(:id,_self.id))
+
+	_if _not l_name.empty?
+	_then
+		_self.handle_business_rule_error("Name Already Exists.....!!!")
+	_endif
+
+	l_station_code << _self.source_collection.select(predicate.eq(:gp_station_code,_self.gp_station_code) _and predicate.ne(:id,_self.id))
+	_if _not l_station_code.empty?
+	_then
+		_self.handle_business_rule_error("Station Code Already Exists.....!!!")
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={Sub_substation})
+sub_substation.define_shared_variable(:changes_in_design_field?,_false,:public)
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={Sub_substation})
+_method sub_substation.br_validate_substation_design(prop_val)
+	## 
+	##
+	 _if prop_val.includes_key?(:design) _andif
+	     prop_val[:design] _isnt _unset
+	 _then
+		 #print(prop_val)
+		 _self.changes_in_design_field? << _true 
+	 _endif
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={Business_Rule}, usage={Sub_substation})
+_method sub_substation.br_validate_ss_internal_network_conn()
+	## 
+	##
+	_if _self.changes_in_design_field? _is _true 
+	_then
+		_for a_rec _over _self.owned_world_geometries().rwo_set().fast_elements()
+		_loop
+			l_err << a_rec.validate_network_type_connectivity(a_rec.all_worlds.an_element())
+			_if l_err _isnt _unset 
+			_then
+				_self.changes_in_design_field? << _false
+				_self.handle_business_rule_error("Substation Internals have Voltage Mismatch Connectivity!!!")
+			_endif
+		_endloop
+	_endif
+	_self.changes_in_design_field? << _false
+_endmethod
+$
+
+_pragma(classify_level=basic)
+_method sub_substation.br_design_field_update(proposed_value)
+	## 
+	##
+
+	_if (old_value << _self.design) _isnt _unset _andif
+	    _not _self.owned_world_geometries().empty?
+	    #(new_value << proposed_value[:design]) _isnt _unset 
+	_then
+		new_value << proposed_value[:design]
+		_if old_value <> new_value 
+		_then
+			_self.handle_business_rule_error("This record has value for the design field.If you need to update the record remove the old design value.")	
+		_endif
+	_endif
+	
+_endmethod
+$

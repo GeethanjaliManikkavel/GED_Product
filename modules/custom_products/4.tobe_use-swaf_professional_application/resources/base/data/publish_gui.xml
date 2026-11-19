@@ -1,0 +1,107 @@
+<?xml version="1.0" standalone="yes"?>
+<gui>
+
+        <accelerators>
+            <accelerator id="layout_plot_setup_a" name="layout_manager.plot_setup"/>
+            <accelerator id="refresh_a2"          name="layout_manager.layout_view_refresh"/>
+            <accelerator id="refresh_a"           name="layout_manager.layout_view_refresh"/>
+            <accelerator id="interrupt_a"         name="layout_manager.layout_view_interrupt_refresh"/>
+	    <accelerator id="home_view_a"         name="layout_manager.layout_view_home_view"/>
+	</accelerators>
+
+	<menu name="menubar" type="menubar">
+		<submenu name="file" mnemonic_id="file_m">
+			<action name="layout_manager.properties"   mnemonic_id="layout_properties_m"/>
+			<separator/>
+			<action name="layout_manager.plot_setup" mnemonic_id="layout_plot_setup_m"/>
+			<action name="layout_manager.exit" mnemonic_id="layout_exit_m"/>
+		</submenu>
+		
+		<submenu name="view" mnemonic_id="view_m">
+			<action name="layout_manager.layout_view_refresh"           mnemonic_id="refresh_m"/>
+			<action name="layout_manager.layout_view_interrupt_refresh" mnemonic_id="interrupt_refresh_m"/>
+			<separator/>
+			<action name="layout_manager.layout_gui_previous_view"   mnemonic_id="previous_view_m"/>
+			<action name="layout_manager.layout_gui_next_view"       mnemonic_id="next_view_m"/>
+			<separator/>
+			<submenu name="zoom" mnemonic_id="zoom_m">
+			        <action name="layout_manager.layout_view_home_view" mnemonic_id="home_view_m"/>
+				<separator/>
+				<action name="layout_manager.layout_view_zoom_in"   mnemonic_id="zoom_in_m"/>
+				<action name="layout_manager.layout_view_zoom_out"  mnemonic_id="zoom_out_m"/>
+			</submenu>
+		</submenu>
+
+		<submenu name="help" mnemonic_id="help_m">
+		        <action name="layout_manager.layout_gui_help_layout_designer" mnemonic_id="help_m"/>
+		</submenu>
+	</menu>
+
+	<toolbar name="layout_toolbar">
+		<action name="layout_manager.plot"/>
+                <action name="layout_manager.properties"   mnemonic_id="layout_properties_m"/>
+		<action name="layout_manager.select_template"/>
+	</toolbar>
+
+	<toolbar name="navigation">
+		<action name="layout_manager.layout_gui_previous_view"/>
+		<action name="layout_manager.layout_gui_next_view"/>
+                <action name="layout_manager.layout_view_home_view"/>
+	</toolbar>
+
+	<toolbar name="refresh">
+		<action name="layout_manager.layout_view_interrupt_refresh"/>
+		<action name="layout_manager.layout_view_refresh"/>
+                <action name="viewport_mapper.map_viewport"/>
+	</toolbar>
+
+	<toolbar name="interaction">
+		<action name="layout_manager.layout_gui_interaction_mode_quick_layout"/>
+	</toolbar>
+
+	<toolbar name="page_navigation">
+		<action name="layout_manager.layout_view_page_first"/>
+		<action name="layout_manager.layout_view_page_previous"/>
+		<action name="layout_manager.layout_view_page_next"/>
+		<action name="layout_manager.layout_view_page_last"/>
+	</toolbar>
+
+	<toolbar name="view">		
+                <action name="layout_manager.layout_view_viewports"/>
+		<action name="viewport_mapper.viewport_display_style"/>
+		<action name="viewport_mapper.viewport_angle"/>
+		<action name="viewport_mapper.viewport_scale"/>
+		<action name="viewport_mapper.set_scale_from_bounds"/>
+	</toolbar>
+
+	<dock name="top">
+	        <toolbar name="layout_toolbar"/>
+		<toolbar name="refresh"/>
+		<toolbar name="navigation"/>
+		<toolbar name="interaction"/>
+                <toolbar name="page_navigation"/>
+		<section/>
+                <toolbar name="view"/>
+	</dock>
+
+	<dock name="bottom">
+	</dock>
+
+	<dock name="right"/>
+	
+	<dock name="left">
+	</dock>
+
+	<work_area>
+	        <plugin plugin_name="document_manager" width="500" height="400">
+		     <document plugin_name="layout_manager"/>
+		</plugin> 
+	</work_area>
+
+	<statusbar name="default">
+		<pane id="page_info" style="innie" width="150"/>
+		<pane id="layout_info" style="innie" width="350"/>
+		<pane id="location_info" style="innie" width="280"/>
+	</statusbar>
+</gui>
+

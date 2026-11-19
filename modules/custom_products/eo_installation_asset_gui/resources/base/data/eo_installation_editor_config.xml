@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<config base="ged_application.eo_object_editor_config">
+	<plugins>
+		<plugin name="eo_installation_editor" class_name="eo_installation_editor_plugin" />
+		<plugin name="future_multi_object_viewer" class_name="eo_installation_asset_multi_object_viewer_plugin">
+			<properties>
+				<property name="config_module_name" value="office_elec_editor_plugins" />
+				<property name="config_file_name" value="fields_visibility" />
+				<property name="mode" value="future"/>
+			</properties>
+		</plugin>
+		<plugin name="current_multi_object_viewer" class_name="eo_installation_asset_multi_object_viewer_plugin">
+			<properties>
+				<property name="config_module_name" value="office_elec_editor_plugins" />
+				<property name="config_file_name" value="fields_visibility" />
+				<property name="mode" value="current"/>
+			</properties>
+		</plugin>
+		
+		<plugin name="cs_embedded_soft_joins" class_name="eo_embedded_soft_joins_plugin" />
+		<plugin name="swo_action_editor" class_name="eo_installation_action_editor_plugin" />
+	</plugins>
+</config>

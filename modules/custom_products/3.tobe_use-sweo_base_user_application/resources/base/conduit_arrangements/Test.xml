@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<conduit_arrangement width="310" height="201" version="1">
+	<conduit centrepoint_relative_to_arrangement="50,50 " spec_name="Small Circle"/>
+	<conduit centrepoint_relative_to_arrangement="210,100 " spec_name="Circle"/>
+</conduit_arrangement>

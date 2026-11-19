@@ -1,0 +1,139 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_rmu_and_incoming_cable_or_wire
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the rmu have multiple
+# incoming cable or wires with closed switch
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_rmu_and_incoming_cable_or_wire, {}, {:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_rmu_and_incoming_cable_or_wire.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_and_incoming_cable_or_wire.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false. 
+
+	can_run_on? << _false
+
+	_if a_record _isnt _unset _andif a_record.source_collection.name _is :eo_composite_switch 
+	_then
+		can_run_on? << _true 
+	_endif
+
+	>> can_run_on?
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_and_incoming_cable_or_wire.init( a_manager )
+	## 
+	## Initialize various slots.
+
+	>> _super.init( a_manager )
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_and_incoming_cable_or_wire.run( a_record )
+	## 
+	## Parameter: a_record - to get an rmu record
+	## to check whether the rmu have multiple incomig
+
+	incnt << 0
+	multi_out_cbls << rope.new()
+	all_equips << a_record.components
+	_if all_equips.empty?
+	_then
+		_self.create_flag_for({a_record},:error_description,:error,_self.message(:no_components,a_record))
+	_endif
+	
+	all_isos << all_equips.select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+	_if all_isos.empty?
+	_then
+		_self.create_flag_for({a_record},:no_iso,:error,_self.message(:no_iso_rec))
+	_endif
+	
+	all_closed_isos << all_isos.select(predicate.eq(:normal_status,"Closed"))
+	
+	_for i_iso _over all_closed_isos.fast_elements()
+	_loop						
+		con_segs << i_iso.all_connected_like({eo_connector_segment_inst})
+		_for i_con_seg _over con_segs.fast_elements()
+		_loop
+			_for i_side _over {:first_node,:last_node}.fast_elements() 
+			_loop
+				_for i_geom _over i_con_seg.route.perform(i_side).top_level_geoms()
+				_loop
+					cbl << i_geom.rwo
+					_if cbl.is_kind_of?(eo_cable_segment_inst) _orif cbl.is_kind_of?(eo_wire_segment_inst)
+					_then
+						l_who << "dontknow"
+						_if cbl.get_flow_direction() _is :backward_flow_direction
+						_then
+							_if cbl.route.perform(:first_node).distance_to_within?(i_con_seg.route,1)
+							_then
+								multi_out_cbls.add(cbl)
+								l_who << "<= REVERSE IN"
+								incnt +<< 1
+								
+							_endif
+						_else
+							_if cbl.route.perform(:last_node).distance_to_within?(i_con_seg.route,1)
+							_then
+								multi_out_cbls.add(cbl)
+								l_who << "<= IN"
+								incnt +<< 1
+							_endif
+							
+						_endif
+					_endif
+					
+				_endloop
+			_endloop 
+		_endloop 
+		
+	_endloop
+	
+	_if incnt > 1
+	_then
+		_self.create_flag_for({a_record},:found_reocrd, :error, _self.message(:incoming, a_record))
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_rmu_and_incoming_cable_or_wire.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

@@ -1,0 +1,327 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package user
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_power_xfrmr_inst
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To Associate assets to InStore Installation
+# record when status of installation is updated to Instore
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.disassoc_and_assoc_asset_to_instore_inst( p_assets , l_scheme_no , l_nf_no)
+	## 
+	## 
+	# Get Instore Installation record and the existing asset
+	#ev << gis_program_manager.cached_dataset(:electric)
+	#l_coll << ev.collection(:eo_protective_eqpt_inst)
+	
+	_local l_phase_props << property_list.new()
+	_local source_view << _self.source_view
+	l_phase_props[:gp_scheme_no] << l_scheme_no
+	l_phase_props[:gp_nf_no] << l_nf_no
+		
+	l_coll << _self.source_collection 
+	pred << predicate.eq(:status ,"In Store")
+	l_inst_rec << l_coll.select(pred).an_element()
+	
+	_local phases_to_add << rope.new()
+	_local assets_to_add << rope.new()
+
+	_for i_asset  _over p_assets.fast_elements()
+	_loop
+		_for i_phase  _over i_asset.existing_phases.fast_elements()
+		_loop
+			phases_to_add.add( i_phase.phase)
+		_endloop
+		
+		assets_to_add.add( i_asset )
+	_endloop
+	
+	_protect
+		ok? << source_view.start_lwt()
+		_try _with a_cond 
+			_if phases_to_add.size > 0
+			_then
+
+				#print(l_phase_props)
+				
+				
+				l_inst_rec.ged_add_existing_assets( phases_to_add,  assets_to_add  , l_phase_props)
+				
+				#Update NF and Scheme No.
+				rt << record_transaction.new_update(p_assets.an_element() ,
+								    property_list.new_with(:gp_nf_no , l_nf_no ,
+											   :gp_scheme_no ,l_scheme_no ))
+				
+				rt.run()
+				_self.ged_remove_assets( p_assets )
+				ok? << _true 
+				
+			_else
+				_self.show_message ( _self.message ( :nothing_to_add ))
+			_endif
+		_when error
+			ok? << _false 
+			condition.raise(a_cond.report_contents_string)
+		_endtry
+	_protection
+		source_view.end_lwt( ok?)
+	_endprotect 
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method eo_power_xfrmr_inst.ged_add_existing_assets( p_phases, p_assets_to_add , l_phase_props)
+	## 
+	## Add each asset in the ordered collection P_ASSETS_TO_ADD to
+	## the corresponding phase (e.g. "A", "B", "ABC", etc...) in
+	## the collection P_PHASES
+
+	# Cyient: status field value is getting updated to InService
+	# when an asset is associated. This is commented as per
+	# requirement, InStore installtion record should be in status Instore.
+	write("+++in ged_add_existing_assets  +++")
+	
+	_local creation_trans << dataset_transaction.new( 
+					 _self.build_add_existing_assets_transactions( p_phases, p_assets_to_add, :existing , l_phase_props) )
+
+
+	# Cyient: Dont update the status of transaction from In Store to
+	# In Service when asset is added
+	# Add a record transaction to update the status of self.
+	#creation_trans.add_record_transaction( _self.build_update_status_transaction( _self.existing_status_value ) )
+	
+	#creation_trans.set_description( _self.message( :add_existing_assets, _self.asset_table.external_name ))
+	
+	_return creation_trans.run()
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.build_add_existing_assets_transactions( p_phases, p_assets_to_add, temporal_state , _optional l_phase_props)
+	## 
+	## Return a rope of record_transactions that will add the
+	## assets in the vector P_ASSETS_TO_ADD to the phase records in
+	## the vector P_PHASES via the phasing table denoted by TEMPORAL_STATE
+	## (e.g. :existing, :future, etc. ).
+	## If TEMPORAL_STATE is omitted then :existing is assumed
+	##
+	_local all_trans << rope.new()
+		
+	# Loop of P_PHASES, and create either an existing or future phase
+	# record for each element depending on the value of TEMPORAL_STATE
+	_for an_index, a_phase _over p_phases.fast_keys_and_elements()
+	_loop
+	
+		_local phase_props 
+		_if l_phase_props _isnt _unset 
+		_then
+			 phase_props << property_list.new_with( :phase,  a_phase,
+							      :gp_scheme_no , l_phase_props[:gp_scheme_no],
+							      :gp_nf_no, l_phase_props[:gp_nf_no],
+							      :installation , _self )
+							      #:owned , _true )
+		_else
+
+			 phase_props << property_list.new_with( :phase,  a_phase )
+		_endif
+				
+		_self.build_phase_props(p_assets_to_add[ an_index ], phase_props, temporal_state)
+		
+		all_trans.add( _self.build_associate_asset_transaction( phase_props, p_assets_to_add[ an_index ], temporal_state ))
+		
+		_if _self.is_controllable? _andif p_assets_to_add[ an_index ].has_controller?
+		_then
+			all_trans.add(_self.update_controller_status(p_assets_to_add[ an_index ].controller, _self.status ))
+		_endif
+	
+	_endloop
+	
+
+	_return all_trans
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.ged_remove_assets( p_assets_to_remove )
+	## 
+	## 
+	## 
+	## P_ASSETS_TO_REMOVE is an rwo_set of assets which will be
+	## moved to the past phase of the installation
+
+	_local remove_trans << dataset_transaction.new(
+				       _self.build_remove_assets_transactions( p_assets_to_remove ) )
+
+	# Establish which phases to remove
+	_local phases_to_remove << _self.phases_for_assets( p_assets_to_remove, _self.existing_phases )
+	
+	_return remove_trans.run()
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.build_create_asset_transactions( p_phases,  p_asset_properties, p_temporal_state )
+	## 
+	## 
+		## 
+	## Return a rope of record_transactions which will generate assets on
+	## each of the given P_PHASES with the
+	## attributes in P_ASSET_PROPERTIES
+	##
+	## P_PHASES is a vector of phase values like { "A", "B", "ABC",
+	## {"A", "B", "Unknown"} }
+	## If the vector contains _unset instead of the identifier of a
+	## phase the resulting asset will NOT be associated to _self
+	## via a phase table.
+	##
+	## P_ASSET_PROPERTIES is a property list of values for the
+	## asset table and asset phase tables fields. They are split
+	## out into the appropriate sets for each table.  It must
+	## include all mandatory fields, such as device_type.
+	##
+	## If supplied, P_TEMPORAL_STATE is one of :existing or
+	## :future and this determines which asset phase table is
+	## used. If not provided, the following default behaviour
+	## applies:  If the status of the installation is current, create
+	## Existing Assets, else if status is future, create Future
+	## assets.
+	##
+	## This api does NOT support the creation of past assets. Past
+	## assets are created when an existing installation is moved to
+	## a historic state.
+	##
+
+	all_trans << rope.new()
+
+	_local l_phase_rope << rope.new_from( p_phases )
+
+	# Make sure phase info was not passed
+	p_asset_properties.remove_key( :phasing )
+	p_asset_properties.remove_key( :phase )
+
+	_for a_index, a_phase _over l_phase_rope.keys_and_elements()
+	_loop
+		(phase_props, asset_props) << _self.parse_asset_properties( p_asset_properties, p_temporal_state )
+
+		_local asset_phases << _if a_phase _is _unset
+				       _then
+					       >> { _unset }
+				       _else
+					       #>> _self.electric_phase_manager.get_individual_phases ( a_phase )
+					       >> { a_phase}
+				       _endif 
+
+		_local asset_tx << _unset
+		
+		_for an_asset_phase _over asset_phases.fast_elements()
+		_loop
+			# Create the transaction for the asset
+			_if asset_tx _is _unset _then
+				asset_tx << _self.build_create_asset_transaction( asset_props )
+
+				# Add the transaction to the list of transactions
+				all_trans.add( asset_tx )
+			_endif
+			
+			_if an_asset_phase _isnt _unset
+			_then
+				# There is phase information, so associate the asset to
+				# _self via the appropriate phase table
+				l_phase_props << phase_props.deep_copy()
+				l_phase_props[:phase] << an_asset_phase
+				
+				# Create the transaction to populate the intermediate table linking the
+				# asset and installation
+				all_trans.add( _self.build_associate_asset_transaction( l_phase_props, asset_tx, p_temporal_state ))
+			_endif
+		_endloop
+	_endloop
+
+	>> all_trans
+	 
+_endmethod
+$
+
+
+_pragma(classify_level=restricted)
+_method eo_power_xfrmr_inst.associate_asset_from_instore( asset_rec , l_scheme_no , l_nf_no )
+	## 
+	##
+	_local source_view << _self.source_view
+	_local l_phase_props << property_list.new_with(:gp_scheme_no , l_scheme_no ,
+					      :gp_nf_no , l_nf_no)
+
+	
+	asset_coll << _self.asset_table
+	
+	# Check Installation Voltage and Asset Voltage are same
+	inst_vol << _self.source_nominal_voltage_pp.value
+	asst_vol << asset_rec.rated_source_voltage.value
+
+	_if inst_vol ~= asst_vol
+	_then
+		condition.raise(:user_error, :string , _self.message(:voltage_are_not_same))
+		#_self.show_message( _self.message(:voltage_are_not_same))
+	_endif
+
+	_local pred << predicate.eq(:status ,"In Store")
+	l_instore_rec << _self.source_collection.select(pred).an_element()
+
+	_local phases_to_add << rope.new()
+	_local assets_to_add << rope.new()
+	
+	_for i_phase  _over asset_rec.existing_phases.fast_elements()
+	_loop
+		phases_to_add.add( i_phase.phase)
+	_endloop
+	
+	assets_to_add.add( asset_rec )
+	
+	_protect
+		ok? << source_view.start_lwt()
+		_try _with a_cond 
+			_if phases_to_add.size > 0
+			_then	
+				_self.ged_add_existing_assets( phases_to_add,  assets_to_add , l_phase_props )
+				l_instore_rec.ged_remove_assets( rwo_set.new_with(asset_rec) )
+				
+				#Update Notfication No
+				rt << record_transaction.new_update( asset_rec , property_list.new_with(:gp_nf_no , l_nf_no,
+													:gp_scheme_no ,l_scheme_no ))
+				rt.run()
+				ok? << _true 
+			_else
+				#FIXME Remove show message 
+				_self.show_message ( _self.message ( :nothing_to_add ))
+			_endif
+		_when error
+			ok? << _false 
+			condition.raise(a_cond.report_contents_string)
+		_endtry
+	_protection
+		source_view.end_lwt( ok?)
+	_endprotect 
+_endmethod
+$

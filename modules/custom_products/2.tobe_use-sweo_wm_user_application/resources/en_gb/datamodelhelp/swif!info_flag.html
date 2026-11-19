@@ -1,0 +1,2362 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Information Flag</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Information Flag</td> </tr>
+	<tr><td> Internal Name </td> <td>swif!info_flag</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a info_flag</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Error Code </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: error_code<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Origin </td>
+ <td>
+<a href="swif!origin.html">
+Enumerator: swif!origin<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Other<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: origin<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Severity </td>
+ <td>
+<a href="swif!severity.html">
+Enumerator: swif!severity<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 12<br/>
+Internal Name: severity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Status </td>
+ <td>
+<a href="swif!status.html">
+Enumerator: swif!status<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Pending<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: status<br/>
+ </td>
+	<td>The network lifecycle status of this device<br/>e.g.
+<i>Existing, Proposed, Proposed Remove, Abandoned </i> etc.</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Date Created </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: date_created<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Updated </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_time">
+Type: ds_time <br/>
+</a>
+Physical Type: :ds_time(1) <br/>
+Mandatory? False<br/>
+Default Value: 01/01/1970 00:00:00<br/>
+Unset Value: 01/01/1970 00:00:00<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: date_updated<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Created By </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: created_by<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Updated By </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: updated_by<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Design Info </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: design_info<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Routine String </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: routine_string<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Location </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_point<br/>
+Priority: 163<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Region </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 0<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: region<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Description
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: description<br/>
+ </td>
+	<td>Text on a spec record which clarifies the use or purpose of the object represented by that spec, where this is not obvious from the Spec Name assigned by the company</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Alternative </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(128) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 128<br/>
+Internal Name: alternative<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Description Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: description_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Origin Type </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: origin_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Related Object Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: 0<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: related_object_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Related Object Tid </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: 0<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: related_object_tid<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Routine Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: routine_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Severity Type </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: severity_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Status Type </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: status_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Transient? </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_bool">
+Type: ds_bool <br/>
+</a>
+Physical Type: :ds_bool(1) <br/>
+Mandatory? True<br/>
+Default Value: False<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: transient?<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="drawing_function.html">
+int!objects
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="drawing_function.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="drawing_function.html">
+drawing_function
+</a>
+,
+<a href="function_geometry.html">
+function_geometry
+</a>
+,
+<a href="cs_audit_history_alternative.html">
+Audit History Alternative
+</a>
+,
+<a href="cs_audit_history.html">
+Audit History
+</a>
+,
+<a href="cs_document_reference.html">
+Document Reference
+</a>
+,
+<a href="data_correction_type.html">
+Data Correction Type
+</a>
+,
+<a href="cs_object_dd_metadata.html">
+Object DD Metadata
+</a>
+,
+<a href="cs_line_jump.html">
+Line Jump
+</a>
+,
+<a href="data_correction_rwo.html">
+Data Correction Rwo
+</a>
+,
+<a href="cs_gps_dataset.html">
+GPS Dataset
+</a>
+,
+<a href="cs_gps_coordinate.html">
+GPS Coordinate
+</a>
+,
+<a href="cs_work_order.html">
+Work Order
+</a>
+,
+<a href="cs_gps_geometry.html">
+GPS Geometry
+</a>
+,
+<a href="cs_layout_detail.html">
+Layout Detail
+</a>
+,
+<a href="cs_context.html">
+network context
+</a>
+,
+<a href="cs_drafting_text.html">
+Custom Drafting Text
+</a>
+,
+<a href="cs_drafting_point.html">
+Custom Drafting Point
+</a>
+,
+<a href="facility_information_point.html">
+Facility Information Point
+</a>
+,
+<a href="cs_drafting_area.html">
+Custom Drafting Area
+</a>
+,
+<a href="data_correction_log.html">
+Data Correction Log
+</a>
+,
+<a href="cs_drafting_line.html">
+Custom Drafting Line
+</a>
+,
+<a href="eo_installation_group.html">
+Installation Group
+</a>
+,
+<a href="eo_migration_record_history.html">
+Migration record history
+</a>
+,
+<a href="eo_accurate_point.html">
+Accurate Point
+</a>
+,
+<a href="eo_cable_annotation.html">
+Cable Annotation
+</a>
+,
+<a href="eo_circuit_annotation.html">
+Circuit Annotation
+</a>
+,
+<a href="eo_circuit_section_annotation.html">
+Circuit Section Annotation
+</a>
+,
+<a href="eo_connector_annotation.html">
+Connector Annotation
+</a>
+,
+<a href="eo_cross_section_element.html">
+Cross Section Element
+</a>
+,
+<a href="eo_owner_type_name_catalog.html">
+Owner Type Name Catalog
+</a>
+,
+<a href="eo_power_xfrmr_exi_phase.html">
+Power Transformer Existing Phase
+</a>
+,
+<a href="eo_power_xfrmr_future_phase.html">
+Power Transformer Future Phase
+</a>
+,
+<a href="eo_power_xfrmr_past_phase.html">
+Power Transformer Past Phase
+</a>
+,
+<a href="eo_protective_eqpt_exi_phase.html">
+Protective Equipment Existing Phase
+</a>
+,
+<a href="eo_protective_eqpt_future_phase.html">
+Protective Equipment Future Phase
+</a>
+,
+<a href="eo_protective_eqpt_past_phase.html">
+Protective Equipment Past Phase
+</a>
+,
+<a href="eo_regulating_eqpt_exi_phase.html">
+Regulating Eqpt Existing Phase
+</a>
+,
+<a href="eo_regulating_eqpt_future_phase.html">
+Regulating Eqpt Future Phase
+</a>
+,
+<a href="eo_regulating_eqpt_past_phase.html">
+Regulating Eqpt Past Phase
+</a>
+,
+<a href="eo_wire_annotation.html">
+Wire Annotation
+</a>
+,
+<a href="eo_wire_exi_phase.html">
+Wire Existing Phase
+</a>
+,
+<a href="eo_wire_future_phase.html">
+Wire Future Phase
+</a>
+,
+<a href="eo_wire_past_phase.html">
+Wire Past Phase
+</a>
+,
+<a href="et_structure_node.html">
+Transmission Structure Node
+</a>
+,
+<a href="sub_substation_boundary.html">
+Substation Boundary
+</a>
+,
+<a href="sub_substation_marker_symbol.html">
+Substation Marker Symbol
+</a>
+,
+<a href="ed_conduit_annotation.html">
+Simple Conduit Annotation
+</a>
+,
+<a href="ed_cross_arm.html">
+Distribution Crossarm
+</a>
+,
+<a href="ed_decorative_pole_catalog.html">
+Decorative Pole Catalog
+</a>
+,
+<a href="ed_duct_annotation.html">
+Simple Duct Annotation
+</a>
+,
+<a href="ed_guy_catalog.html">
+Guy Catalog
+</a>
+,
+<a href="ed_owner_type_name_catalog.html">
+Dist Owner Type Name Catalog
+</a>
+,
+<a href="ed_pad_catalog.html">
+Pad Catalog
+</a>
+,
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+,
+<a href="ed_pit.html">
+Pit
+</a>
+,
+<a href="ed_pole_catalog.html">
+Pole Catalog
+</a>
+,
+<a href="ed_pole_foreign_attachment.html">
+Foreign Attachment
+</a>
+,
+<a href="ed_pole_structure.html">
+Pole Structure
+</a>
+,
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+,
+<a href="ed_riser.html">
+Riser
+</a>
+,
+<a href="ed_secondary_bus_enclosure.html">
+Secondary Bus Enclosure
+</a>
+,
+<a href="ed_structure_node.html">
+Distribution Structure Node
+</a>
+,
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+,
+<a href="ed_trench.html">
+Simple Trench
+</a>
+,
+<a href="ed_vault.html">
+Vault
+</a>
+,
+<a href="eo_access_point.html">
+Access Point
+</a>
+,
+<a href="eo_accurate_route.html">
+Accurate Route
+</a>
+,
+<a href="eo_accurate_route_annotation.html">
+Accurate Route Annotation
+</a>
+,
+<a href="eo_assigned_service_territory.html">
+Assigned Service Territory
+</a>
+,
+<a href="eo_building.html">
+Building
+</a>
+,
+<a href="eo_building_floor.html">
+Building Floor
+</a>
+,
+<a href="eo_cable.html">
+Cable
+</a>
+,
+<a href="eo_cable_exi_phase.html">
+Cable Existing Phase
+</a>
+,
+<a href="eo_cable_future_phase.html">
+Cable Future Phase
+</a>
+,
+<a href="eo_cable_past_phase.html">
+Cable Past Phase
+</a>
+,
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_cable_spec.html">
+Cable Spec
+</a>
+,
+<a href="eo_circuit.html">
+Circuit
+</a>
+,
+<a href="eo_circuit_extent.html">
+Circuit Extent
+</a>
+,
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+,
+<a href="eo_circuit_section_extent.html">
+Circuit Section Extent
+</a>
+,
+<a href="eo_circuit_source.html">
+Circuit Source
+</a>
+,
+<a href="eo_circuit_stopper.html">
+Circuit Stopper
+</a>
+,
+<a href="eo_composite_switch.html">
+Composite Switch
+</a>
+,
+<a href="eo_composite_switch_spec.html">
+Composite Switch Spec
+</a>
+,
+<a href="eo_conduit.html">
+Conduit
+</a>
+,
+<a href="eo_conduit_spec.html">
+Conduit Spec
+</a>
+,
+<a href="eo_connector_point.html">
+Connector Point
+</a>
+,
+<a href="eo_connector_point_exi_phase.html">
+Connector Point Existing Phase
+</a>
+,
+<a href="eo_connector_point_future_phase.html">
+Connector Point Future Phase
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_point_past_phase.html">
+Connector Point Past Phase
+</a>
+,
+<a href="eo_connector_point_spec.html">
+Connector Point Spec
+</a>
+,
+<a href="eo_connector_segment.html">
+Connector Segment
+</a>
+,
+<a href="eo_connector_segment_exi_phase.html">
+Connector Segment Existing Phase
+</a>
+,
+<a href="eo_connector_segment_ftr_phase.html">
+Connector Segment Future Phase
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_connector_segment_past_phase.html">
+Connector Segment Past Phase
+</a>
+,
+<a href="eo_connector_segment_spec.html">
+Connector Segment Spec
+</a>
+,
+<a href="eo_crew_area.html">
+Crew Area
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_fiber_optic.html">
+Fiber Optic
+</a>
+,
+<a href="eo_isolating_eqpt.html">
+Isolating Equipment
+</a>
+,
+<a href="eo_isolating_eqpt_exi_phase.html">
+Isolating Equipment Existing Phase
+</a>
+,
+<a href="eo_isolating_eqpt_future_phase.html">
+Isolating Equipment Future Phase
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_isolating_eqpt_past_phase.html">
+Isolating Equipment Past Phase
+</a>
+,
+<a href="eo_isolating_eqpt_spec.html">
+Isolating Equipment Spec
+</a>
+,
+<a href="eo_land_management_area.html">
+Land Management Area
+</a>
+,
+<a href="eo_land_management_area_anno.html">
+Land Management Area Annotation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_map_grid.html">
+Map Grid
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_network_hypernode.html">
+Network Hypernode
+</a>
+,
+<a href="eo_power_xfrmr.html">
+Power Transformer
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_power_xfrmr_spec.html">
+Power Transformer Spec
+</a>
+,
+<a href="eo_protective_eqpt.html">
+Protective Equipment
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_protective_eqpt_spec.html">
+Protective Equipment Spec
+</a>
+,
+<a href="eo_regulating_eqpt.html">
+Regulating Equipment
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_spec.html">
+Regulating Equipment Spec
+</a>
+,
+<a href="eo_service_area.html">
+Service Area
+</a>
+,
+<a href="eo_service_territory.html">
+Service Territory
+</a>
+,
+<a href="eo_wire.html">
+Wire
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="eo_wire_spec.html">
+Wire Spec
+</a>
+,
+<a href="et_crossing_catalog.html">
+Crossing Catalog
+</a>
+,
+<a href="et_foreign_attachment.html">
+Transmission Foreign Attachment
+</a>
+,
+<a href="et_owner_type_name_catalog.html">
+Trans Owner Type Name Catalog
+</a>
+,
+<a href="et_pole.html">
+Transmission Pole
+</a>
+,
+<a href="et_structure.html">
+Structure
+</a>
+,
+<a href="et_tower.html">
+Tower
+</a>
+,
+<a href="et_transmission_row.html">
+Transmission Right Of Way
+</a>
+,
+<a href="st_surface.html">
+Structure Surface
+</a>
+,
+<a href="st_surface_cutout.html">
+Structure Surface Cutout
+</a>
+,
+<a href="sub_owner_type_name_catalog.html">
+Sub Owner Type Name Catalog
+</a>
+,
+<a href="sub_substation.html">
+Substation
+</a>
+,
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+,
+<a href="ed_conduit.html">
+Simple Conduit
+</a>
+,
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+,
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+,
+<a href="ed_duct.html">
+Simple Duct
+</a>
+,
+<a href="ed_guy.html">
+Guy
+</a>
+,
+<a href="ed_handhole.html">
+Handhole
+</a>
+,
+<a href="ed_insulator.html">
+Insulator
+</a>
+,
+<a href="ed_junction.html">
+Junction
+</a>
+,
+<a href="ed_manhole.html">
+Manhole
+</a>
+,
+<a href="ed_pad.html">
+Pad
+</a>
+,
+<a href="ed_pole.html">
+Pole
+</a>
+,
+<a href="et_antenna.html">
+Antenna
+</a>
+,
+<a href="et_counterpoise.html">
+Counterpoise
+</a>
+,
+<a href="et_crossarm.html">
+Transmission Crossarm
+</a>
+,
+<a href="et_crossing.html">
+Crossing
+</a>
+,
+<a href="et_foundation.html">
+Foundation
+</a>
+,
+<a href="et_guy.html">
+Transmission Guy
+</a>
+,
+<a href="et_insulator.html">
+Transmission Insulator
+</a>
+,
+<a href="swg_dsn_scheme_relationship.html">
+Scheme Relationship
+</a>
+,
+<a href="swg_dsn_temp_text_change.html">
+Temporary Change
+</a>
+,
+<a href="swg_dsn_annotation.html">
+Annotation
+</a>
+,
+<a href="swg_dsn_free_cancellation.html">
+Free Cancellation
+</a>
+,
+<a href="swg_dsn_annotation_formula.html">
+Annotation Formula
+</a>
+,
+<a href="swg_dsn_scheme_transaction.html">
+Scheme Transaction
+</a>
+,
+<a href="swg_dsn_sr_key_string.html">
+SR Key String
+</a>
+,
+<a href="swg_dsn_invisible_rwo_ref.html">
+Invisible Object
+</a>
+,
+<a href="swg_dsn_area_cancellation.html">
+Area Cancellation
+</a>
+,
+<a href="swg_dsn_text_cancellation.html">
+Text Cancellation
+</a>
+,
+<a href="swg_dsn_point_cancellation.html">
+Point Cancellation
+</a>
+,
+<a href="swg_dsn_chain_cancellation.html">
+Line Cancellation
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_3w_power_xfrmr_past_phase.html">
+3-Winding Transformer Past Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr_exi_phase.html">
+3-Winding Transformer Existing Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr_future_phase.html">
+3-Winding Transformer Future Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr.html">
+3-Winding Transformer
+</a>
+,
+<a href="eo_3w_power_xfrmr_spec.html">
+3-Winding Transformer Spec
+</a>
+,
+<a href="eo_operational_group.html">
+Operational Group
+</a>
+,
+<a href="eo_manual_structure_node_action.html">
+Manual Structure Node Action
+</a>
+,
+<a href="eo_energy_storage_spec.html">
+Energy Storage Spec
+</a>
+,
+<a href="eo_energy_storage_exi_phase.html">
+Energy Storage Existing Phase
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_energy_storage_future_phase.html">
+Energy Storage Future Phase
+</a>
+,
+<a href="eo_energy_storage_past_phase.html">
+Energy Storage Past Phase
+</a>
+,
+<a href="eo_energy_storage.html">
+Energy Storage
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_service_connection.html">
+Service Connection
+</a>
+,
+<a href="eo_equipment_assembly.html">
+Equipment Assembly
+</a>
+,
+<a href="eo_dac_spec.html">
+Distribution Automation Controller Spec
+</a>
+,
+<a href="eo_dac.html">
+Distribution Automation Controller
+</a>
+,
+<a href="eo_isolating_eqpt_ctrl_spec.html">
+Isolating Equipment Controller Spec
+</a>
+,
+<a href="eo_protective_eqpt_ctrl_spec.html">
+Protective Equipment Controller Spec
+</a>
+,
+<a href="eo_energy_storage_ctrl_spec.html">
+Energy Storage Controller Spec
+</a>
+,
+<a href="eo_3w_power_xfrmr_ctrl_spec.html">
+3-Winding Transformer Controller Spec
+</a>
+,
+<a href="eo_regulating_eqpt_ctrl_spec.html">
+Regulating Equipment Controller Spec
+</a>
+,
+<a href="eo_power_xfrmr_ctrl_spec.html">
+Power Transformer Controller Spec
+</a>
+,
+<a href="eo_protective_eqpt_controller.html">
+Protective Equipment Controller
+</a>
+,
+<a href="eo_3w_power_xfrmr_controller.html">
+3-Winding Transformer Controller
+</a>
+,
+<a href="eo_power_xfrmr_controller.html">
+Power Transformer Controller
+</a>
+,
+<a href="eo_isolating_eqpt_controller.html">
+Isolating Equipment Controller
+</a>
+,
+<a href="eo_energy_storage_controller.html">
+Energy Storage Controller
+</a>
+,
+<a href="eo_regulating_eqpt_controller.html">
+Regulating Equipment Controller
+</a>
+,
+<a href="co_easement_annotation.html">
+Easement Annotation
+</a>
+,
+<a href="co_easement_extent.html">
+Easement Extent
+</a>
+,
+<a href="co_easement.html">
+Easement
+</a>
+,
+<a href="eo_dac_control_setting.html">
+DAC Control Setting
+</a>
+,
+<a href="eo_light_relay.html">
+Light Relay
+</a>
+,
+<a href="eo_marker.html">
+Marker
+</a>
+,
+<a href="eo_treatment.html">
+Treatment
+</a>
+,
+<a href="eo_comms_device.html">
+Comms Device
+</a>
+,
+<a href="eo_cp_test_station.html">
+CP Test Station
+</a>
+,
+<a href="co_note.html">
+Note
+</a>
+,
+<a href="eo_pole_replacement_pairing.html">
+Pole Replacement Pairing
+</a>
+,
+<a href="schematic_link.html">
+Schematic Link
+</a>
+,
+<a href="schematic_area.html">
+Schematic Area
+</a>
+,
+<a href="schematic.html">
+Schematic
+</a>
+,
+<a href="schematic_node.html">
+Schematic Node
+</a>
+,
+<a href="schematic_link_annotation.html">
+Schematic Link Annotation
+</a>
+,
+<a href="eo_current_transformer_spec.html">
+Current Transformer Spec
+</a>
+,
+<a href="eo_voltage_transformer_spec.html">
+Voltage Transformer Spec
+</a>
+,
+<a href="eo_measuring_eqpt.html">
+Measuring Equipment
+</a>
+,
+<a href="eo_measuring_eqpt_future_phase.html">
+Measuring Equipment Future Phase
+</a>
+,
+<a href="eo_measuring_eqpt_past_phase.html">
+Measuring Equipment Past Phase
+</a>
+,
+<a href="eo_bay.html">
+Bay
+</a>
+,
+<a href="eo_measuring_eqpt_exi_phase.html">
+Measuring Equipment Existing Phase
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+,
+<a href="schematic_area_annotation.html">
+Schematic Area Annotation
+</a>
+,
+<a href="schematic_node_annotation.html">
+Schematic Node Annotation
+</a>
+,
+<a href="eo_network_hypernode_annotation.html">
+Network Hypernode Annotation
+</a>
+,
+<a href="eo_voltage_catalog_secondary.html">
+Voltage Catalog Secondary
+</a>
+,
+<a href="eo_voltage_catalog_tertiary.html">
+Voltage Catalog Tertiary
+</a>
+,
+<a href="eo_voltage_catalog.html">
+Voltage Catalog
+</a>
+,
+<a href="gd_dim_obj_int.html">
+Dimension Toolkit Related Objects
+</a>
+,
+<a href="eo_dim.html">
+Dimension (EO)
+</a>
+,
+<a href="eo_dim_object_info.html">
+Dimension History (EO)
+</a>
+,
+<a href="layout_area.html">
+Layout Area
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(drawing_function.int!info_flags)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!objects<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="drawing_function.html">
+int!related_object
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="drawing_function.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="drawing_function.html">
+drawing_function
+</a>
+,
+<a href="function_geometry.html">
+function_geometry
+</a>
+,
+<a href="cs_audit_history_alternative.html">
+Audit History Alternative
+</a>
+,
+<a href="cs_audit_history.html">
+Audit History
+</a>
+,
+<a href="cs_document_reference.html">
+Document Reference
+</a>
+,
+<a href="data_correction_type.html">
+Data Correction Type
+</a>
+,
+<a href="cs_object_dd_metadata.html">
+Object DD Metadata
+</a>
+,
+<a href="cs_line_jump.html">
+Line Jump
+</a>
+,
+<a href="data_correction_rwo.html">
+Data Correction Rwo
+</a>
+,
+<a href="cs_gps_dataset.html">
+GPS Dataset
+</a>
+,
+<a href="cs_gps_coordinate.html">
+GPS Coordinate
+</a>
+,
+<a href="cs_work_order.html">
+Work Order
+</a>
+,
+<a href="cs_gps_geometry.html">
+GPS Geometry
+</a>
+,
+<a href="cs_layout_detail.html">
+Layout Detail
+</a>
+,
+<a href="cs_context.html">
+network context
+</a>
+,
+<a href="cs_drafting_text.html">
+Custom Drafting Text
+</a>
+,
+<a href="cs_drafting_point.html">
+Custom Drafting Point
+</a>
+,
+<a href="facility_information_point.html">
+Facility Information Point
+</a>
+,
+<a href="cs_drafting_area.html">
+Custom Drafting Area
+</a>
+,
+<a href="data_correction_log.html">
+Data Correction Log
+</a>
+,
+<a href="cs_drafting_line.html">
+Custom Drafting Line
+</a>
+,
+<a href="eo_installation_group.html">
+Installation Group
+</a>
+,
+<a href="eo_migration_record_history.html">
+Migration record history
+</a>
+,
+<a href="eo_accurate_point.html">
+Accurate Point
+</a>
+,
+<a href="eo_cable_annotation.html">
+Cable Annotation
+</a>
+,
+<a href="eo_circuit_annotation.html">
+Circuit Annotation
+</a>
+,
+<a href="eo_circuit_section_annotation.html">
+Circuit Section Annotation
+</a>
+,
+<a href="eo_connector_annotation.html">
+Connector Annotation
+</a>
+,
+<a href="eo_cross_section_element.html">
+Cross Section Element
+</a>
+,
+<a href="eo_owner_type_name_catalog.html">
+Owner Type Name Catalog
+</a>
+,
+<a href="eo_power_xfrmr_exi_phase.html">
+Power Transformer Existing Phase
+</a>
+,
+<a href="eo_power_xfrmr_future_phase.html">
+Power Transformer Future Phase
+</a>
+,
+<a href="eo_power_xfrmr_past_phase.html">
+Power Transformer Past Phase
+</a>
+,
+<a href="eo_protective_eqpt_exi_phase.html">
+Protective Equipment Existing Phase
+</a>
+,
+<a href="eo_protective_eqpt_future_phase.html">
+Protective Equipment Future Phase
+</a>
+,
+<a href="eo_protective_eqpt_past_phase.html">
+Protective Equipment Past Phase
+</a>
+,
+<a href="eo_regulating_eqpt_exi_phase.html">
+Regulating Eqpt Existing Phase
+</a>
+,
+<a href="eo_regulating_eqpt_future_phase.html">
+Regulating Eqpt Future Phase
+</a>
+,
+<a href="eo_regulating_eqpt_past_phase.html">
+Regulating Eqpt Past Phase
+</a>
+,
+<a href="eo_wire_annotation.html">
+Wire Annotation
+</a>
+,
+<a href="eo_wire_exi_phase.html">
+Wire Existing Phase
+</a>
+,
+<a href="eo_wire_future_phase.html">
+Wire Future Phase
+</a>
+,
+<a href="eo_wire_past_phase.html">
+Wire Past Phase
+</a>
+,
+<a href="et_structure_node.html">
+Transmission Structure Node
+</a>
+,
+<a href="sub_substation_boundary.html">
+Substation Boundary
+</a>
+,
+<a href="sub_substation_marker_symbol.html">
+Substation Marker Symbol
+</a>
+,
+<a href="ed_conduit_annotation.html">
+Simple Conduit Annotation
+</a>
+,
+<a href="ed_cross_arm.html">
+Distribution Crossarm
+</a>
+,
+<a href="ed_decorative_pole_catalog.html">
+Decorative Pole Catalog
+</a>
+,
+<a href="ed_duct_annotation.html">
+Simple Duct Annotation
+</a>
+,
+<a href="ed_guy_catalog.html">
+Guy Catalog
+</a>
+,
+<a href="ed_owner_type_name_catalog.html">
+Dist Owner Type Name Catalog
+</a>
+,
+<a href="ed_pad_catalog.html">
+Pad Catalog
+</a>
+,
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+,
+<a href="ed_pit.html">
+Pit
+</a>
+,
+<a href="ed_pole_catalog.html">
+Pole Catalog
+</a>
+,
+<a href="ed_pole_foreign_attachment.html">
+Foreign Attachment
+</a>
+,
+<a href="ed_pole_structure.html">
+Pole Structure
+</a>
+,
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+,
+<a href="ed_riser.html">
+Riser
+</a>
+,
+<a href="ed_secondary_bus_enclosure.html">
+Secondary Bus Enclosure
+</a>
+,
+<a href="ed_structure_node.html">
+Distribution Structure Node
+</a>
+,
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+,
+<a href="ed_trench.html">
+Simple Trench
+</a>
+,
+<a href="ed_vault.html">
+Vault
+</a>
+,
+<a href="eo_access_point.html">
+Access Point
+</a>
+,
+<a href="eo_accurate_route.html">
+Accurate Route
+</a>
+,
+<a href="eo_accurate_route_annotation.html">
+Accurate Route Annotation
+</a>
+,
+<a href="eo_assigned_service_territory.html">
+Assigned Service Territory
+</a>
+,
+<a href="eo_building.html">
+Building
+</a>
+,
+<a href="eo_building_floor.html">
+Building Floor
+</a>
+,
+<a href="eo_cable.html">
+Cable
+</a>
+,
+<a href="eo_cable_exi_phase.html">
+Cable Existing Phase
+</a>
+,
+<a href="eo_cable_future_phase.html">
+Cable Future Phase
+</a>
+,
+<a href="eo_cable_past_phase.html">
+Cable Past Phase
+</a>
+,
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_cable_spec.html">
+Cable Spec
+</a>
+,
+<a href="eo_circuit.html">
+Circuit
+</a>
+,
+<a href="eo_circuit_extent.html">
+Circuit Extent
+</a>
+,
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+,
+<a href="eo_circuit_section_extent.html">
+Circuit Section Extent
+</a>
+,
+<a href="eo_circuit_source.html">
+Circuit Source
+</a>
+,
+<a href="eo_circuit_stopper.html">
+Circuit Stopper
+</a>
+,
+<a href="eo_composite_switch.html">
+Composite Switch
+</a>
+,
+<a href="eo_composite_switch_spec.html">
+Composite Switch Spec
+</a>
+,
+<a href="eo_conduit.html">
+Conduit
+</a>
+,
+<a href="eo_conduit_spec.html">
+Conduit Spec
+</a>
+,
+<a href="eo_connector_point.html">
+Connector Point
+</a>
+,
+<a href="eo_connector_point_exi_phase.html">
+Connector Point Existing Phase
+</a>
+,
+<a href="eo_connector_point_future_phase.html">
+Connector Point Future Phase
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_point_past_phase.html">
+Connector Point Past Phase
+</a>
+,
+<a href="eo_connector_point_spec.html">
+Connector Point Spec
+</a>
+,
+<a href="eo_connector_segment.html">
+Connector Segment
+</a>
+,
+<a href="eo_connector_segment_exi_phase.html">
+Connector Segment Existing Phase
+</a>
+,
+<a href="eo_connector_segment_ftr_phase.html">
+Connector Segment Future Phase
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_connector_segment_past_phase.html">
+Connector Segment Past Phase
+</a>
+,
+<a href="eo_connector_segment_spec.html">
+Connector Segment Spec
+</a>
+,
+<a href="eo_crew_area.html">
+Crew Area
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_fiber_optic.html">
+Fiber Optic
+</a>
+,
+<a href="eo_isolating_eqpt.html">
+Isolating Equipment
+</a>
+,
+<a href="eo_isolating_eqpt_exi_phase.html">
+Isolating Equipment Existing Phase
+</a>
+,
+<a href="eo_isolating_eqpt_future_phase.html">
+Isolating Equipment Future Phase
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_isolating_eqpt_past_phase.html">
+Isolating Equipment Past Phase
+</a>
+,
+<a href="eo_isolating_eqpt_spec.html">
+Isolating Equipment Spec
+</a>
+,
+<a href="eo_land_management_area.html">
+Land Management Area
+</a>
+,
+<a href="eo_land_management_area_anno.html">
+Land Management Area Annotation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_map_grid.html">
+Map Grid
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_network_hypernode.html">
+Network Hypernode
+</a>
+,
+<a href="eo_power_xfrmr.html">
+Power Transformer
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_power_xfrmr_spec.html">
+Power Transformer Spec
+</a>
+,
+<a href="eo_protective_eqpt.html">
+Protective Equipment
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_protective_eqpt_spec.html">
+Protective Equipment Spec
+</a>
+,
+<a href="eo_regulating_eqpt.html">
+Regulating Equipment
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_spec.html">
+Regulating Equipment Spec
+</a>
+,
+<a href="eo_service_area.html">
+Service Area
+</a>
+,
+<a href="eo_service_territory.html">
+Service Territory
+</a>
+,
+<a href="eo_wire.html">
+Wire
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="eo_wire_spec.html">
+Wire Spec
+</a>
+,
+<a href="et_crossing_catalog.html">
+Crossing Catalog
+</a>
+,
+<a href="et_foreign_attachment.html">
+Transmission Foreign Attachment
+</a>
+,
+<a href="et_owner_type_name_catalog.html">
+Trans Owner Type Name Catalog
+</a>
+,
+<a href="et_pole.html">
+Transmission Pole
+</a>
+,
+<a href="et_structure.html">
+Structure
+</a>
+,
+<a href="et_tower.html">
+Tower
+</a>
+,
+<a href="et_transmission_row.html">
+Transmission Right Of Way
+</a>
+,
+<a href="st_surface.html">
+Structure Surface
+</a>
+,
+<a href="st_surface_cutout.html">
+Structure Surface Cutout
+</a>
+,
+<a href="sub_owner_type_name_catalog.html">
+Sub Owner Type Name Catalog
+</a>
+,
+<a href="sub_substation.html">
+Substation
+</a>
+,
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+,
+<a href="ed_conduit.html">
+Simple Conduit
+</a>
+,
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+,
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+,
+<a href="ed_duct.html">
+Simple Duct
+</a>
+,
+<a href="ed_guy.html">
+Guy
+</a>
+,
+<a href="ed_handhole.html">
+Handhole
+</a>
+,
+<a href="ed_insulator.html">
+Insulator
+</a>
+,
+<a href="ed_junction.html">
+Junction
+</a>
+,
+<a href="ed_manhole.html">
+Manhole
+</a>
+,
+<a href="ed_pad.html">
+Pad
+</a>
+,
+<a href="ed_pole.html">
+Pole
+</a>
+,
+<a href="et_antenna.html">
+Antenna
+</a>
+,
+<a href="et_counterpoise.html">
+Counterpoise
+</a>
+,
+<a href="et_crossarm.html">
+Transmission Crossarm
+</a>
+,
+<a href="et_crossing.html">
+Crossing
+</a>
+,
+<a href="et_foundation.html">
+Foundation
+</a>
+,
+<a href="et_guy.html">
+Transmission Guy
+</a>
+,
+<a href="et_insulator.html">
+Transmission Insulator
+</a>
+,
+<a href="swg_dsn_scheme_relationship.html">
+Scheme Relationship
+</a>
+,
+<a href="swg_dsn_temp_text_change.html">
+Temporary Change
+</a>
+,
+<a href="swg_dsn_annotation.html">
+Annotation
+</a>
+,
+<a href="swg_dsn_free_cancellation.html">
+Free Cancellation
+</a>
+,
+<a href="swg_dsn_annotation_formula.html">
+Annotation Formula
+</a>
+,
+<a href="swg_dsn_scheme_transaction.html">
+Scheme Transaction
+</a>
+,
+<a href="swg_dsn_sr_key_string.html">
+SR Key String
+</a>
+,
+<a href="swg_dsn_invisible_rwo_ref.html">
+Invisible Object
+</a>
+,
+<a href="swg_dsn_area_cancellation.html">
+Area Cancellation
+</a>
+,
+<a href="swg_dsn_text_cancellation.html">
+Text Cancellation
+</a>
+,
+<a href="swg_dsn_point_cancellation.html">
+Point Cancellation
+</a>
+,
+<a href="swg_dsn_chain_cancellation.html">
+Line Cancellation
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_3w_power_xfrmr_past_phase.html">
+3-Winding Transformer Past Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr_exi_phase.html">
+3-Winding Transformer Existing Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr_future_phase.html">
+3-Winding Transformer Future Phase
+</a>
+,
+<a href="eo_3w_power_xfrmr.html">
+3-Winding Transformer
+</a>
+,
+<a href="eo_3w_power_xfrmr_spec.html">
+3-Winding Transformer Spec
+</a>
+,
+<a href="eo_operational_group.html">
+Operational Group
+</a>
+,
+<a href="eo_manual_structure_node_action.html">
+Manual Structure Node Action
+</a>
+,
+<a href="eo_energy_storage_spec.html">
+Energy Storage Spec
+</a>
+,
+<a href="eo_energy_storage_exi_phase.html">
+Energy Storage Existing Phase
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_energy_storage_future_phase.html">
+Energy Storage Future Phase
+</a>
+,
+<a href="eo_energy_storage_past_phase.html">
+Energy Storage Past Phase
+</a>
+,
+<a href="eo_energy_storage.html">
+Energy Storage
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_service_connection.html">
+Service Connection
+</a>
+,
+<a href="eo_equipment_assembly.html">
+Equipment Assembly
+</a>
+,
+<a href="eo_dac_spec.html">
+Distribution Automation Controller Spec
+</a>
+,
+<a href="eo_dac.html">
+Distribution Automation Controller
+</a>
+,
+<a href="eo_isolating_eqpt_ctrl_spec.html">
+Isolating Equipment Controller Spec
+</a>
+,
+<a href="eo_protective_eqpt_ctrl_spec.html">
+Protective Equipment Controller Spec
+</a>
+,
+<a href="eo_energy_storage_ctrl_spec.html">
+Energy Storage Controller Spec
+</a>
+,
+<a href="eo_3w_power_xfrmr_ctrl_spec.html">
+3-Winding Transformer Controller Spec
+</a>
+,
+<a href="eo_regulating_eqpt_ctrl_spec.html">
+Regulating Equipment Controller Spec
+</a>
+,
+<a href="eo_power_xfrmr_ctrl_spec.html">
+Power Transformer Controller Spec
+</a>
+,
+<a href="eo_protective_eqpt_controller.html">
+Protective Equipment Controller
+</a>
+,
+<a href="eo_3w_power_xfrmr_controller.html">
+3-Winding Transformer Controller
+</a>
+,
+<a href="eo_power_xfrmr_controller.html">
+Power Transformer Controller
+</a>
+,
+<a href="eo_isolating_eqpt_controller.html">
+Isolating Equipment Controller
+</a>
+,
+<a href="eo_energy_storage_controller.html">
+Energy Storage Controller
+</a>
+,
+<a href="eo_regulating_eqpt_controller.html">
+Regulating Equipment Controller
+</a>
+,
+<a href="co_easement_annotation.html">
+Easement Annotation
+</a>
+,
+<a href="co_easement_extent.html">
+Easement Extent
+</a>
+,
+<a href="co_easement.html">
+Easement
+</a>
+,
+<a href="eo_dac_control_setting.html">
+DAC Control Setting
+</a>
+,
+<a href="eo_light_relay.html">
+Light Relay
+</a>
+,
+<a href="eo_marker.html">
+Marker
+</a>
+,
+<a href="eo_treatment.html">
+Treatment
+</a>
+,
+<a href="eo_comms_device.html">
+Comms Device
+</a>
+,
+<a href="eo_cp_test_station.html">
+CP Test Station
+</a>
+,
+<a href="co_note.html">
+Note
+</a>
+,
+<a href="eo_pole_replacement_pairing.html">
+Pole Replacement Pairing
+</a>
+,
+<a href="schematic_link.html">
+Schematic Link
+</a>
+,
+<a href="schematic_area.html">
+Schematic Area
+</a>
+,
+<a href="schematic.html">
+Schematic
+</a>
+,
+<a href="schematic_node.html">
+Schematic Node
+</a>
+,
+<a href="schematic_link_annotation.html">
+Schematic Link Annotation
+</a>
+,
+<a href="eo_current_transformer_spec.html">
+Current Transformer Spec
+</a>
+,
+<a href="eo_voltage_transformer_spec.html">
+Voltage Transformer Spec
+</a>
+,
+<a href="eo_measuring_eqpt.html">
+Measuring Equipment
+</a>
+,
+<a href="eo_measuring_eqpt_future_phase.html">
+Measuring Equipment Future Phase
+</a>
+,
+<a href="eo_measuring_eqpt_past_phase.html">
+Measuring Equipment Past Phase
+</a>
+,
+<a href="eo_bay.html">
+Bay
+</a>
+,
+<a href="eo_measuring_eqpt_exi_phase.html">
+Measuring Equipment Existing Phase
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+,
+<a href="schematic_area_annotation.html">
+Schematic Area Annotation
+</a>
+,
+<a href="schematic_node_annotation.html">
+Schematic Node Annotation
+</a>
+,
+<a href="eo_network_hypernode_annotation.html">
+Network Hypernode Annotation
+</a>
+,
+<a href="eo_voltage_catalog_secondary.html">
+Voltage Catalog Secondary
+</a>
+,
+<a href="eo_voltage_catalog_tertiary.html">
+Voltage Catalog Tertiary
+</a>
+,
+<a href="eo_voltage_catalog.html">
+Voltage Catalog
+</a>
+,
+<a href="gd_dim_obj_int.html">
+Dimension Toolkit Related Objects
+</a>
+,
+<a href="eo_dim.html">
+Dimension (EO)
+</a>
+,
+<a href="eo_dim_object_info.html">
+Dimension History (EO)
+</a>
+,
+<a href="layout_area.html">
+Layout Area
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!related_object<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag_to_object3.html">
+int!related_urn
+</a>
+</td> <td>
+<a href="swif!info_flag_to_object3.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="swif!info_flag_to_object3.html">
+swif!info_flag_to_object3
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag_to_object3.int!flag)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!related_urn<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag_to_object2.html">
+int!urns
+</a>
+</td> <td>
+<a href="swif!info_flag_to_object2.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="swif!info_flag_to_object2.html">
+swif!info_flag_to_object2
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag_to_object2.int!flag)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!urns<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

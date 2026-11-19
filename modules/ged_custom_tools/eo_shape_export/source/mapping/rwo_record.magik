@@ -1,0 +1,41 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : rwo_record
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : To define shared variable
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+rwo_record.define_shared_variable(:pseudo_fields,
+	property_list.new_with(
+		:flag,{:ds_char16_vec,1,"Flag"}
+		
+		      ),
+	:public)
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method rwo_record.flag
+	## 
+	## 
+#Fixme: return 0 always, for DEBUG set to 1
+	_return 1
+_endmethod
+$

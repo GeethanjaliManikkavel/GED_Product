@@ -1,0 +1,108 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : eo_template_capable_mixin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Loads and transforms a template geometry
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=advanced)
+_method eo_template_capable_mixin.do_load_template(template, geom, to_b)
+	## 
+	##
+
+	comp_sw << template.get_main_category_object().default(_self)
+	
+	#calculate transform
+	from_b << template.internals_bounds
+	_protect
+		ok? << _self.source_view.start_lwt()
+
+		_try _with a_cond 
+			#Create a new enclosing Bounding Box Below.
+			sec1 << to_b.sectors
+			psa1 << pseudo_area.new_with(sec1)
+			psa1.world << _self.source_view.world
+			_self.make_geometry(:extent, psa1)
+			
+			tx << transform.new_matching_bounds(from_b, to_b, 0.5)
+			
+			# add rotate transform if necessary
+			_dynamic !cs_template_rotation!
+			_if !cs_template_rotation! _isnt _unset 
+			_then
+				tx << tx.rotate_about(to_b.centre, !cs_template_rotation!)
+				!cs_template_rotation! << _unset
+			_endif
+			
+			# copy template to target world (omiting composite switch record)
+			_dynamic !cs_cloned_recs!
+			_if !cs_cloned_recs! _is _unset
+			_then
+				!cs_cloned_recs! << equality_hash_table.new(100)
+			_endif	
+			!cs_cloned_recs![comp_sw] << _self
+			!cs_cloned_recs!.p
+			
+			# We can't set flag copy_top_parent? to true in load_to_world()
+			# method becouse top parent is a L_COMP_SW and it is already copied.
+			template.load_to_world(geom.world.universe_name, geom.world.name, tx, _false)
+			
+			#Join copied connectors and isolating devices to Composite Switch
+			_for rec _over !cs_cloned_recs!.fast_elements()
+			_loop
+				_if _self.field(:components).result_tables(_self.source_view).includes?(rec.source_collection)
+				_then
+					_self.components.add(rec)
+				_endif 
+			_endloop
+			ok? << _true 
+		_when error 
+			ok? << _false 
+			condition.raise(:user_error , :string ,a_cond.report_contents_string)
+		_endtry
+	_protection
+		_self.source_view.end_lwt( ok?)
+	_endprotect
+	# Temporarily commented out.  For the moment, this is not
+	# needed as templates are only loaded into internal worlds, and
+	# therefore installation groups are not necessary.
+	#
+	#	# Installation group associations based on template functionality
+	#	# Parent will be the owner of world the template is loaded
+	#	# into, as above.
+	#	_local a_view << _self.source_view
+	#	_local a_world << a_view.world( l_geom.world.universe_name, l_geom.world.name)
+	#	_local valid_parent, valid_child, parent, child
+	#	parent << a_world.world_owner
+	#	valid_parent << parent.is_kind_of?(eo_installation_group_parent_mixin)
+	#	valid_child << _self.is_kind_of?(eo_installation_group_child_mixin)
+	#
+	#	_if valid_parent _and valid_child
+	#	_then
+	#		# Associate
+	#		eo_installation_group_manager.associate_installations_to(parent, {_self})
+	#	_endif
+	
+_endmethod
+$

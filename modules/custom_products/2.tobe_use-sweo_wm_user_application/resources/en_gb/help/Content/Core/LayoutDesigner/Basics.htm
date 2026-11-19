@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Layout Designer" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Layout Designer basics</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!-- This object holds all the keywords for this topic
+<object type="application/x-oleobject" classid="clsid:1e2a7bd0-dab9-11d0-b93a-00c04fc99f9e">
+	
+	<param name="ALink Name" value="About layouts">
+	<param name="ALink Name" value="Changing options: Quick Layout">
+	<param name="ALink Name" value="Navigating around the layout page">
+	<param name="ALink Name" value="Printing a layout">
+
+	
+	<param name="Keyword" value="layouts">
+	<param name="Keyword" value="layout designer">
+	<param name="Keyword" value="quick layout">
+	<param name="Keyword" value="publish layout">
+	<param name="Keyword" value="printing">
+</object> -->
+                        <h1>Layout Designer basics</h1>
+                        <!-- Large graphic -->
+                        <!--Overview of Quick layout - xrefs should pt to either Quick or Publish Layout -->
+                        <!--Overview of Layout Designer -->
+                        <p>In the Layout Designer environment, you can open, create and modify layouts quickly using familiar toolbars and menus to create map views, legends, north arrows, scale bars, text, shapes, bitmaps and symbols. </p>
+                        <p>To open the Layout Designer, on the <b>Tools</b> menu, click <b>Layout</b>.</p>
+                        <h3>Getting started</h3>
+                        <p>For a quick introduction to using Layout Designer, see <a href="GetStarted.htm">Getting Started</a>.</p>
+                        <h3>Simple-to-use drawing and formatting tools</h3>
+                        <p>To add a layout element, you click any of the tools then drag to draw the element on the layout page. You can then move, resize, group and reorder elements. To move an element, you click it to select it and then drag it; to resize an element, you select it and then drag a sizing handle. As you move and resize elements, you can zoom in so you can work with the elements more easily and use the grid to help you position elements more accurately. </p>
+                        <p>You can change the style of a layout element—its foreground colour, line width, dash pattern, fill colour or pattern and so on. You can use the formatting buttons on the toolbar, or you can use the formatting options in the <b>Properties</b> dialog box—see <a href="ElementFormatting.htm">Formatting layout elements</a>.</p>
+                        <p>You can have several layouts open simultaneously and copy and paste layout elements between them.</p>
+                        <h3>Multi-page layout documents</h3>
+                        <p>For some projects, you may want to create a single layout file that contains many pages. You can add as many new pages as you want. A Layout Series is one example of a layout with multiple pages—see <a href="SeriesAbout.htm">Understanding layout series</a>. You can easily navigate between pages as well as rearrange the page order using the <b>Page Sorter</b> pane. You can also change the page size or orientation for the current page or for all pages in the layout.</p>
+                        <p> See <a href="PageAbout.htm">About multi-page layouts</a>.</p>
+                        <h3>Standard templates</h3>
+                        <p>Templates can save you time when creating layouts. A Smallworld layout template is a layout designed to be used as the basis for new layouts. A template defines the page size and orientation of the new layout, as well as the initial content of each page. For example, a layout template might include one page containing viewports, project or company information and logos, and disclaimers, and a second page with a standard cover or sign off sheet.</p>
+                        <p>A number of default blank layout templates are provided, and you can create additional layout templates to meet the specific needs of your organisation or projects—see <a href="NewLayout.htm">Creating a new layout</a>. </p>
+                        <h3>Fast, easy creation of a series of related layout pages</h3>
+                        <p>The Layout Designer makes it easy to create a layout series—a sequence of related pages covering a feature or area of interest in a map view such as high voltage cables or gas pipelines, land parcels or postal code areas.</p>
+                        <p> See <a href="SeriesAbout.htm">Understanding layout series</a>.</p>
+                        <h3>Saving layouts and creating PDFs</h3>
+                        <p>Layouts are saved as XML documents and you can also generate a PDF file of the layout. </p>
+                        <p>When you are happy with the appearance of the layout, click <b>Generate PDF</b><img src="../../Icons/buttonGeneratePDF.gif" /> to create a PDF file.</p>
+                        <p> The PDF is created in the folder specified in your PDF generation options. If you have not specified a PDF output folder, the PDF is created in your default <i>Documents </i>folder. Then, depending on the options you have set, the file is opened in your default PDF viewer.</p>
+                        <p>PDF generation options are set in the <b>Options</b> dialog box (on the <b>Tools</b> menu, click <b>Options</b>). For more about PDF generation options, see <a href="../../Options/User/COptionsPDFGen.htm" class="MCXref xref">Options: PDF generation</a>.</p>
+                        <!--Navigating -->
+                        <h3>
+Navigating around the layout page</h3>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarIntZoomin.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Zoom In Mode</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">To zoom in to an area on the layout page, click <b>Zoom In Mode</b>, then either click at the central point where you want to zoom in or use the pointer to drag a box to zoom in to the area defined by the box.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarIntZoomout.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Zoom Out Mode</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">To zoom out of an area on the layout page, click <b>Zoom Out Mode</b> and then either click at the central point where you want to zoom out from or use the pointer to drag a box to zoom out so that the current page view fills the area of the box.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/WholePage.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Whole Page</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Zooms to show a view of the whole page. </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarIntPan.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Pan Mode</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Enables you to view a different part of the layout page without changing the view magnification. To switch to Pan mode: click <b>Pan Mode</b> then drag the left or middle mouse button to pan the page view. See <a href="../WorkingWith/Navigating.htm">Navigating</a> to find out more about using Pan mode.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/buttonPrevious.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Previous</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Displays the previous view of the current page. </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/buttonNext.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Next</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Displays the next view of the current page after using <b>Previous</b>.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarRefreshRefresh.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Refresh</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Redraws the page view. </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarRefreshStop.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Interrupt</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Interrupts a redraw of the page. </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                        <img src="../../Icons/ToolbarIntSelect.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>Select Mode</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Selects elements on the page—see <a href="../WorkingWith/Navigating.htm">Navigating</a> to find out more about using Select mode.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                        <img src="../../Icons/ToolbarIntTrail.gif" />
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyB-Column1-Body1"><b>Trail mode</b>
+                                    </td>
+                                    <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">Used when you create and edit the trail.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!--Plot filters and drivers -->
+                        <!-- Related Topics
+<p><object id="hhctrl" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+	<param name="Command" value="ALink,menu">
+	<param name="Button" value="">
+	<param name="Flags" value="1">
+	<param name="Item1" value="">
+	<param name="Item2" value="Navigating around the layout page">
+	<param name="Item3" value="Printing a layout">
+	</object> 
+
+ALinks for cross-references
+<object width="0" height="0" id="ALink1" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Using the Quick Layout window">
+</object>
+<object width="0" height="0" id="ALink2" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Formatting layout elements">
+</object>
+<object width="0" height="0" id="ALink3" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Understanding layout series">
+</object>
+<object width="0" height="0" id="ALink4" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="About multi-page layouts">
+</object>
+<object width="0" height="0" id="ALink5" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Creating a new layout">
+</object>
+<object width="0" height="0" id="ALink6" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Getting Started">
+</object> -->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

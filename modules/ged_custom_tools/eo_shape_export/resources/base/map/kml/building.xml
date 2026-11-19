@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="source_id" external_name="Source Id" out_name="source_id" type="String"/>
+	<field internal_name="gp_division_number" external_name="Division No" out_name="gp_division_number" type="String"/>
+	<field internal_name="gp_sub_division_number" external_name="Sub Division No" out_name="gp_sub_division_number" type="String"/>
+	<field internal_name="gp_locality_name" external_name="Locality Name" out_name="gp_locality_name" type="String"/>
+	<field internal_name="gp_colony_name" external_name="Sector/Colony Name" out_name="gp_colony_name" type="String"/>
+	<field internal_name="gp_authority" external_name="Authority" out_name="gp_authority" type="String"/>
+	<field internal_name="gp_usage" external_name="Usage" out_name="gp_usage" type="String"/>
+	<field internal_name="building_area" external_name="Building Area" out_name="building_area" type="String"/>
+</schema>

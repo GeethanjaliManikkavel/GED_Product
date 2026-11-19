@@ -1,0 +1,17 @@
+#% text_encoding = iso8859_1
+# ************************************************************ 
+#							       
+# (c) 2005-2014 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************ 
+
+_package sw
+$
+
+_pragma(classify_level=advanced)
+_method sub_substation.gp_area_of_grid
+	## 
+	## 
+	
+_endmethod
+$

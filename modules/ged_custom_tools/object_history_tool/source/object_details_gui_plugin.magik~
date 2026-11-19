@@ -1,0 +1,180 @@
+#% text_encoding = iso8859_1
+#################################################################################
+#################################################################################
+_package sw
+$
+remex(:object_details_gui_plugin)
+$
+
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================= 
+_pragma(classify_level=basic, topic={object_details_gui_plugin} )
+##
+def_slotted_exemplar( :object_details_gui_plugin,
+	{
+		#To store the GUI elements
+		{:values,_unset },
+		{:cnflct_values,_unset },
+		{:cnflct_keys,_unset },
+		{:items,property_list.new() }
+	},
+	:plugin)
+$
+
+# ===============================================================
+#               INTIALIZE  SLOT  VARIABLES
+# ===============================================================
+_pragma(classify_level=basic, topic={object_details_gui_plugin} )
+_method object_details_gui_plugin.init( a_frm , args )
+	##
+	## DESCRIPTION : INTIALIZES THE SLOT VARIABLES
+	## CONDITIONS  : <NOTHING>
+	## RETURNS     : CURRENT INSTANCE
+	##
+	
+	_super.init( a_frm , args )
+		
+	>> _self
+	
+_endmethod
+$
+# =================================================================
+#                       DEFINE METHODS
+# =================================================================
+
+
+
+_pragma(classify_level=basic, topic={ object_details_gui_plugin} )
+_method object_details_gui_plugin.init_actions()
+	## 
+	## 
+	##  Define this plugin's actions.
+        ##  Run Action: Calculates the Signal Loss. 
+	## <Parameters>:None
+	## <Returns>: None
+
+	_self.add_action(sw_action.new(:exit,
+				       :engine,_self,
+				       :menu_control,:button_item,
+				       :toolbar_control, :image_button_item,
+				       :image,{:exit,_self.module_name},
+				       :tooltip,_self.message(:exit),
+				       :caption, _self.message(:exit),
+				       :enabled?,_true   ,
+				       :action_message,:close_gui|()|))
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={object_details_gui_plugin})
+_method object_details_gui_plugin.build_gui(a_container)
+	## Build the GUI for the plugin in the given
+        ## gui container a_container.
+	## <Parameters>: Top Frame.
+	## < Returns> : None.
+
+	a_container.top_frame.resizable? << _false
+	a_container.top_frame.maximizable? << _false
+
+	
+	top_rc << rowcol.new(a_container,1,1,
+			     :pixel,
+			     :style,:top_level)		
+
+	.items[:list_object] << tree_item.new( top_rc,
+					      :row, 1,
+					      :col, 1,
+					      :model,_self,	
+					      :height,250,
+					      :width,270,
+					      :grid_lines?,_true,
+					      :aspect,:refresh_object_details,
+					      :column_heading_ids, {:field,:values},
+					      :column_allow_sort?,_true,
+					      :column_sort_selectors,  {{:tree_value  ,:field}},
+					      :column_headings, {"Field Name","Value"},
+					      :column_headings_styled_strings, {{:brown, "Field",:green, "value"}},
+					      :column_selectabilities,{_true,_true },
+					      :column_widths,{120,150},
+					      :resize_x?,_true,
+					      :resize_y?,_true,
+					      :mode,:one,
+					      :stripes?, _true)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={object_details_gui_plugin})
+_method object_details_gui_plugin.refresh_object_details
+	#### 
+	## Description: This method is used to populate the data to the
+	## tree item 
+	## Parameters : <none> 
+	## 
+	## Returns    : Data to be populated to the tree item 
+	##
+	
+	l_tree_data << rope.new()
+
+	_if ( l_object_details << .values ).empty? 
+	_then
+		_return l_tree_data 
+	_endif
+	
+	l_styled_string << styled_string.new(:value,:field,:tab,:value,:values)
+	
+	l_styled_string1 << styled_string.new(:red,:value,:field,:tab,:value,:values)
+
+	_for i_field,i_value _over l_object_details.fast_keys_and_elements()
+	_loop
+		_if .cnflct_values.keys.eq_includes?(.cnflct_keys[i_field])
+		_then
+			l_field << "** "+ i_field + " **"
+
+			l_value << .cnflct_values[.cnflct_keys[i_field]]
+			
+			l_pl << property_list.new_with( :field,l_field,
+							:values,l_value)
+			
+			l_top_dt << display_tree.new(l_field,l_pl)
+			l_top_dt.styled_string << l_styled_string1
+		_else
+			l_pl << property_list.new_with( :field,i_field,
+							:values,i_value)
+			
+			l_top_dt << display_tree.new(i_field,l_pl)
+			l_top_dt.styled_string << l_styled_string
+		_endif 
+		
+		l_top_dt.expanded? << _true
+		l_tree_data.add(l_top_dt)
+	_endloop
+	_self.busy? << _false 
+	>> l_tree_data
+
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={object_details_gui_plugin})
+_method object_details_gui_plugin.close_gui()
+	## 
+	## 
+	_self.framework.close()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={object_details_gui_plugin})
+_method object_details_gui_plugin.post_activation()
+	## 
+	##
+	_self.refresh_object_details
+
+	.items[:list_object].refresh()
+	_if .items[:list_object] _isnt _unset
+	_then
+		.items[:list_object].sort_column(1)
+	_endif 
+_endmethod
+$

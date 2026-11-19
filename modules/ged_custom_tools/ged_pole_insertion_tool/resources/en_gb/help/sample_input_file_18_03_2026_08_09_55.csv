@@ -1,0 +1,14 @@
+Record number, Status, Description, Smallworld ID
+Row 1,PASS,New Pole Inserted,9885492
+Row 2,PASS,New Pole Inserted,9885493
+Row 3,PASS,New Pole Inserted,9885494
+Row 4,PASS,New Pole Inserted,9885495
+Row 5,PASS,New Pole Inserted,9885496
+Row 6,PASS,New Pole Inserted,9885497
+
+=============================================
+Pole Migration process completed successfully
+Pole Migration Pass Count :6
+Pole Migration Fail Count :0
+Total time : 5 seconds  0 milliseconds 
+=============================================

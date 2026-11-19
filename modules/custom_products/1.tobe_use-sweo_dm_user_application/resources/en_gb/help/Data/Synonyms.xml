@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MadCapSynonyms xml:lang="en-gb">
+    <Groups>
+        <SynonymGroup>
+            <Word>bevelled</Word>
+            <Word>beveled</Word>
+        </SynonymGroup>
+        <SynonymGroup>
+            <Word>biassed</Word>
+            <Word>biased</Word>
+        </SynonymGroup>
+        <SynonymGroup>
+            <Word>fulfil</Word>
+            <Word>fulfill</Word>
+        </SynonymGroup>
+        <SynonymGroup>
+            <Word>practise</Word>
+            <Word>practice</Word>
+        </SynonymGroup>
+        <SynonymGroup>
+            <Word>unauthorised</Word>
+            <Word>unauthorized</Word>
+        </SynonymGroup>
+        <SynonymGroup>
+            <Word>connectorised</Word>
+            <Word>connectorized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="aluminium">aluminium</Word>
+            <Word Stem="aluminum">aluminum</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="analogu">analogue</Word>
+            <Word Stem="analog">analog</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="analys">analyse</Word>
+            <Word Stem="analyz">analyze</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="analys">analysed</Word>
+            <Word Stem="analyz">analyzed</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="armour">armour</Word>
+            <Word Stem="armor">armor</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="artefact">artefact</Word>
+            <Word Stem="artifact">artifact</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="authoris">authorisation</Word>
+            <Word Stem="author">authorization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="authoris">authorise</Word>
+            <Word Stem="author">authorize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="authoris">authorising</Word>
+            <Word Stem="author">authorizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="behaviour">behaviour</Word>
+            <Word Stem="behavior">behavior</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="cancel">cancelled</Word>
+            <Word Stem="cancel">canceled</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="capitalis">capitalise</Word>
+            <Word Stem="capit">capitalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="catalogu">catalogue</Word>
+            <Word Stem="catalog">catalog</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="categoris">categorise</Word>
+            <Word Stem="categor">categorize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="centimetr">centimetre</Word>
+            <Word Stem="centimet">centimeter</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="centralis">centralise</Word>
+            <Word Stem="central">centralize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="centr">centre</Word>
+            <Word Stem="center">center</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="centrelin">centreline</Word>
+            <Word Stem="centerlin">centerline</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="characteris">characterise</Word>
+            <Word Stem="character">characterize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="colonis">colonise</Word>
+            <Word Stem="colon">colonize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="colour">colour</Word>
+            <Word Stem="color">color</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="compartmentalis">compartmentalise</Word>
+            <Word Stem="compartment">compartmentalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="computeris">computerise</Word>
+            <Word Stem="computer">computerize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="customis">customisation</Word>
+            <Word Stem="custom">customization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="customis">customise</Word>
+            <Word Stem="custom">customize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="customis">customising</Word>
+            <Word Stem="custom">customizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="destabilis">destabilise</Word>
+            <Word Stem="destabil">destabilize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="dialogu">dialogue</Word>
+            <Word Stem="dialog">dialog</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="digitis">digitisation</Word>
+            <Word Stem="digit">digitization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="digitis">digitise</Word>
+            <Word Stem="digit">digitize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="disc">disc</Word>
+            <Word Stem="disk">disk</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="economis">economise</Word>
+            <Word Stem="econom">economize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="emphasis">emphasise</Word>
+            <Word Stem="emphas">emphasize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="emphasis">emphasised</Word>
+            <Word Stem="emphas">emphasized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="emphasis">emphasises</Word>
+            <Word Stem="emphas">emphasizes</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="energis">energise</Word>
+            <Word Stem="energ">energize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="energis">energising</Word>
+            <Word Stem="energ">energizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="equalis">equalise</Word>
+            <Word Stem="equal">equalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="favour">favour</Word>
+            <Word Stem="favor">favor</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="favourit">favourite</Word>
+            <Word Stem="favorit">favorite</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="fibr">fibre</Word>
+            <Word Stem="fiber">fiber</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="fibreglass">fibreglass</Word>
+            <Word Stem="fiberglass">fiberglass</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="fillet">fillet</Word>
+            <Word Stem="filet">filet</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="finalis">finalise</Word>
+            <Word Stem="final">finalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="formalis">formalise</Word>
+            <Word Stem="formal">formalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="generalis">generalise</Word>
+            <Word Stem="general">generalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="generalis">generalising</Word>
+            <Word Stem="general">generalizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="globalis">globalise</Word>
+            <Word Stem="global">globalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="grey">grey</Word>
+            <Word Stem="gray">gray</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="greyscal">greyscale</Word>
+            <Word Stem="grayscal">grayscale</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="hybridis">hybridise</Word>
+            <Word Stem="hybrid">hybridize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="individualis">individualise</Word>
+            <Word Stem="individu">individualize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="initialis">initialisation</Word>
+            <Word Stem="initi">initialization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="initialis">initialise</Word>
+            <Word Stem="initi">initialize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="initialis">initialising</Word>
+            <Word Stem="initi">initializing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="internationalis">internationalise</Word>
+            <Word Stem="internation">internationalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="italicis">italicise</Word>
+            <Word Stem="italic">italicize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="itemis">itemise</Word>
+            <Word Stem="item">itemize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="kilometr">kilometre</Word>
+            <Word Stem="kilomet">kilometer</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="label">labelled</Word>
+            <Word Stem="label">labeled</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="label">labelling</Word>
+            <Word Stem="label">labeling</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="labour">labour</Word>
+            <Word Stem="labor">labor</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="legalis">legalise</Word>
+            <Word Stem="legal">legalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="licenc">licence</Word>
+            <Word Stem="licens">license</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="localis">localisation</Word>
+            <Word Stem="local">localization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="localis">localise</Word>
+            <Word Stem="local">localize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="maximis">maximise</Word>
+            <Word Stem="maxim">maximize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="mechanis">mechanise</Word>
+            <Word Stem="mechan">mechanize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="metr">metre</Word>
+            <Word Stem="meter">meter</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="millimetr">millimetre</Word>
+            <Word Stem="millimet">millimeters</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="minimis">minimise</Word>
+            <Word Stem="minim">minimize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="misspelt">misspelt</Word>
+            <Word Stem="misspel">misspelled</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="model">modelled</Word>
+            <Word Stem="model">modeled</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="model">modeller</Word>
+            <Word Stem="model">modeler</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="model">modelling</Word>
+            <Word Stem="model">modeling</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="modernis">modernise</Word>
+            <Word Stem="modern">modernize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="mould">moulding</Word>
+            <Word Stem="mold">molding</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="nanometr">nanometre</Word>
+            <Word Stem="nanomet">nanometer</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="nationalis">nationalise</Word>
+            <Word Stem="nation">nationalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="neighbour">neighbour</Word>
+            <Word Stem="neighbor">neighbor</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="neighbourhood">neighbourhood</Word>
+            <Word Stem="neighborhood">neighborhood</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="neutralis">neutralise</Word>
+            <Word Stem="neutral">neutralize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="normalis">normalise</Word>
+            <Word Stem="normal">normalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="optimis">optimisation</Word>
+            <Word Stem="optim">optimization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="optimis">optimise</Word>
+            <Word Stem="optim">optimize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="organis">organisation</Word>
+            <Word Stem="organ">organization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="organis">organise</Word>
+            <Word Stem="organ">organize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="organis">organiser</Word>
+            <Word Stem="organ">organizer</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="organis">organising</Word>
+            <Word Stem="organ">organizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="personalis">personalise</Word>
+            <Word Stem="person">personalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="polaris">polarise</Word>
+            <Word Stem="polar">polarize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="polygonis">polygonise</Word>
+            <Word Stem="polygon">polygonize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="polygonis">polygonising</Word>
+            <Word Stem="polygon">polygonizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="prioritis">prioritised</Word>
+            <Word Stem="priorit">prioritized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="programm">programme</Word>
+            <Word Stem="program">program</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="randomis">randomise</Word>
+            <Word Stem="random">randomize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="rationalis">rationalise</Word>
+            <Word Stem="ration">rationalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="realis">realised</Word>
+            <Word Stem="realiz">realized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="realis">realising</Word>
+            <Word Stem="realiz">realizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="reinitialis">reinitialised</Word>
+            <Word Stem="reiniti">reinitialized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="reorganis">reorganise</Word>
+            <Word Stem="reorgan">reorganize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="sectionalis">sectionalise</Word>
+            <Word Stem="section">sectionalize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="sectionalis">sectionaliser</Word>
+            <Word Stem="section">sectionalizer</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="sectionalis">sectionalising</Word>
+            <Word Stem="section">sectionalizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="serialis">serialise</Word>
+            <Word Stem="serial">serialize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="signal">signalling</Word>
+            <Word Stem="signal">signaling</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="specialis">specialise</Word>
+            <Word Stem="special">specialize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="specialis">specialised</Word>
+            <Word Stem="special">specialized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="stabilis">stabilise</Word>
+            <Word Stem="stabil">stabilize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="standardis">standardise</Word>
+            <Word Stem="standard">standardize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="summaris">summarise</Word>
+            <Word Stem="summar">summarize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="summaris">summarising</Word>
+            <Word Stem="summar">summarizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="symbolis">symbolise</Word>
+            <Word Stem="symbol">symbolize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="synchronis">synchronise</Word>
+            <Word Stem="synchron">synchronize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="synchronis">synchronising</Word>
+            <Word Stem="synchron">synchronizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="utilis">utilisation</Word>
+            <Word Stem="util">utilization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="utilis">utilised</Word>
+            <Word Stem="util">utilized</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="utilis">utilising</Word>
+            <Word Stem="util">utilizing</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="visualis">visualisation</Word>
+            <Word Stem="visual">visualization</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="visualis">visualise</Word>
+            <Word Stem="visual">visualize</Word>
+        </SynonymGroup>
+        <SynonymGroup Stem="true">
+            <Word Stem="visualis">visualising</Word>
+            <Word Stem="visual">visualizing</Word>
+        </SynonymGroup>
+    </Groups>
+    <Directional />
+</MadCapSynonyms>

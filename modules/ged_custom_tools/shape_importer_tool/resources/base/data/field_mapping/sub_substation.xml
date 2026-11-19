@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Mapping>
+		
+	<remarks_id>remarks_id</remarks_id>
+	<status>status</status>
+	<type>type</type>
+	<owner_type>owner_type</owner_type>
+	<owner_name>owner_name</owner_name>
+	<class>class</class>
+	<electric_fence_type>electric_f</electric_fence_type>
+	<gp_town>gp_town</gp_town>
+	<gp_circle>gp_circle</gp_circle>
+	<gp_division_number>gp_div_num</gp_division_number>
+	<gp_sub_division_number>gp_sub_num</gp_sub_division_number>
+	<gp_division_name>gp_div_nam</gp_division_name>
+	<gp_sub_division_name>gp_sub_nam</gp_sub_division_name>
+	<gp_station_voltage>gp_st_volt</gp_station_voltage>
+	
+</Mapping>
+
+

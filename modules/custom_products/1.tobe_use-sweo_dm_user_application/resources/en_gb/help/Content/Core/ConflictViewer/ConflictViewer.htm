@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Projects and designs|Managing conflicts" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Conflict Viewer</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Using the Conflict Viewer</h1>
+                        <p>The <b>Conflict Viewer</b> dialog box will open automatically if a merge operation encounters conflicting changes to objects in the parent 
+and child versions that can only be resolved by operator intervention before that merge operation may be completed.</p>
+                        <p>When the merge takes place, any conflicts are initially flagged to be resolved in favour of one specific version (as configured by your system administrator). You can inspect each conflict to determine the reason for the conflict and then choose whether the child, parent or base version of the conflicting change becomes the accepted version (the base version is the common ancestor of the child and parent versions). If necessary, you may also edit the objects in conflict if the version you to resolve to is only partially correct.</p>
+                        <p>Once conflicts have been resolved and the merge completed, those conflicts are no longer available for inspection.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Overview of the Conflict Viewer</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The <b>Conflict Viewer</b> dialog box enables you to inspect and resolve conflicting changes.</p>
+                                <p>
+                                    <img src="images/ConflictViewer.gif" />
+                                </p>
+                                <p>The <b> Cancel Merge</b> and <b>Complete Merge</b> buttons provide general control over the merge operation: </p>
+                                <ul>
+                                    <li>Click <b>Cancel Merge</b> to cancel both the conflict resolution process and the merge operation that generated the conflicts.</li>
+                                    <li>Click <b>Complete Merge</b> to resolve the conflicts in favour of the version shown in the <b>Resolves To</b> column.</li>
+                                </ul>
+                                <p>The <a href="#ConflictsPane">Conflicts List</a> pane shows the conflicts identified in the current alternative.</p>
+                                <p>The <a href="#MapsPane">Maps</a> pane provides two of the available map views for comparing two versions of affected objects 
+(provided the selected object has geometry). There will be no maps if the Conflict Viewer dialog box is started from the Administration application.</p>
+                                <p>The <a href="#AttributesReportPane">Attributes and Report</a> pane provides a summary of the selected object and details 
+of individual attribute conflicts.</p>
+                                <p class="note-info">When the <b>Conflict Viewer</b> dialog box is resized, the size of the <b>Maps</b> pane changes rather than the <b>Conflicts List </b>pane or the <b>Attributes and Report</b> pane. However, you can resize each pane individually using the pane resizers.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="ConflictsPane"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">The Conflicts List pane</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The <b>Conflicts List</b> pane lists all the conflicts that require operator intervention. Initially, all conflicts are 
+highlighted in bold font, indicating they have not yet been inspected. Conflicts that have been inspected are listed in normal font.</p>
+                                <p>Each conflict is listed with a summary of information, presented under four main headings:</p>
+                                <ul>
+                                    <li><b>Conflicts</b>—lists the object class and conflict object</li>
+                                    <li><b>Type</b>—a single character code indicating the type of conflicting change. The codes includes: </li>
+                                    <li class="continuation">
+                                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>C</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">The record was created</td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>D</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">The record was deleted</td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>A</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Attribute changes</td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>G</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Geometry changes	</td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>T</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Topology changes</td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>{</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                    <p>Changes to the list of records forming this record's immediate substructure. Expand the record to see the details.</p>
+                                                    <p>For example, if a road object has a 
+		join to a Place of Interest object, and a new Place of Interest is added to the road as a result of the merge, then the immediate substructure changes, even if none of the records themselves have explicitly changed.</p>
+                                                </td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>S</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                    <p>Change to a record at some level in the owning record's substructure, which might include a change to an object containing an internal data structure rather than a change to a value in that object. Expand the record to see the details.</p>
+                                                    <p>For example, in the Cambridge Database, changes to road annotations will cause an S type conflict because the conflicts occur in the intersection records linking the min_road and road_annotation tables. Use the <b>Attributes and Report</b> pane to see details of conflicts at this level.</p>
+                                                </td>
+                                            </tr>
+                                            <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                                <td class="TableStyle-GreyBasic-BodyE-Column1-Body1"><b>*</b>
+                                                </td>
+                                                <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">A conflicting change was made to this record</td>
+                                            </tr>
+                                        </table>
+                                    </li>
+                                    <li class="continuation">For example: </li>
+                                    <li class="code">Road (Hatherdene Street)  *A  Child  Both Views</li>
+                                    <li class="continuation">This indicates that the Road object, <span class="preform">Hatherdene Street</span>, has undergone a 
+conflicting change (<span class="preform">*</span>), the change is to an attribute (<span class="preform">A</span>) and a change was made in both the 
+parent and child versions (<span class="preform">Both Views</span>). For a more detailed description of the conflict, click the <b>Report</b> tab in 
+the <b>Attributes and Report</b> pane.</li>
+                                    <li><b>Resolves To</b>—displays the selected target version for conflict resolution (also referred to as the Current version)</li>
+                                    <ul>
+                                        <li><b>Parent</b>—accept the data in the parent version</li>
+                                        <li><b>Child</b>—accept the data in the child version</li>
+                                        <li><b>Base</b>—accept the data in the version which is the common ancestor of the child and parent versions</li>
+                                        <li><b>Changed</b>—this is displayed when you edit the object(s) rather than resolve to one of the versions</li>
+                                    </ul>
+                                    <li><b>Reason</b>—lists one of three reasons why a conflict has occurred. Conflicting edits were made in:</li>
+                                    <ul>
+                                        <li><b>Both Views</b>—in both the parent and child versions</li>
+                                        <li><b>Parent Only</b>—in the parent version only</li>
+                                        <li><b>Child Only</b>—in the child version only</li>
+                                    </ul>
+                                </ul>
+                                <p>Two additional columns indicate the status of the selected conflict:</p>
+                                <ul>
+                                    <li><b><img src="../../Icons/ButtonWarning.gif" /></b>—a warning icon indicates a problem has been 
+identified, for example an attempt to automatically resolve the conflict failed. The text of the warning is reported in the status bar.</li>
+                                    <li><b><img src="../../Icons/ButtonCheck.gif" /></b>—a grey tick indicates an unresolved conflict, a green tick indicates a resolved conflict</li>
+                                </ul>
+                                <h3>To change the visibility settings for the Conflict List pane</h3>
+                                <ul>
+                                    <li>Right-click in the column header, and click <b>Show</b> to reveal a list of settings. 
+ Toggle the visibility settings for each column as required.</li>
+                                </ul>
+                                <h3>To edit a conflict object</h3>
+                                <ul>
+                                    <li>Select the object in the <b>Conflicts List </b>pane, then from the <b>Edit</b> menu, click <b>Edit Object</b> to go to the object editor in the Professional application.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Conflicts and Substructures</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Initially, any substructure objects are hidden. When an object with a substructure has a conflict, you can inspect the details of the conflict by clicking <img src="../../Icons/ButtonExpand.gif" /> to expand the object in the <b>Conflicts List</b> pane.</p>
+                                <p>For example, if conflicting changes are made to a switch in a substation, you can expand the substation to list the switch object. Selecting that switch object will display the internals of the substation with the switch object highlighted in the <b>Maps</b> pane. </p>
+                                <h3>To show or hide the substructures</h3>
+                                <ul>
+                                    <li> Right-click in the <b>Conflicts List</b> pane and click <b>Show Structure Details</b> on the shortcut menu to 
+ show all internal substructures. Clear the selection of <b>Show Structure Details</b> to hide the substructures.</li>
+                                </ul>
+                                <p>The following conventions are used for documenting the structure:</p>
+                                <ul>
+                                    <li>A conflict that has not been viewed in the viewer is displayed in bold.</li>
+                                    <li>A record which is exactly the same, and has exactly the same substructure, in all three views (base, parent, child) is displayed in grey.</li>
+                                    <li>A record which has been created is displayed in green.</li>
+                                    <li>A record which has been deleted is struck through.</li>
+                                    <li>All other records are displayed in black.</li>
+                                </ul>
+                                <p>Whatever the choice of version for <b>Resolves To</b>, that choice applies to both the parent structure and all its substructures.</p>
+                                <h3>To show or hide the conflicts with substructures</h3>
+                                <ul>
+                                    <li>Right-click in the <b>Conflicts List</b> pane and click <b>Show Only Conflicts </b> on the shortcut menu to display 
+   only those substructures with conflicts. Clear the selection of <b>Show Only Conflicts </b> to include all substructures in the <b>Conflict List</b> pane.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="MapsPane"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">The Maps pane</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The <b>Maps</b> pane provides two maps to compare two versions of the selected object (provided the selected object has geometry).</p>
+                                <p>No maps are displayed if you are working in an application that does not display maps, as is the case when the <b>Version Management</b> dialog box is started from the Administration application.</p>
+                                <h3>To select the versions to compare</h3>
+                                <ol>
+                                    <li value="1">Select the versions to compare in the <b>Compare Versions</b> list. The versions will be two of the following:</li>
+                                    <ul>
+                                        <li><b>Child</b>—the version of the child alternative used in the merge</li>
+                                        <li><b>Parent</b>—the version of the parent alternative used in the merge</li>
+                                        <li><b>Base</b>—the version which is a common ancestor of the child and parent versions</li>
+                                        <li><b>Current</b>—the version, as listed in the <b>Resolves To</b> column in the <b>Conflict Viewer</b> dialog box, that is accepted if you click <b>Complete Merge</b>.</li>
+                                    </ul>
+                                    <li value="2">If a selected object has geometry in more than one spatial context, change the spatial context by selecting from the <b>Context</b> list. </li>
+                                    <li class="continuation">To display object geometries, the <b>Conflict Viewer</b> dialog box needs to know which ACE to use for the selected spatial context. If this is not set, and geometries are not displayed as anticipated, contact your system administrator to make the necessary changes.</li>
+                                    <li value="3">If required, you can change the visibility of objects in the active map. Click <b>Object Control</b><img src="../../Icons/MapsToolbarObjCtrl.gif" /> to open a floating <b>Conflict Object Control</b> dialog box. The title of this dialog box gives the name of the active map, such as <b>Parent</b> or <b>Base</b>. Click the required map to change the focus.</li>
+                                    <li class="continuation">Changing the settings in the <b>Object Control</b> dialog box only affects the map indicated in the title of the Object Control dialog box. The other map will be unaffected. For example:</li>
+                                    <ul>
+                                        <li>If the default map (the left map) is active and this is Parent when the <b>Object Control</b> dialog box is displayed then the title is <b>Conflict Object Control – Parent</b>. </li>
+                                        <li>If the right map is selected then the title is whatever is in that map at the time the <b>Object Control</b> dialog box is displayed.</li>
+                                        <li>When you select from the <b>Compare Versions</b> list then the title of the <b>Object Control</b> dialog box depends on whichever map was the last active map. For example if the left map is active and the versions to compare are changed from <b>Parent Vs Child</b> to <b>Current Vs Base</b> then the title will be <b>Conflict Object Control - Current</b>.</li>
+                                    </ul>
+                                </ol>
+                                <h3>Navigating in the two maps</h3>
+                                <p>The <b>Maps</b> toolbar also provides some tools for navigating in the two maps. By default, these will apply to both maps. To navigate independently in each pane, click <b>Control Maps Together</b><img src="../../Icons/ButtonControlMapsTogether.gif" />. When this is selected, the following operations are linked:</p>
+                                <ul>
+                                    <li>
+                                        <img src="../../Icons/ToolbarNavigationHome.gif" /> Home view (the union of the boundaries of the selected objects in both views) </li>
+                                    <li>
+                                        <img src="../../Icons/buttonPrevious.gif" /> Previous view </li>
+                                    <li>
+                                        <img src="../../Icons/buttonNext.gif" /> Next view </li>
+                                    <li>
+                                        <img src="../../Icons/ToolbarIntZoomin.gif" /> Zooming in </li>
+                                    <li>
+                                        <img src="../../Icons/ToolbarIntZoomout.gif" /> Zooming out </li>
+                                    <li>
+                                        <img src="../../Icons/ToolbarIntPan.gif" /> Panning </li>
+                                </ul>
+                                <p>Click <b>Show Conflicting Nodes</b><img src="../../Icons/ButtonShowConflictNodes.gif" /> and then click <b>Refresh</b><img src="../../Icons/ToolbarRefreshRefresh.gif" /> in each map to show which topological connections of the selected object are in conflict—only nodes are displayed. </p>
+                                <p class="note-info"> You cannot edit any selected objects in the map, and the current map selection is always reflected in both maps when refreshed. </p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="AttributesReportPane"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">The Attributes and Report pane</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Select the <b>Attributes</b> tab to list the attributes and values of the selected record's visible fields 
+(and any non-visible conflicting fields) in the four versions (base, parent, child and current). All non-conflicting attributes are listed in grey.</p>
+                                <h3>To hide non-conflicting attributes</h3>
+                                <ul>
+                                    <li>From the <b>View</b> menu, click <b>Show Only Conflicting Attributes</b>.</li>
+                                </ul>
+                                <h3>To show numbers identifying the changed attributes</h3>
+                                <ul>
+                                    <li>From the <b>View</b> menu, click <b>Show Identifiers</b>. Objects with the same identification number are the same object.</li>
+                                </ul>
+                                <p>Select the <b>Report</b> tab to see a summary of the selected conflict object.  
+This will include:</p>
+                                <ul>
+                                    <li>the rule set used to perform the merge operation (if available)</li>
+                                    <li>details of the selected object</li>
+                                    <li>a break-down of the individual attributes in conflict and the reason for the conflict</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Resolving conflicts and completing the merge</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>When the merge took place, any conflicts are initially flagged to be resolved in favour of one specific version
+(as configured by your system administrator). Once the conflicts have been analysed, you may wish to alter the way the conflict is resolved by selecting the version you 
+want to resolve to. The three choices are: <b>Child</b>, <b>Parent</b> or <b>Base</b>.</p>
+                                <ul>
+                                    <li>The child version is the version of the child alternative used in the merge.</li>
+                                    <li>The parent version is the version of the parent alternative used in the merge.</li>
+                                    <li>The base version is the version which is a common ancestor to the child and parent versions, that is, the base version in the parent alternative for the child alternative.</li>
+                                </ul>
+                                <p class="note-info">It may also be possible is to edit the records in such a way that the records do not match either child, parent or base. In which case, the column shows <b>Changed</b> (and the version of the data is referred to as Current).</p>
+                                <h3>To change the target version for an individual conflict to be resolved to</h3>
+                                <ul>
+                                    <li>In the conflicts list, select the conflict and on the 
+ <b>File</b> menu, point to <b>Resolve To</b> and select the required version. When the conflict has a substructure, you can select either the conflict object or any record in the substructure.</li>
+                                </ul>
+                                <h3>To edit one of the listed conflict objects</h3>
+                                <p>You can edit the object in the Current version if required. The Current version is the version selected in the <b>Resolves to</b> column, and may also include any other edits already made.</p>
+                                <ul>
+                                    <li>In the conflicts list, select the conflict, and on the <b>Edit</b> menu, click <b>Edit Object</b> to edit the selected object in the Professional application.</li>
+                                    <li class="continuation">For example, if the changes made in both versions of the data are correct (such as changes to different attributes), you can resolve to one version of the data for one of the attribute changes, and then edit the object in order to make the change from the other version.</li>
+                                </ul>
+                                <h3>To complete the merge operation</h3>
+                                <ul>
+                                    <li>When you have configured the conflicts to be resolved in favour of the required version, click <b>Complete Merge</b>.</li>
+                                    <li class="continuation">
+                                        <p class="note-info">After completing the merge, it will no longer be possible to inspect any conflicts which had occurred as the conflicts are now resolved. However, if you saved a checkpoint, you will be able to roll back the alternative in the usual way.</p>
+                                    </li>
+                                </ul>
+                                <h3>To cancel the merge operation</h3>
+                                <ul>
+                                    <li>If there are too many problems with the versions, for example there are too many conflicts to analyse, click <b>Cancel Merge</b> to return to the 
+pre-merge state.</li>
+                                </ul>
+                                <p>Before you can cancel the merge, you must rollback any changes you have made since the merge started. 
+For example, you make changes when you change the resolution from child to parent. When you decide to cancel the merge, a message will be 
+displayed asking you to commit or rollback. Use the <b>Version Management</b> dialog box to commit or rollback the changes.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Closing the Conflict Viewer</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To close the <b>Conflict Viewer </b>dialog box</p>
+                                <ul>
+                                    <li>On the <b>File</b> menu, click <b>Close</b>.
+   
+</li>
+                                </ul>
+                                <p>When you close the <b>Conflict Viewer</b> dialog box, a check is made to confirm there are no uncommitted changes. Provided it is safe to do, 
+the <b>Conflict Viewer</b> dialog box will close. Attempting to close the <b>Conflict Viewer</b> dialog box before the merge has been completed will trigger a warning and prompt you to choose one of the following three options:</p>
+                                <ul>
+                                    <li><b>Complete Merge</b>—complete the merge operation, resolving conflicts according to the versions selected in the 
+	<b>Resolves To</b> column and close the <b>Conflict Viewer</b> dialog box.</li>
+                                    <li><b>Cancel Merge</b>—rollback the merge operation, restore the alternatives to their pre-merge states and close 
+	<b>Conflict Viewer</b> dialog box. Choosing <b>Cancel Merge</b> will also undo any conflicts that may have been resolved 
+	automatically.</li>
+                                    <li><b>Cancel</b>—return to the <b>Conflict Viewer</b> dialog box.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Merging conflicts in an Oracle Workspace Manager dataset</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Merging conflicts in an Oracle Workspace Manager dataset is slightly different to other types of dataset because when you select a version to resolve to, you immediately perform the merge of that conflict. </p>
+                                <h3>To cancel merges</h3>
+                                <ul>
+                                    <li>Click <b>Cancel Merge</b> to return to the pre-merge state. This will undo any merges that you have already done.</li>
+                                </ul>
+                                <h3>To confirm the merges</h3>
+                                <ul>
+                                    <li>Click <b>Complete Merge</b> to complete the merge in the usual way.</li>
+                                </ul>
+                                <p class="note-info">  After confirming the merge, it will no longer be possible to inspect any conflicts which had occurred as the conflicts are now resolved, and you cannot rollback the alternative to undo these changes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

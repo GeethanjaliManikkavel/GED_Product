@@ -1,0 +1,79 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : ged_consumer_mapping_tool_activation_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To activate the mapping tool
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+remex(:ged_consumer_mapping_tool_activation_plugin)
+$
+_pragma(classify_level=basic,  usage={GOA,consumer_mapping_tool})
+def_slotted_exemplar(:ged_consumer_mapping_tool_activation_plugin,
+	{},
+	:plugin)
+$
+_pragma(classify_level=basic,  usage={GOA,consumer_mapping_tool})
+_method ged_consumer_mapping_tool_activation_plugin.init_actions()
+	## 
+	## 
+
+
+	_self.add_action(
+		sw_action.new(:activate_my_application,
+			      :engine, _self,
+			      :menu_control,:button_item,
+			      :image,{:activate,:ui_resources},
+			      :caption, _self.message(:caption)  ,
+			      :action_message, :activate_my_application|()|))
+_endmethod
+$
+_pragma(classify_level=basic,  usage={GOA,consumer_mapping_tool})
+_method ged_consumer_mapping_tool_activation_plugin.activate_my_application()
+	## 
+	## 
+
+
+	_if (a_fw << _self.get_dialog(:my_dialog)) _is _unset
+	_then
+		
+		a_fw << ged_consumer_mapping_tool_framework.new(:my_dialog,
+								_self ,
+								:resource_module_name, _self.module_name,  
+								:config_definition_file_name, "config.xml",
+								:gui_definition_file_name, "gui.xml" ,
+								:title, _self.message(:title),
+								:maximizable?,_false,
+								:minimizable?,_true,
+								:resizable?,_false)
+
+		_self.cache_dialog(:my_dialog,a_fw)
+
+	_endif
+	
+	a_fw.activate()   
+	
+_endmethod
+$
+
+

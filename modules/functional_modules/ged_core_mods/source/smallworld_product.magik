@@ -1,0 +1,87 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : .. \Smallworld\SW_5361\core\sw_core\modules\sw_kernel\module_management\source\smallworld_product.magik
+
+
+_pragma(classify_level=restricted)
+_method smallworld_product.note_change(who,what,args)
+	
+	_if what _is :application_state
+	_then
+		# The state of an application definition has changed so forward
+		# it on (indicating which application_definition  has changed)
+		_self.changed( :application_state, who, args )
+
+		# For GED- Changes to show the progress of the application Opening
+		# and terminating
+	
+		_if who.responds_to?(:application_name) _andif 
+		    (who.application_name _is :sweo_wm_dm_user) _orif
+		    (who.application_name _is :ged_tm_integrated_application)# FIXME
+		_then
+			_if args _is :starting
+			_then
+				#ged_thematics_merge() , FIXME
+				
+				_global !g_process_dialog!
+				_if who.application_name _is :sweo_wm_dm_user
+				_then
+					!g_process_dialog! << progress_dialog.new("Opening GED GIS Application... Please Wait..",:title,"Smallworld")
+				_elif who.application_name _is :ged_tm_integrated_application
+				_then
+					!g_process_dialog! << progress_dialog.new("Opening GED GIS TM Application... Please Wait..",:title,"Smallworld")
+				_endif
+				
+				!g_process_dialog!.activate()
+
+				
+			_elif args _is :active
+			_then
+				!g_process_dialog!.close()
+				
+								
+				_local l_user_logins << {"root","GED_JOB"} # FIXME , add other user names to skip disclaimer
+				_if _not l_user_logins.eq_includes?(gis_program_manager.login_name)
+				_then
+					l_app << smallworld_product.application(who.application_name)
+					#l_app.show_alert("GED Disclaimer -- to be update here in popup")#_self.message(:ged_disclaimer))
+					l_app.show_alert(_self.message(:ged_disclaimer_warning))
+					
+				_else
+					#write("------- GED Disclaimer -------")
+					write(_self.message(:ged_disclaimer_warning))
+				_endif					
+				# End changes
+				
+			_elif args _is :inactive
+			_then
+				!g_process_dialog!.close()
+			_endif 
+		_endif
+	
+	_endif 
+_endmethod
+$

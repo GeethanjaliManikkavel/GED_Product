@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<gui base="sweo_base_user_application.cu_object_editor_gui">
+
+  <menu name="cu_lister_popup" type="popup">
+    <action name="add_cu" source="eo_cu_lister"/>
+    <action name="replace_cu" source="eo_cu_lister"/>
+    <action name="remove_cu" source="eo_cu_lister"/>
+    <action name="validate_cu" source="eo_cu_lister"/>
+  </menu>
+
+  <dock name="top">
+    <toolbar name="lock" />
+    <toolbar name="form" />
+      <toolbar name="other"/>
+      <toolbar name="help"/>
+    <toolbar name="custom"/>
+  </dock>
+  
+  <work_area>
+      <paned_window side_by_side="no" dynamic="no">
+	  <self stretch="0" />
+	  <tab_box stretch="50" >
+	      <paned_window side_by_side="no" tab_label_id="details">
+		  <plugin plugin_name="swo_action_editor"/>
+		  <plugin plugin_name="field_lister" gui_type="field_lister" />
+		  <plugin plugin_name="field_lister" gui_type="field_value_editor" />
+	      </paned_window>
+	      <plugin plugin_name="multi_object_viewer" tab_label_id="tab_label" />
+	      <plugin plugin_name="cs_embedded_soft_joins"/>
+	      <plugin plugin_name="eo_cu_lister" tab_label_id="costs"/>
+	  </tab_box>
+      </paned_window>
+  </work_area>
+
+</gui>

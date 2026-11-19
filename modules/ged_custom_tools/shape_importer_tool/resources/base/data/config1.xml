@@ -1,0 +1,6 @@
+<config>
+  <plugins>
+    
+ <plugin name="mapping_items" class_name="mapping_gui_plugin"/>
+  </plugins>
+</config>

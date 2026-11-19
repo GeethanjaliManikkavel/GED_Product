@@ -1,0 +1,2060 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+remex(:shape_importer_gui_plugin)
+$
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+def_slotted_exemplar(:shape_importer_gui_plugin,
+	{
+		{:gui_items,_unset,:writable},
+		{:grs, _unset, :writable},
+		{:field_mapping,_unset, :writable},
+		{:total_records,_unset, :writable},
+		{:valid_records,_unset, :writable},
+		{:mapd_error_records,_unset, :writable},
+		{:mndtry_error_records,_unset, :writable},
+		{:error_info,_unset, :writable},
+		{:gis_vw,_unset, :writable},
+		{:current_coll,_unset, :writable},
+		{:shp_imp_engine,_unset, :writable}
+	},{:plugin} )
+$
+# =========================================================
+# 	       DEFINE SLOT ACCESS
+# =========================================================
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+shape_importer_gui_plugin.define_shared_variable(:current_log_file, _unset ,:public )
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+shape_importer_gui_plugin.define_shared_constant(:error_types,
+	{:mandatory_error,:enum_error,:geom_mapping_type,
+	 :date,:floating,:number,:join,:geom_error,
+	 :out_of_coord,:shp_read_error,:boolean,:migrated_recs,
+	:missing_id,:record_not_found,:update_error,:update_end},:public)
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+shape_importer_gui_plugin.define_shared_variable(:op_area_n_negeri_map, equality_property_list.new_with(),:public )
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.init_actions()
+	## 
+	## 
+	
+	_self.add_action(sw_action.new(:rollback,
+				       :engine, _self,
+				       :caption, "Rollback",
+				       :tooltip, "Rollback",
+				       :action_message, :rollback|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled?,_false ,
+				       :image, {:rollback, :shape_file_importer}))
+	
+	_self.add_action(sw_action.new(:commit,
+				       :engine, _self,
+				       :caption,  "Commit",
+				       :tooltip, "Commit",
+				       :action_message, :commit|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled?,_false ,
+				       :image, {:commit, :shape_file_importer}))
+	
+	_self.add_action(sw_action.new(:interrupt,
+				       :engine, _self,
+				       :caption,  "Interrupt",
+				       :tooltip, "Interrupt", 
+				       :action_message, :interrupt|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:interrupt, :shape_file_importer}))
+	_self.add_action(sw_action.new(:mapping,
+				       :engine, _self,
+				       :caption,  "Mapping",
+				       :tooltip, "Mapping",
+				       :action_message, :mapping|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:mapping, :shape_file_importer}))
+	_self.add_action(sw_action.new(:validate,
+				       :engine, _self,
+				       :caption,  "Validate",
+				       :tooltip,  "Validate",
+				       :action_message, :validate|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:validate, :shape_file_importer}))
+	_self.add_action(sw_action.new(:import,
+				       :engine, _self,
+				       :caption,  "Import",
+				       :tooltip, "Import",
+				       :action_message, :import|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:import, :shape_file_importer}))
+	_self.add_action(sw_action.new(:update,
+				       :engine, _self,
+				       :caption,  "Update",
+				       :tooltip, "Update",
+				       :action_message, :update|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:update, :shape_file_importer}))
+	_self.add_action(sw_action.new(:open_log,
+				       :engine, _self,
+				       :caption,  "Open Log",
+				       :tooltip, "Open Log",
+				       :action_message, :open_log|()|,
+				       :dialog_control, :image_button_item,
+				       :enabled? ,_false ,
+				       :image, {:open_log, :shape_file_importer}))
+	
+	_self.add_action(sw_action.new(:exit,
+				       :engine, _self,
+				       :caption,  "Exit",
+				       :tooltip, "Exit",
+				       :action_message, :quit|()|,
+				       :dialog_control, :image_button_item,
+				       :image, {:exit, :shape_file_importer}))
+	
+	_self.add_action(sw_action.new(:help,
+				       :engine, _self,
+				       :caption,  "Help",
+				       :tooltip, "Help",
+				       :action_message, :help_wanted|()|,
+				       :dialog_control, :image_button_item,
+				       :image, {:help, :shape_file_importer}))
+	
+	_self.add_action(sw_action.new(:about,
+				       :engine, _self,
+				       :caption, "About",
+				       :action_message, :about_app|()|,
+				       :dialog_control, :button_item))
+	
+_endmethod
+$
+# ===============================================================
+#               INTIALIZE  SLOT  VARIABLES
+# ===============================================================
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.init(name,framework)
+	## 
+	##
+	
+	_super.init(name,framework)
+	.grs       << smallworld_product.application(:sweo_wm_dm_user)
+	.gui_items << hash_table.new()
+	.gis_vw << gis_program_manager.cached_dataset(:electric)
+	
+	>> _self
+_endmethod
+$
+## =========================================================
+##	         DEFINING METHODS
+## =========================================================
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.pre_activation()
+	## 
+	## 
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.object_list()
+	##
+	##
+	
+	_if (sel_object << .gui_items[:set_target].value) _is _unset
+	_then
+		_return
+	_endif
+
+	file_path << .gui_items[:input_values].value.default("").lowercase
+
+	## csv flow
+	_if file_path.index_of_seq(".csv") _isnt _unset
+	_then
+		_if sel_object = "---Select---"
+		_then
+			.gui_items[:btn_mapping].enabled? << _false
+			.gui_items[:cs_source].enabled?   << _false
+			.gui_items[:cs_target].enabled?   << _false
+			.gui_items[:btn_valid].enabled?   << _false
+			.gui_items[:btn_import].enabled?  << _false
+			
+			## SHP does not support update
+			.gui_items[:update_val].enabled? << _false
+			.gui_items[:update_val].value << _false  
+			.gui_items[:btn_update].enabled? << _false
+			
+			_self.action(:update).enabled?    << _false
+			_self.action(:mapping).enabled?   << _false
+			_self.action(:validate).enabled?  << _false
+			_self.action(:import).enabled?    << _false
+
+			.field_mapping << _unset
+
+		_else
+			_local found? << _false
+			_for col _over .gis_vw.user_tables()
+			_loop
+				_if col.external_name = sel_object
+				_then
+					.current_coll << .gis_vw.table_for_external_name(sel_object.write_string)
+					found? << _true
+					_leave 
+				_endif
+				
+			_endloop
+			## CSV supports both Import & Update
+			.gui_items[:update_val].enabled? << _true
+			.gui_items[:cs_source].enabled? << _false
+			.gui_items[:cs_target].enabled? << _false
+
+			## Reset buttons initially
+			.gui_items[:btn_valid].enabled? << _false
+			.gui_items[:btn_import].enabled? << _false
+			.gui_items[:btn_update].enabled? << _false
+
+			_self.action(:validate).enabled? << _false
+			_self.action(:import).enabled? << _false
+			_self.action(:update).enabled? << _false
+
+			## Mapping always required
+			.gui_items[:btn_mapping].enabled? << _true
+			_self.action(:mapping).enabled? << _true
+
+			_self.framework.changed(:status,:text, "CSV is ready for mapping.")					
+		_endif
+
+	## shp flow
+	_elif file_path.index_of_seq(".shp") _isnt _unset
+	_then 
+		_if sel_object = "---Select---"
+		_then
+			.gui_items[:btn_mapping].enabled? << _false
+			.gui_items[:cs_source].enabled?   << _false
+			.gui_items[:cs_target].enabled?   << _false
+			.gui_items[:btn_valid].enabled?   << _false
+			.gui_items[:btn_import].enabled?  << _false
+			
+			## SHP does not support update
+			.gui_items[:update_val].enabled? << _false
+			.gui_items[:update_val].value << _false  
+			.gui_items[:btn_update].enabled? << _false
+			
+			_self.action(:update).enabled?    << _false
+			_self.action(:mapping).enabled?   << _false
+			_self.action(:validate).enabled?  << _false
+			_self.action(:import).enabled?    << _false
+
+			.field_mapping << _unset
+
+		_else
+			.current_coll << .gis_vw.collections[sel_object]
+			## Enable SHP workflow
+			.gui_items[:btn_mapping].enabled? << _true
+			.gui_items[:cs_source].enabled?   << _true
+			.gui_items[:cs_target].enabled?   << _true
+
+			.gui_items[:btn_valid].enabled?   << _false
+			.gui_items[:btn_import].enabled?  << _false
+			
+			## Disable update completely for SHP
+			.gui_items[:update_val].enabled? << _false
+			.gui_items[:update_val].value << _false  
+			.gui_items[:btn_update].enabled? << _false
+			
+			_self.action(:mapping).enabled?   << _true
+			_self.action(:update).enabled?    << _false 
+			_self.action(:validate).enabled?  << _false
+			_self.action(:import).enabled?    << _false
+
+			_self.framework.changed(:status,:text,"SHP is ready for Mapping")
+		_endif
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.post_activation()
+	## 
+	## 
+	.shp_imp_engine << shape_importer_engine.new( _self )
+	.shp_imp_engine.add_dependent(_self)
+	_self.framework.changed(:status,:text,"Ready")
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.manage_actions(p_enabled?)
+	## 
+	##
+	
+	.gui_items[:btn_mapping].enabled?   << p_enabled?
+	.gui_items[:cs_source].enabled?     << p_enabled?
+	.gui_items[:cs_target].enabled?     << p_enabled?
+	.gui_items[:btn_valid].enabled?     << p_enabled?
+	.gui_items[:btn_import].enabled?    << p_enabled?
+	.gui_items[:update_val].enabled?    << p_enabled?
+	.gui_items[:btn_update].enabled?    << p_enabled?
+	.gui_items[:input_values].enabled?  << p_enabled?
+	.gui_items[:set_file].enabled?      << p_enabled?
+	.gui_items[:set_target].enabled?    << p_enabled?
+	.gui_items[:comm].enabled?          << p_enabled?
+	.gui_items[:comm1].enabled?         << p_enabled?
+	_self.action(:exit).enabled?        << p_enabled?
+	_self.action(:mapping).enabled?     << p_enabled?
+	_self.action(:mapping).enabled?     << p_enabled?
+	_self.action(:validate).enabled?    << p_enabled?
+	_self.action(:import).enabled?      << p_enabled?	
+	_self.action(:update).enabled?      << p_enabled?
+	_self.action(:open_log).enabled?    << p_enabled?
+	l_vw_updated? << .gis_vw.updated?
+	_self.action(:rollback).enabled? << l_vw_updated?
+	_self.action(:commit).enabled?   << l_vw_updated?
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.build_gui(container)
+	## 
+	##
+
+	.gui_items[:paned_window] << a_frame << container
+	container.top_frame.resizable? << _false
+	container.top_frame.maximizable? << _false
+	
+	a_panel << panel.new( a_frame )
+	
+	l_main_rc << rowcol.new( a_panel ,
+				 2, 1,
+				 :pixel,
+				 :row_spacing,1,
+				 :col_spacing,1)
+	ro_col << rowcol.new( l_main_rc, 3, 1,
+			      :pixel,
+			      :row,1,
+			      :col,1,
+			      :row_spacing, 1,
+			      :col_spacing,10,
+			      :style,:group_box )
+	
+	.gui_items[:comm] << group_box.new(ro_col,
+					   "Select Input",
+					   :row, 1,:col,1,
+					   :col_alignment,:left )
+	.gui_items[:comm].set_size(30, 80)
+
+	rc << rowcol.new( .gui_items[:comm], 2, 1,
+			   :pixel,
+			   :row_spacing, 10,
+			   :col_spacing,5,
+			   :style,
+			   :group_box )
+	
+	rc1 << rowcol.new( rc, 1, 2,
+			   :pixel,
+			   :row_spacing, 10,
+			   :col_spacing,5,
+			   :style,
+			   :group_box )
+	
+	.gui_items[:input_values] << text_item.new(rc1,"Input File",
+						    :model,_self.framework.framework,
+						    :row,1,:col,1,
+						    :value,"",
+						    :col_alignment,:left,
+						    :row_alignment,:left,
+						    :width,300,
+						    :display_length, 45,
+						    :editable?,_false )
+
+	.gui_items[:set_file] <<  button_item.new_safe( rc1, "Select",
+							 _self, {:selectfile|()|, :a_file},
+							 :col_alignment , :left ,
+							 :enabled?,_true ,
+							 :row, 1, :col, 2 , :width, 50)
+	rc2 << rowcol.new(rc, 1, 2,
+			   :pixel,
+			   :row_spacing, 10,
+			   :col_spacing,5,
+			   :style,
+			   :group_box )
+	
+	.gui_items[:set_target] << text_choice_item.new( rc2, "Target Object",
+							 :col_alignment, :left,
+							 :model, _self,
+							 :row,1,:col,1,
+							 :change_selector, :object_list|()|,
+							 :enabled?,_false,
+							 :min_width,15)
+
+	# Start change by RPC for SW5 upgrade fix
+	.gui_items[:set_target].text_items << {{"---Select---","---Select---"},
+					       {:eo_cable_segment_inst,"Cable Segment"},
+					       {:eo_service_point,"Service Point"},
+					       {:ed_pole,"Pole"},
+					       {:sub_substation,"Substation"}}
+
+
+
+	.gui_items[:update_val] <<  toggle_item.new(rc2,"Update",
+						    :model, _self,
+						    :row,1,:col,2,
+						    :change_selector,
+						    :object_list|()|,
+						    :enabled?,_false)
+	
+	.gui_items[:comm_prj] << group_box.new(ro_col,
+					       "Select Projection System",
+					       :row, 2,
+					       :col,1,
+					       :col_alignment,
+					       :left )
+	.gui_items[:comm_prj].set_size(30, 80)
+	
+	rc_prj << rowcol.new( .gui_items[:comm_prj], 2, 2,
+			      :pixel,
+			      :row_spacing, 15,
+			      :col_spacing,5,
+			      :style,
+			      :group_box ,
+			      :top_spacing,20)
+	.gui_items[:cs_source] << text_choice_item.new( rc_prj, "Source [SHP]",
+							:col_alignment, :left,
+							:model, _self,
+							:row, 1, :col,1,
+							:enabled?,_false ,
+							:min_width,25)
+
+	l_sw_cs_name << gis_program_manager.cached_dataset(:electric).world.coordinate_system.name
+	
+	.gui_items[:cs_source].text_items << {{"---Select---","---Select---"},
+					      {:world_longlat_wgs84_degree,"world_longlat_wgs84_degree"},
+					      {l_sw_cs_name.as_symbol(),l_sw_cs_name}}
+	
+	.gui_items[:cs_target] << text_choice_item.new( rc_prj, "Target [SW]",
+							:col_alignment, :left,
+							:model, _self,
+							:row, 1, :col,2,
+							:enabled?,_false ,
+							:min_width,25)
+	
+	.gui_items[:cs_target].text_items << {{l_sw_cs_name.as_symbol(),l_sw_cs_name}}
+	
+	
+	.gui_items[:comm1] << group_box.new(ro_col,
+					    "Import Object",
+					    :row, 3,
+					    :col,1,
+					    :col_alignment,
+					    :left )
+
+	rc2 << rowcol.new(.gui_items[:comm1],1,4,			  
+			  :pixel,
+			  :row_spacing, 20,
+			  :style,
+			  :group_box ,
+			  :top_spacing,20)
+	.gui_items[:btn_mapping] <<  button_item.new_safe( rc2, "Mapping",
+							   _self, :mapping|()|,
+							   :row_alignment ,:fill,
+							   :col_alignment , :fill ,
+							   :enabled?,_false ,
+							   :row, 1, :col, 1 , :min_width, 85)
+	.gui_items[:btn_valid] <<  button_item.new_safe( rc2, "Validate",
+							 _self, :validate|()|,
+							 :row_alignment ,:fill,
+							 :col_alignment , :fill ,
+							 :enabled?,_false ,
+							 :row, 1, :col, 2 , :min_width, 85)
+	.gui_items[:btn_import] <<  button_item.new_safe( rc2, "Import",
+							  _self, :import|()|,
+							  :row_alignment ,:fill,
+							  :col_alignment , :fill ,
+							  :enabled?,_false ,
+							  :row, 1, :col, 3 , :min_width, 85)
+	.gui_items[:btn_update] <<  button_item.new_safe( rc2, "Update",
+							  _self, :update|()|,
+							  :row_alignment ,:fill,
+							  :col_alignment , :fill ,
+							  :enabled?,_false ,
+							  :row, 1, :col, 4 , :min_width, 85)
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.selectfile(filename)
+	## 
+	## 
+	
+	(fname, pname) << system.pathname_components(.gui_items[:input_values].value)
+	_if pname.empty?
+	_then
+		pname << ".\"
+	_endif
+	
+	_if filename _is :a_file
+	_then
+		.gui_items[:btn_file] << file_dialog.new(_self, 
+							 :|ok_button()|, 
+							 _unset,
+							 :title, _self.message(:select_file),
+							 :directory, pname)
+		.gui_items[:btn_file].filter << {"ESRI Shape File" ,"*.shp","CSV","*.csv"}
+		.gui_items[:btn_file].activate()
+	_endif
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.ok_button(file_path)
+	##
+	##
+	## Use selected file path from dialog
+
+	_if {_unset,""}.eq_includes?(file_path)
+	_then
+		file_path << .gui_items[:input_values].value
+	_endif
+
+	##
+	## Validate file
+	##
+	_if _not system.file_exists?(file_path)
+	_then
+		_self.framework.changed(:status,:text, "Invalid File")
+		_self.show_message("Please select a valid SHP/CSV file")
+		_return
+	_endif
+
+	.gui_items[:input_values].value << file_path
+
+	file_text << file_path.lowercase
+	
+	_if file_text.index_of_seq(".csv") _isnt _unset
+	_then
+		_local col_name << rope.new_with("---Select---")
+		_for col _over  .gis_vw.user_tables()
+		_loop
+			col_name.add_last(col.external_name)
+		_endloop
+		
+		.gui_items[:set_target].enabled? << _true
+		.gui_items[:set_target].text_items << col_name.as_sorted_collection()
+		
+		.gui_items[:set_target].value << "---Select---"
+		.field_mapping << _unset
+		
+		## Enable update radio for CSV
+		.gui_items[:update_val].enabled? << _true
+		.gui_items[:update_val].value << _false 
+		
+		# Disable update button until validation/import stage
+		.gui_items[:btn_mapping].enabled? << _false
+		.gui_items[:btn_valid].enabled? << _false
+		.gui_items[:btn_import].enabled? << _false
+		.gui_items[:btn_update].enabled? << _false
+
+		## Projection not needed for CSV
+		.gui_items[:cs_source].enabled? << _false
+		.gui_items[:cs_target].enabled? << _false
+
+		_self.action(:mapping).enabled? << _false
+		_self.action(:validate).enabled? << _false
+		_self.action(:import).enabled? << _false
+		_self.action(:update).enabled? << _false
+		
+		_self.framework.changed(:status,:text,"Select Target Object for CSV")
+
+	_elif file_text.index_of_seq(".shp") _isnt _unset
+	_then
+		.gui_items[:set_target].enabled? << _true
+		.gui_items[:set_target].text_items <<
+			{{"---Select---","---Select---"},
+			 {:eo_cable_segment_inst,"Cable Segment"},
+			 {:eo_service_point,"Service Point"},
+			 {:ed_pole,"Pole"},
+			 {:sub_substation,"Substation"}}
+
+		## Reset old CSV selection
+		.gui_items[:set_target].value << "---Select---"
+
+		## Reset mapping state
+		.field_mapping << _unset
+		
+		## Disable update completely for SHP
+		.gui_items[:update_val].enabled? << _false
+		.gui_items[:update_val].value << _false
+		
+		.gui_items[:btn_mapping].enabled? << _false
+		.gui_items[:btn_valid].enabled? << _false
+		.gui_items[:btn_import].enabled? << _false
+		.gui_items[:btn_update].enabled? << _false
+		
+		.gui_items[:cs_source].enabled? << _false
+		.gui_items[:cs_target].enabled? << _false
+
+		_self.action(:mapping).enabled? << _false
+		_self.action(:validate).enabled? << _false
+		_self.action(:import).enabled? << _false
+		_self.action(:update).enabled? << _false
+		_self.framework.changed(:status,:text,"Select Target Object for SHP")
+		
+	_else
+		_self.show_message("Unsupported file type")
+	_endif
+
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.post_deactivation()
+	## 
+	## 
+	
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.commit()
+	## 
+	## 
+	_if .gis_vw.updated?
+	_then
+		.gis_vw.commit()	
+	_endif
+	_self.action(:interrupt).enabled? << _false
+	.gui_items[:btn_import].enabled?  << _false
+	.gui_items[:btn_update].enabled? << _false
+	_self.action(:update).enabled?    << _false 
+	_self.action(:import).enabled?    << _false 
+	_self.action(:rollback).enabled?  << _false
+	_self.action(:commit).enabled?    << _false
+	_self.framework.changed(:status,:text, "Commited")
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.rollback()
+	## 
+	## 
+	_if .gis_vw.updated?
+	_then
+		.gis_vw.rollback()	
+	_endif
+	_self.action(:interrupt).enabled? << _false
+	.gui_items[:btn_import].enabled?  << _false
+	.gui_items[:btn_update].enabled? << _false
+	_self.action(:update).enabled?    << _false 
+	_self.action(:import).enabled?    << _false 
+	_self.action(:rollback).enabled?  << _false
+	_self.action(:commit).enabled?    << _false
+	_self.framework.changed(:status,:text, "Rolled back")
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.on_deactivation()
+	## 
+	##
+	.gui_items[:update_val].enabled? << _false
+	.gui_items[:btn_update].enabled? << _false
+	.gui_items[:btn_mapping].enabled? << _false
+	.gui_items[:cs_source].enabled? << _false
+	.gui_items[:cs_target].enabled? << _false
+	.gui_items[:btn_valid].enabled?   << _false
+	.gui_items[:btn_import].enabled?  << _false
+	.gui_items[:set_target].value << "---Select---"
+	.gui_items[:input_values].value << ""
+	
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.mapping()
+	## 
+	##
+	
+
+	_if .grs _is _unset
+	_then
+		_self.show_message("Please open Electric application and try again")
+		.gui_items[:btn_valid].enabled?  << _false
+		.gui_items[:btn_import].enabled? << _false
+		.gui_items[:btn_update].enabled? << _false
+		_self.action(:validate).enabled? << _false
+		_self.action(:import).enabled? << _false
+		_self.action(:update).enabled? << _false
+		_return 
+	_endif 
+	file_path << .gui_items[:input_values].value.default("").lowercase
+        
+	_if _not {_unset,""}.eq_includes?(file_path) _andif
+	    file_path.index_of_seq(".") _isnt _unset _andif
+	    system.file_exists?(file_path) _andif
+	    file_path.index_of_seq(".shp") _isnt _unset _orif
+	    file_path.index_of_seq(".csv") _isnt _unset
+	_then
+		pp << mapping_framework.new(:mapping_items,	
+						 # Self is the owner/parent for the new instance
+						 _self,
+						 
+						 # Specify where does the resource file exist
+						 :resource_module_name,:shape_file_importer,
+						 
+						 # What is the configuration file name
+						 :config_definition_file_name, "config1.xml",
+						 
+						 # What is the gui file name. 
+						 # Note: gui_definition_file_name may be used instead of
+						 # :floating_gui_definition_file_name 
+						 :gui_definition_file_name,  "gui1.xml",
+						 
+						 :title, "Field Mapping")
+	
+
+		# Read shape field details
+		
+		_protect
+			_if file_path.index_of_seq(".shp") _isnt _unset
+			_then
+				shp_fl << imp_shapefile.open_read(file_path.slice(1,file_path.size-4))
+				field_details << _self.get_field_details(shp_fl)
+				
+			_else			
+				field_details << _self.csv_field_details(file_path)
+			_endif
+			
+		_protection
+			
+		_if shp_fl _isnt _unset 
+		_then
+			shp_fl.close()
+		_endif
+				
+
+		_endprotect
+
+		pp.set_plugin_values( _self,field_details, .gui_items[:set_target].value  )
+		pp.activate_relative_to(_self.framework.top_frame,"Field Mapping",_self.framework.top_frame)
+		_self.add_dependent(pp)
+		
+		_if file_path.index_of_seq(".csv") _isnt _unset
+		_then
+			.gui_items[:btn_valid].enabled? << _false
+			_self.action(:validate).enabled? << _false
+
+			_if .gui_items[:update_val].value _is _true 
+			_then
+				## CSV Update Mode
+				.gui_items[:btn_update].enabled? << _true
+				.gui_items[:btn_import].enabled? << _false
+
+				_self.action(:update).enabled? << _true
+				_self.action(:import).enabled? << _false
+
+				_self.framework.changed(:status,:text,"CSV Mapping Ready for Update")
+			_else
+				## CSV Import Mode
+				.gui_items[:btn_import].enabled? << _true
+				.gui_items[:btn_update].enabled? << _false
+
+				_self.action(:import).enabled? << _true
+				_self.action(:update).enabled? << _false
+
+				_self.framework.changed(:status,:text,"CSV Mapping Ready for Import")
+			_endif
+
+		_else
+			## SHP Mode
+			.gui_items[:btn_valid].enabled? << _true
+			.gui_items[:btn_import].enabled? << _false
+			.gui_items[:btn_update].enabled? << _false
+
+			_self.action(:validate).enabled? << _true
+			_self.action(:import).enabled? << _false
+			_self.action(:update).enabled? << _false
+
+			_self.framework.changed(:status,:text,"SHP Mapping Completed")
+		_endif
+
+	_else
+		_self.framework.changed(:status,:text, "In Valid Input File")
+		_self.show_message("Select Valid SHP file")
+		.gui_items[:btn_valid].enabled?  << _false
+		.gui_items[:btn_import].enabled? << _false
+		.gui_items[:btn_update].enabled? << _false
+		_self.action(:validate).enabled? << _false
+		_self.action(:import).enabled? << _false
+		_self.action(:update).enabled? << _false
+		_return
+	_endif 
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.csv_field_details(file_path)
+	## 
+	##
+	ip_file << external_text_input_stream.new(file_path)
+	field_details << rope.new()
+	_protect
+		header_line << ip_file.get_line()
+		header << header_line.split_by(",")
+		
+		_for l_head _over header.fast_elements()
+		_loop
+			field_details.add(l_head)
+		_endloop
+	_protection
+		ip_file.close()		
+	_endprotect
+	_return field_details
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.get_field_details(shp_file)
+	## 
+	##    :db_char    = char16_vector
+	##    :db_date    = date
+	##    :db_logical = _true or _false
+	##    :db_decimal = integer or float
+	
+	field_rp << rope.new()
+	fld_cnt << 0
+	_for i_fld _over shp_file.imp_db_fields().fast_elements()
+	_loop
+		field_rp.add_last(i_fld.name)
+	_endloop
+
+	_return field_rp
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.validate()
+	## 
+	##
+	
+	_try _with cond_val
+		_if .grs _is _unset
+		_then
+			_self.show_message("Please open Electric application and try again")
+			.gui_items[:btn_valid].enabled?  << _false
+			_self.action(:validate).enabled? << _false
+			
+			_return
+		_elif .field_mapping _is _unset 
+		_then
+			_self.show_message("Please do proper field mapping and try again")
+			.gui_items[:btn_valid].enabled?  << _false
+			_self.action(:validate).enabled? << _false
+			_return 
+		_endif
+
+
+		.gui_items[:btn_mapping].enabled? << _false
+		.gui_items[:cs_source].enabled? << _false
+		.gui_items[:cs_target].enabled? << _false
+		.gui_items[:btn_valid].enabled?   << _false
+		.gui_items[:btn_import].enabled?  << _false
+		.gui_items[:btn_update].enabled?  << _false
+		
+		_self.action(:mapping).enabled?   << _false
+		_self.action(:validate).enabled?  << _false
+		_self.action(:import).enabled?    << _false
+		_self.action(:update).enabled?    << _false
+		_self.action(:open_log).enabled?  << _false
+		_self.action(:exit).enabled?      << _false
+
+		.error_info << property_list.new()
+		_self.busy? << _true 
+		file_path << .gui_items[:input_values].value.default("").lowercase
+		.total_records << _self.read_shp_n_import(file_path.slice(1,file_path.size-4))
+		
+		# Read the mapped fields
+
+		l_mapped_flds << equality_property_list.new()
+		_for i_fld _over .field_mapping[:source_fields].fast_elements()
+		_loop
+			_if (maped << i_fld.split_by("--->")).size > 1 
+			_then 
+				l_mapped_flds[maped[1]] << maped[2].as_symbol()
+			_endif 
+		_endloop
+		
+		.valid_records      << equality_hash_table.new()
+		.mapd_error_records << equality_hash_table.new()
+		(.valid_records,.mapd_error_records) << _self.validate_mapped_fields(l_mapped_flds)
+		
+		# Do Mandatory Field Value Validation
+
+		.mndtry_error_records << _self.validatate_mandatory_constants(.current_coll)
+		
+		_if _not .mndtry_error_records.empty?
+		_then
+			.error_info[:mandatory_error] << .mndtry_error_records
+		_endif
+
+		_if .mapd_error_records.empty? _andif .mndtry_error_records.empty?
+		_then
+			_for i_keys,i_recd _over .valid_records.fast_keys_and_elements()
+			_loop
+				i_recd.add_all(.field_mapping[:mandatory_inputs])
+			_endloop
+
+			# Enumerator valdiation
+			enum_valid_error << equality_property_list.new()
+			_for i_keys1,i_recd1 _over .valid_records.fast_keys_and_elements()
+			_loop
+				(lukp_val,found?)   << i_recd1.lookup_key(:reinforcement_type)
+				(lukp_val1,found1?) << i_recd1.lookup_key(:material_type)
+				_if found?
+				_then
+					enum_valid_chk? << _false
+					_for i_mtrl_typ _over _self.pole_reinforcement_type[i_recd1[:reinforcement_type]].fast_elements()
+					_loop
+						_if i_mtrl_typ = lukp_val1
+						_then
+							enum_valid_chk? << _true 
+						_endif
+					_endloop
+					_if _not enum_valid_chk?
+					_then
+						enum_valid_error[i_keys1] << "reinforcement_type & material_type Valdiation Error"
+						_if .error_info[:geom_mapping_type] _is _unset
+						_then
+							.error_info[:geom_mapping_type] << equality_hash_table.new_with(i_keys1,enum_valid_error[i_keys1])
+							
+						_else
+							.error_info[:geom_mapping_type][i_keys1] << enum_valid_error[i_keys1]
+						_endif
+					_endif
+				_endif			
+			_endloop
+
+			_if _not enum_valid_error.empty? _orif _not .error_info.empty?
+			_then
+				.gui_items[:btn_import].enabled? << _false
+				.gui_items[:btn_update].enabled? << _false
+
+				_self.action(:import).enabled? << _false
+				_self.action(:update).enabled? << _false
+				_self.framework.changed(:status,:text,"Validation Failed, Check Log File")
+
+				_self.write_error_log()
+				_self.show_message("Validation Failed, Check Log File")
+			_else
+				_if file_path.index_of_seq(".csv") _isnt _unset 
+				_then
+					_if .gui_items[:update_val].value _is _true 
+					_then
+						.gui_items[:btn_update].enabled? << _true
+						_self.action(:update).enabled?   << _true
+
+						.gui_items[:btn_import].enabled? << _false
+						_self.action(:import).enabled?   << _false
+
+						_self.framework.changed(:status,:text,"Validation Success - Ready for Update")
+						
+						#.gui_items[:cs_source].enabled? << _false 
+						#.gui_items[:cs_target].enabled? << _false
+					_else
+						.gui_items[:btn_import].enabled? << _true
+						_self.action(:import).enabled?   << _true
+
+						.gui_items[:btn_update].enabled? << _false
+						_self.action(:update).enabled?   << _false
+
+						_self.framework.changed(:status,:text,
+									"Validation Success - Ready for Import")
+					_endif	
+				_else
+					## SHP IMPORT
+					.gui_items[:btn_import].enabled? << _true
+					_self.action(:import).enabled?   << _true
+
+					.gui_items[:btn_update].enabled? << _false
+					_self.action(:update).enabled?   << _false
+
+					_self.framework.changed(:status,:text,
+								"Validation Success")
+				_endif
+				_self.write_error_log()
+				_self.show_message("Validation Success")
+			_endif
+
+
+		_else
+			.gui_items[:btn_import].enabled? << _false
+			.gui_items[:btn_update].enabled? << _false
+
+			_self.action(:import).enabled? << _false
+			_self.action(:update).enabled? << _false
+
+			_self.framework.changed(:status,:text,"Validation Failed, Check Log File")
+
+
+		_endif
+
+
+		_if _not .error_info.empty?
+		_then
+			.gui_items[:btn_import].enabled? << _false
+			.gui_items[:btn_update].enabled? << _false
+
+			_self.action(:import).enabled? << _false
+			_self.action(:update).enabled? << _false
+		_endif
+
+
+		_if file_path.index_of_seq(".csv") _isnt _unset
+		_then
+			.gui_items[:cs_source].enabled? << _false
+			.gui_items[:cs_target].enabled? << _false
+			.gui_items[:update_val].enabled? << _true
+		_else
+			.gui_items[:cs_source].enabled? << _true
+			.gui_items[:cs_target].enabled? << _true
+			.gui_items[:update_val].enabled? << _false
+		_endif
+
+		.gui_items[:btn_mapping].enabled? << _true
+		.gui_items[:btn_valid].enabled?   << _true
+
+		_self.action(:mapping).enabled?   << _true
+		_self.action(:validate).enabled?  << _true
+		_self.action(:open_log).enabled?  << _true
+		_self.action(:exit).enabled?      << _true
+
+		_self.busy? << _false
+
+	_when error
+
+		_if file_path.index_of_seq(".csv") _isnt _unset
+		_then
+			.gui_items[:cs_source].enabled? << _false
+			.gui_items[:cs_target].enabled? << _false
+			.gui_items[:update_val].enabled? << _true
+		_else
+			.gui_items[:cs_source].enabled? << _true
+			.gui_items[:cs_target].enabled? << _true
+			.gui_items[:update_val].enabled? << _false
+		_endif
+
+		_self.show_message("Validation Failed", cond_val.report_contents_string)
+
+		.gui_items[:btn_import].enabled? << _false
+		.gui_items[:btn_update].enabled? << _false
+
+		_self.action(:import).enabled? << _false
+		_self.action(:update).enabled? << _false
+
+		.gui_items[:btn_mapping].enabled? << _true
+		.gui_items[:btn_valid].enabled?   << _true
+
+		_self.action(:mapping).enabled?   << _true
+		_self.action(:validate).enabled?  << _true
+		_self.action(:open_log).enabled?  << _true
+		_self.action(:exit).enabled?      << _true
+
+		_self.busy? << _false
+
+	_endtry
+
+	ps << .valid_records
+_endmethod
+$
+_pragma(classify_level=advanced, topic={GED})
+_method shape_importer_gui_plugin.convert_coord_sys()
+	## 
+	## Description    : Converts the coordinate system to WGS84
+	##
+	## Arguments      : <None>
+	##
+	## Returns        
+	## <@l_trans>     : Returns the converted WGS84 coordinate system
+	## (coord system)
+	##
+	
+	_local l_eds << gis_program_manager.cached_dataset(:electric)
+	
+	coord_system << coordinate_system.new_proj( :wgs84, :longlat, {},coordinate.new(0,0), :degree )		  
+	cs_tab << ds_coordinate_system.coordinate_system_collection(l_eds)
+	coords_cs   << l_eds.world.coordinate_system
+	l_trans << transform.new_converting_cs_to_cs(coord_system,coords_cs)
+
+	_return l_trans
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.read_shp_n_import(p_shp_path)
+
+	
+	file_path << .gui_items[:input_values].value.default("").lowercase
+	shp_fl << _unset
+	my_file << _unset
+	total_records << rope.new()
+	_protect
+		_if file_path.index_of_seq(".shp") _isnt _unset
+		_then
+			source_cs << gis_program_manager.cached_dataset(:electric).coordinate_system(.gui_items[:cs_source].value)
+			dest_cs << gis_program_manager.cached_dataset(:electric).coordinate_system(.gui_items[:cs_target].value)			
+			cs_transform << transform.new_converting_cs_to_cs(source_cs,dest_cs)
+			is_csv << _false
+			shp_fl << imp_shapefile.open_read(p_shp_path)
+			field_details << _self.get_field_details(shp_fl)
+			total_count << shp_fl.numrecs
+		_else
+			is_csv << _true
+			my_file << external_text_input_stream.new(file_path)
+			field_details << _self.csv_field_details(file_path)
+			my_file.get_line()   # Skip header
+			lat_idx << _unset
+			lon_idx << _unset
+			_for i_idx _over range(1, field_details.size)
+			_loop
+				fld << field_details[i_idx].lowercase
+				_if fld = "latitude" _orif fld = "lat"
+				_then
+					lat_idx << i_idx
+				_endif
+				
+				_if fld = "longitude" _orif fld = "lon" _orif fld = "lng"
+				_then
+					lon_idx << i_idx
+				_endif
+			_endloop
+		_endif
+		rec_idx << 0
+		
+		_loop @mainloop
+			_if is_csv
+			_then
+				val << my_file.get_line()	
+				_if val _is _unset
+				_then
+					_leave
+				_endif
+				row_vals << val.split_by(",")
+				rec_idx +<< 1
+			_else
+				_if rec_idx >= total_count
+				_then
+					_leave
+				_endif
+				rec_idx +<< 1
+				rd_rcd << shp_fl.read_record()
+			_endif
+
+			_try _with cond
+				l_rcd_vals << equality_property_list.new()
+				# Field Extraction
+				_for i_idx _over range(1, field_details.size)
+				_loop
+					fld_name << field_details[i_idx]
+					_if is_csv
+					_then
+						l_rcd_vals[fld_name] << row_vals[i_idx]
+					_else
+						
+						l_rcd_vals[fld_name] << shp_fl.return_value(rd_rcd,fld_name)
+					_endif
+				_endloop
+				
+				# Geometry Extraction
+				_if is_csv
+				_then
+					_if .gui_items[:update_val].value _is _true 
+					_then
+						obj_coord << _unset
+					_else
+						
+						_if lat_idx _is _unset _orif lon_idx _is _unset
+						_then
+							
+							_continue @mainloop
+						_endif
+						
+						lat_val << row_vals[lat_idx].as_number()
+						lon_val << row_vals[lon_idx].as_number()
+
+						_if lat_val _is _unset _orif lon_val _is _unset
+						_then
+							_continue @mainloop
+						_endif
+
+						bng_coord << coordinate.new(lon_val,lat_val)
+						bng_to_ll_trans << _self.convert_coord_sys()
+						
+						obj_coord << bng_to_ll_trans.convert(bng_coord)
+					_endif 
+				_else	
+					obj_coord << shp_fl.return_value(rd_rcd,"shape")
+					_if obj_coord _is _unset
+					_then
+						_continue @mainloop
+					_endif
+				_endif
+				_if .gui_items[:update_val].value _is _true  _andif is_csv
+				_then
+					ps_gm << _unset
+				_else
+					
+					_if {:ed_pole,:eo_service_point}.eq_includes?(.current_coll.name)
+					_then
+						_try
+							ps_gm << pseudo_point.new(obj_coord)
+						_when error
+							ps_gm << pseudo_point.new(obj_coord[1])
+						_endtry
+
+					_elif {:eo_cable_segment_inst}.eq_includes?(.current_coll.name)
+					_then
+						_try
+							ps_gm << pseudo_chain.new(obj_coord)
+						_when error
+							ps_gm << pseudo_chain.new(obj_coord[1])
+						_endtry
+
+					_elif {:sub_substation}.eq_includes?(.current_coll.name)
+					_then
+						_try
+							ps_gm << pseudo_area.new(obj_coord)
+						_when error
+							ps_gm << pseudo_area.new(obj_coord[1])
+						_endtry
+					_endif
+					
+					ps_gm.world << .grs.plugin(:maps).current_map.world
+				_endif
+				# Transformation
+				_try _with cond
+					_if cs_transform _isnt _unset
+					_then
+						new_cs << ps_gm.transformed(cs_transform)
+					_else
+						new_cs << ps_gm
+					_endif
+
+				_when coordinate_out_of_range
+
+					_if .error_info[:out_of_coord] _is _unset
+					_then
+						.error_info[:out_of_coord] << equality_hash_table.new_with(rec_idx,l_rcd_vals)
+					_else
+						.error_info[:out_of_coord][rec_idx] << l_rcd_vals
+					_endif
+
+					_continue @mainloop
+				_endtry
+
+				l_rcd_vals["geometry"] << new_cs
+				total_records.add_last(l_rcd_vals)
+
+			_when error
+
+				#err_key << is_csv.if(_true,:csv_read_error,:shp_read_error)
+				_if is_csv
+				_then
+					err_key << :csv_read_error
+				_else
+					err_key << :shp_read_error
+				_endif
+				_if .error_info[err_key] _is _unset
+				_then
+					.error_info[err_key] << equality_hash_table.new_with(rec_idx,l_rcd_vals)
+				_else
+					.error_info[err_key][rec_idx] << l_rcd_vals
+				_endif
+
+			_endtry
+
+		_endloop
+
+	_protection
+		_if my_file _isnt _unset
+		_then
+			my_file.close()
+		_endif
+
+		_if shp_fl _isnt _unset
+		_then
+			shp_fl.close()
+		_endif
+	_endprotect
+
+	_return total_records
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.validate_mapped_fields(mapped_flds)
+	## 
+	##
+
+	chk << 0
+	_for i_idx,a_record _over .total_records.fast_keys_and_elements()
+	_loop
+		chk +<< 1
+                 _global records
+		 records << .total_records 
+		.valid_records[i_idx] << equality_property_list.new()
+		
+		.mapd_error_records[i_idx] << equality_property_list.new()
+		_for i_key,j_val _over mapped_flds.fast_keys_and_elements()
+		_loop@i_mapped_flds
+			#To skip non available value fields
+			_if ~a_record.includes_key?(i_key)
+			_then
+				_continue@i_mapped_flds
+			_endif
+			fld << .current_coll.field(j_val)
+			_if fld.type _isnt _unset 
+			_then
+				_if (enum << fld.type.enumerator) _isnt _unset
+				_then
+					_try 
+						fld.dd_check_value(a_record[i_key].default(""),.current_coll.new_detached_record())
+						.valid_records[i_idx][j_val] << a_record[i_key].default("")
+						
+						
+					_when error
+						.mapd_error_records[i_idx][j_val] << write_string("Enumerator Error ==> ", j_val,"(SW) ||",i_key,"(SHP) ==> " , a_record[i_key])
+						
+						_if .error_info[:enum_error] _is _unset
+						_then
+							.error_info[:enum_error] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx]) # [j_val])
+						_else
+							.error_info[:enum_error][i_idx] << .mapd_error_records[i_idx] # [j_val]
+						_endif
+					_endtry 
+				_elif fld.type.phys_type _is :ds_char16canon _orif
+				      fld.type.phys_type _is :ds_char16 _orif
+				      fld.type.phys_type _is :ds_char16ci _orif
+				      fld.type.phys_type _is :ds_char _orif 
+				      fld.type.phys_type _is :ds_charci
+				_then
+					a_record[i_key] << a_record[i_key].default("").truncate(fld.print_width)
+					.valid_records[i_idx][j_val] << a_record[i_key]
+				_elif fld.type.phys_type _is :ds_uint _orif
+				      fld.type.phys_type _is :ds_int _orif
+				      fld.type.phys_type _is :ds_byte _orif
+				      fld.type.phys_type _is :sys_id
+				_then
+					_if a_record[i_key].default("").responds_to?(:as_number|()|) _andif 
+					    (number_val << a_record[i_key].default("").as_number(_true)) _isnt _unset
+					_then
+						a_record[i_key] << number_val
+						_if (strd_unit << fld.stored_unit) _isnt _unset 
+						_then
+							.valid_records[i_idx][j_val] << unit_value(a_record[i_key], strd_unit)
+						_else 
+							.valid_records[i_idx][j_val] << a_record[i_key]
+						_endif 
+					_else
+						.mapd_error_records[i_idx][j_val] << write_string("Number Error ==> ", j_val,"(SW) ||",i_key,"(SHP) ==> " , a_record[i_key])
+						_if .error_info[:number] _is _unset
+						_then
+							.error_info[:number] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx]) 
+						_else
+							.error_info[:number][i_idx] << .mapd_error_records[i_idx] 
+						_endif
+					_endif 
+				_elif fld.type.phys_type _is :ds_bool _orif 
+				      fld.type.phys_type _is :ds_kleene
+				_then
+					_if a_record[i_key].class_name _is :false _orif a_record[i_key].class_name _is :true
+					_then
+						.valid_records[i_idx][j_val] << a_record[i_key]
+						_continue 
+					_endif
+					
+					_if (bl_val << "True".from_write_string(a_record[i_key].default("").titlecase)) = "True" _orif
+					    bl_val = "False"
+					_then
+						_if bl_val = "True"
+						_then
+							bl_val << _true
+						_else
+							bl_val << _false 
+						_endif
+						a_record[i_key] << bl_val
+						.valid_records[i_idx][j_val] << a_record[i_key]
+					_else
+						.mapd_error_records[i_idx][j_val] << write_string("Boolean Error ==> ", j_val,"(SW) ||",i_key,"(SHP) ==> " , a_record[i_key])
+						_if .error_info[:boolean] _is _unset
+						_then
+							.error_info[:boolean] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx]) 
+						_else
+							.error_info[:boolean][i_idx] << .mapd_error_records[i_idx] # [j_val]
+						_endif
+					_endif 
+				_elif fld.type.phys_type _is :ds_float _orif
+				      fld.type.phys_type _is :ds_double
+				_then
+					# added new if to check if the fld has stored unit and class
+					# name is unit since in sw accept unit value where the shp file
+					# is in string value i.e "7 mm" and convert it into unit value
+					# to store in valid records 
+					
+					_if a_record[i_key].default("").responds_to?(:as_number|()|) _andif
+					    (strd_unit << fld.stored_unit) _isnt _unset _andif #checking for stored unit
+					    (cls_name << fld.stored_unit.class_name) _is :unit #checking for class name = unit
+					_then
+					
+						.valid_records[i_idx][j_val] << unit_value.new_from_string(a_record[i_key])
+						
+					_elif  a_record[i_key].default("").responds_to?(:as_number|()|) _andif
+					    (flt_val << a_record[i_key].default("").as_number(_true)) _isnt _unset
+					_then
+						
+						a_record[i_key] << flt_val.as_float
+						_if (strd_unit << fld.stored_unit) _isnt _unset
+						_then
+							.valid_records[i_idx][j_val] << unit_value(a_record[i_key], strd_unit)
+						_else
+							.valid_records[i_idx][j_val] << a_record[i_key]
+						_endif
+					_elif _not a_record[i_key].default("").responds_to?(:as_number|()|)
+					_then
+						.valid_records[i_idx][j_val] << a_record[i_key]
+					_else
+						.mapd_error_records[i_idx][j_val] << write_string("Float Error ==> ",j_val,"(SW) ||",i_key,"(SHP) ==> " , a_record[i_key])
+						_if .error_info[:floating] _is _unset
+						_then
+							.error_info[:floating] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx]) 
+						_else
+							.error_info[:floating][i_idx] << .mapd_error_records[i_idx]
+						_endif
+					_endif
+				_elif fld.type.phys_type _is :ds_date
+				_then
+					_if (dt_val << date.from_write_string(a_record[i_key].default(""))) _isnt _unset
+					_then
+						.valid_records[i_idx][j_val] << dt_val
+					_elif a_record[i_key].class_name _is :date
+					_then 
+						.valid_records[i_idx][j_val] << a_record[i_key]
+					_else
+						.mapd_error_records[i_idx][j_val] << write_string("Date Error ==> ",j_val,"(SW) ||",i_key,"(SHP) ==> " ,a_record[i_key])
+						_if .error_info[:date] _is _unset
+						_then
+							.error_info[:date] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx])
+						_else
+							.error_info[:date][i_idx] << .mapd_error_records[i_idx] 
+						_endif
+					_endif
+				_else
+					show(i_key,j_val,"**")
+				_endif
+			_else
+				_if fld.is_join? _andif
+				    fld.join_type _is :text
+				_then
+					a_record[i_key] << a_record[i_key].default("")
+					.valid_records[i_idx][j_val] << a_record[i_key]
+				_else
+					.mapd_error_records[i_idx][j_val] << write_string("Join Error ==> ",j_val,"(SW) ||",i_key,"(SHP) ==> " , a_record[i_key])
+					_if .error_info[:join] _is _unset
+					_then
+						.error_info[:join] << equality_hash_table.new_with(i_idx,.mapd_error_records[i_idx]) # [j_val])
+					_else
+						.error_info[:join][i_idx] << .mapd_error_records[i_idx] # [j_val]
+					_endif
+				_endif 
+			_endif
+		_endloop
+
+		_if .gui_items[:update_val].value _isnt _true 
+		_then
+		_if {:ed_pole,:eo_service_point}.eq_includes?(.current_coll.name)
+		_then
+			.valid_records[i_idx][:location] << a_record["geometry"]
+		_elif {:eo_cable_segment_inst}.eq_includes?(.current_coll.name)
+		_then			
+			.valid_records[i_idx][:route] << a_record["geometry"]
+		_else
+			.valid_records[i_idx][:extent] << a_record["geometry"]
+		_endif 
+		_endif 		
+		_if .mapd_error_records[i_idx].empty?
+		_then
+			.mapd_error_records.remove_key(i_idx)
+		_endif
+	_endloop
+	
+	_return .valid_records,.mapd_error_records
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.validatate_mandatory_constants()
+	## 
+	##
+	mndtry_error_records << equality_property_list.new()
+	_for i_fld,i_val _over .field_mapping[:mandatory_inputs].fast_keys_and_elements()
+	_loop
+		fld << .current_coll.field(i_fld)
+		
+		_if _not fld.is_join? _andif 
+		    fld.type _isnt _unset _andif 
+		    fld.type.enumerator _is _unset 
+		_then
+			_if fld.type.phys_type _is :ds_char16canon _orif
+			    fld.type.phys_type _is :ds_char16 _orif
+			    fld.type.phys_type _is :ds_char16ci _orif
+			    fld.type.phys_type _is :ds_char _orif 
+			    fld.type.phys_type _is :ds_charci
+			_then
+				i_val1 << i_val.default("").truncate(fld.print_width)
+				.field_mapping[:mandatory_inputs][i_fld] << i_val1
+			_elif fld.type.phys_type _is :ds_uint _orif
+			      fld.type.phys_type _is :ds_int _orif
+			      fld.type.phys_type _is :ds_byte _orif
+			      fld.type.phys_type _is :sys_id
+			_then
+				_if i_val.default("").responds_to?(:as_number|()|) _andif
+				    (number_val << i_val.default("").as_number(_true)) _isnt _unset
+				_then
+					_if (strd_unit << fld.stored_unit) _isnt _unset 
+					_then
+						.field_mapping[:mandatory_inputs][i_fld] << unit_value(number_val, strd_unit)
+					_else 
+						.field_mapping[:mandatory_inputs][i_fld] << number_val
+					_endif
+				_else
+					mndtry_error_records[i_fld] << i_val
+				_endif 
+			_elif fld.type.phys_type _is :ds_bool _orif 
+			      fld.type.phys_type _is :ds_kleene
+			_then
+				_if i_val.class_name _is :false _orif i_val.class_name _is :true
+				_then
+					.field_mapping[:mandatory_inputs][i_fld] << i_val
+					_continue 
+				_endif
+
+					_if (bl_val << "True".from_write_string(i_val.default("").titlecase)) = "True" _orif
+					    bl_val = "False"
+					_then
+						_if bl_val = "True"
+						_then
+							bl_val << _true
+						_else
+							bl_val << _false 
+						_endif
+					.field_mapping[:mandatory_inputs][i_fld] << bl_val
+				_else
+					mndtry_error_records[i_fld] << i_val
+				_endif 
+			_elif fld.type.phys_type _is :ds_float _orif
+			      fld.type.phys_type _is :ds_double
+			_then
+				_if i_val.default("").responds_to?(:as_number|()|) _andif
+				    (flt_val << i_val.default("").as_number(_true)) _isnt _unset
+				_then
+					_if (strd_unit << fld.stored_unit) _isnt _unset 
+					_then
+						.field_mapping[:mandatory_inputs][i_fld] << unit_value(flt_val.as_float, strd_unit)
+					_else
+						.field_mapping[:mandatory_inputs][i_fld] << flt_val.as_float
+					_endif
+				_elif _not i_val.default("").responds_to?(:as_number|()|)
+				_then
+					.field_mapping[:mandatory_inputs][i_fld] << i_val
+				_else
+					mndtry_error_records[i_fld] << i_val
+				_endif
+			_elif fld.type.phys_type _is :ds_date
+			_then
+				_if (dt_val << date.from_write_string(i_val.default(""))) _isnt _unset
+				_then
+					.field_mapping[:mandatory_inputs][i_fld] << dt_val
+				_elif i_val.class_name _is :date
+				_then 
+					.field_mapping[:mandatory_inputs][i_fld] << i_val
+				_else
+					mndtry_error_records[i_fld] << i_val
+				_endif
+			_else
+				mndtry_error_records[i_fld] << write_string(i_val ," ( other type )")
+			_endif
+		_elif  _not fld.is_join? _andif 
+		       fld.type _isnt _unset _andif 
+		       fld.type.enumerator _isnt _unset 
+		_then
+			.field_mapping[:mandatory_inputs][i_fld] << i_val
+		_elif fld.is_join? _andif
+		      fld.join_type  _is :text
+		_then
+			.field_mapping[:mandatory_inputs][i_fld] << i_val.writ_estring
+		_else
+			mndtry_error_records[i_fld] << write_string(i_val ," ( Join )")
+		_endif
+	_endloop
+
+	_return mndtry_error_records
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.import()
+	## 
+	##
+	
+	_if .gis_vw.updated?
+	_then
+		_self.show_message("Please commit/rollback the unsaved data to continue..")
+		_self.action(:rollback).enabled? << _true
+		_self.action(:commit).enabled? << _true
+		_return
+	_elif swg_dsn_admin_engine.active_design _isnt _unset _andif .gis_vw.writable?
+	_then
+		#.shp_imp_engine.start_import_data()
+		file_path << .gui_items[:input_values].value.lowercase
+		.shp_imp_engine.start_import_data(file_path)
+		
+	_else
+		_self.show_message("Please open a writable design and continue..")
+		_return
+	_endif
+	
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.update()
+
+	_if .gis_vw.updated?
+	_then
+		_self.show_message("Please commit/rollback the unsaved data to continue..")
+		_self.action(:rollback).enabled? << _true
+		_self.action(:commit).enabled? << _true
+		_return
+	_elif swg_dsn_admin_engine.active_design _isnt _unset _andif .gis_vw.writable?
+	_then
+		#.shp_imp_engine.start_import_data()
+		file_path << .gui_items[:input_values].value.lowercase
+		_if .valid_records _is _unset _orif .valid_records.empty?
+		_then
+			_self.show_message("Please validate CSV data before update")
+			_return
+		_endif
+		_self.framework.changed(:status,:text,"Update Started")
+		.shp_imp_engine.start_import_data(file_path)
+		
+	_else
+		_self.show_message("Please open a writable design and continue..")
+		_return
+	_endif
+
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.note_change(who,what,info)
+
+	_if who _is .shp_imp_engine
+	_then
+		_if what _is :validation_start
+		_then
+			_self.action(:interrupt).enabled? << _true
+			_self.framework.background_busy?  << _true
+
+		_elif what _is :validation_end
+		_then
+			_self.framework.background_busy?  << _false
+			_self.action(:interrupt).enabled? << _false
+
+			_if .gui_items[:input_values].value.lowercase.index_of_seq(".shp") _isnt _unset
+			_then
+				_self.write_error_log()
+			_endif
+
+		_elif what _is :import_start
+		_then
+			_self.manage_actions(_false)
+			_self.action(:interrupt).enabled? << _true
+			_self.framework.background_busy?  << _true
+			_self.framework.changed(:status,:text,"Import in progress...")
+
+
+			
+
+		_elif what _is :import_end
+		_then
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+				
+			_else
+				## SHP MODE
+				.gui_items[:cs_source].enabled?   << _true 
+				.gui_items[:cs_target].enabled?   << _true
+			_endif 
+			.gui_items[:btn_import].enabled? << _false
+			_self.action(:import).enabled?   << _false
+			
+			_self.framework.changed(:status,:text,"Import Completed, Please save the design")
+			_self.show_message("Import Completed")
+			_self.write_error_log()
+			
+
+		_elif what _is :update_end
+		_then
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+				
+			_else
+				## SHP MODE
+				.gui_items[:cs_source].enabled?   << _true 
+				.gui_items[:cs_target].enabled?   << _true
+			_endif 
+			.gui_items[:btn_import].enabled? << _false
+			_self.action(:import).enabled?   << _false
+			.gui_items[:btn_update].enabled? << _false
+			_self.action(:update).enabled?   << _false
+			_self.framework.changed(:status,:text,"Update Completed, Please save the design")
+			_self.show_message("Update Completed")
+			_self.write_error_log()
+			
+		_elif what _is :geom_error
+		_then
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+			_else
+
+				## SHP MODE
+				.gui_items[:cs_source].enabled?   << _true 
+				.gui_items[:cs_target].enabled?   << _true
+			_endif 
+			
+
+			.gui_items[:btn_import].enabled? << _false
+			_self.action(:import).enabled?   << _false
+
+			_self.write_error_log()
+
+			_self.framework.changed(:status,:text,"Import Completed with error, Please check log")
+
+			_self.show_message("Import Completed with Error")
+			
+		_elif what _is :record_not_found
+		_then 
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+				.gui_items[:btn_update].enabled? << _false
+				_self.action(:update).enabled?   << _false
+				_self.write_error_log()
+
+				_self.framework.changed(:status,:text,"Record not found")
+
+				_self.show_message("Import Completed with Error")
+			_endif
+		_elif what _is :missing_id
+		_then 
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+				.gui_items[:btn_update].enabled? << _false
+				_self.action(:update).enabled?   << _false
+				_self.write_error_log()
+
+				_self.framework.changed(:status,:text,"Missing ID")
+
+				_self.show_message("Import Completed with Error")
+			_endif
+		_elif what _is :update_error
+		_then 
+			_self.action(:interrupt).enabled? << _false
+			_self.framework.background_busy?  << _false
+
+			file_path << .gui_items[:input_values].value.lowercase
+			_self.manage_actions(_true)
+			
+			_if file_path.index_of_seq(".csv") _isnt _unset
+			_then
+				## CSV MODE
+				
+				.gui_items[:cs_source].enabled?   << _false
+				.gui_items[:cs_target].enabled?   << _false
+				.gui_items[:btn_update].enabled? << _false
+				_self.action(:update).enabled?   << _false
+				_self.write_error_log()
+
+				_self.framework.changed(:status,:text,"Record Update Error")
+
+				_self.show_message("Import Completed with Error")
+			_endif
+		_endif 
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.write_error_log()
+	## 
+	##
+
+	_protect 
+		shp_file_name << .gui_items[:input_values].value.default("").lowercase
+		shp_dir << system.pathname_up(shp_file_name,1)
+
+		_if _not system.file_exists?(shp_dir)
+		_then
+			system.mkdir(shp_dir)
+		_endif
+
+		error_file << shp_dir + "\" + "SHP_Data_Import_Error"
+		
+		dt_format   << date_time_format.new_with_properties(:date_format_string,"#Y-#m-#d_#H-#M-#S")
+		date_format << dt_format.format( date_time.now() )
+		file_name << write_string(error_file,"_",date_format,".txt")
+		_self.current_log_file << file_name
+		_self.action(:open_log).enabled? << _true
+		_try
+			p_log_stream << external_text_output_stream.new(file_name)
+			
+			_local l_error_info << .error_info
+		
+			
+			_if .error_info.empty?
+			_then
+				
+				p_log_stream.write("**** No Error Found ****")
+				_return 
+			_endif
+			
+			_for i_error_type _over _self.error_types.fast_elements()
+			_loop
+			
+				_if (l_data << l_error_info[ i_error_type ]) _is _unset _then _continue _endif
+				
+				l_msg << write_string("*** SHP Data Validation/Import Error/Migrated Details ***",%newline, "**-----------------------------------------------------**",%newline,%newline)
+				p_log_stream.write( l_msg )
+			
+				_if i_error_type _is :geom_mapping_type
+				_then
+					l_str << "***** Geometry Type Mapping Error *****"
+				_elif i_error_type _is :mandatory_error
+				_then
+					l_str << "***** Set Constant Value Type Error *****"
+				_elif i_error_type _is :join
+				_then
+					l_str << "***** Join Field Error *****"
+				_elif i_error_type _is :date
+				_then
+					l_str << "***** Date Type Error *****"
+				_elif i_error_type _is :floating
+				_then
+					l_str << "***** Floating Type Error *****"
+				_elif i_error_type _is :boolean
+				_then
+					l_str << "***** Boolean Type Error *****"
+				_elif i_error_type _is :number
+				_then
+					l_str << "***** Number Type Error *****"
+				_elif i_error_type _is :enum_error
+				_then
+					l_str << "***** Enumerator Value Error *****"
+				_elif i_error_type _is :out_of_coord
+				_then
+					
+					l_str << " *****Coordinate Out of Range Error *****"
+				_elif i_error_type _is :shp_read_error
+				_then
+					l_str << "***** Shape File Read Error *****"
+				_elif i_error_type _is :geom_error
+				_then
+					l_str << "***** Geometry Insert Error *****"
+				_elif i_error_type _is :migrated_recs
+				_then
+					l_str << "***** Migrated Results *****"
+				_elif i_error_type _is :update_end
+				_then
+					l_str << "***** Updated Results *****"
+				_elif i_error_type _is :missing_id	
+				_then
+					l_str << "***** Missing ID *****"
+				_elif i_error_type _is :record_not_found
+				_then 
+					l_str << "***** Record Not Found *****"
+				_elif i_error_type _is :update_error
+				_then
+					l_str << "***** Record Update Error *****"
+					
+				_endif 
+
+				is_spl_err? << {:enum_error,:number,:boolean,:floating,:date,:join}.eq_includes?(i_error_type)
+				
+				l_msg << write_string( l_str, %newline, "**-----------------------------------------------------**",
+					       %newline )
+				
+				p_log_stream.write( l_msg )
+				_for i_key,i_info _over l_data.fast_keys_and_elements()
+				_loop
+					_if is_spl_err?
+					_then
+						_for i_keyy,i_val _over i_info.fast_keys_and_elements()
+						_loop
+							
+							p_log_stream.write( "Record # ",i_key,tab_char,tab_char,i_val )
+							p_log_stream.newline()
+						_endloop 
+					_else
+						p_log_stream.write( "Record # ",i_key,tab_char,i_info )
+						p_log_stream.newline()
+					_endif 
+				_endloop
+				# Clear current type of errors ,once after written into log file
+				p_log_stream.write( write_string("**-----------------------------------------------------**" ,%newline,%newline) )
+			_endloop
+		_when file_no_access
+			_self.show_alert("Log cannot to written,Directory access denied")
+		_endtry
+	_protection
+		_if p_log_stream _isnt _unset
+		_then 
+			p_log_stream.close()
+		_endif 
+	_endprotect
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.interrupt()
+	##
+	## To Interrupt the process when it is running.
+	## 
+
+	_if .shp_imp_engine.run_status _is :running
+	_then
+		.shp_imp_engine.interrupt_engine()
+	_endif
+
+
+	_self.manage_actions(_true )
+	_self.framework.background_busy?    << _true
+	_self.write_error_log()
+	_self.action(:interrupt).enabled? << _false
+	.gui_items[:btn_import].enabled?  << _false
+	_self.action(:import).enabled?    << _false 
+	_self.framework.changed(:status,:text, "Interrupted")
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.quit()
+	## 
+	## 
+	_if .shp_imp_engine.run_status _is :running
+	_then
+		_self.show_message("Process is running, Please wait..")
+		_return 
+	_endif
+	
+	_self.framework.close()
+_endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.about_app()
+	## 
+	## 
+	_self.show_message("")
+	_return
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+ _method shape_importer_gui_plugin.take_info_of_mapping(field_mapping)
+	 ## 
+	 ## 
+	 .field_mapping << field_mapping
+ _endmethod
+$
+_pragma(classify_level=advanced, topic={shape_importer}, usage={shp_import})
+_method shape_importer_gui_plugin.open_log()
+	## 
+	## Opens log file
+	##
+	## Returns: <Nothing>
+	##
+	l_file_path << _self.current_log_file
+	_if system.file_exists?( l_file_path )
+	_then
+		system.start_command(write_string("Notepad"," ", l_file_path ))
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=basic)
+_method char16_vector.as_charvec()
+	## Returns _self as we are already a simple character vector.
+	>> _self
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method char16_vector.from_write_string(string)
+
+	## See method on object for usage.
+	>> string.as_charvec()
+_endmethod
+$
+
+
+

@@ -1,0 +1,185 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_ivr_update_routine 
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates IVR number and feeder alias across all downstream LT network segments from an HVDS transformer.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+##
+## Runs to Update IVR No( DT No in transformer) and
+## Feeder name (Alias Name ) to all wire and line
+## sgements of LT Circuit 
+##
+def_slotted_exemplar(:ged_ivr_update_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+## This routine is not re-runnable.
+ged_ivr_update_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+_method ged_ivr_update_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	can_run_on? << _false
+
+	#Check Record is a Circuit object
+	_if a_record.source_collection.name = :eo_power_xfrmr_inst	
+	_then
+		can_run_on? << _true
+
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+_method ged_ivr_update_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+_method ged_ivr_update_routine.run(a_record)
+	## Update DT No. in Transformr and feeder Name(Alias Name of Transformer)
+	## to the Traced LT Feeders
+
+
+	##Check if a_record is HVDS
+	_if a_record.gp_usage = "HVDS"
+	_then
+		_self.trace_dt(a_record)
+	_else
+		_self.create_flag_for({ a_record },
+				      :no_transformer_rec, :error,
+				      _self.message(:no_transformer_rec_details ,a_record.id ))
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+_method ged_ivr_update_routine.trace_dt(dt_rec)
+	## 
+	## Perform a downstream trace from the selected DT and fetch
+	##  all the LT networks from the trace
+	## 
+
+	start_node << dt_rec.load_location.node
+	
+	nfw << eo_trace_engine.new()
+	a_state << property_list.new()
+	a_state[:phasing] << "RYB"
+	a_state[:direction] << :downstream
+	a_state[:network_state] << :current
+	nfw.notify_others << _false 
+	nfw.parameters[:mounting] << :all
+	nfw.parameters[:network_state] << :current
+	nfw.parameters[:obey_normal_status?] << _true
+	nfw.parameters[:nominal_voltage] << :all
+	nfw.parameters[:work_order_number] << :all 
+	nfw.parameters[:state] << a_state
+	nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+	nfw.parameters[:via_node_rwo?] << _false 
+	
+	nfw.parameters[:phasing] << "RYB"
+	nfw.parameters[:network_id ] << :all
+	nfw.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary}
+	a_state[:manifolds] << {:elec_dist_primary}
+	nfw.parameters[:direction] << :downstream
+	nfw.parameters[:start_node] << {start_node}
+	
+	nfw.launch_trace()
+	traced_dt_set << nfw.result_rwo_set()
+	#print(traced_dt_set)
+	
+	_for i_segment _over traced_dt_set.fast_elements()
+	_loop
+		_if i_segment.rwo_type _is :eo_cable_segment_inst _orif 
+		    i_segment.rwo_type _is :eo_wire_segment_inst
+		_then
+
+			_self.update_segments(i_segment,dt_rec)
+			
+		_endif 
+	_endloop
+
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged_ivr_update_routine})
+_method ged_ivr_update_routine.update_segments(i_seg,dt_rec)
+	## 
+	##
+
+        _local transactions_to_process << rope.new()
+	_local pv << property_list.new()
+	
+	## Update the DT No. and Feeder Name of the LT networks coming
+	## in trace from DT
+	_if i_seg.rwo_type _is  :eo_cable_segment_inst
+	_then
+		dt_no << dt_rec.gp_dt_no
+		feedr_name << dt_rec.alias
+
+		pv << property_list.new_with(:gp_dt_no ,dt_no , :alias ,feedr_name)
+		rt << record_transaction.new_update(i_seg , pv )
+		transactions_to_process.add( rt )
+		
+	_elif i_seg.rwo_type _is  :eo_wire_segment_inst
+	_then
+		dt_no << dt_rec.gp_dt_no
+		feedr_name <<  dt_rec.alias
+
+		seg_asset << i_seg.existing_assets.an_element()
+		pv << property_list.new_with(:gp_dt_no ,dt_no)
+		rt << record_transaction.new_update(seg_asset , pv )
+		transactions_to_process.add( rt )
+
+		pv_1 << property_list.new_with(:alias ,feedr_name)
+		rt1 << record_transaction.new_update(i_seg , pv_1 )
+		transactions_to_process.add( rt1 )
+	_endif
+
+	#Run the Transactions
+	_if _not transactions_to_process.empty?
+	_then
+		
+		res_dt << dataset_transaction.new(transactions_to_process,_self.message(:ivr_update))
+		res_dt.run()
+		
+	_endif
+_endmethod
+$

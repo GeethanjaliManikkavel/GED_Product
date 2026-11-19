@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- config.xml for the task management application
+
+This is an example which shows how to create an application that starts by default with the 'Electricity' ace used in the map view.
+
+-->
+
+<config base="swaf_professional_application.config">
+
+  <framework_data>
+
+    <!--  specify which ACE to use to view each spatial_context type  -->
+
+    <spatial_context
+        name="geographic"
+        ace_name="EO"
+        universe_name="gis" />
+
+  </framework_data>
+
+    <plugins>
+        <plugin name="document_manager" class_name="document_manager">
+	    <properties>
+	        <!-- display_mode can be "single" or "multiple_tabbed" -->
+	        <property name="display_mode" value="single"/>
+	    </properties>
+
+
+	    <!-- default document to be displayed at startup -->
+	    <document source_plugin_name="maps">
+	        <gui_properties>
+		  <property name="class_name" value="map_gui_framework"/>
+		  <property name="resource_module_name" value="swaf_professional_application"/>
+		  <property name="floating_gui_definition_file_name" value="floating_map_gui.xml"/>
+		  <property name="embedded_gui_definition_file_name" value="embedded_map_gui.xml"/>
+		  <property name="config_definition_file_name" value="map_config.xml"/>
+		  <property name="title_message_id" value="main_map_title"/>
+		</gui_properties>
+
+		<document_properties>
+		  <property name="ace_name" value="EO"/>
+		  <property name="world_id" value="0"/>
+		  <property name="universe_id" value="0"/>
+		  <property name="centre_x" value="532000000"/>
+		  <property name="centre_y" value="259500000"/>
+		  <property name="scale" value="15000"/>
+		</document_properties>
+
+	    </document>
+	</plugin>
+
+ 	<plugin name="task_management" class_name="geojson_task_management_plugin">
+	</plugin>
+	<plugin name="panes" class_name="pane_manager">
+	    <properties>
+	        <!-- list of role names which, when assigned to elements of the gui,
+		     will put them under the control of the pane_manager -->
+	        <property name="role_names" value="tm_task_viewer, tm_viewport_mapping, tm_map_view"/>
+	    </properties>
+	</plugin>
+    </plugins>
+
+</config>

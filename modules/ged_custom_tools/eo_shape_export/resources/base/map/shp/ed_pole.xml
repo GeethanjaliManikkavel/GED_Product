@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="shp">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="remarks_id" external_name="Remarks ID" out_name="remarks_id" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="owner_type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="owner_name" type="String"/>
+	<field internal_name="status" external_name="Status" out_name="status" type="String"/>
+	<field internal_name="usage" external_name="Usage" out_name="usage" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="number" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="asset_id" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="date_insta" type="String"/>
+	<field internal_name="date_manufactured" external_name="Date Manufactured" out_name="date_manuf" type="String"/>
+	<field internal_name="date_removed" external_name="Date Removed" out_name="date_remov" type="String"/>
+	<field internal_name="material" external_name="Material" out_name="material" type="String"/>
+	<field internal_name="depth" external_name="Depth" out_name="depth" type="String"/>
+	<field internal_name="height" external_name="Height" out_name="height" type="String"/>
+	<field internal_name="strength" external_name="Strength" out_name="strength" type="String"/>
+	<field internal_name="reduced_level" external_name="Reduced Level" out_name="reduced_le" type="String"/>
+	<field internal_name="receptacle" external_name="Receptacle" out_name="receptacle" type="String"/>
+	<field internal_name="reinforcement_type" external_name="Reinforcement Type" out_name="reinforcem" type="String"/>
+	<field internal_name="treatment" external_name="Treatment" out_name="treatment" type="String"/>
+	<field internal_name="class" external_name="Class" out_name="class" type="String"/>
+	<field internal_name="frame_type" external_name="Frame Type" out_name="frame_type" type="String"/>
+	<field internal_name="type" external_name="Type" out_name="type" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="location_d" type="String"/>
+	<field internal_name="location_description_id" external_name="Location Description ID" out_name="loc_des_id" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="remarks" type="String"/>
+	<field internal_name="ed_pole_structure" external_name="Pole Structure" out_name="ed_pole_st" type="String"/>
+	<field internal_name="gp_town" external_name="Town" out_name="gp_town" type="String"/>
+	<field internal_name="gp_circle" external_name="Circle" out_name="gp_circle" type="String"/>
+	<field internal_name="gp_division_number" external_name="Division Number" out_name="gp_div_num" type="String"/>
+	<field internal_name="gp_sub_division_number" external_name="Sub Division Number" out_name="gp_sub_num" type="String"/>
+	<field internal_name="gp_division_name" external_name="Division Name" out_name="gp_div_nam" type="String"/>
+	<field internal_name="gp_sub_division_name" external_name="Sub Division Name" out_name="gp_sub_nam" type="String"/>
+	<field internal_name="gp_pole_assembly" external_name="Pole Assembly" out_name="gp_pole_as" type="String"/>
+	<field internal_name="gp_network_align" external_name="Network Arrangement" out_name="gp_network" type="String"/>
+	<field internal_name="gp_voltage_level" external_name="Voltage Level" out_name="gp_volt_lv" type="String"/>
+	<field internal_name="gp_rising" external_name="Rising" out_name="gp_rising" type="String"/>
+	<field internal_name="gp_cut_point" external_name="Cut Point" out_name="gp_cut_pt" type="String"/>
+	<field internal_name="gp_la_ind" external_name="LA" out_name="la_inst" type="String"/>
+	<field internal_name="gp_insulator_ind" external_name="Insulator" out_name="insul_inst" type="String"/>
+	<field internal_name="gp_stay" external_name="Stay" out_name="gp_stay" type="String"/>
+	<field internal_name="gp_transformer_inst_ind" external_name="Transformers Installed?" out_name="trans_inst" type="String"/>
+	<field internal_name="gp_sect" external_name="Sectionalizer installed" out_name="gp_sect" type="String"/>
+	<field internal_name="gp_street_light_installed" external_name="Street Light Installed?" out_name="Street_lig" type="String"/>
+	<field internal_name="gp_st_light_switch_inst_ind" external_name="Street Light Switch Installed?" out_name="st_lig_swi" type="String"/>
+	<field internal_name="gp_pole_type" external_name="Pole Type" out_name="gp_pole_ty" type="String"/>
+</schema>

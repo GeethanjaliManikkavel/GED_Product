@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Editing objects" data-mc-conditions="Base.CoreUser,Base.DMExtUser,Base.DMUser,Base.NRMUserAll,swPrimaryUser.swCommsUser,swPrimaryAdmin.swCommsAdmin,swCoreConfig.swCaseTool" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Object editors</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/
+
+</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Object editors</h1>
+                        <p>You use object editors to display information about objects, and to create, modify and delete objects.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Displaying an object editor</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>When you select the geometry of an object in the view or select an object record in the <b>Contents</b> pane of the Explorer, the object's attributes and values are displayed in any editors that are not locked against it (see <a href="#Locking">Locking object editors</a>). You may have an embedded editor and a number of floating editors.</p>
+                                <p>You can use an editor to edit an individual object's attribute values. Alternatively, you can display  an object <i>class</i> or <i>collection</i> in an editor without displaying an individual object's attribute values.</p>
+                                <h5>Displaying the editor for a specific object</h5>
+                                <ul>
+                                    <li>To display the editor for an object from the view, click the geometry of the object in the view.</li>
+                                    <li class="continuation">Alternatively, select the geometry of the object in the view, then:</li>
+                                    <ul>
+                                        <li>Click <b>Edit Selected Object</b><img class="icon" src="../../Icons/buttonEditObject.gif" /></li>
+                                        <li>Right-click in the view and click <b>Edit Object</b> on the shortcut menu</li>
+                                        <li>Right-click <b>Selection information</b> on the status bar and click <b>Edit Object</b> on the shortcut menu</li>
+                                        <li>Press <b>Ctrl+E</b></li>
+                                    </ul>
+                                    <li>To display the editor for an object from the Explorer, double-click an object record in the <b>Contents</b> pane.</li>
+                                    <li class="continuation">Alternatively, select an object record in the <b>Contents</b> pane, then:</li>
+                                    <ul>
+                                        <li>Click <b>Edit Object</b><img class="icon" src="../../Icons/buttonEditObject.gif" /></li>
+                                        <li>Right-click and click <b>Edit Object</b> on the shortcut menu</li>
+                                        <li>On the <b>Object</b> menu in the Explorer, click <b>Edit Object</b></li>
+                                        <li>Press <b>Ctrl+E</b></li>
+                                    </ul>
+                                </ul>
+                                <h5 data-mc-conditions="swPrimaryUser.swCommsUser,Base.CoreUser,Base.NRMUserAll">Displaying the editor for an object class</h5>
+                                <ul>
+                                    <li data-mc-conditions="Base.NRMUserAll,Base.CoreUser,swPrimaryUser.swCommsUser">To display the editor for an object collection, in the Editor tab, start typing the name of the object in the <i>Collection Chooser</i>, then select from the filtered list:</li>
+                                    <li class="continuation" data-mc-conditions="Base.CoreUser,Base.NRMUserAll">
+                                        <img src="images/CollectionChooserFiltered.png" />
+                                    </li>
+                                    <li class="continuation" data-mc-conditions="Base.NRMUserAll,Base.CoreUser,swPrimaryUser.swCommsUser">Alternatively, you can just scroll through the list of available collections to find the one you want.</li>
+                                    <li class="continuation" data-mc-conditions="Base.CoreUser,Base.NRMUserAll">
+                                        <img src="images/CollectionChooser.png" />
+                                    </li>
+                                    <li>To display the editor for an object class from <b>Object Control</b>, double-click an object class in the <b>Object Control</b> pane.</li>
+                                    <li class="continuation">Alternatively, select an object class in <b>Object Control</b>, then:</li>
+                                    <ul>
+                                        <li>Click <b>Edit Object</b><img class="icon" src="../../Icons/buttonEditObject.gif" /></li>
+                                        <li>Right-click and click <b>Edit Object</b> on the shortcut menu</li>
+                                    </ul>
+                                    <li>To display the editor for an object collection from the Explorer, select an object collection in the Explorer, then click <b>Edit Object</b><img class="icon" src="../../Icons/buttonEditObject.gif" />.</li>
+                                    <li class="continuation">Alternatively, on the Explorer <b>Object</b> menu, click <b>Edit Object</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Locking"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Locking object editors</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>An editor displays the details of an object that you select. If editors are unlocked, the next time you request an editor for an object, the object details are shown in the current editor. You can use a locking mechanism to control whether or not an editor is reused as you request information on more objects.</p>
+                                <p>To constrain an editor to show only records of the current object class, click <b>Lock to Collection</b><img class="icon" src="../../Icons/ObjEdButtonLockToCollection.gif" />. Any other class of object will now be shown in a new editor. For example, if the current record in an editor is for a Hotel object and you click <b>Lock to Collection</b>, that editor is reserved for Hotel objects. Requesting an editor for a different class of object displays a fresh editor. If you lock the embedded editor, any other class of object is displayed in a floating editor; if you lock the floating editor, a new floating editor is displayed.</p>
+                                <p>To constrain an editor to show only the current object, click <b>Lock to Object</b><img class="icon" src="../../Icons/buttonLockToObject.gif" />. Any subsequent requests for an editor will display a new, floating editor.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+What the object editor shows you</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The first two columns of an object editor list the object's attributes (under <i>Field names</i>), and if you are displaying the editor for a specific object, the attributes' values. If the attributes are grouped, click <img class="icon" src="../../Icons/iconExpand.png" /> to expand the group.</p>
+                                <p>The symbols in the editor show the following information about an object and its attributes:</p>
+                                <p><b>Dataset edit status</b>:</p>
+                                <table width="100%" style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdDatasetReadonly.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates that the object is in a read-only dataset</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdDatasetWritable.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates that the object is in a writable dataset</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p><b>Status</b>:</p>
+                                <table width="100%" style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusKey.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates that the field is a key field</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusMandatory.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates that the field is a mandatory field</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusReadOnly.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates that the field is read-only</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p><b>Field type</b>:</p>
+                                <table width="100%" style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeAlphanumeric.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>alphanumeric: simple or descriptive</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeEnumerated.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>alphanumeric, enumerated</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeCatalogue.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>the value of this field is one of the values stored in a catalogue of possible values; the catalogue of possible values is stored in a separate table</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeLogical.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>logical</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomPoint.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – point</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomLine.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – line</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomArea.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – area</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomText.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – text</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomRaster.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – raster</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeomTIN.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometric – TIN</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdFieldTypeGeometrySet.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>geometry set: this symbol indicates a set of geometries. If the geometries in the set are all of the same type (that is, lines, areas, points or text), the symbol changes appropriately. For example, in the Smallworld Cambridge Database, <i>Roads</i> have an attribute with multiple annotations, shown as <img class="icon" src="../../Icons/ObjEdFieldTypeGeomMultAnnot.gif" />.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusSingleJoin.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>join – single</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusMultipleJoin.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>join – multiple</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <img class="icon" src="../../Icons/ObjEdStatusMultipleJoinOrdered.gif" />
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>join – multiple, ordered</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p><b>Value</b>:</p>
+                                <table width="100%" style="mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img class="icon" src="../../Icons/ObjEdAttributeProposedValue.gif" />
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>indicates a proposed value. This symbol disappears when an object record is updated or inserted.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                        <td width="20" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                            <p>
+                                                <img class="icon" src="../../Icons/ObjEdGeometryExists.gif" />
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                            <p>for geometry attributes, indicates that the geometry is set</p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Finding objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can use the editor to find records of other objects of the same class:</p>
+                                <ol>
+                                    <li value="1">Click <b>Clear</b><img class="icon" src="../../Icons/ObjEdButtonClear.gif" /> to clear all the current  attribute values from the editor.</li>
+                                    <li value="2">Enter any values for the alphanumeric attributes you want to match. You can use the asterisk (<b>*</b>) wildcard to represent a number of characters. For an object class which has a join to a single record, you can also set the value of the joined record to match (see <a href="JoinsBetweenObjects.htm">Joins between objects</a>).</li>
+                                    <li value="3">Click <b>Get</b><img class="icon" src="../../Icons/buttonFind.gif" /> to find the first object that matches your criteria and display it in the editor. The editor also shows the number of records that match your criteria.</li>
+                                    <li value="4">Click <b>Browse</b><img class="icon" src="../../Icons/ObjEdButtonBrowse.gif" /> to find all the objects that match your criteria and display the list in the Explorer.</li>
+                                    <li class="continuation">See <a href="../FindObjects/Explorer.htm">Using the Explorer</a>.</li>
+                                    <li value="5">To see the last object displayed in the editor, click <b>Previous</b><img class="icon" src="../../Icons/buttonPrevious.gif" />. Click <b>Next</b><img class="icon" src="../../Icons/buttonNext.gif" /> to move forwards in a sequence.</li>
+                                </ol>
+                                <p>A <b>Get</b> or <b>Browse</b> action may have to search a large number of records. If necessary, you can interrupt the action by clicking <b>Clear</b> or <b>Previous</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Selecting object geometry</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can select geometry belonging to the object in the object editor by using <b>Select Geometry</b><img class="icon" src="../../Icons/ObjEdButtonSelectMenu_20x20.gif" style="width: 20;height: 20;" /> and the further options available in the list. The result will depend on whether any of the object's geometry attributes are selected in the editor:</p>
+                                <ul>
+                                    <li>To select specific geometry on the map and replace the current map selection, select the geometry attribute(s) in the editor, then click <b>Select Geometry</b><img class="icon" src="../../Icons/buttonSelectGeometry.gif" />. To select <i>all</i> the geometry for the object, make sure that none of the geometry attributes are selected. </li>
+                                    <li>To add specific geometry to the map selection, select the geometry attributes in the editor, then click <b>Add Geometry to Selection</b><img class="icon" src="../../Icons/ObjEdButtonAddToSelection.gif" />. To add <i>all</i> the geometry for the object, make sure that none of the geometry attributes are selected.</li>
+                                    <li>To remove specific geometry from the map selection, select the geometry attribute(s) in the editor, then click <b>Remove Geometry from Selection</b><img class="icon" src="../../Icons/ObjEdButtonRemoveFromSelection.gif" />. To remove <i>all</i> the geometry for the object, make sure that none of the geometry attributes are selected.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Highlighting object geometry in the view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Click <b>Highlight Geometry Fields</b><img class="icon" src="../../Icons/buttonHighlight.gif" /> to turn on highlighting for objects displayed in the current editor:</p>
+                                <ul>
+                                    <li>With a specific geometry attribute selected in the editor, that attribute is highlighted in the view.</li>
+                                    <li>Without a specific geometry attribute selected in the editor, all the object's geometry attributes are highlighted.</li>
+                                </ul>
+                                <p>The highlight colour is <span style="background-color: yellow">yellow</span> for existing geometry and <span style="background-color: #00CFFF">cyan</span> for proposed geometry. To turn highlighting off, click <b>Highlight Geometry Fields</b> again.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Going to an object in the view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can zoom to the current object:</p>
+                                <ul>
+                                    <li>In the main view: click <b>Go To Object</b><img class="icon" src="../../Icons/buttonGoto.gif" />.</li>
+                                    <li>In an additional view: click <b>Go To Object in New View</b><img class="icon" src="../../Icons/buttonGoToInNewView.gif" />, available on the drop-down list <img class="icon" src="../../Icons/ObjEdButtonGoToMenu_20x20.gif" style="width: 20;height: 20;" />.</li>
+                                </ul>
+                                <p>An object can have more than one context. For example, an electricity substation object may have both a <i>Geographic</i> context, showing the position of the substation in a map, and an <i>Internal</i> context, showing the equipment inside it. When you go to an object in a view, if the object has more than one context, select the context in which to display it from the <b>Select Context</b> dialog box.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Creating and editing objects</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To create new objects or edit existing ones:</p>
+                                <ul>
+                                    <li>You must be in a writable version of the dataset<MadCap:conditionalText data-mc-conditions="Base.CoreUser,Base.NRMUserAll"> – see <a href="../../Admin/VersionMgt/Alternatives.htm">Alternatives</a> for details of how to make your alternative writable</MadCap:conditionalText>.</li>
+                                    <li class="continuation">In the editor, <img class="icon" src="../../Icons/ObjEdDatasetReadonly.gif" /> indicates that the object is in a read-only dataset; <img class="icon" src="../../Icons/ObjEdDatasetWritable.gif" /> indicates that the object is in a writable dataset.</li>
+                                    <li>The object must be editable. This depends on the authorisation set by the Smallworld configurer, and is independent of the visibility of objects in the map.</li>
+                                </ul>
+                                <p>You create a new object of the current class by entering values for the object's alphanumeric attributes and setting geometry for the geometry attributes and then inserting the object into the database – see <a href="CreatingAndEditingObjects.htm">Creating and editing objects</a>.</p>
+                                <p>You can edit the object currently shown in the object editor by modifying its attribute values and updating the object in the database. You cannot update an object's key attributes – see <a href="CreatingAndEditingObjects.htm">Creating and editing objects</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Deleting an object</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To delete an object by using its object editor, click <b>Delete</b><img class="icon" src="../../Icons/buttonDeleteFromDatabase.gif" />. You must be in a writable version of the database.</p>
+                                <p>To delete one or more objects by using the view, select the objects in the view, then click <b>Delete Selected Objects</b><img class="icon" src="../../Icons/ToolbarObjDelete.gif" />.</p>
+                                <p>To delete a geometry attribute of an object, but not the entire object record, select the geometry attribute in the object editor, then click <b>Delete Geometry</b><img class="icon" src="../../Icons/buttonDelete.gif" />. The geometry is shown in grey in the view, indicating that it is 'marked for deletion'. Click <b>Update</b><img class="icon" src="../../Icons/ObjEdButtonUpdate.gif" /> to perform the deletion.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Using the keyboard in editors</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can use the keyboard rather than the mouse to navigate and perform tasks quickly in object editors. See <a href="../WorkingWith/UsingTheKeyboard.htm">Using the keyboard</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

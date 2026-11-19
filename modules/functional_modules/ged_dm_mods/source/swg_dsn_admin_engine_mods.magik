@@ -1,0 +1,765 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : swg_dsn_admin_engine
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_DM_DIR\design_manager\modules\swg_dsn_manager_admin\source\engines\swg_dsn_admin_engine.magik
+
+_package sw
+$
+
+#------------------------------------------------------------------------------
+# Method: activate_design()
+#------------------------------------------------------------------------------
+_pragma(classify_level=restricted, topic={swg,swg_design,dsn_admin})
+_method swg_dsn_admin_engine.activate_design(design, _optional force_write?, raise_condition_and_check_merge_jobs?)
+	## D e s c r i p t i o n :
+	## The database environment is adjusted that given scheme
+	## DESIGN is visible (if user has permission to
+	## access it) and writeaccess is established to the
+	## diskversions of the apropriate datasets (if user has
+	## permission to receive writeaccess). In case
+	## DESIGN is unset the actual scheme (if exists)
+	## is deactivated and left, only the as-build data are
+	## visible then. If user has no permission the database
+	## environment. If the design's datasets have datamodels
+	## out of date determined by datamodel_suitability_checker
+	## then a user error will be raised containing a description
+	## of the datamodel that is out of date
+	## A r g u m e n t s  (- <name>: <class>; <description>):
+	## DESIGN: swg_dsn__scheme/swg_dsn_build_phase/unset;
+	## a valid record of the collection swg_dsn_scheme. The scheme
+	## which shall be activated. If unset, actual scheme is
+	## deactivated and left.
+	## FORCE_WRITE: boolean; in case it is true the scheme is
+	## activated in writeable mode
+	## RAISE_CONDITION_AND_CHECK_MERGE_JOBS?: boolean; when true and
+	## design is found to have datamodel outside required versions,
+	## a datamodel_below_minimum_version or datamodel_above_maximum_version
+	## condition is raised and the statuses of any multi_merge jobs for this 
+	## design are checked
+	##
+	## D y n a m i c   V a r i a b l e s  (- <name>: <class>; <description>):
+	## 
+	## R e s u l t s  (- <name>: <class>; <description>):
+	## ACCESS_MODE: symbol; value is :none, if access is
+	## denied(nothing happens in this case), :readonly, if user has
+	## readaccess and :write if user has writeaccess. In case
+	## access on one of the datasets is not possible by any reason,
+	## :partial_readonly resp. :partial_write is returned.
+	## S i d e   E f f e c t s   (incl. important slot changes):
+	##
+	## Raises the following possibble warning condition, which may
+	## be handled by a condition handler that should either return
+	## _TRUE or return _FALSE (which will be the default case if
+	## the condition is not handled by the caller), as indicated
+	## below:
+	## 
+	##    :swg_dsn_scheme_out_of_date
+	##
+	##         If DESIGN has changed with respect to its base version.
+	##
+	##         If _TRUE is returned by the condition handler, then
+	##         DESIGN will be refreshed (by performing an
+	##         interactive merge of DESIGN), otherwise no
+	##         additional action is taken.
+	##
+	##         If this condition is not handled, then no merge will
+	##         be performed and the design will just be made the
+	##         currently active design. 
+	##
+	## C o n d i t i o n s  (- <name>: <type>; <indication>):
+	## - swg_dsn_scheme_cleared: swg_dsn_error, if given scheme is
+	##   cleared (see: clear_scheme())
+	## - swg_dsn_missing_dataset: swg_dsn_warning; if datasets
+	##   which shall be connected are not found
+	## - swg_dsn_missing_alternatives_added: swg_dsn_information,
+	##   if aproprate alternative in a linked dataset could not be
+	##   found and has been created.
+	## - swg_dsn_scheme_modified: swg_dsn_warning; if unsaved
+	##   changes in the design data found which have to saved first
+	##   to change the alternative. If user desides to succeed this
+	##   is done automatically 
+	## - swg_dsn_invalid_record: swg_dsn_error; if the given scheme
+	##   DESIGN is invalid
+	##
+	## NOTE: If the specified DESIGN is already active (or DESIGN
+	##       is _UNSET and there is currently no active design)
+	##       then no action is taken unless FORCE_WRITE? is true
+	##       and the active design is not currently in a writable
+	##       state.
+	# Broadcast message :pre_activate_design prior to design activaton. 
+	_self.changed(:pre_activate_design, design)
+	
+	_if (.active_build_phase _isnt _unset _andif design = .active_build_phase) _orif
+		(.active_build_phase _is _unset _andif design = .active_scheme)
+	_then
+		# The currently active design is being re-activated (or just a
+		# repeated design closure is being performed if design is _unset)
+		_if design _isnt _unset
+		_then
+			# See if the design status has changed and check if a mode
+			# change is required and perform it if so 
+			orig_status << design.status
+			orig_proposed_status << design.proposed_status
+			_self.view.rollforward()
+			status_change? << design.status <> orig_status _orif
+				design.proposed_status <> orig_proposed_status
+			
+			(mode_change?, curr_mode) << _self.check_writable_access(design, _true, force_write?)
+			
+			# If the status of the design has changed due to the
+			# rollforward but no access mode change was required and
+			# broadcast then we must broadcast an active_design change
+			_if status_change? _andif _not mode_change?
+			_then
+				_self.changed(:active_design, design)
+			_endif
+		_else
+			# no active design, application is being opened.
+			_handling swg_dsn_scheme_modified _with _self.unsaved_changes_handler
+			
+			_self.view.rollforward()
+			access_mode << swg_dsn_user_alternative_control.go_to_scheme_environment({},
+												 _self.dataset_infos, :readonly,
+				:add_missing_versions?, _false )
+
+		_endif
+		
+		_return 
+	_endif
+	
+	
+	_self.view.rollforward()
+	(a_scheme, a_build_phase) << _self.scheme_and_build_phase_for(design)
+
+		# reset proposed_status and submitted_job_id if job submitted
+	# by phase/design are cancelled , abaondoned or expired
+	_if a_build_phase _isnt _unset 
+	_then
+		# Build phase activated . check and reset proposed_status and
+		# submitted_job_id if job is cancelled 
+		_self.check_and_reset_proposed_status_and_submitted_job_id(a_build_phase)
+	_elif a_scheme _isnt _unset
+	_then
+		# Design is  activated . check and reset proposed_status and
+		# submitted_job_id if job is cancelled
+		_self.check_and_reset_proposed_status_and_submitted_job_id(a_scheme)
+	_endif 
+
+		# Go to the design alternatives appropriately
+	
+	_if a_scheme _isnt _unset 
+	_then
+		# Determine the database access mode in which the design is to be activated
+
+				(wanted_mode, read_reason, read_reason_msg) << _self.get_activation_mode_for(design, force_write?)
+
+				# and go to the scheme environment with mode specified in
+		# wanted_mode and create, as required, any missing alternatives
+
+				scheme_path << a_scheme.scheme_path()
+		scheme_dataset_infos << a_scheme.dataset_infos_list
+		creation_params << _self.creation_params_for(design)
+		add_missing_versions? << _self.create_missing_versions_on_design_open?
+		
+
+				# This will be set to the ID of a scheme being relocated if the
+		# specified design is a temporary scheme being used for a
+		# relocation of another scheme
+		relocating_scheme_id << design.relocating_scheme_id
+		
+		parent_installed? << _self.check_datamodel_suitability(_unset, _false, _false)
+		access_mode << swg_dsn_user_alternative_control.go_to_scheme_environment(scheme_path, scheme_dataset_infos, wanted_mode,
+											 :add_missing_versions?, add_missing_versions?,
+			:relocating_scheme_id, relocating_scheme_id,
+			_scatter creation_params)
+			
+				# for those datasets which are not connected to a_scheme, or
+		# for which the design alternative was missing and not
+		# re-created, we change to read access
+		
+
+				readonly_ds_infos << a_scheme.unconnected_dataset_infos_list
+		
+		_for ds_name, ds_mode _over access_mode.fast_keys_and_elements()
+		_loop
+			_if ds_mode _is :none _andif readonly_ds_infos[ds_name] _is _unset 
+			_then
+				readonly_ds_infos[ds_name] << scheme_dataset_infos[ds_name]
+			_endif
+		_endloop
+		_if readonly_ds_infos.size > 0
+		_then
+			_handling swg_dsn_missing_alternative, swg_dsn_missing_dataset,	swg_dsn_missing_alternative_skip_create _with 
+			_proc(cond)
+				# Ignore missing alternative warning conditions
+			_endproc
+			
+			readonly_access_mode << swg_dsn_user_alternative_control.go_to_scheme_environment(scheme_path, readonly_ds_infos,:readonly,
+													  :add_missing_versions?, _false,
+				:relocating_scheme_id, relocating_scheme_id)
+				
+			# now correct the modes in access_mode
+			_for dataset_name,mode _over readonly_access_mode.fast_keys_and_elements() 
+			_loop
+				access_mode[dataset_name] << mode 
+			_endloop
+		_endif
+		
+		_try _with c 
+			_self.check_datamodel_suitability(design, raise_condition_and_check_merge_jobs?, parent_installed?)
+		_when  datamodel_suitability_warning
+			# Our design isn't suitable, so close it
+			swg_dsn_user_alternative_control.go_to_scheme_environment({}, _self.dataset_infos, :readonly, :add_missing_versions?, _false )
+			design << _unset
+			# With the design closed, raise the condition again so that others are
+			# informed why the design isn't active
+			condition.raise(c.name, _scatter c.data)
+		_endtry 
+		
+	_else
+		# Close the design by going, as reader, to design top in all of
+		# _SELF's datasets 		
+		access_mode << swg_dsn_user_alternative_control.go_to_scheme_environment({}, _self.dataset_infos, :readonly, :add_missing_versions?, _false )
+	_endif
+
+		# Update the active_scheme/design & dataset dependencies and
+	# send change notifications 
+	
+	_self.set_active_design(design, access_mode , force_write?)
+
+		# Return the actual access mode that was aquired and display
+	# any messages/alerts required. 
+	
+	(ac_mode, act_read_reason, act_read_reason_msg) << _self.activated_mode_for(design)
+
+	# GED Upgrade - RPS , 
+	# If there is a checkpoint with {pre_merge} name, then we should
+	# not allow the user to proceed further
+	
+	_if .active_scheme _isnt _unset
+	_then
+		_if  _self.ged!pre_merge_checkpoint_exists?.default(_false)
+		_then
+			_if _self.application _isnt _unset 
+			_then
+				_self.application.show_alert(write_string("Design can't be proceeded for further action!",
+									  %newline,
+									  "  Please Contact your System Administrator."))
+				swg_dsn_admin_engine.activate_design(_unset)
+			_else
+				swg_dsn_admin_engine.activate_design(_unset)
+				condition.raise(:pre_merge_checkpoint_present)
+			_endif
+		_endif 
+	_endif 
+	#End Change
+
+	_if .active_scheme _isnt _unset _andif force_write? _isnt _true 
+	_then
+		# Validate access mode is ok and if scheme is out of date,
+		# raising conditions as appropriate (this may also result in a
+		# condition handler confirming a scheme refresh if the scheme
+		# was out of date).
+		_self.check_access_mode_and_scheme_out_of_date(a_scheme, ac_mode _is :write,
+							       read_reason_msg.default(act_read_reason_msg),a_build_phase)
+		_endif 
+	
+	# Broadcast message :post_activate_design post design activation. 
+	_self.changed(:post_activate_design, design)
+
+		>> ac_mode
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={swg_design})
+_method swg_dsn_admin_engine.merge_scheme(parms, a_scheme_or_phase)
+	##
+	## Perform a merge and/or far-merges into the scheme/phase
+	## A_SCHEME_OR_PHASE (which may be either a SWG_DSN_SCHEME or a
+	## SWG_DSN_BUILD_PHASE for the phase defined on the scheme to be
+	## merged).
+	##
+	## PARMS (a property_list of parameters) is passed through to
+	## swg_dsn_vmds_integrator.merge_scheme(), and may include the
+	## following key-value pairs:
+	##
+	##   :initiator               a class instance
+	##
+	##                            The instance of the class (eg. a
+	##                            swg_dsn_design_manager) initiating 
+	##                            this action.
+	##
+	##   :message_receiver        The instance of the class that is 
+	##                            owning the top frame on which to
+	##                            display any messages to the user.
+	##
+	##
+	##   :interactive?            a boolean
+	##
+	##                            If true, then the merge is
+	##                            performed interactively.
+	##                            Otherwise, it is being done as a
+	##                            scheduled job.
+	##
+	##   :aspect                  a symbol
+	##
+	##                            Either _UNSET or the name of the
+	##                            swg_dsn_design_manager caller
+	##                            method indicating the type of
+	##                            merge being performed, which may
+	##                            be one of:
+	##
+	##                            :|merge_scheme()|   (The DEFAULT)
+	##			      :|combine_permanent_scheme()|
+	##
+	##
+	##   :build_plan_name         a string
+	##
+	##                            The name of the build plan being
+	##                            merged, which (if set) may be
+	##                            either that of the build plan
+	##                            pool (Construction View)
+	##                            or that of a distant scheme, to
+	##                            which we are merging when
+	##                            A_SCHEME_OR_PHASE is a build plan
+	##                            scheme. 
+	##
+	##   :original_scheme         a swg_dsn_scheme
+	##
+	##                            The scheme that was currently the
+	##                            active scheme (and which must be
+	##                            re-activated on completion of the
+	##                            merge) at the time of a request
+	##                            to merge to the build plan (CI or
+	##                            a distant scheme), A_SCHEME_OR_PHASE.
+	##                            (NOTE: THIS parameter is set,
+	##                            rather than the parameter :scheme
+	##                            when a build plan merge is
+	##                            initiated.) 
+	##
+	##   :scheme                  a swg_dsn_scheme
+	##
+	##                            The currently active scheme at
+	##                            the time the merge action was
+	##                            initiated.
+	##                            (NOTE: This parameter is only not
+	##                            set when called from method
+	##                            MERGE_TO_BUILD_PLANS() on class
+	##                            swg_dsn_design_manager).
+	##
+	##   :phase                   a swg_dsn_build_phase
+	##
+	##                            The currently active phase at
+	##                            the time the merge action was
+	##                            initiated, or _UNSET if either no
+	##                            phase was active or if
+	##                            A_SCHEME_OR_PHASE is a
+	##                            SWG_DSN_BUILD_PHASE. 
+	##
+	##   :scheme_dependencies     list of swg_dsn_scheme_dependency
+	##
+	##                            Specifying specific schemes to be
+	##                            far-merged into A_SCHEME_OR_PHASE.
+	##
+	##                            If specified, then only the
+	##                            schemes specified by this list of
+	##                            scheme dependency records will be
+	##                            far-merged, rather than(depending
+	##                            on the other parameters specified)
+	##                            far-merging either all of the
+	##                            far-dependents of A_SCHEME_OR_PHASE
+	##                            or a subset of the far-dependents
+	##                            of A_SCHEME_OR_PHASE.SCHEME that
+	##                            need to be refreshed. 
+        ##
+	## NOTE: This method will also set the following additional
+	## key-value entries for PARMS:
+	##
+	##   :aspect                  the symbol :|merge_scheme()|
+	##
+	##                            This will only be set to this
+	##                            default if the parameter has not
+	##                            been specified by the caller.
+	##
+	##   :handle_conflicts?       a boolean
+	##
+	##                            A flag indicating if conflicts
+	##                            are to be handled or not (see
+	##                            MERGE_SCHEME() for further
+	##                            details).
+	##
+	##                            This will be set to _TRUE if
+	##                            :interactive? is _TRUE and
+	##                            permission for interactive 
+	##                            conflict handling has been
+	##                            granted for A_SCHEME_OR_PHASE,
+	##                            otherwise will be set to _FALSE.
+	##
+	##   :force_full_refresh?     a boolean
+	##
+	##                            This will be set to _TRUE if
+	##                            A_SCHEME_OR_PHASE is a build plan
+	##                            scheme (ie. Construction View or
+	##                            a distant scheme) and the build
+	##                            plan re-build flag, requesting
+	##                            that a full rebuild of the build
+	##                            plan (to physically align it with
+	##                            its parent alternative) is
+	##                            required, has been set.
+	##
+	##  :build_plan_name	      A string
+	##
+	##                            If BUILD_PLAN_NAME is the name of
+	##                            of a build plan that has been
+	##                            flagged for a full rebuild, then
+	##                            this is set to the name of the
+	##                            build plan truncated (as
+	##                            required) to the length of the
+	##                            :option_key field the admin
+	##                            config table named
+	##                            :swg_dsn_cfg_boolean, specifying 
+	##                            the partial key fro the config
+	##                            record holding the flag.
+	##
+	## :background_build_plan_full_rebuild?   A boolean
+	##
+	##                            A flag controlling if (when =
+	##                           _TRUE, the normal setting) full 
+	##                            rebuilds of the build plan
+	##                            scheme is to be performed in the
+	##                            background, by re-building into
+	##                            new build plan alternative(s) and
+	##                            switching the build plan scheme
+	##                            over to the new alternative(s) on
+	##                            completeion.
+	##
+	##                            This will only be set to _FALSE
+	##                            if the merge is to perform a full
+	##                            rebuild of Construction View and
+	##                            the default background rebuild of
+	##                            it has been over-ridded by the
+	##                            shared constant
+	##                            BACKGROUND_BUILD_PLAN_POOL_FULL_REBUILD?
+	##                            having been recompiled with the
+	##                            value _FALSE.
+	##
+	## :datasets_to_do            a set of dataset names
+	##
+	##                            A, possibly empty, set of dataset
+	##                            names (as symbols) for the associated
+	##                            datasets that have had changes for
+	##                            source_scheme saved since the last
+	##                            far-merge to the Construction
+	##                            View (the build plan scheme).
+	##                            This will only be specified when
+	##                            target_scheme is the build plan
+	##                            scheme, and is used for improved
+	##                            performance during a far-merge/normal-merge by
+	##                            ignoring those datasets which are not
+	##                            specified by this set of names.
+	##
+
+	# GED Upgrade -RPS 
+	# If there is a checkpoint with {pre_merge} name, then we should
+	# not allow the user to proceed further
+	_if _self.ged!pre_merge_checkpoint_exists?.default(_false)
+	_then		
+		swg_dsn_admin_engine.activate_design(_unset)
+		condition.raise(:pre_merge_checkpoint_present)
+	_endif
+	# End Change
+	
+	parms[:aspect] << parms[:aspect].default(:|merge_scheme()|)
+	_self.check_other_user_writing(a_scheme_or_phase,:swg_dsn_cant_activate_design_other_writer)
+
+	# GED Upgrade - Start Change
+	
+	# Show progress dialog while th emerge initiated (ie. design refresh)
+	 _local l_user_logins << {"GED_JOB"} # FIXME 
+	_if .owner.application.responds_to?(:application_name) _andif (l_app << .owner.application) _isnt _unset _andif
+	    _not l_user_logins.eq_includes?(gis_program_manager.login_name)
+	_then 
+		parms[:progress_dialog] << progress_dialog.new("Please wait until the Refresh Design operation is complete.")
+		parms[:progress_dialog].activate()
+	_endif
+
+	# END Change
+
+	# Check for write permission as the merge to a_scheme_or_phase should
+	# only be invoked from user who has write permission on
+	# a_scheme_or_phase. This should only be checked if performed
+	# interactively.
+	_if parms[:interactive?] _is _true _andif _not _self.permission_for?(:write_scheme,
+									     a_scheme_or_phase.scheme)
+	_then
+		condition.raise(:swg_dsn_not_authorised,
+				:action, :merge_scheme,
+			:action_string, swg_dsn_right.message(:write_scheme))
+	_elif a_scheme_or_phase.cleared
+	_then
+		condition.raise(:swg_dsn_scheme_cleared)
+	_endif
+	
+	# If this is a build plan scheme, then check to see if a full
+	# refresh has been requested, and if so perform a full
+	# background re-build of the scheme, otherwise perform a normal
+	# merge refresh of the scheme.
+	
+	full_refresh? <<  parms[:force_full_refresh?].default(_false)
+	_if _self.is_build_plan_scheme?(a_scheme_or_phase)
+	_then
+		(forced?, name) << _self.build_plan_full_rebuild_forced?(a_scheme_or_phase.name)
+		_if swg_dsn_scheme.configuration[:build_plan_full_rebuild?] _is _true _orif
+		    forced? _orif
+		    full_refresh?
+		_then
+			_self.int!debug(:debug_full_refresh_build_plan)
+			_if forced? _then parms[:build_plan_name] << name _endif
+			full_refresh? << _true
+			
+			_if _self.background_build_plan_pool_full_rebuild? _is _false _andif
+			    _self.is_build_plan_pool_scheme?(a_scheme_or_phase)
+			_then
+			# DM has been configured to perform full-rebuilds of CV in-situ
+				parms[:background_build_plan_full_rebuild?] << _false
+			_else
+			# Perform full-rebuild in background scheme alternatives
+				parms[:background_build_plan_full_rebuild?] << _true
+			_endif 
+		_endif
+	_endif
+
+	_if full_refresh? _andif parms[:background_build_plan_full_rebuild?] _isnt _false
+	_then
+	# Performing a full background rebuild of the build plan scheme a_scheme_or_phase.
+		_self.do_build_plan_full_rebuild(parms, a_scheme_or_phase)
+	_else
+	# Peforming either a normal refresh of a_scheme_or_phase or a full
+	# in-situ rebuild of the build plan pool (Consstruction View)
+	# scheme a_scheme_or_phase.
+
+		# set :datasets_to_do parameter when active design is CV.
+		_if _self.is_build_plan_scheme?( a_scheme_or_phase )
+		_then
+			# store the datasets to merge based on the dataset_number flag
+			l_set << set.new()
+			_for dsi _over a_scheme_or_phase.dataset_infos.fast_elements()
+			_loop
+				_if (ds_num << dsi.dataset_number) _is _unset _orif
+				    ds_num < 1 _orif
+				    ds_num > swg_dsn_scheme.max_dataset_number
+				_then
+					_continue
+				_endif
+				
+				# otherwise we can assume that the datasets have been flagged
+				# as allowing the Merge to CV to happen for this dataset.       
+				l_set.add(dsi.dataset_name.as_symbol())
+			_endloop
+			parms[:datasets_to_do] << l_set
+			
+		_endif
+		
+		vmdsi << .vmds_integrator
+		
+		_if parms[:interactive?] _is _true
+		_then
+			_self.check_vmds_integrator_status()
+			parms[:handle_conflicts?] << _self.permission_for?(:handle_conflicts,
+									   a_scheme_or_phase)
+			
+			vmdsi.perform_interactively(:|merge_scheme()|, parms, a_scheme_or_phase)
+		_else
+			vmdsi.perform_batch(:|merge_scheme()|, parms, a_scheme_or_phase)
+		_endif
+	_endif
+	>> parms
+_endmethod
+$
+
+
+_pragma(classify_level=restricted, topic={swg,swg_design,dsn_admin})
+_private _method swg_dsn_admin_engine.check_access_mode_and_scheme_out_of_date(a_scheme, writable?
+									       _optional readonly_reason_msg, a_build_phase)
+	##
+	## Raises conditions for appropriate messages/alerts to the user on
+	## activation of the scheme A_SCHEME.
+	##
+	## WRITABLE? should be _TRUE if write access has been aquired
+	## for the scheme, otherwise this should be _FALSE to indicate
+	## that the scheme can only be activated in readonly mode, in
+	## which case a warning condition will be raised (see below).
+	##
+	## READONLY_REASON_MSG (ignored unless WRITABLE? is _FALSE)
+	## optionally specifies the reason string, for the information
+	## condition :swg_dsn_scheme_readonly_reason_inf or (if
+	## A_BUILD_PHASE is specified) :swg_dsn_phase_readonly_reason_inf
+	## that will be raised when WRITABE? is _FALSE. If
+	## READONLY_REASON_MSG is not specified and WRITABLE? is
+	## _FALSE, then the general information condition
+	## :swg_dsn_scheme_readonly_general_inf will be raised instead.
+	##
+	## A_BUILD_PHASE optionally specifies the build phase owned by
+	## A_SCHEME WHEN a build phase, rather than a scheme, is being
+	## activated.
+	##	
+	## If WRITABLE? is _TRUE then A_SCHEME will be checked to see
+	## if its :out_of_date field value is _TRUE, and if so the
+	## warning condition :swg_dsn_scheme_out_of_date will be
+	## raised, which may be handled by a condition handler that
+	## should either return _TRUE or return _FALSE (which will be
+	## the default case if the condition is not handled by the
+	## caller) to indicate if a refresh (scheme merge) is to be
+	## performed or not. If _TRUE is returned by the handler then
+	## this method will perform an interactive merge of A_SCHEME to
+	## bring it up to date, otherwise no further action will be
+	## taken here.
+	##
+	## If WRITABLE? is _TRUE and the :out_of_date field of A_SCHEME
+	## is set to _FALSE the the scheme will be also checked to see
+	## if it is out of date with respect to its parent version, and
+	## if so then the information condition
+	## :swg_dsn_scheme_needs_merge will be raised to indicate to 
+	## the user that new (non-conflicting) data has been posted and
+	## and a refresh of the design should be considered.
+
+	_if _not writable?
+	_then
+		_if  readonly_reason_msg _is _unset
+		_then
+		# Information: "This design is readonly."
+			condition.raise(:swg_dsn_scheme_readonly_general_inf, :full_design_name, a_scheme.full_design_name)
+		_else
+			(a_design, err_cond_name) << _if a_build_phase _isnt _unset
+						     _then >> a_build_phase, :swg_dsn_phase_readonly_reason_inf
+						     _else >> a_scheme,      :swg_dsn_scheme_readonly_reason_inf
+						     _endif
+			_if a_design.submitted_job_id _isnt _unset 
+			_then
+				# Information: "This design is readonly, because desing is in a pending transition."
+				condition.raise(:swg_dsn_design_is_in_transition_pending, :reason, readonly_reason_msg)
+			_else
+				
+				# Information: "'<full design name>'is readonly, because <readonly_reason_msg>."
+				
+				condition.raise(err_cond_name, :full_design_name, a_design.full_design_name,
+						:reason, readonly_reason_msg)
+			_endif 
+		_endif
+	_else
+	# Writable, so possibly display out-of-date messages.
+
+		a_design << _if a_build_phase _isnt _unset
+			    _then >> a_build_phase
+			    _else >> a_scheme
+			    _endif
+
+		# Check if the design is out of date and do a merge if required.
+
+		_if _self.merge_if_out_of_date(a_design)
+		_then
+		# Design was just merged - nothing more to check
+		#
+		_elif (scheme_path << a_scheme.scheme_path()).an_element() ~= 0 _andif 
+		      swg_dsn_user_alternative_control.scheme_environment_out_of_date??(
+			      scheme_path, a_scheme.dataset_infos,
+			      a_scheme.dsm_direct_parent_schemes().map(_proc(sch) >> sch.scheme_path() _endproc)) _is _true
+		_then
+		# Check all far-parent schemes, filtering out those that have
+		# been permanently combined.
+			par_scheme_paths << rope.new()
+			_for par_sch _over a_scheme.dsm_direct_parent_schemes().fast_elements()
+			_loop
+ 				_if _not par_sch.permanently_transferred?
+				_then
+					par_scheme_paths.add_last(par_sch.scheme_path())
+				_endif 
+			_endloop 
+			_if swg_dsn_user_alternative_control.scheme_environment_out_of_date??(
+				    scheme_path, a_scheme.dataset_infos, par_scheme_paths) _is _true
+			_then
+				# Start Change for GED Upgrade, If designs is out of date,
+				# the design must be refersh without any option by the user.(
+				# while opening the design
+				_try _with cond 
+					
+					_if swg_dsn_admin_engine.swg_dsn_design_manager _isnt _unset _andif  (l_init << swg_dsn_admin_engine.swg_dsn_design_manager.default_initiator) _isnt _unset 
+					_then
+						
+						me_app << swg_dsn_admin_engine.swg_dsn_design_manager.application
+						_local l_user_logins << {"GED_JOB"} # FIXME 
+						_if  me_app _isnt _unset _andif
+						     _not l_user_logins.eq_includes?(gis_program_manager.login_name)
+						_then
+							l_result << l_init.show_alert( "Design Requires Update, Please Refresh Now ",message_handler.new(:condition).human_string(:refresh_now))
+
+							#if open the phase in design browser,it automatically open a scheme
+							#It happens design in readable mode
+							
+							#_if a_scheme.is_build_phase?
+							_if a_design.is_build_phase?
+							_then
+								params << property_list.new_with(:scheme, a_design.scheme, :phase, a_design, :interactive?, _true)
+							_else
+								params << property_list.new_with(:scheme, a_scheme, :interactive?, _true)
+							_endif
+							_if (dm << _self.swg_dsn_design_manager) _isnt _unset
+							_then
+								params[:initiator] << dm
+								params[:message_receiver] << dm.default_initiator
+							_endif
+							
+							_self.merge_scheme(params, a_design)
+						_endif
+						
+					_endif
+				_when error					
+					write("+++ FIXME: Merge Warning Error +++")
+					condition.raise(:swg_dsn_scheme_needs_merge,:scheme,a_scheme.project_and_scheme_name)
+				_endtry
+				# End Change
+				
+				# Information: "Non conflicting data has been posted. Consider refreshing <scheme name>."
+				#condition.raise(:swg_dsn_scheme_needs_merge,:scheme,a_scheme.project_and_scheme_name)
+			_endif
+		_endif 
+	_endif
+
+	# Check for unexpected parent-previewer datamodel
+
+	_if _not a_scheme.is_build_plan?
+	_then
+		_for ds_info _over a_scheme.dataset_infos.fast_elements()
+		_loop
+			a_view << ds_info.referred_dataset
+			_if dspp_parent_previewer.data_model_exists?(a_view)
+			_then
+				condition.raise(:swg_dsn_vmds_warn_pp_datamodel,
+						:dataset_name, a_view.external_name, :scheme_name,  a_scheme.full_design_name)
+				_leave 
+			_endif 
+		_endloop 
+	_endif 
+_endmethod
+$

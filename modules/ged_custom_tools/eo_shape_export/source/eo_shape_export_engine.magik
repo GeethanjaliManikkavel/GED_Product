@@ -1,0 +1,703 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_shape_export_engine
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Defines EO Shape export engine to map collections, prepare fields, transform coordinates, and export data.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+
+#================================================================================
+#                             E X E M P L A R 
+#================================================================================
+remex(:eo_shape_export_engine)
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+def_slotted_exemplar(:eo_shape_export_engine,
+	## 
+	## 
+	## 
+	{
+		{:shape_engine,_unset},
+		{:owner,_unset},
+		{:items,_unset}
+	},
+	:engine_model)
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+eo_shape_export_engine.define_slot_access(:shape_engine,:readable,:public)
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+eo_shape_export_engine.define_slot_access(:items,:readable,:public)
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+eo_shape_export_engine.define_slot_access(:owner,:readable,:public)
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.new()
+	## 
+	##
+	_super.init()
+	.shape_engine << apdrp_office_shape_writer.new()
+	.owner << export_layers.new()
+	.items << property_list.new()
+	_return _self 
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.export_eo_to_shape(path,req_collections,mode,input_obj,file_type,stream_val)
+
+	_self.run_engine(
+		_thisthread.background_priority,
+		:int!export_data|()|,
+		path,
+		req_collections,mode,input_obj,file_type,stream_val)
+_endmethod
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.reading_collection_xml_file(req_collections)
+	## 
+	##
+	_local str
+	_local xml_def
+	
+	_try _with cond
+
+		str_file << smallworld_product.get_data_file("required_collections.xml",_self.module_name,_true )
+		str      << external_xml_input_stream.new(str_file,:utf8,_true )
+		
+        _when resource_not_found_error
+		write(cond.report_contents_string)
+        _endtry
+
+	_local xml_data  << property_list.new()
+
+	_if str _is _unset
+	_then
+		_return xml_data
+	_endif
+	
+	_protect
+
+		# Read configuration from xml
+		xml_def         << simple_xml.read_element_from( str, sw:editable_xml_thing.new(:|Objects|))
+		object_mappings << xml_def.xml_elements
+		
+		conf_coll << rope.new()
+		
+		_for a_object_mapping _over object_mappings.fast_elements()
+		_loop  
+			map_coll << a_object_mapping.xml_attributes[:name]
+		        _if req_collections.eq_includes?(map_coll) _then
+				conf_coll.add(map_coll)
+			_endif 
+		_endloop
+		
+		mapped << _self.create_mapping_for_a_collection(conf_coll)
+		
+	_protection
+		str.close()	
+	_endprotect
+	
+	>> mapped
+_endmethod
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.create_mapping_for_a_collection(conf_coll)
+	## 
+	##
+	_local str_file_fld, xml_def_fld
+	
+	# Slot to store the geometry field to scan
+	.items[:filters] << rope.new()
+	
+	_try _with cond	
+		str_req_field << smallworld_product.get_data_file("required_fields.xml",_self.module_name,_true )
+		str_file_fld  << external_xml_input_stream.new(str_req_field,:utf8,_true )	
+        _when resource_not_found_error
+		write(cond.report_contents_string)
+	_endtry
+	
+	_local field_xml_data << property_list.new()
+	
+	_if str_file_fld _is _unset
+	_then
+		_return field_xml_data
+	_endif
+	
+	_protect
+		xml_def_fld  << simple_xml.read_element_from(str_file_fld, sw:editable_xml_thing.new(:|Mapping_SWEO_SHAPE|))
+		
+		obj_mappings << xml_def_fld.xml_elements.an_element()
+		
+		
+		_if obj_mappings _is _unset
+		_then
+			condition.raise(:mig_tool_mappings_not_found)
+		_endif
+		
+		.items[:mapped_flds] << hash_table.new()
+		
+		_for a_obj_map _over obj_mappings.xml_elements()
+		_loop
+		    	obj_map                 << property_list.new()
+			l_attributes            << a_obj_map.xml_attributes
+			
+			shape_table_name        << l_attributes["ShapeTableName"].as_symbol()
+			.items[:l_dataset_name] << l_attributes["DatasetName"].as_symbol()
+			
+			_if conf_coll.includes_string?(shape_table_name)
+			_then
+				l_dataset_handle << gis_program_manager.cached_dataset(.items[:l_dataset_name])
+			        p_list           << property_list.new()
+				
+				_for a_sw_object _over a_obj_map.xml_elements()
+				_loop
+					sw_table_name << a_sw_object.xml_attributes["SWTableName"].as_symbol()	
+					l_coll_handle << l_dataset_handle.collections[sw_table_name]
+					
+					#Check if the collection name is valid
+					_if l_coll_handle _is _unset
+					_then
+						condition.raise(:invalid_collection_name,:coll_name,sw_table_name)
+					_endif
+
+					#To check the field mappings and store them accordingly
+					a_field_mapping_def << a_sw_object.xml_elements.an_element()
+					_self.prepare_field_names(l_coll_handle,a_field_mapping_def,p_list)
+				_endloop
+				.items[:mapped_flds].add_all(p_list)
+				
+			_endif
+			
+		_endloop
+	_protection
+		str_file_fld.close()
+	_endprotect
+	>> .items[:mapped_flds]
+_endmethod
+$
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.prepare_field_names(l_coll_handle,a_field_mapping_def,p_list)
+	## 
+	##
+	_local geom_name
+	
+	_for a_field_mapping _over a_field_mapping_def.xml_elements()
+	_loop
+ 
+		
+		_local fld_param
+		l_attributes      << a_field_mapping.xml_attributes
+		source_field_name << l_attributes["EOFieldname"].as_symbol()
+		shape_field_name  << l_attributes["mnemonic"].as_symbol()
+
+		l_fld << l_coll_handle.descriptor.field(source_field_name) 
+		fld_param << l_coll_handle.descriptor.record_exemplar.pseudo_fields[source_field_name] 
+		_if l_fld _isnt _unset _orif fld_param _isnt _unset
+		_then
+
+			_if fld_param _isnt _unset 
+			_then
+				l_fld << user:pseudo_field_descriptor.new_physical_field(source_field_name,_scatter fld_param)
+			_endif
+
+			_if p_list[l_coll_handle.name] _is _unset
+			_then
+				p_list[l_coll_handle.name] << property_list.new()
+			_endif
+
+			p_list[l_coll_handle.name][source_field_name] << shape_field_name.write_string
+
+			_if l_fld.is_geometry?
+			_then
+				.items[:filters].add(l_fld)
+			_endif
+		_endif 
+		
+	_finally
+	_endloop
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.int!export_data(path, req_collections, mode,input_obj,file_type,stream_val)
+	##
+	##
+
+	.shape_engine.ensure_path_set()
+	.shape_engine.set_working_folder(path)
+	
+	mapped << _self.reading_collection_xml_file(req_collections)
+	wrld << gis_program_manager.databases[:electric].world
+	
+	db_coll  << dual_key_a_table.new()
+	db_size  << dual_key_a_table.new()
+	
+	.items[:geom_and_fields] << property_list.new()
+	
+	l_app << smallworld_product.application(:sweo_wm_dm_user)
+	l_soc << l_app.spatial_object_controller
+
+	## coordinate transform
+	srproj << "polyconic_mm"
+	dtproj << "world_longlat_wgs84_degree"#"utm_43n_goa"
+	ev      << gis_program_manager.databases[:electric]
+	col     << ds_coordinate_system.coordinate_system_collection(ev)
+	src_cs  << col.at(srproj)
+	dest_cs << col.at(dtproj)
+	src_to_dest_trans << transform.new_converting_cs_to_cs(src_cs,dest_cs)
+
+	_protect
+		.shape_engine.start()
+		_if mode _is :trail _orif mode _is :boundary
+		_then
+			selection_area << input_obj
+			(l_db_coll, l_db_size, selection_area, wrld) << .shape_engine.gather_data_for_export(.items[:filters], selection_area, db_coll, db_size)
+			
+			_if file_type _is :shape
+			_then
+				.shape_engine.write_files(l_db_coll, l_soc, selection_area, src_to_dest_trans,mode,.items[:filters],wrld, mapped)
+			_elif file_type _is :csv
+			_then
+				_self.export_csv(l_db_coll, path, mode, selection_area)
+				
+			_elif file_type _is :kml
+			_then
+				_self.export_kml(l_db_coll,path, mode, selection_area)	
+			_endif
+			
+		_elif mode _is :trace
+		_then
+			trace_result << _self.trace_objects(input_obj, stream_val)
+			filtered_result << _self.filter_trace_result(trace_result)
+			_if trace_result _is _unset _orif trace_result.size = 0
+			_then
+				_self.changed(:error,"No trace result")
+				_return
+			_endif
+			_if file_type _is :shape
+			_then
+				.shape_engine.write_files(db_coll, l_soc, trace_result, src_to_dest_trans, mode, .items[:filters],wrld, mapped)
+			_elif file_type _is :csv
+			_then
+				
+				_self.export_csv(filtered_result, path, mode, wrld)
+			_elif file_type _is :kml
+			_then
+				_self.export_kml(filtered_result,path, mode, wrld)
+			_endif
+			
+			
+		_endif
+		
+	_protection
+		.shape_engine.close()
+	_endprotect
+
+	
+	_self.changed(:completed, _self.message(:Export_finished))
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_private _method eo_shape_export_engine.message(message_id,_gather args)
+	## 
+	## 
+	>> _self.message_accessor.human_string(
+		   message_id, _unset, _scatter args )
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.filter_trace_result(trace_result)
+
+	allowed_colls << .items[:mapped_flds].keys
+
+	filtered << rwo_set.new()
+
+	_for rec _over trace_result.fast_elements()
+	_loop
+		_if allowed_colls.includes?(rec.source_collection.name)
+		_then
+			filtered.add(rec)
+		_endif
+	_endloop
+	
+	>> filtered
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.trace_objects(input_obj,stream_val)
+
+	
+	l_rec << input_obj
+	trace_engine << eo_trace_engine.new()
+	trace_engine.set_common_configuration()
+	a_state << property_list.new()
+	start_nodes << equality_set.new()
+	stop_nodes  << equality_set.new()
+	_if stream_val = "Downstream"
+	_then
+		a_state[:direction] << :downstream
+		trace_engine.parameters[:via_node_rwo?] << _false 
+	_elif stream_val = "Upstream"
+	_then
+		a_state[:direction] << :upstream
+		trace_engine.parameters[:via_node_rwo?] << _true
+
+	_endif						  
+	
+	_if l_rec.external_name = "Transformer Installation"
+	_then
+		start_nodes.add(l_rec.load_location.node)
+		_if a_state[:direction] _is  :downstream
+		_then
+			trace_engine.parameters[:network] << l_rec.load_network_type #secondary
+		_elif a_state[:direction] _is  :upstream
+		_then
+			trace_engine.parameters[:network] << l_rec.source_network_type	#primary
+		_endif								  
+	_elif l_rec.default_geom_field_name = :route
+	_then 
+		start_nodes.add(l_rec.route.last_node)
+		stop_nodes.add(l_rec.route.first_node)
+		#trace_engine.parameters[:stop_nodes] << stop_nodes
+		trace_engine.parameters[:network] << l_rec.network_type
+		_if a_state[:direction] _is  :downstream
+		_then
+			trace_engine.parameters[:stop_nodes] << stop_nodes
+		_endif	
+	_endif
+	
+	a_state[:phasing] << "RYB"
+	#a_state[:direction] << :downstream
+	a_state[:network_state] << :current
+	a_state[:trace_engine] << trace_engine
+ 	trace_engine.parameters[:state] << a_state
+	trace_engine.parameters[:mounting] << :all
+	#trace_engine.parameters[:circuit_id] << :all
+	#trace_engine.parameters[:nominal_voltage_pp] << :all
+	#trace_engine.parameters[:network] << {"HV","LV","MV"}
+	trace_engine.parameters[:network_state] << :current
+	#trace_engine.parameters[:direction] << :downstream
+	#trace_engine.parameters[:obey_normal_status?] << _true
+	trace_engine.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary,:elec_dist_primary}
+	trace_engine.parameters[:phasing] << "RYB"
+	#trace_engine.parameters[:merge_second_stage_network_webs?] << _false
+	trace_engine.parameters[:include_additional_results?] << _true
+	trace_engine.parameters[:stop_on_open_devices?] << _true
+	
+	#trace_engine.parameters[:via_node_rwo?] << _true
+	trace_engine.parameters[:start_node] << start_nodes			
+	#trace_engine.parameters[:stop_nodes] << stop_nodes
+	trace_engine.launch_trace()
+	result << trace_engine.meshed_rwos
+	_global aa
+	aa << result
+	write(result.size)
+	#	_for rec _over result.fast_elements()
+	#	_loop
+	#		_if rec.source.name _isnt :gp_consumer _andif
+	#		    rec.has_geometry? _is _true _andif
+	#		    rec.all_worlds.an_element() <> gis_program_manager.cached_dataset(:electric).world
+	#		_then
+	#			result.remove(rec)
+	#		_endif
+	#	_endloop			   
+	sp_coll << result.select(predicate.eq(:rwo_type,:eo_service_point))
+	_for a_sp _over sp_coll.fast_elements()
+	_loop
+		_if a_sp.service_connections _isnt _unset 
+		_then
+			result.add_all(a_sp.service_connections)
+		_endif
+	_endloop
+	isl_rec << result.select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+	cs_rec << equality_set.new()
+
+	_if isl_rec.size > 0
+	_then
+		_for rec _over isl_rec.fast_elements()
+		_loop
+			_if rec.composite_switch _isnt _unset
+			_then
+				cs_rec.add(rec.composite_switch)
+			_endif
+		_endloop
+	_endif
+	_if cs_rec.size > 0
+	_then
+		_for a_rec _over cs_rec.fast_elements()
+		_loop
+			result.add(a_rec)
+		_endloop
+	_endif
+	>> result
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.export_csv(result,path, mode, _optional selection_area)
+	## 
+	##
+	
+	_if mode _is :trace 
+	_then
+		l_records << result.table_keyed_homogeneous_sets()
+	_elif mode _is :trail _orif mode _is :boundary
+	_then
+		l_records << result
+	_endif
+	
+	_for key, value _over l_records.fast_keys_and_elements()
+	_loop
+		_if mode _is :trace
+		_then
+			file_name << key.external_name
+			records   << value
+			sample    << value.an_element()
+		_elif mode _is :trail _orif mode _is :boundary
+		_then
+			
+			db   << gis_program_manager.databases[key[1]]
+			coll << db.collections[key[2]]
+
+			file_name << coll.external_name
+			sample    << coll.an_element()
+		_endif
+
+		max_records << 1000000
+		file_index << 1
+		record_count << 0
+		
+		out_file_name << path + "\" + file_name + "_" + mode + "_" + date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_") + "_" + file_index.write_string + ".csv"
+		file << external_text_output_stream.new(out_file_name)
+		_protect
+			_for fld _over sample.visible_fields.fast_elements()
+			_loop
+				file.write(fld.external_name, ",")
+			_endloop
+			file.write(%newline)
+
+			_if mode _is :trace
+			_then
+				recs << records
+			_elif mode _is :trail _orif mode _is :boundary
+			_then
+				_local pa << pseudo_area.new_for_world(selection_area.as_sector_rope(),gis_program_manager.databases[:electric].world)
+				_for geom_key _over value.fast_elements()
+				_loop
+					recs << coll.select(predicate.interacts(geom_key,{pa}))
+				_endloop
+			_endif
+			_for rec _over recs.fast_elements()
+			_loop
+				_if record_count >= max_records
+				_then
+					file.close()
+					file_index +<< 1
+					record_count << 0
+
+					out_file_name << path + "\" + file_name + "_" + mode + "_" + date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_") + "_" + file_index.write_string + ".csv"
+
+					file << external_text_output_stream.new(out_file_name)
+
+					_for hdr_fld _over sample.visible_fields.fast_elements()
+					_loop
+						file.write(hdr_fld.external_name, ",")
+					_endloop
+
+					file.write(%newline)
+				_endif 
+				_for fld _over sample.visible_fields.fast_elements()
+				_loop
+					val << rec.perform(fld.name)
+
+					_if fld.is_geometry? _andif val _isnt _unset  
+					_then    
+						x << val.a_coord().x
+						y << val.a_coord().y
+						val << x.write_string + ";" + y.write_string
+					_endif
+
+					_if val.is_kind_of?(sw:db_set) _orif val.is_kind_of?(select_collection)
+					_then
+						val << val.size
+					_endif
+
+					_if val.write_string = "unset"
+					_then
+						val << ""
+					_endif
+
+					file.write(val, ",")
+				_endloop
+
+				file.write(%newline)
+				record_count +<< 1
+			_endloop
+		_protection
+			file.close()
+		_endprotect
+	_endloop
+
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={Export_to_shape})
+_method eo_shape_export_engine.export_kml(traced_result,path, mode, _optional selection_area)
+	## 
+	##
+
+
+	l_path << path + "\" + mode + "_" + date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
+	_try
+		_if mode _is :trace
+		_then
+			result << traced_result.homogeneous_sets(_true)
+
+			
+			_for a_col _over result.fast_elements()
+			_loop
+				l_name << a_col.an_element().external_name
+				_if l_name = "Consumer"
+				_then
+					l_file << external_text_output_stream.new(path + "\" + l_name + "_" + mode + "_" + date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_") + ".csv")
+					_protect
+						l_file.write("id,gp_inst_no,gp_cntion_sts,gp_cid,gp_customer_no,gp_ca_no,gp_meter_no,gp_pole_no,gp_division_no,gp_div_name,gp_s_division_no,gp_s_div_name", %newline)
+						
+						_for a_cons _over a_col.fast_elements()
+						_loop
+							l_file.write(a_cons.id,",",
+								     a_cons.gp_inst_no,",",
+								     a_cons.gp_cntion_sts,",",
+								     a_cons.gp_cid,",",
+								     a_cons.gp_customer_no,",",
+								     a_cons.gp_ca_no,",",
+								     a_cons.gp_meter_no,",",
+								     a_cons.gp_pole_no,",",
+								     a_cons.gp_division_no,",",
+								     a_cons.gp_div_name,",",
+								     a_cons.gp_s_division_no,",",
+								     a_cons.gp_s_div_name,					     
+								     %newline)
+						_endloop
+					_protection
+						l_file.close()
+					_endprotect
+				_else
+					max_records << 2000000
+					file_index << 1
+
+					batch_set << rwo_set.new()
+					record_count << 0
+
+					_for rec _over a_col.fast_elements()
+					_loop
+
+						batch_set.add(rec)
+						record_count +<< 1
+
+						_if record_count >= max_records
+						_then
+
+							split_name << l_name + "_" + file_index.write_string
+
+							.owner.run_db_export(batch_set, path, "kml", split_name, mode)
+
+							file_index +<< 1
+							batch_set << rwo_set.new()
+							record_count << 0
+
+						_endif
+					_endloop
+					_if batch_set.size > 0
+					_then
+
+						split_name << l_name + "_" + file_index.write_string
+
+						.owner.run_db_export(batch_set,path,"kml",split_name,mode)
+
+					_endif
+				_endif 
+			_endloop 
+		_elif mode _is :trail _orif mode _is :boundary
+		_then 
+			_for key,value _over traced_result.fast_keys_and_elements()
+			_loop
+				
+				db   << gis_program_manager.databases[key[1]]
+				coll << db.collections[key[2]]
+				file_name << coll.external_name
+				pa << pseudo_area.new_for_world(selection_area.as_sector_rope(),gis_program_manager.databases[:electric].world)
+				max_records << 2000000
+				file_index << 1
+
+				batch_set << rwo_set.new()
+				record_count << 0
+
+				_for geom_key _over value.fast_elements()
+				_loop
+					recs << coll.select(predicate.interacts(geom_key,{pa}))
+					_for rec _over recs.fast_elements() 
+					_loop
+						batch_set.add(rec)
+						record_count +<< 1
+
+						_if record_count >= max_records
+						_then
+							
+							split_name << file_name + "_" + file_index.write_string
+
+							.owner.run_db_export(batch_set, path, "kml", split_name, mode)
+
+							file_index +<< 1
+							
+							batch_set << rwo_set.new()
+							record_count << 0
+
+						_endif
+
+					_endloop
+					_if batch_set.size > 0
+					_then
+
+						split_name << file_name + "_" + file_index.write_string
+
+						.owner.run_db_export(batch_set, path, "kml", split_name, mode)
+						
+					_endif
+				_endloop
+			_endloop
+			
+		_endif
+	_when error
+		# skip the record 
+	_endtry
+
+_endmethod
+$

@@ -1,0 +1,122 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_update_comp_switch_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : GED Routine that update Date,Manufacturer,Serial Number of the composite Switch Components
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level={basic},topic={ged})
+def_slotted_exemplar(:ged_update_comp_switch_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level={basic},topic={ged})
+ged_update_comp_switch_routine.define_shared_constant(
+	:re_runnabele?,
+	_false,
+	:public)
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_comp_switch_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	_if a_record.source_collection.name = :eo_composite_switch _andif
+	    a_record.has_components?
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_comp_switch_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+	
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_comp_switch_routine.run(a_record)
+	## 
+	## Checks Composite Switch has components and updates the
+	## relevant attributes of components.
+	
+	_local transactions << rope.new()
+	_local l_fields << rope.new_with(:date_acquired ,:manufacturer, :serial_number )
+	_local l_map_flds << property_list.new_with(:date_acquired , :date_installed ,
+						    #:manufacturer , :tp_manufacturer,
+						    :serial_number , :manufacturer_code)
+
+	_for  a_comp _over a_record.components.fast_elements()
+	_loop
+		#Assuming only one existing asset for record 
+		l_asset << a_comp.get_assets().an_element()
+		_if l_asset _isnt _unset 
+		_then
+			_for i_field  _over l_fields.fast_elements()
+			_loop
+				_if l_asset.has_field?(i_field)
+				_then
+					_local pv << property_list.new()
+					l_comp_fld << l_map_flds[i_field]
+					_if a_record.has_field?(l_comp_fld)
+					_then
+						pv[i_field.as_symbol()] <<  a_record.perform(l_comp_fld)
+					_endif
+					
+					rt << record_transaction.new_update(l_asset  , pv )
+					transactions.add( rt) 
+				_endif
+			_endloop
+		_endif 
+	_endloop
+
+	#Run the Transactions
+	_if _not transactions.empty?
+	_then
+		res_dt << dataset_transaction.new(transactions)
+		res_dt.run()
+	_endif
+_endmethod
+$
+
+_pragma(classify_level={basic},topic={ged})
+_method ged_update_comp_switch_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+	
+_endmethod
+$

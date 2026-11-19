@@ -1,0 +1,80 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : cs_audit_history_manager
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : To set the 'Change Driver' value
+# as 'Unknown' always
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_COMMON_OFFICE_DIR\modules\ipa\cs_audit_history\source\cs_audit_history_manager.magik
+
+_pragma(classify_level=restricted, topic={Audit_History}, usage={internal})
+_private _method cs_audit_history_manager.set_fields_from_design_manager( ah_rec _optional
+									  scheme_rel,
+									  removed_build_phases )
+	## 
+	## Return a property_list of field values for AH_REC that are derived from the
+	## Design Manager.
+	## If design phases with more than one change_driver are found, also return the
+	## value of the change_driver so a warning can be raised.
+	## If provided, Design name is obtained from SCHEME_REL and REMOVED_BUILD_PHASES,
+	## otherwise from the current active design.
+	##
+
+	values             << property_list.new()
+	used_change_driver << _unset
+	
+	_if swg_dsn_admin_engine _is _unset _orif
+	    ( active_scheme << swg_dsn_admin_engine.active_scheme ) _is _unset _orif 
+	    ( active_design << swg_dsn_admin_engine.active_design ) _is _unset 
+	_then
+		_return values
+	_endif 
+
+	rec << scheme_rel.default( active_design )
+	_if ah_rec.field(:job_design_name) _isnt _unset 
+	_then
+		values[:job_design_name ] << _self.full_design_name( rec, removed_build_phases )
+	_endif
+			
+	_if ah_rec.field(:design_id) _isnt _unset 
+	_then
+		values[:design_id] << active_scheme.id
+	_endif
+			
+	_if ah_rec.field(:change_driver) _isnt _unset 
+	_then
+		# Start Change for GED Upgrade, commented the following to set the change
+		# driver as "Unknown" always
+#		( change_driver, multiple_drivers? ) << _self.change_driver_string( rec, removed_build_phases )
+#		values[:change_driver] << change_driver
+#		_if multiple_drivers?
+#		_then
+#			used_change_driver << change_driver
+#		_endif
+		values[:change_driver] << "Unknown"
+		# End Change
+	_endif
+
+	_return values, used_change_driver
+	
+_endmethod
+$

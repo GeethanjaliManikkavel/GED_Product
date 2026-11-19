@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Using the trail" data-mc-conditions="swPrimaryUser.swOfficeUserAll" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Creating geometry using trail segments</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+ 	<param name="ALink Name" value="Creating geometry using trail segments">
+</object> -->
+                        <h1>Creating geometry using trail segments</h1>
+                        <p>You can create object geometry by entering trail segments such as lines and arcs, using the <b>Trail Segments </b>dialog box. This is useful when you need to enter data from geometry measurements rather than in the map view. Surveying and civil engineering data may be supplied on a survey plan that describes the location of features relative to each other, showing straight and curved lines annotated with measurements - a straight line has a direction and distance; an arc has a radius, angle, arc length and so on. These measurements are COGO (COordinate GeOmetry) descriptions, which you can use to recreate the features accurately. The survey plan includes references to existing locations, such as the coordinates for a control point, or a measurement to a road intersection or an existing parcel corner; you can use these references to tie the new features into your GIS database.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Entering data</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You enter data by creating a start point and defining lines and arcs, which are listed in the table in the <b>Trail Segments </b>dialog box and displayed in the map view. </p>
+                                <p>The <b>Type</b> column in the table provides information about each trail point or segment: </p>
+                                <ul class="nobullet">
+                                    <li>
+                                        <img src="../../Icons/TrailcodeStartPoint.gif" /> the start point</li>
+                                    <li>
+                                        <img src="../../Icons/TrailcodeEnd.gif" /> a line</li>
+                                    <li>
+                                        <img src="../../Icons/TrailcodeCurve.gif" /> an arc</li>
+                                </ul>
+                                <p>New segments are inserted after the selected segment.</p>
+                                <ol>
+                                    <li value="1">To open the <b>Trail Segments </b>dialog box, on the <b>Trail</b> menu, click <b>Trail Segments</b>.</li>
+                                    <li value="2">To create the first point in the trail, in the <b>Start Point</b> tab, specify the X and Y coordinates, then click <b>Insert</b>.</li>
+                                    <li class="continuation">The value that you enter is displayed in the table in the trail coordinate units, which you can set in the <b>Trail Properties</b> dialog box (see <a href="#Properties">Setting trail properties</a>).</li>
+                                    <li value="3">To create a line, in the <b>Line</b> tab, specify the length and the bearing, then click <b>Insert</b>.</li>
+                                    <ul>
+                                        <li><b>Length</b> - the length of the segment. The value that you enter is displayed in the trail length units (see <a href="#Properties">Setting trail properties</a>).</li>
+                                        <li><b>Bearing</b> - the bearing of the selected segment in quadrants, from north or south, to east or west (for example <i>N 25</i><i>°</i><i> E</i>).</li>
+                                        <li class="continuation">The angle value that you enter is displayed in degrees, minutes and seconds. To enter an angle in degrees, minutes and seconds, use <i>d</i>, <i>m</i> and <i>s</i>, or °, ' and ", for example <i>45d 12m 50s</i> or <i>45</i><i>° 12' 50"</i>. You can also enter the angle as a decimal.</li>
+                                    </ul>
+                                    <li class="continuation">To create a line in the same direction as the previous segment, leave the <b>Bearing</b> value blank.</li>
+                                    <li value="4">You can create an arc by specifying the direction plus either:</li>
+                                    <ul>
+                                        <li>length and radius </li>
+                                        <li>length and angle</li>
+                                        <li>radius and tangent</li>
+                                        <li>radius and angle </li>
+                                        <li>tangent and angle </li>
+                                    </ul>
+                                    <li class="continuation">Select the method then enter the values:</li>
+                                    <ul>
+                                        <li><b>Length</b> - the length along the arc; the value that you enter is displayed in the trail length units.</li>
+                                        <li><b>Radius</b> - the length of the arc radius.</li>
+                                        <p>
+                                            <img src="images/arc-length-radius.gif" />
+                                        </p>
+                                        <li class="continuation"><b>Tangent</b> - the length of the arc tangent, measured from the tangential point on the arc to its intersection with a line that bisects the arc angle.</li>
+                                        <p>
+                                            <img src="images/arc-tangent.gif" />
+                                        </p>
+                                        <li><b>Angle</b> - the angle of the arc; for example, 180º is a semi-circle.</li>
+                                        <li><b>Chord bearing</b> - the bearing (from north) of the line that connects the start and end point of the arc; this is optional, unless the arc originates at the start point.</li>
+                                        <p>
+                                            <img src="images/arc-chord-angle.gif" />
+                                        </p>
+                                        <li><b>Direction</b> - right or left relative to the trail.</li>
+                                    </ul>
+                                    <li class="continuation">Click <b>Insert</b>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Selecting trail points and segments</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can select a trail point or segment in the table in the <b>Trail Segments </b>dialog box: it is selected and highlighted in the map view. </p>
+                                <p>You can also use the trail navigation buttons on the toolbar in the <b>Trail Segments </b>dialog box:</p>
+                                <ul>
+                                    <li>
+                                        <img src="../../Icons/TrailPointStartbutton.gif" /> Click <b>Start Trail Point</b> to select the first point in the trail.</li>
+                                    <li>
+                                        <img src="../../Icons/TrailPointPreviousbutton.gif" /> Click <b>Previous Trail Point</b> to select the previous point in the trail. If the selected point is at the start of the trail, <b>Previous Trail Point</b> loops to the end of the trail to select the end point.</li>
+                                    <li>
+                                        <img src="../../Icons/TrailPointNextbutton.gif" /> Click <b>Next Trail Point</b> to select the next point in the trail. If the selected point is at the end of the trail, <b>Next Trail Point</b> loops to the start of the trail to select the start point.</li>
+                                    <li>
+                                        <img src="../../Icons/TrailPointEndbutton.gif" /> Click <b>End Trail Point</b> to select the last point in the trail.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Editing the entire trail</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can move the trail by moving the start point: select the start point, then in the <b>Start Point</b> tab, specify the X and Y coordinates and click <b>Update</b>. The entire trail is moved, maintaining its position relative to the start point.</p>
+                                <p>To change the angle of the entire trail, in the <b>Adjustment</b> tab, enter the adjustment angle, then click <b>Update</b>.</p>
+                                <p>To enter an angle in degrees, minutes and seconds, use <i>d</i>, <i>m</i> and <i>s</i>, or °, ' and ", for example <i>45d 12m 50s</i> or <i>45</i><i>° 12' 50"</i>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Editing trail segments</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To edit trail segments:</p>
+                                <ul>
+                                    <li>To edit an existing line segment, select it, then in the <b>Line</b> tab, specify the length and the bearing and click <b>Update</b>.</li>
+                                    <li class="continuation">To clear the trail values in the <b>Line</b> tab, click <b>Clear</b>.</li>
+                                    <li>To edit an existing arc segment, select it, then in the <b>Arc</b> tab, specify the values and click <b>Update</b>.</li>
+                                    <li class="continuation">To clear the trail values in the <b>Arc</b> tab, click <b>Clear</b>.</li>
+                                    <li>To change a line to an arc, select the line in the table, then in the <b>Arc</b> tab, specify the values and click <b>Update</b>. Similarly, to change an arc to a line, select the arc in the table, then in the <b>Line</b> tab, specify the values and click <b>Update</b>.</li>
+                                    <li>To cut or copy a trail segment, select it then on the toolbar click <b>Cut</b><img src="../../Icons/buttonCut.gif" /> or <b>Copy</b><img src="../../Icons/buttonCopy.gif" />. </li>
+                                    <li class="continuation">Alternatively, right-click in the view, then click <b>Cut</b> or <b>Copy </b>on the shortcut menu.</li>
+                                    <li class="continuation">To paste it, select the preceding segment then click <b>Paste</b><img src="../../Icons/buttonPaste.gif" />. The segment is inserted after the selected segment.</li>
+                                    <li class="continuation">Alternatively, right-click in the view, then click <b>Paste </b>on the shortcut menu.</li>
+                                    <li>To delete the selected trail point, select it then on the toolbar click <b>Clear Selected Trail Segment <img src="../../Icons/TrailClearPointbutton.gif" /></b>. With the start point selected, a message asks for confirmation that you want to clear the entire trail.</li>
+                                    <li class="continuation">To delete the entire trail, on the toolbar click <b>Clear Trail <img src="../../Icons/TrailDeletebutton.gif" /></b></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Undoing or redoing trail operations</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To undo the last change to the trail, click <b>Undo Trail</b><img src="../../Icons/TrailUndobutton.gif" />. If you clear the trail, you can then undo only one trail operation; otherwise, you can repeatedly undo the trail.</p>
+                                <p>To redo a trail operation, after using <b>Undo Trail</b>, click <b>Redo Trail</b><img src="../../Icons/TrailRedobutton.gif" />.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Properties"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Setting trail properties</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can change the trail projection, which is used to calculate trail coordinates, lengths, angles and areas, and the trail measurement type, which is used to calculate trail lengths, angles and areas.</p>
+                                <ol>
+                                    <li value="1">To set the trail projection, select the projection that you require from the list. </li>
+                                    <li value="2">To set the trail measurement type, select <b>Projected</b> or <b>Geodetic</b>:</li>
+                                    <ul>
+                                        <li>Projected values: as they would be measured on a map drawn in the current trail projection.</li>
+                                        <li>Geodetic values: as they would be measured on the curved surface of the earth. </li>
+                                        <li class="continuation">Geodetic values give more accurate measurements but do not, in general, correspond with the results from conventional 'projected' sources, such as paper maps. You cannot create trail segments in geodetic measurement type.</li>
+                                    </ul>
+                                    <li class="continuation">If the map has no projections (for example, in a map showing internal views of equipment), you cannot set the trail projection: the <b>Projection</b> list shows <i>No projection</i> and the trail measurement type is <i>planar</i>.</li>
+                                    <li value="3">To set the trail coordinate units or length units, use the <b>Trail Properties</b> dialog box: click <b>Trail Properties</b><img src="../../Icons/buttonProperties.gif" />. Alternatively, on the <b>Trail</b> menu, click <b>Trail Properties</b>.</li>
+                                </ol>
+                                <p>For information about trail properties, see <a href="TrailProperties.htm">Trail properties</a>.</p>
+                            </div>
+                        </div>
+                        <!--
+<object id="ALink1" width="0" height="0" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Trail properties">
+</object> -->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

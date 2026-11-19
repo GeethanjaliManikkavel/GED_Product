@@ -1,0 +1,605 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# Copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : apdrp_office_shape_writer
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Engine subclass exporting Smallworld geometries to shapefiles, handling custom fields, transformations, and Excel consumer reports.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex(:apdrp_office_shape_writer)
+$
+_pragma(classify_level=advanced, topic={apdrp_office_shape_writer}, usage={subclassable})
+##
+## An engine for creating Shape files from Smallworld data.
+## apdrp_office_shape_writer is extended from
+## office_shape_writer to export  customised features and fields
+## For more comments read from office_shape_writer
+
+def_slotted_exemplar (:apdrp_office_shape_writer,
+	{},
+	{:office_shape_writer}
+)
+$
+_pragma(classify_level=basic, topic={apdrp_office_shape_writer})
+apdrp_office_shape_writer.define_shared_constant(:unset_values,
+	##
+	## Unset values to use for unset markers
+	##
+
+	_block
+		_local p << property_list.new_with(
+				    :dt_int,      0,
+				    :dt_uint,     0,
+				    :dt_double,   0.0,
+				    :dt_string,   "",
+				    :dt_date,     date.new_from_components(1970,1,1,1,0,0,0,!date_time_environ!),
+				    :dt_datetime, date_time.new_from_components(1970,1,1,1,0,0,0,_false,!date_time_environ!),
+				    :dt_boolean,  "false",
+				    :dt_kleenean, "false",
+				    :dt_int64,    0,
+				    :dt_uint64,   0)
+		>> p
+	_endblock, :private)
+$
+_pragma(classify_level=basic, topic={apdrp_office_shape_writer})
+_method apdrp_office_shape_writer.gather_data_for_export(filter,an_area, db_coll, db_size ,_optional exact_count?)
+	## Method to gather geometric data for exporting as shapefiles.
+	## A_DSM is the dataset manager containing the data and FILTER is the
+	## spatial filter (from ace_control) that defines which geometries
+	## should be included in the view.
+
+	## AN_AREA is the geographic region to export. DB_COLL (dual_key_a_table)
+	## stores geometry keys by database and collection name, allowing only
+	## one geometry per collection. DB_SIZE stores the size of collections
+	## keyed by dataset and collection name.
+
+	## Returns populated DB_COLL and DB_SIZE. DB_COLL can be used with
+	## .write_files() to export shapefiles. Also returns the area bounds,
+	## which can be passed to .write_files().
+
+	## Optional parameter EXACT_COUNT? forces an exact record count based
+	## on predicate evaluation and stores it in DB_SIZE. Default is false.
+
+	_for a_geom _over filter.fast_elements()
+	_loop
+		a_db << a_geom.dd
+		coll << a_db.collections[a_geom.rwo_type]
+		a_geom_key << a_geom.key
+		
+		# Note that in the following if statement we exclude mapped
+		# geometries so we don't get double entries, one for the mapped
+		# geometry and one for the real geometry. This ensures that
+		# only the real geometry is output as shape data.
+
+		# Start Change By: Ajay
+		# Date   : 15-Apr-2014
+		# Reason :Below "if" is commented, here we are checking for mapped
+		# geometry . Instead main geometry is scanned
+
+		
+		_if _not (coll.select(predicate.interacts(a_geom_key, {an_area}))).empty?
+		_then
+			# End of change 
+			
+			_if db_coll[a_db.name, coll.name] _is _unset
+			_then
+				# The data structure used is keyed by the database name and
+				# collection name and contains a set of geometry keys. The end
+				# result is that we know all the geometry fields that have data
+				# in the area of interest and we can export those to separate
+				# shape files.
+				
+				
+				db_coll[a_db.name, coll.name] << set.new()
+			_endif
+			
+			db_coll[a_db.name, coll.name].add(a_geom_key)
+			
+			_if exact_count?.default(_false)
+			_then
+				db_size[a_db.name, coll.name] << dataset_coll.select(predicate.interacts(a_geom_key, {ip_data})).size				
+			_else
+				db_size[a_db.name, coll.name] << write_string("< ",coll.size)
+			_endif
+			
+			
+		_endif
+
+	_endloop 
+	
+	>> db_coll, db_size, an_area.bounds
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={apdrp_office_shape_writer})
+_method apdrp_office_shape_writer.write_files(db_coll,a_soc,bb,transform,ip_type,filter,_optional wrld,mapped)
+	## 
+	## Write the data out to Shape files. DB_COLL is a dual keyed
+	## collection of table names that is supplied using the method
+	## gather_data_for_export(). A_SOC is the spatial object
+	## controller from which the tables in db_coll come from. BB is
+	## a bounding box that defines the area of interest. TRANSFORM
+	## is a coordinate system transform to apply to the export.  If
+	## WORLD is supplied, then it will be used in the spatial
+	## search, rather than the current world of each dataset.
+
+	_dynamic !current_spatial_object_controller! << a_soc
+	_global created_files
+	created_files << rope.new()
+
+	sel_col <<  _unset
+	_if ip_type _is :trail _orif ip_type _is :boundary
+	_then
+		pa << pseudo_area.new_for_world(bb.as_sector_rope(),gis_program_manager.databases[:electric].world)
+
+	_elif ip_type _is :trace
+	_then
+		sel_col << hash_table.new()
+		_for a_geom _over filter.fast_elements()
+		_loop
+			db   << a_geom.dd
+			coll << db.collections[a_geom.rwo_type]
+			geom_key << a_geom.key
+
+			_for a_rwo _over bb.fast_elements()
+			_loop
+				_if a_rwo.source_collection.name = coll.name
+				_then
+					_if db_coll[db.name, coll.name] _is _unset
+					_then
+						db_coll[db.name, coll.name] << set.new()
+					_endif
+
+					db_coll[db.name, coll.name].add(geom_key)
+
+					_if sel_col.includes_key?(coll.name)
+					_then
+						sel_col[coll.name].add_last(a_rwo)
+					_else
+						sel_col[coll.name] << rope.new_with(a_rwo)
+					_endif
+				_endif
+			_endloop
+		_endloop
+	_endif
+	
+	_for key_vec, key_data _over db_coll.fast_keys_and_elements()
+	_loop
+		db   << a_soc.dataset(key_vec[1])
+		coll << db.collections[key_vec[2]]
+		
+		_if coll.responds_to?(:external_name)
+		_then
+			file_name << coll.external_name
+		_else
+			file_name << coll.an_element().external_name
+		_endif
+		
+		_local sc
+		_if ip_type _is :trace
+		_then
+			_if _not sel_col.includes_key?(coll.name)
+			_then
+				_continue
+			_endif
+			sc << sel_col[coll.name]
+		_endif
+
+		_for a_geom_key _over key_data.fast_elements()
+		_loop
+			_if ip_type _is :trail _orif ip_type _is :boundary
+			_then
+				sc << coll.select(predicate.interacts(a_geom_key,{pa}))
+			_endif
+
+			_if sc _is _unset _orif sc.empty?
+			_then
+				_continue
+			_endif
+
+			_if _not mapped.includes_key?(coll.name)
+			_then
+				_continue
+			_endif
+			max_records << 2000000
+			file_index << 1
+
+			batch_set << rope.new()
+			
+			fd_list << mapped[coll.name].copy()
+			fd_list.remove_key(a_geom_key)
+			_for rec _over sc.fast_elements()
+			_loop
+				batch_set.add_last(rec)
+				
+				_if batch_set.size >= max_records
+				_then
+					
+					#dt << date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
+					file_split_name << file_name.write_string + "_" + file_index.write_string
+					
+					_self.run(batch_set, a_geom_key, fd_list,ip_type, file_index, transform)
+					
+					file_index +<< 1
+					batch_set << rope.new()
+				_endif
+			_endloop
+			_if batch_set.size > 0
+			_then
+				dt << date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
+				#file_split_name << file_name.write_string + "_" + file_index.write_string
+				file_split_name << file_name.write_string.substitute_string(" ","_") + "_" +
+						   ip_type.write_string + "_" + dt + "_" + file_index.write_string
+				_self.run(batch_set, a_geom_key, fd_list,ip_type, file_index, transform)
+				
+			_endif
+
+		_endloop
+		
+		created_files.add(file_split_name + ".shp")
+		_self.write_prj(file_split_name,ip_type)
+	_endloop
+	
+	>> created_files
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={apdrp_office_shape_writer})
+_method apdrp_office_shape_writer.write_prj(file_name,ip_type)
+	##
+	##
+	_if .working_folder _isnt _unset
+	_then
+		prj_file << smallworld_product.get_data_file(
+				    "Reference_Projection.prj",
+				    _self.module_name,
+				    _true)
+
+		str << external_xml_input_stream.new(prj_file,:utf8,_true)
+		project_details << str.get_line()
+
+		_protect
+			final_name << file_name.write_string.substitute_string(" ","_")
+			out << external_text_output_stream.new(
+				       .working_folder + "\" + final_name + ".prj")
+			out.write(project_details)
+
+		_protection
+			_if out _isnt _unset
+			_then
+				out.close()
+			_endif
+		_endprotect
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={apdrp_office_shape_writer})
+_method apdrp_office_shape_writer.create_structure(rsd,p_list)
+	##
+	## Description: Build a rope containg all valid fields, their
+	## type and size.
+	##
+	## Parameters:rsd - a recordset descriptor
+	##
+	## Return Values:field_rope - a rope containg the filed name,
+	## field type, field size and field dcimals. Similar to what a
+	## dbf expects as a structure
+	##
+	
+	field_rope << rope.new()
+	_for a _over rsd.columns.fast_elements()
+	_loop
+		
+		field << simple_vector.new(4)
+
+		# Start Change By: Ajay
+		# Date   : 15-Apr-2014
+		# Reason : Commented to ignore the internal field name
+
+		# Added to consider the mapping field name in shape field names.
+		field[1] << p_list[a.fd.name]
+		# End of change
+		
+		field[2] << _self.type_convertion[a.type]
+		# Integer and double have implicit field length. Maybe a hashtable with type and length
+		# All other field type default to string (including dates,
+		# enums, etc)
+		_if field[2] =  ":dt_int"
+		_then
+			field[3] << 10
+			field[4] <<  0
+		_elif field[2] =  ":dt_double"
+		_then
+			field[3] << 32
+			field[4] <<  4
+		_else			
+			field[3] <<  a.length
+			field[4] <<   0			
+		_endif
+
+		# If field length is unset, then it could be a date. Just to
+		# make sure set it to an arbitrary value. Yet another horrible hack
+		#
+		_if field[3] _is _unset
+		_then
+			field[3] << 20
+		_endif
+		
+		field_rope.add_last(field)
+	_finally
+	_endloop
+	>> field_rope
+_endmethod
+$
+_pragma(classify_level=restricted, topic={apdrp_office_shape_writer})
+_method apdrp_office_shape_writer.send_structure(rsd,p_list)
+	##
+	## Description: Sends the recordset descriptor over to the acpt
+	## so to create the dbf file structure
+	##
+	## Parameters: rsd - recordset descriptor of the table
+	##
+	## Return Values: none
+	##
+	## Raises:
+	field_rope << _self.create_structure(rsd,p_list)
+	_self.put_object_vector(field_rope,_self.acpt_structure_type)
+	_self.flush()
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method apdrp_office_shape_writer.run(coll, a_geom_key,p_list, ip_type, file_index, trans)
+	##
+	## Description: Main method. Classifies the current geometry
+	## based on rwo type and geometry type and stream it to the acpt
+	##
+	## Parameters: trans     - a transform object. If unset than no
+	##                         transformation is done
+	##             coll      - a select collection containg the objects
+	##                         to be exported ordered by class
+	##                         obtain from a spatial predicate search
+	##             a_geom_key - the key i.e. name of the geometry
+	##                          field of the collection that is being processed.
+	##
+	## Return Values: none
+	##
+	write("Processing results for ", coll, ".", a_geom_key, " with ", coll.size, " records...")
+
+	# debug
+	_if coll.responds_to?(:source)
+	_then
+		tbl << coll.source
+	_else
+		#assuming the collection contains only unique rwo_type records
+		tbl << coll.an_element().source
+	_endif
+
+	coercions   << _self.figure_coercians_for(tbl)
+	# Start Change by: Ajay
+	# Date : 15-Apr-2014
+	# Reason: Modified to read the xml configuration for field to export
+
+	rsd         << recordset_descriptor.new(tbl, :field_list,p_list.keys, :coercions, coercions)
+
+	# End of change
+	
+	stream      << recordset_descriptor_stream.new(rsd, coll.read_stream())
+	sample_rec  << coll.an_element()
+	_if sample_rec _isnt _unset
+	_then
+		
+		fld         << sample_rec.geometry_fields[a_geom_key]
+		fld_name    << fld.name
+		geom_type   << fld.geom_type	
+		
+		# Transform the coll into a simple vector for performance reasons
+		#
+		
+		# Sends header information (file name and structure)
+		#
+		
+		# Unique file name. For future versions perhaps the ds and tbl
+		# name can become comments on the SHP file.
+		#
+		_if coll.responds_to?(:external_name)
+		_then
+			file_name << (coll.external_name).write_string
+		_else
+			#assuming the collection contains only unique rwo_type records
+			file_name << (coll.an_element().external_name).write_string
+		_endif
+		
+		
+		# If there is a working folder name than concatenate it. Note
+		# that if the folder doesn't exist or is not valid, the export
+		# will fail
+		#
+		_if .working_folder _isnt _unset
+		_then
+			dt << date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
+			clean_name << file_name.write_string.substitute_string(" ","_")
+			final_name << clean_name + "_" + ip_type.write_string + "_" + dt.write_string + "_" + file_index.write_string
+
+			file_name << system.pathname_from_components(final_name,.working_folder)
+			
+			
+		_endif
+		_self.send_file_name(file_name, acpt_type.short_string8)
+		_self.put_object(_self.codes[geom_type], acpt_type.int32)
+		_self.send_structure(rsd,p_list)
+		
+		# Now sends them chunk by chunk
+		#
+		current << 1
+		rwo_coll <<  rope.new(_self.chunk_size)
+		geom_coll << rope.new(_self.chunk_size)
+		
+		_for a_rec _over coll.fast_elements()
+		_loop			
+			.nobj << .nobj + 1
+
+			_if current _is  1
+			_then
+				rwo_coll.empty()
+				geom_coll.empty()
+			_endif
+			
+			_if a_rec _isnt _unset 
+			_then
+				rsd_rec << rsd.convert_records({a_rec})[1]
+				# Modify to handle the join fields to return their size
+				# Modify by Suresh Babu, HMS(15/07/2025)
+				_local cnt << 1
+				_for a_col _over rsd.columns.fast_elements()
+				_loop
+					_if a_col.fd.is_join? _andif
+					    a_rec.source_collection.field(a_col.field_name).join_type _isnt :text _andif 
+					    (a_val << a_rec.perform(a_col.field_name)) _isnt _unset _andif
+					    _not  a_val.is_kind_of?(ds_record)
+					_then
+						rsd_rec[cnt] << a_val.size.write_string					
+					_endif
+					cnt +<< 1
+				_endloop
+				# End				
+
+				# Modify to handle the asset object fields
+				# Field should be last in the required_field xml
+				# Modify by Suresh Babu, HMS(15/07/2025)
+				_if {:eo_power_xfrmr_inst,:eo_wire_segment_inst,:eo_cable_segment_inst}.eq_includes?(a_rec.source_collection.name)
+				_then
+					_if (a_asset <<  a_rec.existing_assets.an_element()) _isnt _unset _andif
+					    a_asset.specification _isnt _unset 
+					_then
+						rsd_rec[rsd_rec.size] << a_asset.specification.spec_name.write_string
+					_endif
+				_elif {:eo_service_point}.eq_includes?(a_rec.source_collection.name)
+				_then
+					_if (a_xfrmr << a_rec.transformer)_isnt _unset 
+					_then
+						rsd_rec[rsd_rec.size] << write_string(a_xfrmr.source_network_type,",",a_xfrmr.alias)
+					_endif
+				_endif
+				# End
+				
+				rwo_coll[current]  << rsd_rec
+				a_geom  << a_rec.perform(fld_name)				
+				_if a_geom _is _unset 
+				_then
+					_continue 
+				_endif
+				#write("1111111111", %tab, a_rec, %tab, a_geom, %tab, a_geom.world.coordinate_system)
+				
+				# Transform each sector as we go.
+				#trans << transform.new_converting_cs_to_cs(a_geom.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+				#	write("2222")
+				_if trans _isnt _unset
+				_then
+					secs << a_geom.sectors.deep_copy().transform_in_situ(trans).faceted( _self.faceting_tolerance)
+					new_sec_rope << sector_rope.new()
+					_for l_sectors _over secs.fast_elements()
+					_loop
+						new_sec << sector.new()
+						_for l_coords _over l_sectors.fast_elements()
+						_loop
+							x_coo << l_coords.x.as_number()
+							y_coo << l_coords.y.as_number()
+							new_coo << coordinate.new(x_coo, y_coo)
+							new_sec.add(new_coo)
+						_endloop
+						
+						new_sec_rope.add(new_sec)
+					_endloop
+				_else
+					secs << a_geom.sectors.deep_copy().faceted( _self.faceting_tolerance)
+					new_sec_rope << secs
+				_endif
+				
+				## start change on 9/10/14 to convert geometry units
+				
+				geom_coll[current] << new_sec_rope
+				
+				## end change on 9/10/14 to convert geometry units
+				
+				current +<< 1
+			_endif 
+			
+			_if current = _self.chunk_size _orif
+			    (a_rec _is _unset _andif
+			     _not rwo_coll.empty?)
+			_then
+				# Sends recs and geoms
+				#
+				
+				_self.put_object   ("continue", acpt_type.short_string8)
+				_self.send_records (rwo_coll,  rsd.acpt_record_type)
+				_self.send_geometry(geom_coll, geom_type)
+				#
+				# Process these records
+				#
+				current << 1
+				_continue
+			_endif 
+			
+			_if a_rec _is _unset
+			_then
+				_leave
+			_endif
+		_endloop 
+		
+		_if _not rwo_coll.empty? 
+		_then
+			# Sends recs and geoms
+			#
+			
+			_self.put_object   ("continue", acpt_type.short_string8)
+			_self.send_records (rwo_coll,  rsd.acpt_record_type)
+			_self.send_geometry(geom_coll, geom_type)
+		_endif 	
+		
+		_self.put_object("stop", acpt_type.short_string8)
+	_endif 
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={Office_shape_writer})
+_method apdrp_office_shape_writer.ensure_path_set()
+
+	_local exe_dir,dll_dir,p
+	
+	_for a_dir _over smallworld_product.full_resource_directories("office_shape_writer_engine")
+	_loop
+		_if a_dir.matches?("*\\base")
+		_then	
+			exe_dir << system.pathname_from_components("x86",a_dir)
+			dll_dir << system.pathname_from_components("lib\\shapelib-winbin-1.2.9",a_dir)
+			_leave
+		_endif
+	_endloop
+
+	p << system.getenv("PATH")
+	system.putenv("PATH", p + ";" + exe_dir + ";" + dll_dir)
+_endmethod
+$
+
+
+

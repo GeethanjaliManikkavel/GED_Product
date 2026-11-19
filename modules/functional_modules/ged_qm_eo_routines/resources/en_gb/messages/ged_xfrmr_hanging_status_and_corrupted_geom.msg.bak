@@ -1,0 +1,7 @@
+#% text_encoding = iso8859_1
+
+:external_name 	 GED Hanging Transformer status and Corrupted geometry
+:no_location	 Transformer Missing Location Geometry
+:hang_xfrmr	 Hanging Transformer-Pls Check
+:cable_node	 Cable Node Missing-Pls Check
+:not_connect	 Not Connected with Transformer-Pls Check

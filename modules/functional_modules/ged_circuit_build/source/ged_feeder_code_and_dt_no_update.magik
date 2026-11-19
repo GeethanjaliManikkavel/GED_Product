@@ -1,0 +1,410 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_feeder_code_and_dt_no_update
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates feeder code and dt no of
+# the circuit record.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+_pragma(classify_level=basic, topic={ged})
+def_slotted_exemplar(:ged_feeder_code_and_dt_no_update,{},{})
+
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.new()
+	## 
+	##
+	_return _clone.init()
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.init()
+	## 
+	##
+	#_super.init()
+	_return _self 
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.feeder_code_update(a_record)
+	## a_record - get the selected ciruit record
+	## To update the feeder code of the circuit record 
+	## 
+	_local feeder_code
+	_local found_alias
+	_local c_rec << _unset 
+#	_if a_record.source_collection.name _is :eo_circuit_extent
+#	_then
+#		c_rec << a_record.circuit
+#	_elif a_record.source_collection.name _is :eo_circuit_section_extent
+#	_then
+#		c_rec << a_record.circuit_section.parent_circuit
+#	_else
+	c_rec << a_record
+	#_endif
+	
+	_if c_rec _isnt _unset 
+	_then
+		_local cs_rec  << c_rec.circuit_sources.an_element()
+		_if cs_rec _is _unset 
+		_then
+			write("This ", c_rec," circuit record does not have a circuit source record.",%newline)
+			_return 
+		_endif
+		
+		_local asset_rec << cs_rec.asset
+		_if asset_rec _is _unset 
+		_then
+			write("This ", cs_rec, " circuit source record does not have an asset record.",%newline)
+			_return
+		_endif
+		
+		(feeder_code,found_alias) << _self.find_feeder_code(asset_rec)
+		_if feeder_code _is _unset
+		_then
+			_return
+		_endif
+		_self.update_circuit( c_rec, feeder_code, found_alias)
+
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.assign_feeder_code(rec)
+	## rec - asset record of the selected circuit record
+	## Traces the connected wire segment or cable segment from the
+	## rec and get their value of the feeder code field
+	## return - feeder code 
+	##
+	_local found_code << _unset
+	_local found_alias << _unset
+
+	_local queue << rope.new_with(rec)
+	_local visited << set.new_with(rec)
+	_local rec_id << _unset
+	_local attempts << 0
+	_local limit_reached? << _false
+	_local max_attempts << 20
+	
+	_if rec.responds_to?(:circuit_source_stopper) _andif 
+	    rec.circuit_source_stopper _isnt _unset 
+	_then 
+		rec_id << rec.circuit_source_stopper.eo_circuit.id
+	_endif
+	
+	_if rec_id _is _unset _then _return _unset _endif
+	
+	_loop
+		_if (attempts << attempts + 1 ) > max_attempts
+		_then
+			limit_reached? << _true
+			_leave 
+		_endif
+		
+		_if queue.empty? _then _leave _endif
+		_local current_rec << queue.remove_first()
+		_local connected << current_rec.connected_records_for_schematic_change_detection()
+		
+		_for con _over connected.fast_elements()
+		_loop
+			_if visited.includes?(con) _then _continue _endif
+			visited.add(con)
+			_local in_circuit? << _false 
+			_if con.responds_to?(:circuit_and_section)
+			_then 
+				_for l_id _over con.circuit_and_section.fast_elements() 
+				_loop
+					_if rec_id = l_id.id
+					_then
+						in_circuit? << _true
+						_leave
+					_endif
+				_endloop
+			_endif
+			_if in_circuit? _andif
+			    (con.external_name = "Cable Segment" _orif con.external_name = "Wire Segment")
+			_then
+				_if con.responds_to?(:gp_feeder_code) 
+				_then
+					
+					found_code << con.gp_feeder_code
+					found_alias << con.alias
+					_leave 
+				_endif
+			_endif
+			
+			_if con.external_name = "Connector Segment Installation"
+			_then
+				queue.add_last(con)
+			_endif
+		_endloop
+		_if found_code _isnt _unset _then _leave _endif
+	_endloop
+	
+	_if limit_reached?
+	_then
+		write("Trace stopped after ",  max_attempts, " attempts. No feeder code found within the attempt limit.")
+		_return
+	_endif
+
+	_return found_code,found_alias	
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.update_circuit(c_rec,feeder_code,found_alias)
+	## c_rec - Selected Circuit record
+	## feeder_code - connector record feeder code of asset record
+	## Update the feeder code for the certain fields of the circuit records
+
+	_for field _over c_rec.all_fields.fast_elements()
+	_loop
+		_if field.name _is :equipment _orif
+		    field.name _is :structures _orif
+		    field.name _is :line_segments _orif
+		    field.name _is :boundary_assets 
+		_then
+			val << c_rec.perform(field.name)
+			_for rec _over val.fast_elements()
+			_loop
+				_if rec.source_collection.name _is :eo_power_xfrmr_inst
+				_then
+					_try _with cond
+						rt << record_transaction.new_update(rec,property_list.new_with(
+												:gp_feeder_code1,feeder_code,
+												:alias,found_alias))
+						rt.run()
+					_when error
+						write("Error: ", cond.report_contents_string)
+						_return
+					_endtry
+
+				_elif rec.external_name = "Wire Segment" _orif
+				      rec.external_name = "Cable Segment"
+				_then
+					_try _with cond 
+						rt << record_transaction.new_update(rec,property_list.new_with(
+												:gp_feeder_code, feeder_code,
+												:alias,found_alias))
+						rt.run()
+					_when error
+						write("Error: ", cond.report_contents_string)
+						_return
+					_endtry
+				_else
+					_continue
+					## skip the record
+				_endif
+			_endloop
+		_endif
+	_endloop
+_endmethod
+$
+
+##  Traces the connected wire segment or cable segment from the
+## rec and get their value of the feeder code field
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.find_feeder_code(rec)
+	## rec - asset record of the selected circuit record
+	## checks the asset record get it feeder code
+	## 
+	_if rec.source_collection.name _is :eo_isolating_eqpt_inst
+	_then
+		_return _self.assign_feeder_code(rec)
+	_elif rec.source_collection.name _is :eo_power_xfrmr_inst
+	_then
+		cir_stopper << rec.circuit_source_stopper
+		_if cir_stopper _is _unset 
+		_then
+			write("This ", rec, " asset record does not have an circuit source record.",%newline)
+			_return
+		_endif
+		
+		l_circuit << cir_stopper.eo_circuit
+		_if l_circuit _is _unset 
+		_then
+			write("This ", cir_stopper, " circuit source record does not have an circuit record.",%newline)
+			_return
+		_endif
+		
+		up_cir << l_circuit.upstream_circuits.an_element()
+		_if up_cir _is _unset 
+		_then
+			write("This ", l_circuit, " record does not have a parent circuit record.",%newline)
+			_return
+		_endif
+		
+		cir_source << up_cir.circuit_sources.an_element()
+		_if cir_source _is _unset 
+		_then
+			write("The ", up_cir, " parent circuit record does not have a circuit source record.",%newline)
+			_return
+		_endif
+		
+		asset_rec << cir_source.asset
+		_if asset_rec _is _unset 
+		_then
+			write("This ", cir_source, " circuit source record does not have an asset record.",%newline)
+			_return
+		_endif
+		
+		_return _self.assign_feeder_code(asset_rec)
+	_endif
+_endmethod
+$
+
+
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.dt_no_update(a_record)
+	## a_record - selected circuit
+	## Update the dt no of the connected record of the asset of the
+	## selected circuit.
+	## 
+	_local c_rec
+#	_if a_record.source_collection.name _is :eo_circuit_extent
+#	_then
+#		c_rec << a_record.circuit
+#	_elif a_record.source_collection.name _is :eo_circuit_section_extent
+#	_then
+#		c_rec << a_record.circuit_section.parent_circuit
+#	_else
+	c_rec << a_record
+#	_endif
+	
+	_local transactions_to_process << rope.new()
+	
+	_if c_rec.circuit_sources.an_element() _is _unset 
+	_then
+		write("This ",c_rec, " circuit record does not have a circuit source record.",%newline)
+		_return
+	_else 
+		_local	asset_rec << c_rec.circuit_sources.an_element().asset
+		_local selected_fields << rope.new_with(:equipment, :structures, :line_segments)
+
+		_if asset_rec _is _unset 
+		_then
+			write("This ",c_rec.circuit_sources.an_element()," circuit source record does not have an asset record.",%newline)
+			_return
+		_endif
+		
+		_if asset_rec.external_name = "Transformer Installation" _andif
+		    asset_rec.device_type = "Distribution Transformer" 
+		_then
+			_for field _over selected_fields.fast_elements() 
+			_loop
+				_for rec _over c_rec.perform(field).fast_elements()
+				_loop
+#					_if asset_rec _isnt _unset _andif
+#					    asset_rec.external_name = "Transformer Installation" 
+#					_then
+						_if rec _isnt _unset _andif
+						    rec.responds_to?(:gp_dt_no)
+						_then
+							_try _with cond 
+								rt << record_transaction.new_update(rec, property_list.new_with(:gp_dt_no, asset_rec.gp_dt_no))
+								rt.run()
+							_when error
+								write("Circuit Record: ",c_rec, " Asset Record: ", asset_rec, " Connected Record ", " - ", rec, " Error: ", cond.report_contents_string)
+								_return
+							_endtry
+						_endif
+				#	_endif 
+				_endloop
+				
+			_endloop
+		_else
+			write("Circuit Record: ",c_rec,  " Asset Record: ", asset_rec, "This circuit record does not have a transformer installation as an asset.",%newline) 
+		_endif
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.update_dt_service_point(a_record)
+	## a_record - selected circuit
+	## Update the dt no of the connected record of the asset of the
+	## selected circuit.
+	## 
+	_local c_rec
+#	_if a_record.source_collection.name _is :eo_circuit_extent
+#	_then
+#		c_rec << a_record.circuit
+#	_elif a_record.source_collection.name _is :eo_circuit_section_extent
+#	_then
+#		c_rec << a_record.circuit_section.parent_circuit
+#	_else
+	c_rec << a_record
+#	_endif
+	
+	_if c_rec.circuit_sources.an_element() _is _unset 
+	_then
+		write("This ",c_rec, " circuit record does not have a circuit source record.",%newline)
+		_return 
+	_else
+		_local	asset_rec << c_rec.circuit_sources.an_element().asset
+
+		_if asset_rec _is _unset 
+		_then
+			write("This ", c_rec.circuit_sources.an_element(), " circuit source record does not have an asset record.",%newline)
+			_return
+		_endif
+		
+		_if asset_rec.external_name = "Transformer Installation" _andif
+		    asset_rec.device_type = "Distribution Transformer" 
+		_then
+			_local l_pred << c_rec.equipment.select(predicate.eq(:external_name,"Service Point"))
+			
+			_for a_sp _over l_pred.fast_elements()
+			_loop
+				_try _with cond 
+					rt << record_transaction.new_update(a_sp,
+									    property_list.new_with(
+										    :transformer, asset_rec))
+					rt.run()
+					
+				_when error
+					write("Circuit Record: ",c_rec, "Asset Record: ", asset_rec, "Service Point Record", " - ", a_sp, "Error: ", cond.report_contents_string)
+					_return
+				_endtry
+			_endloop
+		_endif
+	_endif 
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged})
+_method ged_feeder_code_and_dt_no_update.run_update(a_record)
+	## 
+	## 
+#	l_ds << gis_program_manager.databases[:electric]
+#	l_ckt_coll << l_ds.collection(:eo_circuit)
+#	l_ckt << l_ckt_coll.select(predicate.eq(:id,a_record)).an_element()
+	l_ckt << a_record
+	_if l_ckt _isnt _unset 
+	_then
+		_self.dt_no_update(l_ckt)
+		_self.update_dt_service_point(l_ckt)
+		_self.feeder_code_update(l_ckt)
+	_endif
+	
+_endmethod
+$

@@ -1,0 +1,114 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : pseudo_field_type_enumerator
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : To define
+# pseudo_field_type_enumerator class.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, usage={redefinable})
+def_slotted_exemplar(:pseudo_field_type_enumerator,
+		     {
+			     {:db_name, _unset, :writable},
+			     {:enum_name, _unset, :writable},
+			     {:domain_values, _unset, :writable},
+			     {:domain_type, _unset, :writable},
+			     {:domain_size, _unset, :writable}
+		     })
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type_enumerator.new(dname, ename)
+	# -------------------------------------------------------
+	## 
+	## Description:
+	## 
+	## Arguments:
+	## 
+	## Return:
+
+	>> _clone.init(dname, ename)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type_enumerator.init(dname, ename)
+	# -------------------------------------------------------
+	## 
+	## Description:
+	## 
+	## Arguments:
+	## 
+	## Return:
+	## 
+	.db_name << dname
+	.enum_name << ename
+	_self.realise()
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type_enumerator.realise()
+	# -------------------------------------------------------
+	## 
+	## Description:
+	## 
+	## Arguments:
+	## 
+	## Return:
+	## 
+
+	_if .domain_values _isnt _unset 
+	_then
+		_return 
+	_endif
+	
+	_if (db << gis_program_manager.databases[.db_name]) _isnt _unset
+	_then
+		etype << db.get_field_type(.enum_name)
+		vals  << etype.enumerator.sorted_values
+		max_size << vals.reduce(_proc(ms, val) >> val.size.max(ms) _endproc, 0)
+
+		.domain_values << vals
+		.domain_type << :ds_char16_vec
+		.domain_size << max_size
+	_endif
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type_enumerator.is_string?
+
+	_self.realise()
+	
+	_return _true 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_type_enumerator.sorted_values
+
+	_self.realise()
+
+	_return .domain_values
+	
+_endmethod
+$

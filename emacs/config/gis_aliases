@@ -1,0 +1,11 @@
+
+emacs:
+	EMACSROOT	= %SW_WHICH_GIS_ALIAS_PARENT_DIR%
+	title		= GNU Emacs 23.3
+	program		= %EMACSROOT%\bin\runemacs.exe
+	icon_file	= %SW_WHICH_GIS_ALIAS_PARENT_DIR%\bin\runemacs.exe
+	log_file	= nul:
+	product		= emacs
+	EMACSLOADPATH	= %EMACSROOT%\site-lisp;%EMACSROOT%\lisp;%EMACSROOT%\leim
+	PATH		= %PATH%;%EMACSROOT%\bin
+	HOME		= %HOMEDRIVE%%HOMEPATH%

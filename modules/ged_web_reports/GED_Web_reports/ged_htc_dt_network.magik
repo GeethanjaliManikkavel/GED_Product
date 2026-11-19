@@ -1,0 +1,351 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+def_slotted_exemplar(:GED_htc_dt_network,
+	{
+		{:ev,_unset},
+		{:a_power,_unset},
+		{:a_sub,_unset},
+		{:a_iso_eqp,_unset},
+		{:a_capacity,_unset},
+		{:alt_trunkfeeder,_unset},
+		{:alt_subfeeder,_unset}
+	},{ :engine_model }
+)
+$
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_htcdts()
+	## 
+	##
+
+	write("GED_htc_dt_network")
+	write("+++ Start Time +++",date_time.now())
+	.ev << gis_program_manager.cached_dataset(:electric)
+	.a_power <<  .ev.collection(:eo_power_xfrmr_inst)
+	.a_sub << .ev.collection(:sub_substation)
+	.a_iso_eqp << .ev.collection(:eo_isolating_eqpt_inst)
+	a_htcdt<<.a_power.select(predicate.eq(:device_type,"Distribution Transformer") _and predicate.eq(:gp_usage,"HTC"))
+	
+	_protect
+		_try _with cond
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Htc_dtc_feeder_report")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Htc_dtc_feeder_report")
+			_endif
+			
+			file_name << "\\gis-dev\Development\GED_Reports\GED_Web_Reports\Htc_dtc_feeder_report\GED_htc_dt_network.csv"
+			l_strm<<external_text_output_stream.new(file_name)
+			l_strm.write("DT NO",",","DT Usage",",","Capacity",",","Status",",","Installation Id",",","Trunk Feeder",",","Sub Feeder",",","Alternative Trunk Feeder",",","Alternative Sub Feeder")
+
+			_dynamic !print_float_precision!
+			!print_float_precision!<<10
+			
+			##taking distribution transforemers of htc usage
+			
+			_for a_htcdt_loop _over a_htcdt.fast_elements()   
+			_loop
+				_self.get_trnk_sub_feeders(a_htcdt_loop,l_strm)
+			_endloop
+		_when error
+			l_strm.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		l_strm.close()
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_trnk_sub_feeders(a_htcdt_loop,l_strm)
+	## 
+	## 
+	l_strm.newline()
+
+	dt_no << a_htcdt_loop.gp_dt_no.default("--").write_string
+	dt_usage << a_htcdt_loop.gp_usage.default("--").write_string.substitute_string(",","|")
+	dt_gis_id << a_htcdt_loop.id.default("--").write_string
+	dt_status << a_htcdt_loop.status.default("--").write_string
+	dt_capacity_value << "--"
+
+	dt_asset << a_htcdt_loop.existing_assets.an_element()
+
+	_if dt_asset _isnt _unset
+		_then
+			dt_capacity<<dt_asset.rated_apparent_power
+			_if dt_capacity _isnt _unset 
+			_then
+				dt_capacity_value << dt_capacity.value.write_string + "kVA"
+			_endif 
+		_endif
+	
+	
+		l_strm.write(dt_no,",",dt_usage,",",dt_capacity_value,",",dt_status,",",dt_gis_id,",")
+		
+
+
+	## tracing to get connected wire segment or cable segment	
+	
+	_if a_htcdt_loop.source_location _isnt _unset
+	_then	
+		stop_preds << equality_hash_table.new_with(:eo_wire_segment_inst,{predicate.ne(:gp_conductor_type,"Jumper")},:eo_cable_segment_inst,{predicate})
+			
+		start_node << a_htcdt_loop.source_location.node
+		nfw << eo_trace_engine.new()
+		a_state << property_list.new()
+		a_state[:phasing] << "RYB"
+		a_state[:direction] << :upstream
+		a_state[:network_state] << :current
+		nfw.notify_others << _false 
+		nfw.parameters[:mounting] << :all
+		nfw.parameters[:network_state] << :current
+		nfw.parameters[:obey_normal_status?] << _true
+		nfw.parameters[:nominal_voltage] << :all
+		nfw.parameters[:work_order_number] << :all 
+		nfw.parameters[:state] << a_state
+		nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+		nfw.parameters[:via_node_rwo?] << _false
+		nfw.parameters[:phasing] << "RYB"
+		nfw.parameters[:network_id ] << :all
+		nfw.parameters[:manifolds] << {:elec_dist_primary,:elec_dist_secondary}
+		a_state[:manifolds] << {:elec_dist_primary,:elec_dist_secondary }
+		nfw.parameters[:start_node] << start_node
+		nfw.parameters[:stop_predicates] << stop_preds
+		nfw.parameters[:direction] << :upstream
+		nfw.launch_trace()
+		_if nfw _isnt _unset
+		_then
+			a_jumper_col<< nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_wire_segment_inst)_and predicate.eq(:tp_conductor_type,"Jumper")).an_element()
+			a_jumper_col<< nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_wire_segment_inst)).an_element()
+								   
+			_if a_jumper_col _is _unset
+			_then
+				_self.get_cable_tfsf(nfw,l_strm)
+			_else
+				_self.get_wire_tfsf(a_jumper_col,l_strm)
+			_endif
+		_endif
+	_else
+		l_strm.write("No geometry",",","No geometry",",")
+	
+	_endif
+
+	##to find alternative trunk and sub feeders
+	
+	_self.get_alt_trnk_sub_feeders(nfw,l_strm)
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_cable_tfsf(nfw,l_strm)
+	## 
+	## getting all the isolating equpiment inst
+	
+	a_iso_eqp_in_trace << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+
+	##to check the a_iso_eqp_in_trace is empty or not
+	
+	_if a_iso_eqp_in_trace.an_element() _isnt _unset
+	_then
+		_for a_iso_eqp_in_trace_loop _over a_iso_eqp_in_trace.fast_elements()
+		_loop
+			## Finding all connected geometry like of wire or cable
+			
+			a_cable<<a_iso_eqp_in_trace_loop.all_connected_like({eo_cable_segment_inst,eo_wire_segment_inst}).an_element()
+			
+			_if a_cable _isnt _unset
+			_then
+				_if a_iso_eqp_in_trace_loop.connector.first_node = a_cable.route.last_node
+				_then
+					trunkfeeder<< a_cable.name.default("--").write_string.substitute_string(",","|")+ ","
+					subfeeder<< a_cable.alias.default("--").write_string.substitute_string(",","|")+","
+					
+					## reporting trunk and sub feeders
+					
+					l_strm.write(trunkfeeder,subfeeder)
+					
+				_endif			
+			_endif
+		_endloop
+	_else		
+		l_strm.write("No isolating equipments",",","No isolating equipments",",")
+	
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_wire_tfsf(a_jumper_col,l_strm)
+	## 
+	## Finding all connected geometry like of wire segment
+	
+	a_wire<<a_jumper_col.all_connected_like({eo_wire_segment_inst,eo_cable_segment_inst}).an_element()
+				
+	## to remove equality_sets which are unset
+			
+	_if a_wire _isnt _unset
+	_then	 
+		## to get incoming cables by using first node of iso and last node of wire/cable
+		
+		trunkfeeder<< a_wire.name.default("--").write_string.substitute_string(",","|")+ ","
+		subfeeder<< a_wire.alias.default("--").write_string.substitute_string(",","|")+ ","
+		
+		## reporting trunk and sub feeders
+		
+		l_strm.write(trunkfeeder,subfeeder)
+		
+	_else
+		l_strm.write("No cable or wire segment",",","no cable or wire segment",",")
+		
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_alt_trnk_sub_feeders(nfw,l_strm)
+	## 
+	## getting connector_segment_installation from trace
+	_if nfw _isnt _unset
+	_then
+		a_ctr_seg_ist_in_trace << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_connector_segment_inst)).an_element()
+
+		_if a_ctr_seg_ist_in_trace _isnt _unset
+		_then
+
+			#find all connected like isolating_eqpt_installation
+
+			a_iso_cnt_to_ctr<<a_ctr_seg_ist_in_trace.all_connected_like({eo_isolating_eqpt_inst})
+			
+			_for a_iso_cnt_to_ctr_loop _over a_iso_cnt_to_ctr.fast_elements()
+			_loop		
+				
+				##taking iso of open type
+				
+				_if a_iso_cnt_to_ctr_loop.normal_status = "Open"
+				_then			
+					##getting cnt assts to find wire or connector segment
+					
+					a_ast_cnt_to_iso<<a_iso_cnt_to_ctr_loop.connector.all_connected_geometry()
+					
+					_for a_ast_cnt_to_iso_loop _over a_ast_cnt_to_iso.fast_elements()
+					_loop
+						_if a_ast_cnt_to_iso_loop.rwo_type _is (:eo_cable_segment_inst) _orif a_ast_cnt_to_iso_loop.rwo_type _is (:eo_wire_segment_inst)
+						_then
+							a_alt_cable<<a_ast_cnt_to_iso_loop.rwo
+							
+							 _self.get_cable_alt_tfsf(a_iso_cnt_to_ctr_loop,a_alt_cable,l_strm)
+							
+						_elif a_ast_cnt_to_iso_loop.rwo_type _is (:eo_connector_segment_inst)
+						_then
+							_if a_ast_cnt_to_iso_loop.rwo.id <> a_ctr_seg_ist_in_trace.id
+							_then
+								a_ctr_seg_ist<<a_ast_cnt_to_iso_loop.rwo
+								
+								_self.do_trace_to_ctr(a_iso_cnt_to_ctr_loop,l_strm)
+							_endif
+						_endif
+					_endloop
+					
+				_endif
+			_endloop
+		_else
+			l_strm.write("--",",","--")
+		_endif
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.get_cable_alt_tfsf(a_iso_cnt_to_ctr_loop,a_alt_cable,l_strm)
+	## 
+	## 
+	_if a_iso_cnt_to_ctr_loop.connector.first_node = a_alt_cable.route.last_node
+	_then
+		## reporting alternative trunk and sub feeders
+		
+		.alt_trunkfeeder<< a_alt_cable.name.default("--").write_string.substitute_string(",","|")+ ","
+		.alt_subfeeder<< a_alt_cable.alias.default("--").write_string.substitute_string(",","|")+ ","
+
+		l_strm.write(.alt_trunkfeeder,.alt_subfeeder)
+		
+	_else
+		l_strm.write("No matching cable",",","No matching cable")
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={htcdtlatest})
+_method GED_htc_dt_network.do_trace_to_ctr(a_iso_cnt_to_ctr_loop,l_strm)
+	## 
+	## tracing connector segment installation to get cable
+
+	stop_preds << equality_hash_table.new_with(:eo_wire_segment_inst,{predicate.ne(:gp_conductor_type,"Jumper")},:eo_cable_segment_inst,{predicate})
+#	stop_preds << equality_hash_table.new_with(:eo_wire_segment_inst,:eo_cable_segment_inst,{predicate})
+	start_node << a_iso_cnt_to_ctr_loop.connector.first_node
+	nfw << eo_trace_engine.new()
+	a_state << property_list.new()
+	a_state[:phasing] << "RYB"
+	a_state[:direction] << :upstream
+	a_state[:network_state] << :current
+	nfw.notify_others << _false 
+	nfw.parameters[:mounting] << :all
+	nfw.parameters[:network_state] << :current
+	nfw.parameters[:obey_normal_status?] << _true
+	nfw.parameters[:nominal_voltage] << :all
+	nfw.parameters[:work_order_number] << :all 
+	nfw.parameters[:state] << a_state
+	nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+	nfw.parameters[:via_node_rwo?] << _false
+	nfw.parameters[:phasing] << "RYB"
+	nfw.parameters[:network_id ] << :all
+	nfw.parameters[:manifolds] << {:elec_dist_primary,:elec_dist_secondary}
+	a_state[:manifolds] << {:elec_dist_primary,:elec_dist_secondary }
+	nfw.parameters[:start_node] << start_node
+	nfw.parameters[:stop_predicates] << stop_preds
+	nfw.parameters[:direction] << :upstream
+	nfw.launch_trace()
+	_if nfw _isnt _unset
+	_then
+		a_alt_cable_in_trace2 << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_wire_segment_inst) _or predicate.eq(:rwo_type,:eo_cable_segment_inst)).an_element()
+		
+		_if a_alt_cable_in_trace2 _is _unset
+		_then
+			a_iso_eqp_in_trace2 << nfw.result_rwo_set().select(predicate.eq(:rwo_type,:eo_isolating_eqpt_inst))
+
+			_if a_iso_eqp_in_trace2.an_element() _isnt _unset
+			_then
+				_for a_iso_eqp_in_trace2_loop _over a_iso_eqp_in_trace2.fast_elements()
+				_loop
+					## Finding all connected geometry like of wire or cable
+					
+					a_alt_cable<<a_iso_eqp_in_trace2_loop.all_connected_like({eo_cable_segment_inst,eo_wire_segment_inst}).an_element()
+					_if a_alt_cable _isnt _unset
+					_then
+						_if a_iso_eqp_in_trace2_loop.connector.first_node = a_alt_cable.route.last_node
+						_then
+							.alt_trunkfeeder<< a_alt_cable.name.default("--").write_string.substitute_string(",","|")+ ","
+							.alt_subfeeder<< a_alt_cable.alias.default("--").write_string.substitute_string(",","|")+ ","
+							
+							l_strm.write(.alt_trunkfeeder,.alt_subfeeder)
+						
+						_else
+							l_strm.write("No matching cable",",","No matching cable")
+							
+						_endif			
+					_endif
+				_endloop
+			_else
+				l_strm.write("--",",","--")
+			_endif
+		_endif				
+	_endif	
+	
+_endmethod
+$

@@ -1,0 +1,296 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : eo_line_segment_inst
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : To define eo_line_segment_inst fields
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.material
+	## 
+	##
+
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.material
+	_else
+		_return 		
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.cbcdsize
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.size_val
+	_else
+		_return 		
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.spec_name
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.spec_name
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.obsolete
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.obsolete
+	_else
+		_return _false 		
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.lv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.lv
+	_else
+		_return _false 			
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.mv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.mv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.hv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.hv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.ehv
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.ehv
+	_else
+		_return _false 			
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.sub
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.sub
+	_else
+		_return _false 		
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.real_spec
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.real_spec
+	_else
+		_return _false 	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.phase
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.phase
+	_else
+		_return _self.message(:ryb)	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.date_manufactured
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_manufactured.write_string
+	_else
+		_return date.now().write_string
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.date_acquired
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.date_acquired.write_string
+	_else
+		_return date.now().write_string	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.abandoned
+	## 
+	## 
+	_if (phs << _self.existing_phases.an_element()) _isnt _unset 
+	_then
+		_return phs.abandoned
+	_else
+		_return _false
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_line_segment_inst.equip_id
+	## 
+	## 
+	_if (phs << _self.existing_phases.an_element()) _isnt _unset 
+	_then
+		_return phs.equipment_id
+	_else
+		_return 
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.bustype
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_bus_conductor_type
+	_else
+		_return _self.message(:unknown)
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.cond_type
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_conductor_type
+	_else
+		_return _self.message(:unknown)
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.ratedcur
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_rated_current
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.bus_cat
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_bus_category
+	_else
+		_return _self.message(:unknown)
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.feedername
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset 
+	_then
+		_return asst.cseb_feeder_name
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.dtype_spec
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.device_type
+	_else
+		_return _self.message(:unknown)	
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_connector_segment_inst.abandoned
+	## 
+	## 
+	_if (phs << _self.existing_phases.an_element()) _isnt _unset 
+	_then
+		_return phs.abandoned
+	_else
+		_return _false
+	_endif
+_endmethod
+$
+

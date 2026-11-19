@@ -1,0 +1,202 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+def_slotted_exemplar(:ged_streetlight_pole_mis_engine,{
+                        {:ed_view, _unset},
+			{:lb_view, _unset}
+		     },
+		     :engine_model)
+		     
+$
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.new()
+	#
+	#
+	_return _self.init()
+_endmethod
+$ 
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.init()
+	#
+	#
+	_super.init()
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	.lb_view << gis_program_manager.cached_dataset(:land)
+	
+	_return _self
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+ged_streetlight_pole_mis_engine.define_shared_constant(:sv_buffer_dist,
+							 {10,20,50},
+							 :public)
+$
+
+
+
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.execute()
+
+	_protect
+		_try _with cond	
+			write("ged_streetlight_pole_mis_engine")
+			write("+++ Start Time +++",date_time.now())
+			
+			zone_coll << gis_program_manager.databases[:land].collection(:sub_division_boundary)
+			
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_detailed")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_detailed")
+			_endif
+			
+			s_file_name_con << "\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_detailed\slp_mis_consolidated.csv"
+			a_file_con << external_text_output_stream.new(s_file_name_con)
+
+			a_file_con.write("GIS ID",",","POLE NO",",","SECOND_POLE_NO",",","THIRD_POLE_NO",",","FOURTH_POLE_NO",",","WARD No",",","ZONE NO",",","HOUSE NO",",","SECTOR/PHASE/BLOCK",",","SUB LOCALITY",",","MASTER AREA",",","MATERIAL",",","TYPE OF STREET LIGHT",",","FITTING DETAILS",",","TOTAL WATTAGE",",","STREET LIGHT OWNING AGENCY",",","OBJECT TYPE")
+			
+			a_file_con.newline()
+
+			_for i_zone _over zone_coll.elements()
+			_loop
+
+				_self.stret_light_pole(i_zone.gp_sub_division_no.write_string,a_file_con)
+			_endloop
+		_when
+			a_file_con.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		a_file_con.close()
+	_endprotect 
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod 
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.stret_light_pole(zone_code,a_file_con)
+	#
+	#
+	pole_col<<.ed_view.collection(:ed_pole)
+
+	pole_zone << pole_col.select(predicate.eq( :gp_sub_division_number,zone_code))
+slp<< pole_zone.select(predicate.eq(:usage,"Street Light Pole"))
+
+pred_2<<predicate.ne(:gp_pole_type, "Semi high mast")
+
+pred_3<<predicate.ne(:gp_pole_type, "High mast")
+
+slp_col<<slp.select(pred_2 _or  pred_3)
+
+all_slp_poles << rope.new()
+all_slp_poles.add_all_last(slp_col)
+
+write("+++  +++",all_slp_poles.add(slp_col))
+
+
+	_protect
+		s_file_name << "\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_pole_report_detailed\"+zone_code+".csv"
+		a_file << external_text_output_stream.new(s_file_name)
+		a_file.write("GIS ID",",","POLE NO",",","SECOND_POLE_NO",",","THIRD_POLE_NO",",","FOURTH_POLE_NO",",","ZONE NO",",","HOUSE NO",",","SECTOR/PHASE/BLOCK",",","SUB LOCALITY",",","MASTER AREA",",","MATERIAL",",","TYPE OF STREET LIGHT",",","FITTING DETAILS",",","TOTAL WATTAGE",",","STREET LIGHT OWNING AGENCY",",","OBJECT TYPE")
+		a_file.newline()
+
+	
+
+		_for a_slp _over slp_col.fast_elements()
+		_loop
+		
+			
+			s_house_no << _unset
+			s_sector << _unset
+			s_sub_locality<< _unset
+			s_master_area << _unset
+			s_slp_type << _unset
+			s_wattage << _unset
+			s_2nd_pole_no << _unset
+			s_3rd_pole_no << _unset
+			s_4th_pole_no << _unset
+			
+		
+			a_building << _self.get_nearest_building(a_slp)
+
+                           _if a_building _isnt _unset _then
+				s_house_no << a_building.plot_no
+				s_sector << a_building.block_plot
+				s_sub_locality << a_building.sub_locality1 
+				s_master_area << a_building.locality
+                             
+			   _endif
+
+id << a_slp.id
+num << a_slp.number.default("--").write_string
+sec_pole << a_slp.gp_second_pole_no.default("--").write_string.substitute_string(",","|")
+thir_po << a_slp.gp_third_pole_no.default("--").write_string.substitute_string(",","|")
+#tp_wa << a_slp.gp_ward_no.default("--").write_string.substitute_string(",","|")
+
+tp_zo << a_slp.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+
+met << a_slp.material.default("--").write_string.substitute_string(",","|")
+type << a_slp.gp_type_of_streetlight.default("--").write_string.substitute_string(",","|")
+ ty_in << a_slp.gp_type_of_pole.default("--").write_string.substitute_string(",","|")
+
+ tp_fitt_de << a_slp.gp_no_of_st_lt_fittings.default("--").write_string.substitute_string(",","|")
+
+ to_wa << a_slp.gp_total_wattage.default("--").write_string.substitute_string(",","|")
+ #pole_ow << a_slp.gp_st_pole_owning_agency.default("--").write_string.substitute_string(",","|")
+
+
+ho_no << s_house_no.default("--").write_string.substitute_string(",","|")
+sec << s_sector.default("--").write_string.substitute_string(",","|")
+loc << s_sub_locality.default("--").write_string.substitute_string(",","|")
+mas <<s_master_area.default("--").write_string.substitute_string(",","|")
+
+a_file.write(id,",",num,",",sec_pole,",",thir_po,",",a_slp.gp_fourth_pole_no.default("--"),",",tp_zo,",",ho_no,",",sec,",",loc,",",mas,",",me,",",type,",",tp_fitt_de,",",to_wa,",",ty_in)
+a_file.newline()
+
+a_file_con.write(id,",",num,",",sec_pole,",",thir_po,",",a_slp.gp_fourth_pole_no.default("--"),",",tp_zo,",",ho_no,",",sec,",",loc,",",mas,",",me,",",type,",",tp_fitt_de,",",to_wa,",",ty_in)
+
+a_file_con.newline()
+
+			
+		_endloop 
+
+	_protection
+		
+			a_file.close()
+			
+	_endprotect 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.get_nearest_building(a_slp)
+	#
+	#
+	a_building << _unset
+
+	_if a_slp.location _is _unset _then
+		_return a_building
+	_endif
+	
+	building_col << .lb_view.collections[:building]
+	
+	_for i_dist _over _self.sv_buffer_dist.fast_elements()
+	_loop
+		b_area << a_slp.location.coord.buffer(i_dist * 1000)
+		ps_area << pseudo_area.new_with(b_area)
+		ps_area.world << .lb_view.world
+
+		pred_1 << predicate.interacts(:building_area, ps_area)
+		a_building << building_col.select(pred_1).an_element()
+		_if a_building _isnt _unset _then
+			_leave
+		_endif 
+	_endloop
+	_return a_building
+_endmethod
+$
+

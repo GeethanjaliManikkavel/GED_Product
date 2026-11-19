@@ -1,0 +1,536 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_power_xfrmr_inst
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : updtae field of power transformer
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.percenload
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_percentage_loading
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.vol_maxtap
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_voltage_at_max_tap
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.vol_mintap
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_voltage_at_min_tap
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.weight_oil
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_weight_of_oil
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.oil_qty
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_oil_quantity
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.tot_weight
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_total_weight
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.wcw_kg
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_weight_core_and_winding
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.r_hvcurfc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_rated_hv_current_fc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.r_hvcurnc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_rated_hv_current_nc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.r_lvcurfc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_rated_lv_current_fc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.r_lvcurnc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_rated_lv_current_nc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.nooffans
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_number_of_fans
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.amb_temp
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_ambient_temp
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.assetid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.asset_id
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.mfg_year
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+	_return asst.date_manufactured.write_string
+	_else
+		_return date.now().write_string
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.comm_date
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.date_acquired.write_string
+	_else
+		_return date.now().write_string
+		
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.pt_sno
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.serial_number
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.inst_date
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_installation_date.write_string
+	_else
+		_return date.now().write_string	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.make
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.manufacturer
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.dtype
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.device_type
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.type
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_dis_type
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.sapequipid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_sap_equipment_id
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.supplier
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_supplier
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.poleno
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_pole_number
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.trid
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_tr_id
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.capacity
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_capacity
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.noloadloss
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.no_load_loss
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.f_loadloss
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.full_load_loss
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.impedence
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.impedance
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.coolingtyp
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_cooling_type
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.insmedium
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_insulation_medium
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.neu_earth
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cesb_neutral_earthing
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.volt_ratio
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_voltage_ratio
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.trratingfc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_transformer_rating_fc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.trratingnc
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_transformer_rating_nc
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.oil_presys
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.cseb_oil_preservation_system
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.kvarrating
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset _andif (spec << asst.specification) _isnt _unset 
+	_then
+		_return spec.rated_apparent_power
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.nooftaps
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_number_of_taps
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.wcw_kg
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_weight_core_and_winding
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.tot_weight
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_total_weight
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.nortappos
+	## 
+	## 
+	_if (asst << _self.existing_assets.an_element()) _isnt _unset
+	_then
+		_return asst.cseb_normal_tap_position
+	_else
+		_return ""	
+	_endif 
+_endmethod
+$
+
+
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method eo_power_xfrmr_inst.getdtcjoin
+	## 
+	##
+	_if _self.cseb_dtc _isnt _unset _then 
+		dtc_asst << _self.cseb_dtc.id.write_string
+	_else
+		dtc_asst << "unset"
+	_endif 
+	
+	_return dtc_asst
+	
+_endmethod
+$

@@ -1,0 +1,674 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : ged_pole_insertion_tool
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : For Migratin Pole data from csv file to Smallworld
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+remex( :ged_pole_insertion_tool )
+$
+_pragma(classify_level=advanced, topic={GED})
+def_slotted_exemplar(:ged_pole_insertion_tool,
+	## 
+	## 
+	## 
+	{
+		{ :gui_items,_unset }
+	},
+	{ :engine_model })
+$
+
+_pragma(classify_level=advanced, topic={GED})
+## The various consumer types this plugin consumes.
+ged_pole_insertion_tool.define_shared_constant( :databus_consumer_data_types,
+	{       		
+		:map_properties
+	},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant( :databus_producer_data_types,
+	{ :plotting_post_render_sets,
+	  :post_render_sets,
+	  :goto_request,
+	  :geometry_to_draw, 
+	  :geometry_to_undraw }, 
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:input_file_format,
+	## 
+	## 
+	##
+	"*.csv",
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_variable(:c_circle,
+	## 
+	##
+	rope.new_with("NORTH", "No Record Available", "SOUTH"),
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:sub_division_number,
+	## 
+	##
+	{"I", "II", "III", "IV", "No Record Available", "Unknown", "V", "VI"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:division_number,
+	## 
+	##
+	{"I", "II", "III", "IV", "IX", "No Record Available", "Unknown", "V", "VI", "VII", "VIII", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:division_name,
+	## 
+	##
+	{"BICHOLIM", "CURCHOREM", "MAPUSA", "MARGAO", "PANJIM", "PONDA", "SANVORDEM", "VASCO", "VERNA"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:town,
+	## 
+	##
+	{"MAPUSA", "MARGAO", "MARMAGAO", "No Record Available", "PANJIM"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:network_arrangement,
+	## 
+	##
+	{"Delta", "Horizontal", "Mixed", "No Record Available", "Others", "Vertical"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:voltage_level,
+	## 
+	##
+	{"11 KV AB Cable Pole", "11KV", "220V", "240V", "33KV", "440V", "6.35KV", "6.6KV"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:status,
+	## 
+	##
+	{"Abandoned", "Existing", "In Store", "Inactive", "Proposed Abandon", "Proposed Install", "Proposed Relocate", "Proposed Remove", "Proposed Replace", "Removed", "Temporary"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:pole_type,
+	## 
+	##
+	{"1 Arm", "2 Arm", "3 Arm", "4 Arm", "High Mast", "No Record Available"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:pole_assembly,
+	## 
+	##
+	{"Double Pole", "Eight Pole", "Five Pole", "Four Pole", "Fourteen Pole", "Nine Pole", "No Record Available", "Seven Pole", "Single Pole", "Six Pole", "Ten Pole", "Tri Pole", "Twelve Pole", "Twenty Pole", "Two Pole"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:owner_name,
+	## 
+	##
+	{"Electric Utility", "GED", "Customer", "Cable Company", "Telephone Company", "Unknown"},
+	:public )
+$
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:material,
+	## 
+	##
+	{"Aluminum", "Angle Iron", "Concrete", "Fiberglass", "GI Octagonal", "No Record Available", "Others", "PCC", "RCC", "RSJOIST", "Rail", "Steel", "Steel tubular", "Unknown", "Wood"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:usage,
+	## 
+	##
+	{"AB Cable Pole", "EHT Pole", "EHT+HT Pole", "EHT+HT+SL Pole", "EHT+LT Pole", "EHT+LT+SL Pole", "EHT+SL Pole", "EHV Pole", "Guy Stub", "HT Pole", "HT+DT Pole", "HT+LT Pole", "HT+LT+SL Pole", "HT+SL Pole", "HVDS Pole", "LT Pole", "LT+SL Pole", "No Record Available", "Private Light", "Push Pole", "SL Pole", "Secondary", "Street Light Pole", "Unknown", "Wall Bracket"},
+	:public )
+$
+
+## Changes by geethanjali
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:owner_type,
+	## 
+	##
+	{"Company Owned", "Customer Owned", "Foreign Owned", "No Record Available", "Unknown"},
+	:public )
+$
+
+
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:class,
+	## 
+	##
+	{"0","1","2","3","4","5","6","H1","H2","H3","H4","Unknown"},
+	:public )
+$
+## end
+_pragma(classify_level=advanced, topic={GED})
+ged_pole_insertion_tool.define_shared_constant(:height,
+	## 
+	##
+	{"100 Feet", "105 Feet", "110 Feet", "115 Feet", "120 Feet", "125 Feet", "130 Feet", "135 Feet", "25 Feet", "30 Feet", "35 Feet", "40 Feet", "45 Feet", "50 Feet", "55 Feet", "60 Feet", "65 Feet", "70 Feet", "75 Feet", "80 Feet", "85 Feet", "90 Feet", "95 Feet", "20 Feet","23 Feet","26 Feet","28 Feet", "36 Feet","No Record Available", "Unknown"},
+	:public )
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.new()
+	## 
+	## Description   : Creating Instance
+	## Arguments     : <None>
+	## Returns       : Initialization method
+	##
+	
+	>>_clone.init()
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.init()
+	## 
+	## Description   : Initializing the default values
+	## Arguments     : <None>
+	## Returns       : Returns _self
+	##
+	
+	_super.init()
+
+	.gui_items << hash_table.new()
+	.gui_items[:module_dir] << sw_module_manager.module(:ged_pole_insertion_tool).full_directory
+	.gui_items[:geom] << rope.new()
+	
+	>>_self
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.activate_in( a_frame )
+	## 
+	## Description    : Build a GUI for Pole Insertion Tool
+	##
+	## Arguments      
+	## <@a_frame>     : A GUI frame from parent class
+	## (GUI Frame)
+	##
+	## Returns        
+	## <@a_frame>     : A GUI frame with the required GUI elements
+	## (GUI Frame)
+	##
+
+	a_frame.resize?<<_false 
+	a_frame.allow_resize? << _false
+	a_frame.maximizable? << _false
+	a_frame.minimizable? << _false
+	a_frame.resize_x? << _false
+	a_frame.resize_y? << _false
+	a_frame.title <<   _self.message(:title) 
+
+	.gui_items[:rc] << rowcol.new (a_frame, 2, 1, :pixel, :style, :top_level)
+
+	gp << group_box.new(.gui_items[:rc],"Enter Input CSV File path",:row,1,:col,1)
+	
+	rc_1 << rowcol.new(gp , 1,2 , :pixel, :style, :group_box, :default_row_alignment,:centre,:model,_self ,:col_spacing,10)
+
+	rc_2 << rowcol.new(.gui_items[:rc], 2,7 , :pixel, :row,2,:col,1,:style, :top_level, :default_row_alignment,:centre,:model,_self ,:col_spacing,20)
+
+	.gui_items[:a_file_path] << text_item.new(rc_1,"",
+						  :enabled?, _true ,
+						  :row, 1, :col,1)
+	
+	.gui_items[:browse_file] << button_item.new(rc_1,_self.message(:browse),
+						    _self, :|select_csv_file()|,
+						    :enabled? , _true ,
+						    :height,25,:width,70,
+						    :row, 1, :col, 2)
+
+	.gui_items[:mig_btn] << button_item.new(rc_2,_self.message(:mig_pole),
+						_self, :|start_pole_migration()|,
+						:enabled? , _true ,
+						:height,25,:width,70,
+						:col_alignment,:centre,
+						:row, 2, :col, 2)
+	.gui_items[:sample_btn] << button_item.new(rc_2,_self.message(:sample_fl_path),
+						   _self, :|open_samp_inp()|,
+						   :enabled? , _true ,
+						   :height,25,:width,70,
+						   :col_alignment,:centre,
+						   :row, 2, :col, 4)
+	
+	.gui_items[:help_btn] << button_item.new(rc_2,_self.message(:pdf_help),
+						 _self, :|open_help_pdf()|,
+						 :enabled? , _true ,
+						 :height,25,:width,70,
+						 :col_alignment,:centre,
+						 :row, 2, :col, 6)
+	_return  a_frame
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.select_csv_file()
+	## 
+	## Description    : Build a GUI for Pole Insertion Tool
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+	
+	fd << file_dialog.new( _self, "")
+	fd.title <<  _self.message(:select_csv) 
+	fd.filter << _self.input_file_format
+	fd.ok_message << :|get_path_details()|
+	fd.activate_relative_to(fd.title,_self.top_frame)
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.get_path_details( filename )
+	## 
+	## Description   : Stored the value of file path in the slot variable
+	##
+	## Arguments     
+	## <@file_name>  : Path of the input CSV File
+	## (String))
+	##
+	## Returns       : <None>
+	##
+	
+	.gui_items[:a_file_path].value << filename
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.open_help_pdf()
+	## 
+	## Description   : Opens the help pdf file for reference
+	##
+	## Arguments     : <None>
+	##
+	## Returns       : <None>
+	##
+	
+	(data_files,data_list) << sw_module_manager.module(_self.module_name).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name="ged_pole_insertion_design_doc.docx"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		system.do_command( write_string("cmd /c Start ",mp_path) )	
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.open_samp_inp()
+	## 
+	## Description   : Opens the help pdf file for reference
+	##
+	## Arguments     : <None>
+	##
+	## Returns       : <None>
+	##
+		(data_files,data_list) << sw_module_manager.module(_self.module_name).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name="sample_input_file.csv" 
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		system.do_command( write_string("cmd /c Start ",mp_path) )
+		system.start_command( write_string("Notepad.exe ", %",mp_path ) )
+	_when error
+		_self.show_message("Error in Help File")
+	_endtry
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.start_pole_migration()
+	## 
+	## Description    : Starts the Pole Migration process after
+	##                  validating input file path
+	##
+	## Arguments      : <None>
+	##
+	## Returns        : <None>
+	##
+
+	_if (_self.validate_input())
+	_then
+		l_fl_path << .gui_items[:a_file_path].value
+		_dynamic !current_application!
+		!current_application! << smallworld_product.application(:sweo_wm_dm_user)
+		_self.create_log_fl(l_fl_path)
+	_endif
+	
+_endmethod
+$
+
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.validate_input()
+	## 
+	## Description    : Validates the input file path and display alerts
+	##
+	## Arguments      : <None>
+	##
+	## Returns        
+	## <@true>        : Returns _TRUE if the input file path is valid
+	## (Boolean)
+	## <@false>       : Returns _FALSE if the input file path is invalid
+	## (Boolean)
+	##
+
+	_if .gui_items[:a_file_path].value = ""
+	_then
+		_self.show_message(_self.message(:select_file_path_msg))
+		_return _false
+	_elif _not system.file_exists?(.gui_items[:a_file_path].value)
+	_then
+		_self.show_message(_self.message(:invalid_fp_msg))
+		_return _false
+	_elif system.file_exists?(.gui_items[:a_file_path].value) _andif
+	      _not .gui_items[:a_file_path].value.includes_all?(".csv")
+	_then
+		_self.show_message(_self.message(:invalid_fp_msg))
+		_return _false 
+	_endif
+	
+	_return _true
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.convert_coord_sys()
+	## 
+	## Description    : Converts the coordinate system to WGS84
+	##
+	## Arguments      : <None>
+	##
+	## Returns        
+	## <@l_trans>     : Returns the converted WGS84 coordinate system
+	## (coord system)
+	##
+	
+	_local l_eds << gis_program_manager.cached_dataseT(:electric)
+	
+	coord_system << coordinate_system.new_proj( :wgs84, :longlat, {},coordinate.new(0,0), :degree )		  
+	cs_tab << ds_coordinate_system.coordinate_system_collection(l_eds)
+	coords_cs   << l_eds.world.coordinate_system
+	l_trans << transform.new_converting_cs_to_cs(coord_system,coords_cs)
+
+	_return l_trans
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.create_log_fl(p_inp_path)
+	## 
+	## Description    : Creates a log file and write logs
+	##
+	## Arguments      
+	## <@p_inp_path>  : Path of the input CSV file
+	## (String)
+	##
+	## Returns        : <None>
+	##
+
+	_local l_eds << gis_program_manager.cached_dataset(:electric)
+	
+	l_dt << date_time.now()
+	l_dts << l_dt.write_string.substitute_string("/", "_").substitute_string(" ", "_").substitute_string(":", "_")
+
+	_protect
+		_try			l_inp_file << external_text_input_stream.new(p_inp_path)
+			l_path_str << p_inp_path.split_by(".")[1]
+			l_log_file << external_text_output_stream.new(l_path_str+"_"+l_dts+".csv")
+			l_log_file.write("Record number, Status, Description, Smallworld ID",%newline)
+		_when error
+			_self.show_message(_self.message(:log_fl_error))
+			_return
+		_endtry
+
+		bng_to_ll_trans << _self.convert_coord_sys()
+		(l_pass_cnt,l_fail_cnt) << _self.mig_pole_to_sw(l_inp_file,l_log_file,bng_to_ll_trans)
+		
+		l_log_file.write(%newline)
+		l_log_file.write("=============================================",%newline)
+		l_log_file.write(_self.message(:log_succ),%newline)
+		l_log_file.write(_self.message(:log_pass_cnt),l_pass_cnt,%newline)
+		l_log_file.write(_self.message(:log_fail_cnt),l_fail_cnt,%newline)
+		l_log_file.write(_self.message(:log_tot_time),date_time.now() - l_dt,%newline)
+		l_log_file.write("=============================================")
+	_protection
+		l_inp_file.close()
+		l_log_file.close()
+		l_eds.commit()
+	_endprotect
+
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={GED})
+_method ged_pole_insertion_tool.mig_pole_to_sw(p_inp_file,l_log_file,bng_to_ll_trans)
+	## 
+	## Description        : Migrates the pole from CSV file to Smallworld
+	##
+	## Arguments          
+	## <@p_inp_file>      : Path of the input CSV file
+	## (String)
+	## <@l_log_file>      : Path of the output LOG file
+	## (String)
+	## <@bng_to_ll_trans> : Converted WGS84 coordinate system
+	## (Coord system)
+	##
+	## Returns            
+	## <@l_pass>          : Returns the count of the passed records
+	## (number)
+	## <@l_fail>          : Returns the count of the failed records
+	## (number)
+	##
+	
+	_local l_val << p_inp_file.get_line()
+	_local l_col_name << l_val.split_by(",")
+	_local l_row << 1
+	_local l_pass << 0
+	_local l_fail << 0
+	
+	_local l_eds << gis_program_manager.cached_dataset(:electric)
+	l_eds.switch(:write)
+	_local l_pole_coll << l_eds.collection(:ed_pole)
+
+	_loop
+		_if (l_val << p_inp_file.get_line()) _is _unset 
+		_then
+			_leave
+		_else
+			l_data << l_val.split_by(",")
+			long << l_data[l_col_name.index_equal_of("Longitude")].as_number()
+			Lat << l_data[l_col_name.index_equal_of("Latitude")].as_number()
+			bng_coord << coordinate.new(long,Lat)
+			coord << bng_to_ll_trans.convert(bng_coord)
+			l_loc << pseudo_point.new_with(coord)
+
+			# Added to calculate Annotation Coordinates
+			Long + << 0.0000000010
+			lat + << 0.0000000010
+			bng_coord << coordinate.new(long,Lat)
+			coord << bng_to_ll_trans.convert(bng_coord)
+			a_loc << pseudo_text.new_with(coord,
+						      :string,"",
+						      :world,l_eds.world )	  
+			
+			l_pr_list << property_list.new_with(:number,l_data[l_col_name.index_equal_of("1st Pole No")],
+							    :owner_type,l_data[l_col_name.index_equal_of("Owner Type")],
+							    ## Changes by geethanjali
+							    :owner_name,l_data[l_col_name.index_equal_of("Owner Name")],
+							    :class,l_data[l_col_name.index_equal_of("Class")],
+							    ## end
+							    :height,l_data[l_col_name.index_equal_of("Height")],
+							    :gp_insulator_ind,l_data[l_col_name.index_equal_of("Insulator")],
+							    :gp_circle,l_data[l_col_name.index_equal_of("Circle")],
+							    :gp_sub_division_number,l_data[l_col_name.index_equal_of("Sub Division Number")],
+							    :gp_division_number,l_data[l_col_name.index_equal_of("Division Number")],
+							    :gp_division_name,l_data[l_col_name.index_equal_of("Division Name")],
+							    :gp_town,l_data[l_col_name.index_equal_of("Town")],
+							    :gp_stay,l_data[l_col_name.index_equal_of("Stay")],
+							    :gp_network_align,l_data[l_col_name.index_equal_of("Network Arrangement")],
+							    :gp_sect,l_data[l_col_name.index_equal_of("Sectionalizer installed")],
+							    :gp_voltage_level,l_data[l_col_name.index_equal_of("Voltage Level")],
+							    :gp_cut_point,l_data[l_col_name.index_equal_of("Cut Point")],
+							    :gp_rising,l_data[l_col_name.index_equal_of("Rising")],
+							    :gp_transformer_inst_ind,l_data[l_col_name.index_equal_of("Transformers Installed?")],
+							    :status,l_data[l_col_name.index_equal_of("Status")],
+							    :gp_la_ind,l_data[l_col_name.index_equal_of("LA")],
+							    :gp_street_light_installed,l_data[l_col_name.index_equal_of("Street Light Installed?")],
+							    :gp_pole_type,l_data[l_col_name.index_equal_of("Pole Type")],
+							    :gp_pole_assembly,l_data[l_col_name.index_equal_of("Pole Assembly")],
+							    :gp_st_light_switch_inst_ind,l_data[l_col_name.index_equal_of("Street Light Switch Installed?")],
+							    :gp_sub_division_name,l_data[l_col_name.index_equal_of("Sub Division Name")],
+							    :source_data,"svy_pl",
+							    :material,l_data[l_col_name.index_equal_of("Material")],
+							    :usage,l_data[l_col_name.index_equal_of("Usage")],
+							    :gp_total_wattage,l_data[l_col_name.index_equal_of("Total Wattage(W)")].as_number() _div 1000,
+							    :remarks,l_data[l_col_name.index_equal_of("Remarks")],
+							    :location,l_loc,
+							    :annotation,a_loc)
+
+			_for key,ele _over l_pr_list.fast_keys_and_elements()
+			_loop		 
+				_if l_pr_list[key] = "False" _orif l_pr_list[key] = "FALSE"
+				_then
+					l_pr_list[key] << _False
+				_elif l_pr_list[key] = "True" _orif l_pr_list[key] = "TRUE"
+				_then
+					l_pr_list[key] << _True 
+				_endif			
+			_endloop
+
+			
+			_if _self.c_circle.eq_includes?(l_pr_list[:gp_circle])_andif
+			    _self.sub_division_number.eq_includes?(l_pr_list[:gp_sub_division_number]) _andif
+			    _self.division_number.eq_includes?(l_pr_list[:gp_division_number])_andif
+			    _self.division_name.eq_includes?(l_pr_list[:gp_division_name]) _andif
+			    _self.town.eq_includes?(l_pr_list[:gp_town]) _andif
+			    _self.network_arrangement.eq_includes?(l_pr_list[:gp_network_align]) _andif
+			    _self.voltage_level.eq_includes?(l_pr_list[:gp_voltage_level]) _andif _self.status.eq_includes?(l_pr_list[:status])	_andif
+			    _self.pole_type.eq_includes?(l_pr_list[:gp_pole_type]) _andif 
+			    _self.pole_assembly.eq_includes?(l_pr_list[:gp_pole_assembly]) _andif 
+			    _self.owner_type.eq_includes?(l_pr_list[:owner_type]) _andif
+			    _self.material.eq_includes?(l_pr_list[:material]) _andif 
+			    _self.usage.eq_includes?(l_pr_list[:usage]) _andif 
+			    _self.height.eq_includes?(l_pr_list[:height])_andif
+			    ## changes by geethanjali
+			    _self.owner_name.eq_includes?(l_pr_list[:owner_name]) _andif
+			    _self.class.eq_includes?(l_pr_list[:class])
+			## end
+			_then
+				
+				l_buffer << l_pr_list[:location].buffer(1000)
+				p_coll << l_pole_coll.select(predicate.interacts(:location,l_buffer))
+				_if p_coll.empty?
+				_then
+					_try _with cond
+						rec_run << record_transaction.new_insert(l_pole_coll,l_pr_list).run()
+					_when error
+						## Changes by geethanjali 
+						l_log_file.write(_self.message(cond.report_contents_string))
+						_self.show_message(_self.message(cond.report_contents_string))
+						_return
+					_endtry
+				_else
+					l_log_file.write("Row ",l_row,",FAIL,Pole location is too close to other Existing Pole",%newline)
+				_endif
+				
+				l_pass +<< 1
+				l_log_file.write("Row ",l_row,",PASS,New Pole Inserted,",rec_run.id,%newline)
+
+			_else
+				l_fail +<< 1
+				l_log_file.write("Row ",l_row,",FAIL,Enumerator value mismatched,",%newline)
+			_endif
+			l_row +<< 1
+		_endif
+	_endloop
+
+	_if l_fail = 0
+	_then
+		_self.show_message(_self.message(:process_succ))
+	_elif l_pass > 0
+	_then
+		_self.show_message(_self.message(:process_partially_succ))
+	_else
+		_self.show_message(_self.message(:process_failed))
+	_endif
+	
+	_return l_pass, l_fail
+	
+_endmethod
+$

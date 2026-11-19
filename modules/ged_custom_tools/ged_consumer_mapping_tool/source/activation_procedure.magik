@@ -1,0 +1,39 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : activate_mapping_tool
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To activate the Mapping Tool
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+activate_mapping_tool << _proc @activate_mapping_tool()
+			     					     
+			     a_frm << ged_consumer_mapping_tool_framework.new(:mapping_tool,_unset,
+									:resource_module_name,:ged_consumer_mapping_tool,
+									:config_definition_file_name,"config.xml",
+									:gui_definition_file_name,"gui.xml",
+									:title,"Mapping Tool")
+			      a_frm.resizable? << _false
+			      a_frm.maximizable? << _false
+			      
+		              a_frm.activate() 
+			     _endproc

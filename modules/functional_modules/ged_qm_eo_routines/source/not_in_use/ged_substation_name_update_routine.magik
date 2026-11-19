@@ -1,0 +1,197 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_substation_name_update_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates substation name across all associated network elements and logs the changes.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+##
+## This routine is to update the susbstation name field for the
+## elements within substation and to report a log file of
+## updates elements.
+##
+def_slotted_exemplar(:ged_substation_name_update_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_substation_name_update_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_substation_name_update_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	_if a_record.source_collection.name = :sub_substation
+	_then
+		can_run_on? << _true
+	_endif
+
+	>> can_run_on?
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_substation_name_update_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_substation_name_update_routine.run( a_sub_station )
+	## 
+	## Args: a_record is substation 
+
+	# #FIXME: Get confirmation of objects which need to be updated
+	# Panel Board , :real_estate_building , :ed_oh_transformer,
+	# :ed_sub_busbar,:ed_circuit_breaker,:ed_switch,:ed_jumper,:ed_fuse
+	
+	write("+++ ged_substation_name_update_routine +++")
+	
+	_local table_names  << rope.new_with(:eo_isolating_eqpt_inst ,:eo_power_xfrmr_inst ,
+					     :eo_connector_segment_inst, :eo_composite_switch,
+					     :eo_regulating_eqpt_inst,:eo_wire_segment_inst,:sub_substation,:ed_pole,
+					     :eo_cable_segment_inst,:eo_service_point,:eo_power_xfrmr,:eo_regulating_eqpt_inst,
+					     :eo_cable,:eo_connector_point,:eo_connector_segment_inst,:eo_circuit,:eo_wire)
+	
+	_local l_name << a_sub_station.name
+	_local transactions << rope.new()
+	_local int_recs << a_sub_station.owned_world_geometries().rwo_set()
+	_local l_log_path << "\\192.168.3.75\GED_Upgrade\Working\QM_Logs\substation_update" #FIXME Remove Hardcoding 
+	_local l_update_cnt << 0
+	
+	_if int_recs.empty?
+	_then
+		_self.create_flag_for({a_sub_station}, :no_equipments, :warning,
+				      _self.message(:no_equipments_details))
+	_endif
+	
+
+	_protect
+		_local l_date << date_time.now().write_string
+		log_file_path << write_string( l_log_path ,".log")
+		
+		log_info << external_text_output_stream.new(log_file_path)
+
+		l_msg << write_string( "---------------------------------------------------------------------", %newline,
+				       _self.message(:substation_elements_log, _unset ,date_time.now()),%newline,
+				       "---------------------------------------------------------------------",
+				       %newline )
+
+		log_info.write( l_msg )
+
+		_for i_rec  _over int_recs.fast_elements()
+		_loop @outer
+			_if table_names.includes?( i_rec.source_table_name) 
+			_then
+				_if i_rec.responds_to?(:gp_station_name)
+				_then
+					_if i_rec.perform(:gp_station_name) = l_name
+					_then
+						_continue @outer 
+					_endif
+					pv << property_list.new_with(:gp_station_name, l_name)
+					rt << record_transaction.new_update(i_rec , pv )
+					transactions.add( rt)
+					l_update_cnt +<< 1
+
+					log_info.write(  i_rec.external_name  , %tab , i_rec.id , %tab , l_name )
+					log_info.write(%newline)
+				_endif
+				_if i_rec.responds_to?(:alias)
+				_then
+					_if i_rec.perform(:alias) = l_name
+					_then
+						_continue @outer 
+					_endif
+					pv << property_list.new_with(:alias, l_name)
+					rt << record_transaction.new_update(i_rec , pv )
+					transactions.add( rt)
+					l_update_cnt +<< 1
+
+					log_info.write(  i_rec.external_name  , %tab , i_rec.id , %tab , l_name )
+					log_info.write(%newline)
+				_endif
+				_if i_rec.responds_to?(:existing_assets)
+				_then
+					write("+++ in existing loop  +++")
+					
+					_if  i_rec.existing_assets.an_element().responds_to?(:gp_station_name)
+					_then
+						write("+++  in i_rec respond +++",i_rec.existing_assets.an_element())
+						
+						_if i_rec.existing_assets.an_element().perform(:gp_station_name) = l_name
+						_then
+							_continue @outer 
+						_endif
+						pv << property_list.new_with(:gp_station_name, l_name)
+						rt << record_transaction.new_update(i_rec.existing_assets.an_element() , pv )
+						transactions.add( rt)
+						l_update_cnt +<< 1
+						
+						log_info.write(  i_rec.external_name  , %tab , i_rec.id , %tab , l_name )
+						log_info.write(%newline)
+					_endif 
+				_endif
+			_endif
+		_endloop
+
+		log_info.write("Total Updated Count :"  , l_update_cnt )
+	_protection
+
+		_if log_info _isnt _unset 
+		_then
+			log_info.close()
+		_endif
+	_endprotect
+	
+	#Run the Transactions
+	_if _not transactions.empty?
+	_then
+		res_dt << dataset_transaction.new(transactions,"SubstationName Update")
+		res_dt.run()
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_substation_name_update_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

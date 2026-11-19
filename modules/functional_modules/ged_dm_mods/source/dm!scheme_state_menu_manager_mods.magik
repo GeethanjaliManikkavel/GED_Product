@@ -1,0 +1,174 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_pragma(classify_level=restricted, topic={error_handling}, usage={subclassable})
+_method dm!scheme_state_menu_manager.swg_dsn_scheme_out_of_date_handler
+
+	## Returns the procedure for handling the
+	## swg_dsn_scheme_out_of_date warning condition, which prompts
+	## the user to either confirm the merge is to be perfomred now
+	## or later.
+	##
+	## Returns the result of calling _SELF.SHOW_QUESTION(),
+	## displaying the condition message as the prompt along with
+	## buttons labelled "Refresh Now" and "Refresh Later" to allow
+	## the user to decide on whether to perform a scheme merge now
+	## and cancel the operation (_TRUE returned) or to continue the
+	## operation and perform a scheme merge at a later point in
+	## time (_FALSE returned).
+
+	_local me << _self
+#
+#	>> _proc @model_user_error_proc(a_cond)
+#		   _import me
+#		    mh << message_handler.new(:condition)
+#		   _return me.show_question(mh.human_string(:refresh_now),
+#					    mh.human_string(:refresh_later),
+#					    a_cond.report_contents_string)
+#	   _endproc
+
+	# Start Change for GED Upgrdae
+	_local me_app << _self.application # GED Upgrade - Added
+	
+	>> _proc @model_user_error_proc(a_cond)
+		   _import me
+		   _import me_app # GED Upgrade - Added
+		   
+		    mh << message_handler.new(:condition)
+
+		   # GED Upgrade - Changes Start - Added the condition to avoid the Refresh later, while opening the design from design manager for GED users.
+		    _local l_user_logins << {"GED_JOB"} # FIXME 
+		   _if me_app _is _unset _orif _not me_app.responds_to?(:application_name) 
+		   _then
+			   _return _true
+		   _elif me_app _isnt _unset _andif
+			 l_user_logins.eq_includes?(gis_program_manager.login_name)
+		   _then
+			   _return _true
+		   _elif  me_app _isnt _unset 
+		   _then
+			   #_return me.show_alert( a_cond.report_contents_string,mh.human_string(:refresh_now))
+			   _return me_app.show_alert( a_cond.report_contents_string,mh.human_string(:refresh_now))
+		   _endif
+		   
+		   # End Change
+		   
+		   _return me.show_question(mh.human_string(:refresh_now),
+					    mh.human_string(:refresh_later),
+					    a_cond.report_contents_string)
+	   _endproc
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={swg_design})
+_method dm!scheme_state_menu_manager.transition_state(new_state)
+	##
+	## Perform the state transition
+	##
+
+	# Handler for test integration of finished changes confirmation prompt.
+	# This confirmation prompt should only appear on initiation of
+	# a Test Integration, to continue with activation of the Test
+	# Integration dialog to still display the test integration
+	# results for a design set phase with changes that result from
+	# a finished design. This handler returns _unset to signal the
+	# prompt condition is not handled and thus to force the raising
+	# of the :swg_dsn_cant_integrate_finished_only_change error
+	# condition.
+	_handling swg_dsn_confirm_test_integrate_finished_only_change _with _proc() _return _unset _endproc
+
+	# Handle other conditions accordingly
+
+	_handling swg_dsn_confirm_integrate_changes                      _with _self.swg_dsn_continue_cancel_prompter
+	_handling swg_dsn_confirm_post_scheme_with_increments            _with _self.swg_dsn_continue_cancel_prompter
+	_handling swg_dsn_confirm_clear_tables_for_integration           _with _self.swg_dsn_continue_cancel_prompter
+	_handling swg_dsn_confirm_integrate_in_use_finished_change       _with _self.swg_dsn_yes_no_prompter 
+	_handling swg_dsn_confirm_finish_design_set_unposted_changes     _with _self.swg_dsn_yes_no_prompter 
+	_handling swg_dsn_confirm_finish_related_design_unposted_changes _with _self.swg_dsn_yes_no_prompter 
+	_handling swg_dsn_scheme_out_of_date                             _with _self.swg_dsn_scheme_out_of_date_handler
+	_handling swg_dsn_scheme_modified                                _with _self.swg_dsn_scheme_modified_handler
+	_handling swg_dsn_information                                    _with _self.swg_dsn_information_handler
+	_handling user_error                                             _with _self.user_error_handler
+	_handling error                                                  _with _self.error_handler
+
+	_protect
+		# Set the cursor to busy
+		_self.application.busy? << _true 
+		grs << _self.application.plugin(_self.pseudo_grs_name)
+
+		_if (owner<< swg_dsn_admin_engine.owner) _is _unset _orif
+		    owner <> grs
+		_then
+			swg_dsn_admin_engine.init(grs)
+		_endif
+		
+		_dynamic !current_grs! << grs
+		_global swg_dsn_engine
+		_dynamic !current_view! << swg_dsn_engine.get_admin_view()	
+		
+		## GED Upgrade
+		#swg_dsn_admin_engine.validate_system_state()
+		## END Changes
+		
+		_if (sch << _self.scheme) _is _unset
+		_then
+			# This shouldn't normally happen, but just in case.
+			condition.raise(:swg_dsn_transition_no_active_scheme)
+
+		_elif sch.is_kind_of?(swg_dsn_scheme) _andif sch.locked_by_field?
+		_then
+			# This scheme is locked by field and so cannot perform state transition
+			condition.raise(:locked_by_field_and_cannot_state_transit)
+			
+		_elif sch.is_posted_and_moving_to_cancelled_state?(new_state)
+		_then 
+			_if _not _self.framework.show_question(
+					 _self.message(:yes),
+					 _self.message(:no),
+					 _self.message(:cancel_posted_scheme,
+						       sch.project_and_scheme_name,
+						       sch.status, new_state))	
+		      _then
+			      _return _false
+		      _endif 
+		_elif _not _self.framework.show_question(_self.message(:yes), _self.message(:no),
+							 _self.message(:confirm_scheme_state_transition,
+								       sch.project_and_scheme_name,
+								       sch.status, new_state))
+		_then
+			_return _false
+		_endif
+		
+		grs.clear_selection()
+		result << swg_dsn_admin_engine.find_and_perform_transition(_self.scheme, _self.scheme.status, new_state)
+	_protection
+		# set the sursor back to normal status
+		_self.application.busy? << _false 
+	_endprotect
+	>> result  
+_endmethod
+$

@@ -1,0 +1,79 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_line_segments_fix_connectivity
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the segements, fix the
+# connectivity of missing cable or wire segment node.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+def_slotted_exemplar(:ged_line_segments_fix_connectivity,{},{:qm_routine})
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+ged_line_segments_fix_connectivity.define_shared_constant(:re_runnable?,_false,:public)
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_line_segments_fix_connectivity.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	_if a_record.source_collection.name _is :eo_wire_segment_inst _orif
+	    a_record.source_collection.name _is :eo_cable_segment_inst _orif
+	    a_record.source_collection.name _is :eo_connector_segment_inst
+	_then
+		can_run_on? << _true 
+	_endif
+
+	>> can_run_on?
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_line_segments_fix_connectivity.init( a_manager )
+	##
+	##  Initialize various slots.
+	>> _super.init( a_manager )
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_line_segments_fix_connectivity.run( a_record )
+	## 
+	## Parameter: a_record - to get an line segments record
+	## too fix the node connectivity of the record
+	_for i_nd _over {:first_node, :last_node}.fast_elements()
+	_loop
+		_if a_record.route.perform(i_nd) _is _unset 
+		_then
+			a_record.route.fix_connectivity()
+		_endif
+	_endloop
+_endmethod
+$
+_pragma(classify_level=basic, topic={ged}, usage={qm_routine})
+_method ged_line_segments_fix_connectivity.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+	
+_endmethod
+$

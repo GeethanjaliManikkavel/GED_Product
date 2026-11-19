@@ -1,0 +1,43 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : coincident_geom_routine
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Modified the routine that not to validate Service Connection.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+_pragma(classify_level=restricted, usage={subclassable})
+_method coincident_geom_routine.can_run_on?(a_record)
+        ## 
+        ## Returns _true if this is an rwo record.
+        ##
+
+	# GED Upgrade
+	l_col_name  << {:eo_service_connection, :eo_connector_point_inst, :eo_connector_point, :ed_structure_node}
+	
+	_if a_record _isnt _unset _andif _not l_col_name.includes?(a_record.source_collection.name)
+	    #.source_collection.name _isnt :eo_service_connection
+	_then
+		_return a_record.inherits_from?(rwo_record) _andif a_record.is_rwo?
+	_endif
+	# End Changes
+	#_return a_record.inherits_from?(rwo_record) _andif a_record.is_rwo?
+_endmethod
+$

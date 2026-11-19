@@ -1,0 +1,92 @@
+#% text_encoding = iso8859_1
+$
+_package user
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_service_point_dt_no_update_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates a service point's DT number from its connected transformer.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+##
+## This routine is to update the susbstation name field for the
+## elements within substation and to report a log file of
+## updates elements.
+##
+def_slotted_exemplar(:ged_service_point_dt_no_update_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_service_point_dt_no_update_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_service_point_dt_no_update_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	_if a_record.source_collection.name = :eo_service_point
+	_then
+		can_run_on? << _true
+	_endif
+
+	>> can_run_on?
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_service_point_dt_no_update_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_service_point_dt_no_update_routine.run( a_service_point )
+	## 
+	#write("+++ ged_service_point_dt_no_update_routine +++",a_service_point)
+	trans_rec << a_service_point.transformers().an_element()
+
+	_if trans_rec _isnt _unset  
+	_then
+		a_service_point.gp_dt_no << trans_rec.gp_dt_no
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_service_point_dt_no_update_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

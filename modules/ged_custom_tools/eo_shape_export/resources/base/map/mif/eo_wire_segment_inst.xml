@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="mif">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="status" external_name="Lifecycle Status" out_name="Lifecycle Status" type="String"/>
+	<field internal_name="network_type" external_name="Network Type" out_name="Network Type" type="String"/>
+	<field internal_name="nominal_voltage_pp" external_name="Nominal Voltage (P-P)" out_name="Nominal Voltage (P-P)" type="String"/>
+	<field internal_name="usage" external_name="Usage" out_name="Usage" type="String"/>
+	<field internal_name="phase_order" external_name="Phase Order" out_name="Phase Order" type="String"/>
+	<field internal_name="existing_phasing" external_name="Existing Phasing" out_name="Existing Phasing" type="String"/>
+	<field internal_name="existing_neutral" external_name="Existing Neutral" out_name="Existing Neutral" type="String"/>
+	<field internal_name="future_phasing" external_name="Future Phasing" out_name="Future Phasing" type="String"/>
+	<field internal_name="future_neutral" external_name="Future Neutral" out_name="Future Neutral" type="String"/>
+	<field internal_name="circuit_id" external_name="Circuit ID" out_name="Circuit ID" type="String"/>
+	<field internal_name="circuit_id2" external_name="Circuit ID2" out_name="Circuit ID2" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="Name" type="String"/>
+	<field internal_name="alias" external_name="Alias" out_name="Alias" type="String"/>
+	<field internal_name="arrangement" external_name="Arrangement" out_name="Arrangement" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="mounting" external_name="Mounting" out_name="Mounting" type="String"/>
+	<field internal_name="location_description" external_name="Location Description" out_name="Location Description" type="String"/>
+	<field internal_name="actual_length" external_name="Actual Length" out_name="Actual Length" type="String"/>
+	<field internal_name="calculated_length" external_name="Geometric Length" out_name="Geometric Length" type="String"/>
+	<field internal_name="accurate_route_length" external_name="Accurate Route Length" out_name="Accurate Route Length" type="String"/>
+	<field internal_name="length" external_name="Length" out_name="Length" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+</schema>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Finding objects" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Using the Locator</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+ 	<param name="ALink Name" value="Finding objects using the Locator">
+	<param name="ALink Name" value="Using the Locator">
+</object>-->
+                        <h1>Using the Locator</h1>
+                        <p>You can use the <b>Locator</b> in the Smallworld Explorer to find objects and records matching certain parameters, listing the results in the Smallworld Explorer - see <a href="#RunningLocQueries">Running Locator queries</a>.</p>
+                        <p>You can run <b>Locator </b>queries supplied with your <span class="mc-variable Platform.Office_short variable">Smallworld GNM Suite</span> application or created by your Administrator. You can also create and save your own queries - see <a href="#CreatingQueries">Creating queries</a>.</p>
+                        <p>You can export query results to applications such as Microsoft Word and Excel. The queries themselves can be exported to XML - see <a href="#ExportingLocQueries">Exporting queries and results</a>.</p>
+                        <p>To open the Locator:</p>
+                        <ol>
+                            <li value="1">Display the Smallworld Explorer: in the toolbar, <a targets="alt1" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="alt1"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />click Explorer</a> <img src="../../Icons/buttonExplorer.gif" />.</li>
+                            <div class="exp_toggler" style="display: none;" data-mc-target-name="alt1">
+                                <li class="continuation">Alternatively</li>
+                                <ul>
+                                    <li>On the <b>Tools </b>menu, click <b>Explorer</b></li>
+                                    <li>Press <b>Ctrl+Shift+E</b></li>
+                                </ul>
+                            </div>
+                            <li value="2">Click <b>Locator <img src="../../Icons/buttonFind.gif" /></b>.</li>
+                            <li class="continuation">Alternatively, on the <b>View</b> menu, click <b>Locator</b>.</li>
+                            <p>
+                                <img src="images/Locator-Labelled.gif" />
+                            </p>
+                        </ol>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="RunningLocQueries"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Running Locator queries</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p><span class="mc-variable Platform.Office_short variable">Smallworld GNM Suite</span> applications include a number of preset queries, some of which are common to all applications, while others are application-specific. </p>
+                                <p>To run a Locator query:</p>
+                                <ol>
+                                    <li value="1">In the <b>Group</b> list, select the query type, for example <i>Office</i>.</li>
+                                    <li value="2">In the <b>Locator</b> list, select the required query.</li>
+                                    <li value="3">Enter or select appropriate values for the query then click <b>Search</b><img src="../../Icons/buttonRun.gif" />.</li>
+                                    <li class="continuation">For example, for the <i>Coordinate</i> query, which returns a list of objects within a radius of a specified coordinate:</li>
+                                    <ul>
+                                        <li>Choose the coordinate system.</li>
+                                        <li>Enter the coordinates, or place a trail point in the view and click <b>Set From Trail</b>.</li>
+                                        <li>Enter a value for the zoom radius, such as <i>50m</i>.</li>
+                                        <p>
+                                            <img src="images/CoordinateQuery.gif" />
+                                        </p>
+                                    </ul>
+                                </ol>
+                                <p>The object types found by the query are shown in the Results list. To view all the objects of one type, double-click an object type.</p>
+                                <p>If the query finds objects with geometry, you can select one or more objects and click:</p>
+                                <ul>
+                                    <li><b>Highlight in Map</b>
+                                        <img src="../../Icons/buttonHighlight.gif" /> to highlight the geometry in the map view.</li>
+                                    <li><b>Select in Map <img src="../../Icons/buttonSelectGeometry.gif" /></b> to select the geometry in the map view.</li>
+                                    <li><b>Go To <img src="../../Icons/buttonGoto.gif" /></b> to zoom the map view to the selected geometry.</li>
+                                </ul>
+                                <p>Note that Locator queries only run while the Explorer is open. If you attempt to close the Explorer while a query is in progress, you will be prompted either to close the Explorer, which will terminate the query, or to leave the Explorer open and allow the query to continue.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Editing the objects found</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To edit a single object, select it in the Results list, then click <b>Edit Object <img src="../../Icons/buttonEditObject.gif" /></b>. The object's editor is displayed, listing its attributes and values.</p>
+                                <p>To edit multiple objects, use <b>Bulk Update</b>.</p>
+                                <ul>
+                                    <li class="continuation">To edit <i>all</i> the records in a query result:</li>
+                                    <ol>
+                                        <li value="1">Click <b>Folders</b><img src="../../Icons/buttonExplorerFolders.gif" />. </li>
+                                        <li class="continuation">The Folders pane in the Explorer lists each Locator query you have run in the session under <i>Locator Results</i>.</li>
+                                        <li value="2">In the Folders pane, select the required object collection.</li>
+                                        <li class="continuation">The objects are listed in the Results list.</li>
+                                        <li value="3">Drag the object collection into the <i>Bulk Update Candidates </i>folder.</li>
+                                        <li class="continuation">See  <a href="../../Core/BulkUpdates/BulkUpdates.htm" class="MCXref xref">Performing bulk updates</a> for more information.</li>
+                                    </ol>
+                                    <li class="continuation">To edit <i>some</i> of the records in a query result:</li>
+                                    <ol>
+                                        <li value="1">Click <b>Folders</b><img src="../../Icons/buttonExplorerFolders.gif" />. </li>
+                                        <li class="continuation">The Folders pane in the Explorer lists each Locator query you have run in the session under <i>Locator Results</i>.</li>
+                                        <li value="2">In the Folders pane, select the required object collection.</li>
+                                        <li class="continuation">The objects are listed in the Results list.</li>
+                                        <li value="3">In the Contents list, select the required objects and click <b>Copy to Scrapbook</b><img src="../../Icons/buttonCopyToScrapbook.gif" />. Alternatively, right-click and click <b>Copy to Scrapbook </b>on the shortcut menu </li>
+                                        <li class="continuation">In the Folders pane, the selected object collection is listed under <i>Scrapbook <img src="../../Icons/icon-scrapbook.gif" />, </i>in <i>Current Set (Explorer Selection)</i>.</li>
+                                        <li value="4">In the current scrapbook set<i>,</i> select the object collection.</li>
+                                        <li class="continuation">The records that you selected are listed in the Results list.</li>
+                                        <li value="5">In the Folders pane, drag the object collection from the current scrapbook set into the <i>Bulk Update Candidates </i>folder.</li>
+                                        <li class="continuation">See  <a href="../../Core/BulkUpdates/BulkUpdates.htm" class="MCXref xref">Performing bulk updates</a> for more information.</li>
+                                    </ol>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="CreatingQueries"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Creating queries</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To create a query:</p>
+                                <ol>
+                                    <li value="1">In the <b>Group</b> list, select the query type:</li>
+                                    <ul>
+                                        <li><b>Office</b> - global query</li>
+                                        <li>Application name - an application-specific query</li>
+                                    </ul>
+                                    <li value="2">On the <b>Locator</b> toolbar, click<b> New Locator</b><img src="../../Icons/buttonNewLocator.gif" />.</li>
+                                    <li class="continuation">The <b>New Locator </b>dialog box is displayed.</li>
+                                    <li value="3">In the <b>Locator Name</b> box, enter a name for the query, then click <b>OK</b>. </li>
+                                    <li class="continuation">The Results list shows all fields in all collections in all available datasets. </li>
+                                    <li value="4">In the <b>Group</b> list, select <b>Configuration</b>, and in the <b>Locator</b> list, select <b>Locator Configuration</b>.</li>
+                                    <li value="5">Enter the name of the dataset, and optionally the collection, that contains the required records, then click <b>Search</b><img src="../../Icons/buttonRun.gif" />. </li>
+                                    <li class="continuation">The Results list reflects the change.</li>
+                                    <li value="6">In the <b>Group</b> box, select Office or the application, and in the <b>Locator</b> box, select the name of your query.</li>
+                                    <li value="7">In the Results list, resize the columns if necessary to show the <i>Field Name</i> column, then select the fields that you require in the query, and click <b>Add Fields</b><img src="../../Icons/buttonOCThemesAddObject.gif" />.</li>
+                                    <li class="continuation">The selected fields are added to the query.</li>
+                                    <li value="8">Click <b>Search</b><img src="../../Icons/buttonRun.gif" /> to run the query, and check that all applicable records are found.</li>
+                                    <li class="continuation">The query is now available for you to run in future sessions.</li>
+                                </ol>
+                                <p>Queries are stored locally. Administrators can create a query, post it up and then merge it down to make it available to all users. </p>
+                                <p>You cannot edit a query by removing individual fields. You have to delete the query, recreate it and re-select the required fields. To delete a query, select it in the <b>Group </b>and<b> Locator</b> boxes, then click <b>Delete Locator</b><img src="../../Icons/buttonDeleteLocator.gif" />.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="ExportingLocQueries"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Exporting queries and results</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To export query results:</p>
+                                <ol>
+                                    <li value="1">In the Results list, select one or more results.</li>
+                                    <li class="continuation">If you do not select any results, <i>all</i> the results are exported.</li>
+                                    <li value="2">On the toolbar in the Explorer, select the required application to export to:</li>
+                                    <ul>
+                                        <li>
+                                            <img src="../../Icons/ToolbarExplorerExportToWord.gif" /> - Microsoft Word</li>
+                                        <li>
+                                            <img src="../../Icons/ToolbarExplorerExportToExcel.gif" /> - Microsoft Excel</li>
+                                        <li>
+                                            <img src="../../Icons/ToolbarExplorerExportToAccess.gif" /> - Microsoft Access</li>
+                                        <li>
+                                            <img src="../../Icons/ToolbarExplorerExportToXML.gif" /> - XML</li>
+                                    </ul>
+                                    <li class="continuation">The default application is opened, displaying the results.</li>
+                                </ol>
+                                <p>To export a query definition to an XML file, click <b>Export to XML</b><img src="../../Icons/ToolbarExplorerExportToXML.gif" /> on the Locator toolbar. In the <b>Select an XML file</b> dialog box, browse to the appropriate location, enter a file name and click <b>Save</b>.</p>
+                                <p>Two XML files are created, listing the query definition and the locator definition, which you can use to configure standard locator queries.</p>
+                            </div>
+                        </div>
+                        <!--
+<object id="ALink1" width="0" height="0" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Using the Explorer">
+</object>
+
+<object id="ALink2" width="0" height="0" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Performing bulk updates">
+</object>
+-->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

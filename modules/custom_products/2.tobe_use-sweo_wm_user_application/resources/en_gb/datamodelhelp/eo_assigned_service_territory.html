@@ -1,0 +1,486 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Assigned Service Territory</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Assigned Service Territory</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_assigned_service_territory</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_assigned_service_territory</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(30) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 30<br/>
+Internal Name: name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Assignment </td>
+ <td>
+<a href="eo_assigned_terr_type.html">
+Enumerator: eo_assigned_terr_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 24<br/>
+Internal Name: assignment<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 25<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_geom_field" > <td> Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Mapped Geom Field: dd_geom_field(eo_assigned_service_territory.extent)<br/>
+Mapped Method: extent_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(eo_assigned_service_territory.extent)<br/>
+dd_geom_field(eo_assigned_service_territory.municip_extent)<br/>
+dd_geom_field(eo_assigned_service_territory.iou_extent)<br/>
+dd_geom_field(eo_assigned_service_territory.company_extent)<br/>
+dd_geom_field(eo_assigned_service_territory.unassigned_extent)<br/>
+dd_geom_field(eo_assigned_service_territory.co_op_extent)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Mapped Geom Field: dd_geom_field(eo_assigned_service_territory.name_annotation)<br/>
+Mapped Method: name_annotation_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(eo_assigned_service_territory.iou_name_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.name_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.company_name_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.municip_name_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.co_op_name_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.unassigned_name_annotation)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Assignment Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Mapped Geom Field: dd_geom_field(eo_assigned_service_territory.assignment_annotation)<br/>
+Mapped Method: assignment_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(eo_assigned_service_territory.company_assignment_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.municip_assignment_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.assignment_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.unassigned_assignment_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.iou_assignment_annotation)<br/>
+dd_geom_field(eo_assigned_service_territory.co_op_assignment_annotation)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_source_data">
+Type: eo_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data Date </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: source_data_date<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_geom_field" > <td> Co-op Assignment Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: co_op_assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Co-op Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: co_op_extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Co-op Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: co_op_name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Company Assignment Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: company_assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Company Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: company_extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Company Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: company_name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Investor Owned Utility Assignment Annota </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: iou_assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Investor Owned Utility Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: iou_extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Investor Owned Utility Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: iou_name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Municipality Assignment Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: municip_assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Municipality Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: municip_extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Municipality Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: municip_name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 12<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unassigned Assignment Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: assignment_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unassigned_assignment_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unassigned Extent </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_area<br/>
+Priority: 22<br/>
+Style Category: area<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unassigned_extent<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Unassigned Name Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 36<br/>
+Text method: name_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: unassigned_name_annotation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> remarks_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

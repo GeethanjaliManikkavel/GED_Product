@@ -1,0 +1,449 @@
+/* MadCap Table Style: */
+
+/*<meta Version="9" />*/
+
+mcTableStyle
+{
+	name: gev_SimpleNoBorder;
+	border-collapse: collapse;
+	border-top-style: none;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-bottom-style: none;
+	border-bottom-width: 1px;
+	border-bottom-color: #000000;
+	max-id: 4;
+	cell-padding-left: 2px;
+	cell-padding-right: 1rem;
+	cell-padding-top: 0.5rem;
+	cell-padding-bottom: 0.5rem;
+	mc-hide-bottom-ruling: false;
+	margin-left: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	margin-right: 2rem;
+	widows: 2;
+	orphans: 2;
+}
+
+mcTableColumnStyle
+{
+	span: 1;
+	name: Column1;
+	id: 0;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #cccccc;
+	name: Body1;
+	id: 1;
+	vertical-align: top;
+	page-break-inside: avoid;
+}
+
+
+/* Cell Styles: */
+ 
+.TableStyle-gev_SimpleNoBorder
+{
+	border-collapse: collapse;
+	mc-hide-bottom-ruling: false;
+	border-top-style: none;
+	border-top-color: #000000;
+	border-top-width: 1px;
+	border-bottom-style: none;
+	border-bottom-color: #000000;
+	border-bottom-width: 1px;
+	margin-left: 2rem;
+	margin-right: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	widows: 2;
+	orphans: 2;
+	border-spacing: 0px 0px;
+}
+
+.TableStyle-gev_SimpleNoBorder-Column-Column1
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadI-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadI-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadE-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadE-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadF-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadF-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadH-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadH-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadD-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadD-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadC-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadC-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadB-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadB-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadA-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadA-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadG-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-HeadG-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootI-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootI-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootE-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootE-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootF-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootF-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootH-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootH-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootD-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootD-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootC-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootC-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootB-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootB-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootA-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootA-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-FootG-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-gev_SimpleNoBorder-FootG-Column1- p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-Body-Body1
+{
+	page-break-inside: avoid;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyI-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyI-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyF-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyF-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyH-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyH-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #cccccc;
+	border-bottom-style: solid;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyC-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyC-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyB-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyB-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyA-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyA-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyG-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-gev_SimpleNoBorder-BodyG-Column1-Body1 p
+{
+	
+}
+
+

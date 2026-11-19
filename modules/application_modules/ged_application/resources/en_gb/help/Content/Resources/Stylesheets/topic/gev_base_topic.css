@@ -1,0 +1,784 @@
+﻿/*<meta />*/
+
+@import url('../base/gev_base.css');
+
+@import url('gev_topic_master.css');
+
+:root
+{
+	/* fonts */
+	--monofont: 'Roboto Mono', Monaco, Consolas, monospace;
+	--monofont-size: 0.875rem;
+	/* line height */
+	--std-line-height: 1.5;
+	/* tab size (number of spaces) */
+	--tab-spaces: 4;
+	/*'grey' boxes (pre, etc.)*/
+	--grey-bgcol: var(--vernova-grey1);
+	--grey-boxshadow: inset 0 0 1.75px var(--vernova-grey3);
+	--preform-height-regular: 360px;
+	--preform-height-large: 600px;
+	--preform-height-tall: 1200px;
+	/* Scrollbar widths - elements inside page */
+	--scrollbar-width-narrow: 4px;
+	/* notes */
+	--note-bgcol: var(--vernova-grey1);
+	--note-info: var(--dark-sky);
+	--note-important: var(--alert1);
+	--note-tip: var(--dark-forest);
+	--note-caution: var(--alert3);
+	/* links */
+	--linkcolour: #005eb8;
+	--linkhovercolour: #004f88;
+	--linkvisited: #005eb8;
+	/* printing variables */
+	--normal_print_size: 11pt;
+	--normal_print_line_height: 13pt;
+	--printing_width: 20cm;
+}
+
+/* BROWSER RESET */
+/*****************************/
+
+html,
+body,
+div,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+pre,
+a,
+code,
+em,
+img,
+small,
+strike,
+strong,
+sub,
+sup,
+b,
+u,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td
+{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	vertical-align: baseline;
+	font-weight: normal;
+}
+
+table
+{
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+ol
+{
+	padding-left: 1.25rem;
+	list-style: decimal;
+}
+
+ul
+{
+	padding-left: 1.25rem;
+	list-style: disc;
+}
+
+*
+{
+	box-sizing: border-box;
+}
+
+body
+{
+	line-height: var(--std-line-height);
+}
+
+/*********************************************************************************/
+/****  HEADINGS & BASIC PARAGRAPH FORMATS *****************/
+/*********************************************************************************/
+
+h1
+{
+	font-size: 2rem;
+	margin-top: 8px;
+	padding-top: 0;
+	margin-bottom: 18px;
+	line-height: 125%;
+}
+
+h2
+{
+	font-size: 1.5rem;
+	padding-top: 4rem;
+	padding-bottom: 12px;
+	margin-bottom: 1rem;
+	line-height: 110%;
+	color: var(--evergreen);
+	border-bottom: solid 1px var(--vernova-grey2);
+}
+
+h3
+{
+	font-size: 1.25rem;
+	font-weight: 500;
+	padding-top: 1rem;
+	margin-bottom: 0.5rem;
+	line-height: 110%;
+}
+
+/* h4, h5 and h6 are used for different purposes in local setups. These are left empty here, and should be defined in local style sheets if used */
+
+h4
+{
+	
+}
+
+h5
+{
+	
+}
+
+h6
+{
+	
+}
+
+p
+{
+	font-size: var(--basefontsize);
+	margin: 1rem 0;
+	line-height: 160%;
+}
+
+/**********************************************/
+/***   IMAGES ***/
+/**********************************************/
+
+img
+{
+	border: none;
+}
+
+/* For pictures that should not be scaled, but may be wider than the container. Wrap the unscaled img inside div.bigpicture */
+
+div.bigpicture
+{
+	overflow: auto;
+}
+
+/* Styles for scrollbar to use on the big picture div. This is based on the grey toolbar defined in common.css */
+/* Track */
+
+div.bigpicture::-webkit-scrollbar-track
+{
+	background: var(--evergreen-200);
+}
+
+/* Corner */
+
+div.bigpicture::webkit-scrollbar-corner
+{
+	background: var(--vernova-grey2);
+}
+
+/* Handle */
+
+div.bigpicture::-webkit-scrollbar-thumb
+{
+	background: var(--sky);
+}
+
+/* Handle on hover */
+
+div.bigpicture::-webkit-scrollbar-thumb:hover
+{
+	background: var(--dark-sky);
+}
+
+
+div.pics-holder
+{
+	display: flex;
+	justify-content: space-around;
+}
+
+div.multipic
+{
+
+}
+
+/**********************************************/
+/***  LISTS  ***/
+/**********************************************/
+
+ul
+{
+	list-style-image: url('list_icons/disc_cust.svg');
+}
+
+ul ul,
+ol ul
+{
+	list-style-image: url('list_icons/circle_cust.svg');
+}
+
+ul ul ul,
+ul ol ul,
+ol ul ul
+{
+	list-style-image: url('list_icons/square_cust.svg');
+}
+
+ol
+{
+	list-style-type: decimal;
+}
+
+ol ol,
+ul ol
+{
+	list-style-type: lower-alpha;
+}
+
+ol ol ol,
+ul ol ol
+{
+	list-style-type: lower-roman;
+}
+
+#content ul,
+#content ol
+{
+	margin-left: 20px;
+	padding-left: 12px;
+}
+
+ul ul,
+ol ul
+{
+	margin-left: 18px;
+}
+
+ul ol,
+ol ol
+{
+	margin-left: 20px;
+}
+
+ul ul ul,
+ul ol ul,
+ol ul ul,
+ol ol ul
+{
+	margin-left: 22px;
+}
+
+ol ol ol,
+ol ul ol,
+ul ol ol,
+ul ul ol,
+ul ul ol,
+ol ul ol
+{
+	margin-left: 22px;
+}
+
+ol ol ol,
+ul ol ol
+{
+	margin-left: 22px;
+}
+
+/* Procedure bullet */
+/* Multicolumn bullet lists */
+
+ul.multicol2,
+ul.multicol3,
+ul.multicol4
+{
+	-webkit-column-gap: 48px;
+	-moz-column-gap: 48px;
+	column-gap: 48px;
+	-webkit-column-rule: 1px dotted var(--vernova-grey4);
+	-moz-column-rule: 1px dotted var(--vernova-grey4);
+	column-rule: 1px dotted var(--vernova-grey4);
+}
+
+ul.multicol2
+{
+	-webkit-column-count: 2;
+	-moz-column-count: 2;
+	column-count: 2;
+}
+
+ul.multicol3
+{
+	-webkit-column-count: 3;
+	-moz-column-count: 3;
+	column-count: 3;
+}
+
+ul.multicol4
+{
+	-webkit-column-count: 4;
+	-moz-column-count: 4;
+	column-count: 4;
+}
+
+/* Styles for list items */
+
+#content ul li,
+#content ol li
+{
+	margin-bottom: 12px;
+}
+
+
+
+li.continuation,
+li.preform	/* list item with no number or bullet */
+{
+	display: block;
+	list-style-image: none;
+	list-style-type: none;
+}
+
+#content ul.nobullet
+{
+	list-style-type: none;
+	list-style-image: none;
+	margin-left: 0;
+}
+
+/***********************************************************************************************************/
+/* LINKS */
+/***********************************************************************************************************/
+
+a
+{
+	color: var(--linkcolour);
+	text-decoration: none;
+}
+
+a:hover
+{
+	color: var(--linkhovercolour);
+	text-decoration: underline;
+}
+
+/********************************************************************************************************/
+/****  TABLES *******************************************************************************************/
+/********************************************************************************************************/
+
+td p:first-child,
+td ul:first-child,
+td ol:first-child	/* Make sure everything lines up if some cells have no tags inside td */
+{
+	margin-top: 0;
+}
+
+td ul li,
+td ol li	/* Reduce line height slightly when lists are in table */
+{
+	line-height: 120%;
+}
+
+td ul li ul,
+td ul li ol,
+td ol li ul,
+td ol li ol	/* Just in case there is a multi-level list in a table */
+{
+	padding-top: 6px;
+}
+
+span.vertical_header	/* Make column header vertical */
+{
+	writing-mode: vertical-rl;
+	-webkit-transform: rotate(180deg);
+	transform: rotate(180deg);
+	white-space: nowrap;
+	/*font-weight: bold;*/
+}
+
+/********************************************************************************************************/
+/****  PREFORMATTED TEXT  *********************************************************************/
+
+/* The tags/classes for preformatted text are: pre, p.preform (only for legacy HTML), li.preform (code in a list), 
+div.preform-group (to enclose a group of pre tags - another legacy style */
+
+/********************************************************************************************************/
+
+pre,
+p.preform,
+li.preform,
+div.preform-group
+{
+	background-color: var(--grey-bgcol);
+	padding: 0.75rem;
+	margin: 0px;
+	max-height: var(--preform-height-regular);
+	overflow: auto;
+	margin-bottom: 1rem;
+	display: block;
+	border-radius: 4px;
+	box-shadow: var(--grey-boxshadow);
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the background colour */
+	print-color-adjust: exact;
+}
+
+li.preform	/* code or preformatted item in a list - adjust the spacing slightly */
+{
+	padding: 8px 12px;
+	margin-left: 0px;
+	margin-bottom: 8px;
+}
+
+pre,
+p.preform,
+li.preform
+{
+	font-family: var(--monofont), monospace;
+	font-variant-numeric: slashed-zero;
+	font-size: var(--monofont-size);
+	tab-size: var(--tab-spaces);
+}
+
+p.preform,
+li.preform	/* Alternatives to using pre elements depending on existing HTML */
+{
+	white-space: pre;
+}
+
+/* Remove the border and reduce the bottom margin from multiple pre or p.mono elements - add the border to the div instead */
+
+div.preform-group pre,
+div.preform-group p.preform
+{
+	box-shadow: none;
+	padding: 0px;
+	max-height: fit-content;
+	white-space: pre-wrap;
+	margin-bottom: 0;
+	overflow: visible;
+}
+
+/* Styles for scrollbars to use on large preformatted sections. Based on the grey toolbar defined in common.css */
+
+pre::-webkit-scrollbar,
+p.preform::-webkit-scrollbar,
+li.preform::-webkit-scrollbar,
+div.preform-group::-webkit-scrollbar
+{
+	width: var(--scrollbar-width-narrow);
+	height: var(--scrollbar-width-narrow);
+}
+
+/* Track */
+
+pre::-webkit-scrollbar-track,
+p.preform::-webkit-scrollbar-track,
+li.preform::-webkit-scrollbar-track,
+div.preform-group::-webkit-scrollbar-track
+{
+	background: var(--vernova-grey2);
+	border-radius: 0px;
+}
+
+/* Corner */
+
+pre::-webkit-scrollbar-corner,
+p.preform::-webkit-scrollbar-corner,
+li.preform::-webkit-scrollbar-corner,
+div.preform-group::-webkit-scrollbar-corner
+{
+	background: transparent;
+}
+
+/* Handle */
+
+pre::-webkit-scrollbar-thumb,
+p.preform::-webkit-scrollbar-thumb,
+li.preform::-webkit-scrollbar-thumb,
+div.preform-group::-webkit-scrollbar-thumb
+{
+	background: var(--vernova-grey3);
+	border-radius: 0px;
+}
+
+/* Handle on hover */
+
+pre::-webkit-scrollbar-thumb:hover,
+p.preform::-webkit-scrollbar-thumb:hover,
+li.preform::-webkit-scrollbar-thumb:hover,
+div.preform-group::-webkit-scrollbar-thumb:hover
+{
+	background: var(--vernova-grey5);
+}
+
+
+
+/***********************************************************************************/
+/** CAPTIONS FOR TABLES AND IMAGES **/
+/***********************************************************************************/
+
+p.caption_figure,
+p.caption_table
+{
+	padding-left: 2rem;
+	/*MODIFY THIS OR REMOVE AS REQUIRED */
+	margin-bottom: 2rem;
+}
+
+p.caption_figure
+{
+	/* add autonumber format for figures here */
+}
+
+p.caption_table
+{
+	/* add autonumber format for tables here */
+}
+
+p.caption_figure span.autonumber,
+p.caption_table span.autonumber
+{
+	font-weight: bold;
+}
+
+caption	/* Not used at the moment */
+{
+	caption-side: bottom;
+	text-align: left;
+	padding-left: 1rem;
+}
+
+/*********************************************************************************************************/
+/***  CHARACTER STYLES & INLINE STYLES  ***/
+/*********************************************************************************************************/
+
+b,
+strong
+{
+	font-weight: 500;
+}
+
+b.bold-italic
+{
+	font-weight: 500;
+	font-style: italic;
+}
+
+pre b,
+p.preform b,
+li.preform b
+{
+	font-weight: 500;
+	/* Use medium */
+}
+
+pre b.bold-italic,
+p.preform b.bold-italic,
+li.preform b.bold-italic
+{
+	font-weight: 500;
+	font-style: italic;
+}
+
+i,
+em
+{
+	font-style: italic;
+}
+
+pre i,
+p.preform i,
+li.preform i
+{
+	font-weight: normal;
+	font-style: italic;
+}
+
+code,
+span.preform,
+span.preform-italic,
+span.preform-bold,
+span.preform-bold-italic	/* use for inline code items */
+{
+	font-family: var(--monofont), monospace;
+	font-size: var(--monofont-size);
+	color: #000;
+	background-color: var(--grey-bgcol);
+	box-shadow: var(--grey-boxshadow);
+	border-radius: 0.25rem;
+	padding: 0 0.125rem;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the background colour */
+	print-color-adjust: exact;
+}
+
+code.italic,
+span.preform-italic
+{
+	font-style: italic;
+}
+
+code.bold,
+span.preform-bold
+{
+	font-weight: 500;
+}
+
+code.bold-italic,
+span.preform-bold-italic
+{
+	font-weight: 500;
+	font-style: italic;
+}
+
+span.highlight-in-code	/* use for highlighting parts of preformatted text */
+{
+	background-color: var(--neutral-500);
+	color: #fff;
+	padding: 0 0.125rem;
+}
+
+span.preform-in-a-heading
+{
+	font-family: var(--monofont), monospace;
+	color: #000;
+	background-color: var(--vernova-grey2);
+	border-radius: 0.25rem;
+	padding: 0 0.125rem;
+	display: inline-block;
+	-webkit-print-color-adjust: exact;
+	/* make sure we print the background colour */
+	print-color-adjust: exact;
+}
+
+sup
+{
+	vertical-align: super;
+	font-size: 0.75rem;
+}
+
+sub
+{
+	vertical-align: sub;
+	font-size: 0.75rem;
+}
+
+/***********************************************************************************/
+/** PRINT OVERRIDES  **/
+
+/* This is mainly to provide overrides for printing a page for the browser. This isn't
+a comprehensive set of PDF styles */
+
+/***********************************************************************************/
+
+@media print
+{
+	/* Set the normal font size for printing */
+
+	body
+	{
+		font-size: var(--normal_print_size);
+		line-height: var(--normal_print_line_height);
+		color: #000000;
+		background-color: #ffffff;
+		margin: 0;
+	}
+
+	/* Adjustments for printing headings */
+
+	h1
+	{
+		font-size: 24pt;
+		margin-bottom: 12pt;
+		margin-top: 0 !important;
+		padding-top: 0 !important;
+	}
+
+	h2
+	{
+		font-size: 20pt;
+		margin-top: 28pt;
+		margin-bottom: 12pt;
+		padding-top: 0 !important;
+	}
+
+	h3
+	{
+		font-size: 16pt;
+		margin-top: 21pt;
+		margin-bottom: 6pt;
+		padding-top: 0 !important;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6
+	{
+		break-after: avoid;
+	}
+
+	p
+	{
+		margin-top: 6pt;
+		margin-bottom: 6pt;
+	}
+
+	/* Print all the text in a preformatted element */
+
+	pre,
+	p.preform,
+	li.preform,
+	div.preform-group
+	{
+		max-height: none;
+		break-inside: avoid;
+		white-space: wrap;
+	}
+
+	table
+	{
+		-webkit-print-color-adjust: exact;
+		/* make sure we print the row and column colours */
+		print-color-adjust: exact;
+	}
+
+	a
+	{
+		background-image: none !important;
+		padding-left: 0 !important;
+	}
+
+	div.bigpicture p img
+	{
+		width: var(--printing_width);
+	}
+}

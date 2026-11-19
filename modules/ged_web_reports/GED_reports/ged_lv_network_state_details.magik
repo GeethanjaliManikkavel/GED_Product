@@ -1,0 +1,177 @@
+#% text_encoding = iso8859_1
+_package user
+$
+## =============================================================================
+
+!global_auto_declare?! << _true
+$
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+##
+## 
+##
+
+def_slotted_exemplar(:ged_lv_network_state_details,
+{
+	{:ed_view, _unset},
+	{:lstrm3, _unset},
+	{:details, _unset}
+
+	
+},{:engine_model}
+)
+$
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+_method ged_lv_network_state_details.new()
+	##
+	##
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+_method ged_lv_network_state_details.init()
+	## 
+	##
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+		
+	>> _self
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+_method ged_lv_network_state_details.get_segments()
+	## Performs a trace on all all LT Lines and Cables upstream and checks presence of Transformer.
+	## In case a transformer is not found, the LT segments get reported.
+	
+	write("LV_Network_State_Details")
+	write("+++ Start Time +++",date_time.now())
+
+	_dynamic !print_float_precision!
+	!print_float_precision!<<5
+	
+	_protect
+		_try _with cond
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Reports\LT_Network_Details")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Reports\LT_Network_Details")
+			_endif
+			
+			f_path << "\\gis-dev\Development\GED_Reports\GED_Reports\LT_Network_Details\LT_segment_details.csv"
+			
+			.lstrm3 << external_text_output_stream.new(f_path)
+			
+			.lstrm3.write("ID",",","NAME",",","STATUS",",","NETWORK TYPE",",","CONDUCTOR TYPE",",","DIVISION NO.",",","SUB DIVISION NO.")
+			
+			.lstrm3.newline()
+
+			wire_coll<< gis_program_manager.cached_dataset(:electric).collection(:eo_wire_segment_inst)
+			cable_coll<< gis_program_manager.cached_dataset(:electric).collection(:eo_cable_segment_inst)
+
+			line_set << rwo_set.new_from(wire_coll)
+			line_set.add_all(cable_coll)
+			
+			_for i  _over line_set.fast_elements()
+			_loop
+				_if i.route _is _unset
+				_then
+					_continue 
+				_else
+					_self.data_set(i)
+					
+				_endif 			
+			_endloop
+		_when error
+			.lstrm3.write(cond.report_contents_string,%newline)	
+		_endtry
+	_protection
+		.lstrm3.close()
+		
+	_endprotect
+
+	write("+++ End Time +++",date_time.now())
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+_method ged_lv_network_state_details.data_set(rec)
+	## Performs a trace on all all LT Lines and Cables upstream and checks presence of Transformer.
+	## In case a transformer is not found, the LT segments get reported.
+	##
+	
+	start_node << rec.route.first_node	
+	
+	nfw << eo_trace_engine.new()
+	a_state << property_list.new()
+	a_state[:phasing] << "RYB"
+	a_state[:direction] << :upstream
+	a_state[:network_state] << :current
+	nfw.notify_others << _false 
+	nfw.parameters[:mounting] << :all
+	nfw.parameters[:network_state] << :current
+	nfw.parameters[:obey_normal_status?] << _true
+	nfw.parameters[:nominal_voltage] << :all
+	nfw.parameters[:work_order_number] << :all 
+	nfw.parameters[:state] << a_state
+	nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+	nfw.parameters[:via_node_rwo?] << _false
+	nfw.parameters[:phasing] << "RYB"
+	nfw.parameters[:network_id ] << :all
+	nfw.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary}
+	a_state[:manifolds] << {:elec_dist_primary}
+	nfw.parameters[:direction] << :upstream
+	nfw.parameters[:start_node] << {start_node}
+	
+	
+	nfw.launch_trace()
+	traced_dt_set << nfw.result_rwo_set()
+
+	_self.get_details(rec)
+	
+	stop_pred << traced_dt_set.select(predicate.eq(:rwo_type,:eo_power_xfrmr_inst))
+	_if stop_pred _isnt :eo_power_xfrmr_inst
+	_then
+		_self.get_details(rec)
+	
+	_endif 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_lv_network_state_details})
+ _method ged_lv_network_state_details.get_details(rec)
+	 ## 
+	 ## Fetches the argument values of the rec and writes to csv
+
+	 _if rec.network_type = "LV" _and rec.status <> "Existing"
+	 
+	 _then
+		 lv_id << rec.id.default("--").write_string.substitute_string(",","|")
+		 lv_name << rec.external_name.default("--").write_string.substitute_string(",","|")
+		 lv_status << rec.status.default("--").write_string.substitute_string(",","|")
+		 lv_network_type << rec.network_type.default("--").write_string.substitute_string(",","|")
+		 lv_cond_type << rec.gp_conductor_type.default("--").write_string.substitute_string(",","|")
+		 lv_div << rec.gp_division_number.default("--").write_string.substitute_string(",","|")
+		 lv_sub_div << rec.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+
+		 report << {lv_id,lv_name,lv_status,lv_network_type,lv_cond_type,lv_div,lv_sub_div}
+
+		 details << report.join_as_strings(",")
+		 .lstrm3.write(details)
+		 .lstrm3.newline()
+	 _endif 
+		 
+ _endmethod
+$
+
+
+
+
+
+
+

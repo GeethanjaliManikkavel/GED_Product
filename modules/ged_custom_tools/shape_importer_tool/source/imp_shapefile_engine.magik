@@ -1,0 +1,1135 @@
+#% text_encoding = iso8859_1
+$
+
+_package sw
+$
+_pragma(classify_level=basic, topic={db_field})
+def_slotted_exemplar(:imp_db_field,
+	{
+		{:name,_unset,:readable},   # char16_vector
+		{:type,_unset,:readable},   # char16_vector
+		{:width,_unset,:readable},  # integer
+		{:numdec,_unset,:readable}  # integer
+	})
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+def_slotted_exemplar(:imp_dbfile,
+	{
+		{:path,_unset,:readable},       # char16_vector
+		{:field_list,_unset,:readable}, # simple_vector
+		{:numrecs,_unset,:readable},    # integer
+		{:open_type,_unset,:readable},  # :read or :write
+		{:dbf,_unset}                   # external_binary_input_stream or external_binary_output_stream
+		
+	})
+$
+
+_pragma(classify_level=basic, topic={imp_shapefile})
+def_slotted_exemplar(:imp_shapefile,
+	{
+		{:path,_unset,:readable},       # char16_vector
+		{:shape_type,_unset,:readable}, # :point, :line, or :poly
+		{:numrecs,_unset,:readable},    # integer
+		{:open_type,_unset,:readable},  # :read or :write
+		{:shp,_unset},                  #\external_binary_input_stream or
+		{:shx,_unset},                  #/external_binary_output_stream
+		{:dbf,_unset},                  # imp_dbfile
+		{:bounding_box,_unset},         # bounding_box
+		{:rec_id,_unset},               # integer
+		{:shx_pointer,_unset}           # integer
+	})
+$
+
+#######################################################################
+#### imp_db_field methods
+#######################################################################
+_pragma(classify_level=basic, topic={db_field})
+_method imp_db_field.new(name,type,width,numdec)
+	
+	## NAME is a string no longer than 10 characters,
+	##    containing characters A-Z, 0-9, or _
+	## TYPE is one of the following values:
+	##    :db_char    = char16_vector
+	##    :db_date    = char16_vector using format ("YYYYMMDD")
+	##    :db_logical = char16_vector "T" or "F"
+	##    :db_decimal = integer or float
+	##    :db_unsupported is used by the imp_dbfile class when reading
+	##       a dBASE file containing an unsupported (memo) field
+	## WIDTH may be 1-254 for :db_char, 1-16 for :db_decimal
+	##    use _unset for :db_date and :db_logical
+	## NUMDEC is only used for :db_decimal and may be 0 for an integer
+	##    field or up to (WIDTH - 2) for a float; otherwise use _unset
+	
+	>> _clone.init(name,type,width,numdec)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={db_field})
+_method imp_db_field.format_value(value)
+	
+	## Formats VALUE to match imp_db_field specifications for output
+	## VALUE should be _unset or one of the following:
+	##    :db_char    = char16_vector
+	##    :db_date    = date
+	##    :db_logical = _true or _false
+	##    :db_decimal = integer or float
+	
+	_if .type = :db_char _then
+		t << char16_vector.new(.width)
+		t.fill_with(%#)
+		msf << string_format.new_with_properties(
+			       :string_template,t,
+			       :string_padding,:end,
+			       :string_padding_char,character.space)
+		_if value _isnt _unset _then
+			format_value << msf.format(value)
+		_else
+			format_value << msf.format("")
+		_endif
+	_elif .type = :db_date _then
+		msf << date_time_format.new_with_properties(
+			       :date_format_string,"#Y#m#d")
+		_if value _isnt _unset _then
+			format_value << msf.format(value)
+		_else
+			format_value << "0"
+		_endif
+	_elif .type = :db_logical _then
+		_if value _is _unset _then
+			format_value << "?"
+		_elif value _then
+			format_value << "T"
+		_else
+			format_value << "F"
+		_endif
+	_else
+		t << char16_vector.new(.width)
+		t.fill_with(%#)
+		_if value _is _unset _then
+			value << 0
+		_endif
+		_if .numdec = 0 _then
+			msf << number_format.new_with_properties(
+				       :string_template,t,
+				       :string_padding,:start,
+				       :string_padding_char,character.space)
+		_else
+			msf << float_format.new_with_properties(
+				       :float_decimal_places,.numdec,
+				       :string_template,t,
+				       :string_padding,:start,
+				       :string_padding_char,character.space)
+		_endif
+		format_value << msf.format(value)
+	_endif
+	
+	>> format_value
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={db_field})
+_private _method imp_db_field.init(n,t,w,d)
+	
+	.name << n
+	.type << t
+	.width << w
+	.numdec << d
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={db_field})
+_method imp_db_field.print_on(a_stream)
+	
+	a_stream.write(_self.class_name,newline_char)
+	a_stream.write(.name," ",.type," ",.width," ",.numdec,newline_char)
+	
+_endmethod
+$
+
+#######################################################################
+#### imp_dbfile methods
+#######################################################################
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.open_read(path)
+	
+	## Opens a imp_dbfile for reading records
+	## PATH is a path to the base name (no .dbf extension)
+	##    e.g. "C:\TEMP\shape1"
+	## Note that :numrecs is set from the file header
+	
+	>> _clone.read_init(path)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.open_write(path,list_of_fields,numrecs)
+	
+	## Creates a new imp_dbfile for writing records
+	## PATH is a path to the base name (no .dbf extension)
+	##    e.g. "C:\TEMP\shape1"
+	## LIST_OF_FIELDS is a simple_vector of imp_db_field objects
+	##    of types :db_char, :db_date, :db_logical, or :db_decimal
+	## NUMRECS is the number of records that will be written
+	
+	>> _clone.write_init(path,list_of_fields,numrecs)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.print_on(a_stream)
+	
+	a_stream.write(_self.class_name,newline_char)
+	a_stream.write("Path: ",.path,newline_char)
+	a_stream.write("Opened as: ",.open_type,newline_char)
+	a_stream.write("Number of Fields: ",.field_list.size,newline_char)
+	#_for f _over .field_list.elements()
+	#_loop
+	#	print(f)
+	#_endloop
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.has_field?(field_name)
+	
+	## Case-insensitive search for imp_db_field
+	## FIELD_NAME = name of field to find
+	
+	_for f _over .field_list.elements()
+	_loop
+		_if f.name.lowercase = field_name.lowercase _then
+			_return _true
+		_endif
+	_endloop
+	>> _false
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.read_record()
+	
+	## Returns a simple_vector object with values set from imp_dbfile
+	## or _unset if at end of file
+	
+	skip << .dbf.get()
+	_if skip _is _unset _then
+		_return _unset
+	_endif
+	
+	v << simple_vector.new(.field_list.size)
+	
+	_for i _over range(1,.field_list.size)
+	_loop
+		f << .field_list[i]
+		
+		_if f.type = :db_date _then
+			w << 8
+		_elif f.type = :db_logical _then
+			w << 1
+		_else
+			w << f.width
+		_endif
+		
+		v1 << .dbf.get_ascii_chars(w)
+		_if v1 _is _unset _orif v1.size < w _then
+			_return _unset
+		_endif
+		
+		_if f.type = :db_unsupported _then
+			v[i] << _unset
+		_else
+			v[i] << v1
+		_endif
+	_endloop
+	>> v	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.process_string(v1)
+	
+	sp_st << v1.split_by(%.)
+	_if sp_st.size = 1
+	_then
+		v << v1.as_number()
+	_else 
+		sp_ex << sp_st[2].split_by("e+")
+		_if sp_ex.size = 1 _then
+			pt_fac << _unset
+			_if sp_st[2].size > 3 _then 
+				_for n _over 1.upto(3)
+				_loop
+					fac << sp_st[2][n]
+					_if pt_fac _is _unset _then 
+						pt_fac << fac
+					_else
+						pt_fac << pt_fac + fac
+					_endif
+				_endloop
+				op_val << sp_st[1]+"."+pt_fac
+				v << op_val.as_number()
+			_else
+				v << v1.as_number()
+			_endif 
+		_else 
+			flag << _false
+			num_val << _unset
+			_for j _over 1.upto(sp_ex[2].as_number())
+			_loop
+				str_l_val << sp_ex[1][j]
+				_if num_val _is _unset
+				_then
+					num_val << str_l_val
+				_else
+					num_val << num_val + str_l_val
+				_endif
+			_endloop
+			val << sp_st[1] + num_val
+			v << val.as_number()
+		_endif
+	_endif 
+	_return v
+_endmethod 
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.return_value(rec,field_name)
+	
+	## Returns the value of a record corresponding to a field,
+	## formatted to Smallworld data types
+	## REC = a record returned by imp_dbfile.read_record()
+	## FIELD_NAME = name of field (case insensitive)
+	##    (use has_field? to check if field exists)
+	
+	a << 0
+	i << 1
+	df << _unset
+	_for f _over .field_list.elements()
+	_loop
+		_if f.name.lowercase = field_name.lowercase _then
+			a << i
+			df << f
+			_leave
+		_endif
+		i +<< 1
+	_endloop
+	_if a = 0 _then
+		_return _unset
+	_endif
+	v1 << rec[a]
+	
+	_if df.type = :db_char _then
+		
+		v << v1.trim_right_spaces()
+		_if v = "" _then
+			v << _unset
+		_endif
+	_elif df.type = :db_date _then
+		_if v1.as_number() = 0 _then
+			v << _unset
+		_else
+			v << date.new_from_string(v1,"#Y#m#d")
+		_endif
+	_elif df.type = :db_logical _then
+		_if v1 = "?" _then
+			v << _unset
+		_else
+			v << (v1 = "T")
+		_endif
+	_elif df.type = :db_decimal _then
+		v << _self.process_string(v1)
+	_else
+		v << v1.trim_right_spaces()
+		v << _unset
+	_endif
+	
+	>> v
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.format_record(rec)
+	
+	## Formats a record for output to a imp_dbfile
+	## REC = simple_vector containing values
+	##    (see imp_db_field.format_value for value types)
+	
+	format_record << rope.new()
+	i << 1
+	_for f _over .field_list.elements()
+	_loop
+		v << rec[i]
+		format_record.add_last(f.format_value(v))
+		i +<< 1
+	_endloop
+	>> format_record.as_simple_vector()
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.write_record(rec)
+	
+	## Writes a record to a imp_dbfile
+	## REC = simple_vector containing formatted values
+	##    (see imp_dbfile.format_record)
+	
+	.dbf.put_ascii_chars(" ")
+	_for r _over rec.elements()
+	_loop
+		.dbf.put_ascii_chars(r)
+	_endloop
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_method imp_dbfile.close()
+	
+	_if .open_type = :write _then
+		.dbf.put_unsigned_byte(26)
+	_endif
+	.dbf.close()
+	>> _true
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_private _method imp_dbfile.read_init(path)
+	
+	dbfPath << path + ".dbf"
+	.dbf << external_binary_input_stream.new(dbfPath)
+	_if .dbf _is _unset _then
+		_return _unset
+	_endif
+	.dbf.endswap? << system.bigendian?
+	_if ~ _self.read_header() _then
+		.dbf.close()
+		_return _unset
+	_endif
+	.path << path
+	.open_type << :read
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_private _method imp_dbfile.read_header()
+	
+	fl << rope.new()
+	
+	# get the number of records
+	
+	skip << .dbf.get_n(4)
+	.numrecs << .dbf.get_unsigned_int()
+	
+	# read field array
+	
+	skip << .dbf.get_n(24)
+	_loop
+		f << _self.read_dbf_field()
+		_if f _is _unset _then _leave _endif
+		fl.add(f)
+	_endloop
+	.field_list << fl.as_simple_vector()
+	>> _true
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_private _method imp_dbfile.read_dbf_field()
+	
+	# check for terminator byte
+	
+	b << .dbf.get( )
+	_if b = 13 _then _return _unset _endif
+	
+	# read field name, type, and size
+	
+	fn << b.as_character() + .dbf.get_ascii_chars(10)
+	fname << fn.remove_trailing(0.as_character())
+	ft << .dbf.get_ascii_chars(1)
+	skip << .dbf.get_n(4)
+	fl << .dbf.get()
+	nd << .dbf.get()
+	skip << .dbf.get_n(14)
+	_if ft ="F" _then ft << "N" _endif ## To change the unsupported type.
+	_if ft = "C" _then
+		ftype << :db_char
+		fwidth << fl
+		fnumdec << _unset
+	_elif ft = "D" _then
+		ftype << :db_date
+		fwidth << _unset
+		fnumdec << _unset
+	_elif ft = "L" _then
+		ftype << :db_logical
+		fwidth << _unset
+		fnumdec << _unset
+	_elif ft = "N" _then
+		ftype << :db_decimal
+		fwidth << fl
+		fnumdec << nd
+	_else
+		ftype << :db_unsupported
+		fwidth << fl
+		fnumdec << _unset 
+	_endif
+	>> imp_db_field.new(fname,ftype,fwidth,fnumdec)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_private _method imp_dbfile.write_init(path,list_of_fields,numrecs)
+	
+	dbfPath << path + ".dbf"
+	.dbf << external_binary_output_stream.new(dbfPath)
+	_if .dbf _is _unset _then
+		_return _unset
+	_endif
+	.dbf.endswap? << system.bigendian?
+	.path << path
+	.field_list << list_of_fields
+	.numrecs << numrecs
+	.open_type << :write
+	_self.write_header()
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_dbfile})
+_private _method imp_dbfile.write_header()
+	
+	# initial byte
+	
+	.dbf.put_unsigned_byte(3)
+	
+	# creation date
+	
+	d << date.now()
+	y << d.year - 1900
+	m << d.month_number
+	dm << d.day_of_month_number
+	.dbf.put_unsigned_byte(y)
+	.dbf.put_unsigned_byte(m)
+	.dbf.put_unsigned_byte(dm)
+	
+	# number of records
+	
+	.dbf.put_unsigned_int(.numrecs)
+	
+	# number of bytes in header
+	
+	b << 32 + (32 * .field_list.size) + 1
+	.dbf.put_unsigned_short(b)
+	
+	# number of bytes in record
+	
+	b << 1
+	_for f _over .field_list.elements()
+	_loop
+		_if f.type = :db_logical _then
+			b +<< 1
+		_elif f.type = :db_date _then
+			b +<< 8
+		_else
+			b +<< f.width
+		_endif
+	_endloop
+	.dbf.put_unsigned_short(b)
+	
+	# misc bytes
+	
+	_for i _over range(1,17)
+	_loop
+		.dbf.put_unsigned_byte(0)
+	_endloop
+	.dbf.put_unsigned_byte(87)
+	_for i _over range(1,2)
+	_loop
+		.dbf.put_unsigned_byte(0)
+	_endloop
+	
+	# field descriptor array
+	
+	_for f _over .field_list.elements()
+	_loop
+		
+		# field name
+		
+		.dbf.put_ascii_chars(f.name)
+		n << 11 - f.name.size
+		_for i _over range(1,n)
+		_loop
+			.dbf.put_unsigned_byte(0)
+		_endloop
+		
+		# field type
+		
+		_if f.type = :db_char _then
+			.dbf.put_ascii_chars("C")
+		_elif f.type = :db_date _then
+			.dbf.put_ascii_chars("D")
+		_elif f.type = :db_logical _then
+			.dbf.put_ascii_chars("L")
+		_else
+			.dbf.put_ascii_chars("N")
+		_endif
+		_for i _over range(1,4)
+		_loop
+			.dbf.put_unsigned_byte(0)
+		_endloop
+		
+		# field length
+		
+		_if f.type = :db_date _then
+			.dbf.put_unsigned_byte(8)
+		_elif f.type = :db_logical _then
+			.dbf.put_unsigned_byte(1)
+		_else
+			.dbf.put_unsigned_byte(f.width)
+		_endif
+		
+		# field decimal count
+		
+		_if f.numdec _is _unset _then
+			.dbf.put_unsigned_byte(0)
+		_else
+			.dbf.put_unsigned_byte(f.numdec)
+		_endif
+		
+		# misc bytes
+		
+		_for i _over range(1,14)
+		_loop
+			.dbf.put_unsigned_byte(0)
+		_endloop
+		
+	_endloop
+	
+	.dbf.put_unsigned_byte(13)
+	
+_endmethod
+$
+
+#######################################################################
+#### imp_shapefile methods
+#######################################################################
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.open_read(path)
+	
+	## Opens a imp_shapefile for reading records
+	## PATH is a path to the base name (no .shp extension)
+	##    e.g. "C:\TEMP\shape1"
+	## Note that .numrecs is set from the .dbf file header
+
+	>> _clone.read_init(path)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.open_write(path,type,list_of_fields,numrecs,bounding_box)
+	
+	## Creates a new imp_shapefile for writing records
+	## PATH is a path to the base name (no .shp extension)
+	##    e.g. "C:\TEMP\shape1"
+	## TYPE is :point, :line, or :poly
+	## LIST_OF_FIELDS is a simple_vector of imp_db_field objects
+	##    of types :db_char, :db_date, :db_logical, or :db_decimal
+	## NUMRECS is the number of records that will be written
+	## BOUNDING_BOX is a bounding_box
+	
+	>> _clone.write_init(path,type,list_of_fields,numrecs,bounding_box)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.print_on(a_stream)
+	
+	a_stream.write(_self.class_name,newline_char)
+	a_stream.write("Path: ",.path,newline_char)
+	a_stream.write("Opened as: ",.open_type,newline_char)
+	a_stream.write("Shape type: ",.shape_type,newline_char)
+	a_stream.write("Number of imp_db_fields: ",.dbf.field_list.size,newline_char)
+	#_for f _over .dbf.field_list.elements()
+	#_loop
+	#	print(f)
+	#_endloop
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.imp_db_fields()
+	
+	## Returns a simple vector of the imp_dbfile fields
+	
+	>> .dbf.field_list
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.has_imp_db_field?(field_name)
+	
+	## Case-insensitive search for imp_db_field
+	## FIELD_NAME = name of field to find
+	
+	>> .dbf.has_field?(field_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.read_record()
+	
+	## Returns a simple_vector with values set as follows:
+	## r[1] = shape value, which will vary with the shape type:
+	##        :point = coordinate
+	##        :line = rope of sector_ropes
+	##        :poly = rope of closed sector_ropes
+	##        or _unset if null shape
+	## r[2] = simple_vector of imp_db_field values
+	## or returns _unset if end of file is reached
+	
+	r1 << _self.read_shape_record()
+	
+	r2 << .dbf.read_record()
+	_if r2 _is _unset _then
+		_return _unset
+	_endif
+	>> {r1,r2}
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.return_value(rec,field_name)
+	
+	## Returns the value of a record corresponding to a field
+	## or _unset if field not found
+	## REC = a record returned by imp_shapefile.read_record()
+	## FIELD_NAME (case insensitive) = "SHAPE" or name of imp_db_field
+	##    (use imp_shapefile.has_imp_db_field? to check if field exists)
+
+	_if field_name.lowercase = "shape" _then
+		_return rec[1]
+	_endif
+	>> .dbf.return_value(rec[2],field_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.format_dbf_record(rec)
+	
+	## Formats simple_vector of imp_db_field values for output
+	## (see imp_dbfile.format_record)
+	
+	>> .dbf.format_record(rec)
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.write_record(rec)
+	
+	## Write a imp_shapefile record
+	## REC = a simple_vector
+	##       REC[1] = coordinate or rope of sector_ropes or _unset
+	##                (see imp_shapefile.read_record)
+	##       REC[2] = simple_vector of formatted imp_db_field values
+	##                (use imp_shapefile.format_dbf_record,
+	##                see imp_dbfile.format_record for details)
+	
+	_self.write_shp_record(rec[1])
+	.dbf.write_record(rec[2])
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_method imp_shapefile.close()
+	
+	_if .open_type = :write _then
+		.shx.close()
+	_endif
+	.shp.close()
+	.dbf.close()
+	>> _true
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.read_init(path)
+	
+	shpPath << path + ".shp"
+	.shp << external_binary_input_stream.new(shpPath)
+	_if .shp _is _unset _then
+		_return _unset
+	_endif
+	_if ~ _self.read_header() _then
+		.shp.close()
+		_return _unset
+	_endif
+	.dbf << imp_dbfile.open_read(path)
+	_if .dbf _is _unset _then
+		.shp.close()
+		_return _unset
+	_endif
+	.path << path
+	.open_type << :read
+	.numrecs << .dbf.numrecs
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.read_header()
+	
+	# read .shp header
+	
+	.shp.endswap? << system.bigendian?
+	skip << .shp.get_n(32)
+	st << .shp.get_unsigned_int()
+	_if st = 1 _then
+		.shape_type << :point
+	_elif st = 3 _then
+		.shape_type << :line
+	_elif st = 5 _then
+		.shape_type << :poly
+	_elif st = 8
+	_then
+		.shape_type << :mulitpoint
+	#For 3d Shape file
+	_elif st = 11
+	_then
+		.shape_type << :pointz
+	_elif st = 13
+	_then
+		.shape_type << :polylinez
+	_elif st = 15
+	_then
+		.shape_type << :polygonz
+	_elif st = 21
+	_then
+		.shape_type << :pointm
+	_elif st = 13
+	_then
+		.shape_type << :polylinez		
+	_else
+		_return _false
+	_endif
+	skip << .shp.get_n(64)
+	>> _true
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.read_shape_record()
+	
+	# skip .shp record header
+	
+	skip << .shp.get()
+	_if skip _is _unset _then
+		_return _unset
+	_endif
+	skip << .shp.get_n(7)
+	# read .shp record
+	
+	st << .shp.get_unsigned_int()
+	
+	_if st = 1 _or st = 8 _then
+		
+		x << .shp.get_float() 
+		y << .shp.get_float()
+		v1 << coordinate.new(x,y) 
+		
+	_elif st = 3 _or st = 5 _or st = 13 _or st = 15 _then
+		
+		# get number of parts and number of points
+		
+		skip << .shp.get_n(32)
+		numparts << .shp.get_signed_int()
+		numpoints << .shp.get_signed_int()
+		
+		# read part array index values
+		
+		index_array << simple_vector.new(numparts)
+		_for i _over range(1,numparts)
+		_loop
+			index_array[i] << .shp.get_signed_int() + 1
+		_endloop
+		
+		# read points
+		
+		v1 << rope.new()
+		the_part << sector_rope.new()
+		the_sector << sector.new()
+		part_num << 1
+		_if numparts = 1 _then
+			next_part << numpoints + 1
+		_else
+			next_part << index_array[2]
+		_endif
+		sector_points << 0
+		sector_size << 20000
+		
+		_for i _over range(1,numpoints)
+		_loop
+			
+			x << .shp.get_float()
+			y << .shp.get_float()
+			c << coordinate.new(x,y)
+			
+			the_sector.add_last(c)
+			sector_points +<< 1
+			
+			# check for end of sector
+			
+			_if sector_points = sector_size _and (i + 1) < next_part _then
+				the_part.add_last(the_sector)
+				the_sector << sector.new()
+				the_sector.add_last(c)
+				sector_points << 1
+			_endif
+			
+			# check for end of part
+			
+			_if (i + 1) = next_part _then
+				part_num +<< 1
+				_if part_num < numparts _then
+					next_part << index_array[part_num + 1]
+				_else
+					next_part << numpoints + 1
+				_endif
+				the_part.add_last(the_sector)
+				v1.add_last(the_part)
+				the_part << sector_rope.new()
+				the_sector << sector.new()
+				sector_points << 0
+			_endif
+			
+		_endloop
+	_else
+		#For 3d shape file
+		_if st = 11
+		_then
+			
+			x << .shp.get_float() 
+			y << .shp.get_float()
+			v1 << coordinate.new(x,y)
+		_elif st = 21
+		_then
+			
+			x << .shp.get_float() 
+			y << .shp.get_float()
+			v1 << coordinate.new(x,y)
+		_else
+			v1 << _unset
+		_endif
+	_endif
+	>> v1
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.write_init(path,type,list_of_fields,numrecs,bounding_box)
+	
+	shpPath << path + ".shp"
+	.shp << external_binary_output_stream.new(shpPath)
+	_if .shp _is _unset _then
+		_return _unset
+	_endif
+	shxPath << path + ".shx"
+	.shx << external_binary_output_stream.new(shxPath)
+	_if .shx _is _unset _then
+		.shp.close()
+		_return _unset
+	_endif
+	.dbf << imp_dbfile.open_write(path,list_of_fields,numrecs)
+	_if .dbf _is _unset _then
+		.shp.close()
+		.shx.close()
+		_return _unset
+	_endif
+	.path << path
+	.shape_type << type
+	.open_type << :write
+	.numrecs << numrecs
+	.bounding_box << bounding_box
+	.rec_id << 1
+	.shx_pointer << 50
+	_self.write_file_header(.shp)
+	_self.write_file_header(.shx)
+	>> _self
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.write_file_header(o)
+	
+	# file code
+	
+	o.endswap? << ~ system.bigendian?
+	o.put_unsigned_int(9994)
+	_for i _over range(1,5)
+	_loop
+		o.put_unsigned_int(0)
+	_endloop
+	
+	# file size (only important for .shx)
+	
+	file_size << (.numrecs * 4) + 50
+	o.put_unsigned_int(file_size)
+	
+	# version
+	
+	o.endswap? << system.bigendian?
+	o.put_unsigned_int(1000)
+	
+	# shape type
+	
+	_if .shape_type = :point _then
+		o.put_unsigned_int(1)
+	_elif .shape_type = :line _then
+		o.put_unsigned_int(3)
+	_else #shape_type = :poly
+	
+		o.put_unsigned_int(5)
+	_endif
+	
+	# bounding box
+	o.put_float(0.0)
+	o.put_float(0.0)
+	o.put_float(0.0)
+	o.put_float(0.0)
+	_for i _over range(1,4)
+	_loop
+		o.put_float(0.0)
+	_endloop
+	
+_endmethod
+$
+_pragma(classify_level=basic, topic={imp_shapefile})
+_private _method imp_shapefile.write_shp_record(v)
+	
+	# curve tesselation parameters
+	
+	tol << 0.0
+	min_rec << 2
+	max_rec << 6
+	
+	# record number
+	
+	.shp.endswap? << ~ system.bigendian?
+	.shp.put_unsigned_int(.rec_id)
+	.rec_id +<< 1
+	
+	# null shape
+	
+	_if v _is _unset _then
+		content_length << 2
+		rec_size << 4 + content_length
+		.shp.put_unsigned_int(content_length)
+		.shp.endswap? << system.bigendian?
+		.shp.put_unsigned_int(0)
+		.shx.endswap? << ~ system.bigendian?
+		.shx.put_unsigned_int(.shx_pointer)
+		.shx.put_unsigned_int(content_length)
+		.shx_pointer +<< rec_size
+		_return
+	_endif
+	
+	# point record
+	
+	_if .shape_type = :point _then
+		content_length << 10
+		rec_size << 4 + content_length
+		.shp.put_unsigned_int(content_length)
+		.shp.endswap? << system.bigendian?
+		.shp.put_unsigned_int(1)
+		.shp.put_float(v.x)
+		.shp.put_float(v.y)
+		.shx.endswap? << ~ system.bigendian?
+		.shx.put_unsigned_int(.shx_pointer)
+		.shx.put_unsigned_int(content_length)
+		.shx_pointer +<< rec_size
+		_return
+	_endif
+	
+	# build output record
+	
+	content_length << 22
+	content_length +<< v.size * 2
+	part_array << rope.new()
+	coord_list << rope.new()
+	num_points << 0
+	bounds << v[1].bounds
+	
+	_for sr _over v.elements()
+	_loop
+		part_array.add_last(num_points)
+		last_coord << _unset
+		first? << _true
+		_for s _over sr.elements()
+		_loop
+			cl << s.coords(tol, min_rec, max_rec)
+			_for c _over cl.elements()
+			_loop
+				_if first? _then
+					first? << _false
+				_elif c.eq?(last_coord) _then
+					_continue
+				_endif
+				coord_list.add_last(c)
+				last_coord << c
+				num_points +<< 1
+			_endloop
+		_endloop
+		bounds << bounds.union(sr.bounds)
+	_endloop
+	content_length +<< num_points * 8
+	rec_size << 4 + content_length
+	
+	# content length
+	
+	.shp.put_unsigned_int(content_length)
+	.shp.endswap? << system.bigendian?
+	
+	# shape type
+	
+	_if .shape_type = :line  _then
+		.shp.put_unsigned_int(3)
+	_else
+		.shp.put_unsigned_int(5)
+	_endif
+	
+	# bounding box
+	
+	.shp.put_float(bounds.xmin)
+	.shp.put_float(bounds.ymin)
+	.shp.put_float(bounds.xmax)
+	.shp.put_float(bounds.ymax)
+	
+	# number of parts
+	
+	.shp.put_unsigned_int(v.size)
+	
+	# number of points
+	
+	.shp.put_unsigned_int(num_points)
+	
+	# part array
+	
+	_for p _over part_array.elements()
+	_loop
+		.shp.put_unsigned_int(p)
+	_endloop
+	
+	# coordinates
+	
+	_for c _over coord_list.elements()
+	_loop
+		.shp.put_float(c.x)
+		.shp.put_float(c.y)
+	_endloop
+	
+	# shx record
+	
+	.shx.endswap? << ~ system.bigendian?
+	.shx.put_unsigned_int(.shx_pointer)
+	.shx.put_unsigned_int(content_length)
+	.shx_pointer +<< rec_size
+	
+_endmethod
+$

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Design Layout Tools (DLTs)" data-mc-conditions="swPrimaryUser.sweoUser" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Example: Using a DLT to create an overhead wire segment</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Example: Using a DLT to create an overhead wire segment</h1>
+                        <p>In this example, we use one of the example DLTs to create an overhead wire segment with three wires, but we will change the specification of the wires from the default value set up in the DLT. <MadCap:conditionalText data-mc-conditions="Electric.EODesign">We will also add costing to the design.</MadCap:conditionalText></p>
+                        <h3>Using the DLT to create an overhead line</h3>
+                        <p>This example refers to the <span class="mc-variable Electric.electric_shorter variable">Smallworld GNM&#160;for Electric</span> Example DLT <i>OH MV Wire Segment ABC (with prompt)</i>. </p>
+                        <ol>
+                            <li value="1">First, create a writable design. </li>
+                            <li value="2">Optionally, create a line of poles – in this case, the poles are just for reference.</li>
+                            <li class="continuation">
+                                <img src="images/eoDLTExample1_Poles.png" />
+                            </li>
+                            <li value="3">Now, start the DLT. </li>
+                            <li class="continuation">In the list of <b>Available DLTs</b>, expand <i>Electric Office Examples</i>, then <i>Insert Objects</i> and then <i>Linear Objects</i>. Double-click <i>OH MV Wire Segment ABC (with prompt)</i>.</li>
+                            <li class="continuation">The <b>Open DLTs</b> box on the <b>Layout Tools</b> tab shows you what objects will be created:</li>
+                            <li class="continuation">
+                                <img src="images/eoDLTExample1_DLTCpts.png" />
+                            </li>
+                            <li value="4">In the view, click where you want the Wire Segment to start, for example, near the first pole.</li>
+                            <li class="continuation">On the first click, the multi-object editor is displayed. This is where you can change any of the attributes of the objects that you will create. You can also add COs if required. The editor displays the list of objects that will be created: the wire segment, and three wire assets.</li>
+                            <li class="continuation">The editor first displays the information for the first object in the list, in this case, the Wire Segment (the installation) itself: you can see that the <i>Network Type</i> will be <i>MV</i> and the <i>Mounting</i> will be <i>Overhead</i>. For the Wire Segment, leave the values as they are.</li>
+                            <li value="5">In the list of objects, select all three Wire Phase Assets and change the specification to <i>3A_ACSR_100_11</i>. </li>
+                            <li value="6" data-mc-conditions="Electric.EODesign">Now you can add a CO (cost object) to the wires. Unlike changing the specification, you need to make this change to each wire separately. Select the first wire then, on the toolbar, click <b>Add CO to selected Object</b> <img src="../../Icons/buttonCUAdd.gif" />. </li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">The <b>CO Selector</b> shows you COs that are suitable for wires with the specification you have chosen: select the CO <i>3A_ACSR_100_11</i>, then click <b>OK</b>. In the <b>Operation Selector</b>, choose <b>Install</b>, then click <b>OK</b>.</li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">In the multi-object editor, you can see that the CO has been added to the selected wire.</li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">
+                                <img src="images/eoDLTExample1_Add Costs.png" />
+                            </li>
+                            <li value="7" data-mc-conditions="Electric.EODesign">Now select each of the other two wires and add the appropriate CO in the same way.</li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">You can check that the COs you have chosen are suitable: on the toolbar, click <b>Validate COs</b> <img src="../../Icons/buttonValidate.gif" />.</li>
+                            <li value="8" data-mc-conditions="">When you have made your changes, click <b>OK</b> in the multi-object editor.</li>
+                            <li value="9" data-mc-conditions="">Now, in the view, click one or more times to mark the route of the wire segment, then click <b>Complete Active DLT</b> <img src="../../Icons/buttonCompleteActiveDLT.gif" />.</li>
+                            <li class="continuation">The new Wire Segment is shown in the map.<MadCap:conditionalText data-mc-conditions="Electric.EODesign"> Because you have also added COs, a work record (span) is also created and shown in the map (<i>S-1</i> in this example).</MadCap:conditionalText></li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">
+                                <img src="images/eoDLTExample1_NewWireSegment.png" />
+                            </li>
+                            <li class="continuation" data-mc-conditions="Electric.EODesign">
+                                <img src="images/eoDLTExample1_NewWireSegmentWithSpan.png" />
+                            </li>
+                        </ol>
+                        <h3>Examining the objects you've created</h3>
+                        <p>Select the new Wire Segment in the view, then display Asset View so that you can see the Wire assets:</p>
+                        <p>
+                            <img src="images/WireAssets.png" />
+                        </p>
+                        <p>Now, you can select one of the Wire assets and look at the object editor: you can see the wire details, including the appropriate phasing and the specification that you chose. <MadCap:conditionalText data-mc-conditions="Electric.EODesign"> Click the <b>Costs</b> tab to see the CO that you added when you used the DLT.</MadCap:conditionalText></p>
+                        <p data-mc-conditions="Electric.EODesign">In the <b>Points and Spans</b> editor, you can see that a new span has been created and that this work record has three wire COs associated with it. </p>
+                        <p class="continuation" data-mc-conditions="Electric.EODesign">
+                            <img src="images/eoDLTExample1_NewSpan.png" />
+                        </p>
+                        <h3 data-mc-conditions="Electric.EODesign">More about costing the work</h3>
+                        <p data-mc-conditions="Electric.EODesign">In this example, we added COs to the wire assets. This represents the cost of materials and will usually be related to the specification of the asset. The total cost will obviously depend on the actual length of the wires which, in <span class="mc-variable Electric.electric_short variable">Smallworld GNM-E</span>, is determined by the length of the owning wire segment.</p>
+                        <p data-mc-conditions="Electric.EODesign">You might also add other costs, for example relating to labour costs or equipment hire. You could add such costs to the work record (span) for the wire segment or to the design as a whole. </p>
+                        <p data-mc-conditions="Electric.EODesign">In this case, we will add a <i>Tools</i> CO to the Wire Segment work record, that is, to the span: </p>
+                        <ol>
+                            <li value="1" data-mc-conditions="Electric.EODesign">In the <b>Points and Spans</b> dialog box, select the span for the wire segment (<i>S-1</i>). Clear the <i>Object</i> check box to display all the COs, then enter <i>Tools</i> in the <b>Description</b> box. </li>
+                            <li value="2" data-mc-conditions="Electric.EODesign">Select the <i>Tools</i> CO, then click <i>Add</i>. Now the Tools CO is added to the <i>Work Record COs</i> folder for <i>S-1</i>.</li>
+                        </ol>
+                        <p data-mc-conditions="Electric.EODesign">To see a summary of the design costs, click <b>Design Summary</b> on the task bar.</p>
+                        <p data-mc-conditions="Electric.EODesign">You can see that the costs for each of the wire assets are multiplied by the length of the Wire Segment, but the Tools cost is added as a single one-off item.</p>
+                        <p data-mc-conditions="Electric.EODesign">
+                            <img src="images/eoDLTExample1_DesignSummary.png" />
+                        </p>
+                        <!--  classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Creating and deleting installations and assets">
+</object>
+--> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

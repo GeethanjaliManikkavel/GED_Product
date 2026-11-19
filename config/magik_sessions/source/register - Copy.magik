@@ -1,0 +1,227 @@
+#% text_encoding = iso8859_1
+_package sw
+
+!global_auto_declare?! << _true
+$
+
+_block
+	_local startup_options <<
+		{
+            :ds_environment_options,
+			{
+				:npcls,     65536*4,
+				:nslots,    50000*2,
+				:lwt_space, 2**24,
+				:nbuffs,	3072,
+				:ndsfs,          2**15,
+				:cache_window,   128,
+				:mdb_max_cache_blocks,100,
+				:block_extension, 10
+				
+			},
+			:alternative_control_enabled?, _true,
+			:authorisation,	:singleuser,
+			:interactive?, 	_true,
+			:soc, 	:electric_dm,
+			:ace, 	"EO"
+		}
+
+	_local open_database_proc <<
+		_proc@open_database_proc( a_session )
+
+			# Set the unit type for the current locale
+			write( "Setting !current_locale! to ", :metric )
+			!current_locale![:unit_type] << :metric
+
+			ace_dir << a_session.open_socs()
+			write( "Database Opened: ", ace_dir )
+
+			write( "Electric ds path : ", gis_program_manager.cached_dataset(:electric).searchpath.an_element() )
+			write( "Land ds path : ", gis_program_manager.cached_dataset(:land).searchpath.an_element() )
+			write( "CIS ds path : ", gis_program_manager.cached_dataset(:cis).searchpath.an_element() )
+		
+			# HACK to remove authorisation from cs_config partition
+			_if gis_program_manager.cached_dataset(:cs_config) _isnt _unset
+			_then
+				gis_program_manager.cached_dataset(:cs_config).auth_view << _unset
+			_endif 
+
+			# make sure !current_package! is user before save
+			write( "Setting !current_package! to ", :user )
+			_global !current_package!
+			!current_package! << sw:package(:user)
+		_endproc
+
+	_local start_plotting_application <<
+		_proc@start_plotting_application()
+			app << smallworld_product.application_definition( :eo_plotting_sfa_application ).int!start()
+			app.simple_application_shutdown? << _true 
+		_endproc
+
+	_local start_pdf_generator_application <<
+		_proc@start_pdf_generator_application()
+ 			app << smallworld_product.application_definition( :eo_pdf_generator ).int!start()
+			app.simple_application_shutdown? << _true 
+		_endproc
+
+	_local start_cbyd_application <<
+		_proc@start_cbyd_application()
+ 			app << smallworld_product.application_definition( :eo_cbyd ).int!start()
+			app.simple_application_shutdown? << _true 
+		_endproc
+	
+	magik_session.register_new(
+		"eo",
+
+		:parent_session, "sw_common_office:common_office",
+
+		:add_products, { :sw_dm, :soms, :sw_electric_office},
+
+		:load_modules, { :sw_eo_image },
+		
+		:startup_options, startup_options )
+		
+	magik_session.register_new(
+		"ged_eo",
+
+		:parent_session, "sw_common_office:common_office",
+
+		:add_products, { :sw_dm, :soms, :sw_electric_office, :goa_custom_product},
+
+		:load_modules, { :sw_eo_image, :ged_application},
+		
+		:startup_options, startup_options )
+		
+	magik_session.register_new(
+		"ged_eo_open",
+
+		:parent_session, "ged_eo",
+
+		:startup_proc, :startup,
+
+		:soc_names, { :electric_dm, :design_config, :audit_history_archive},
+		
+		:startup_options, startup_options,
+		
+		:open_database_proc, open_database_proc )
+		
+	magik_session.register_new(
+		"ged_upgrade",
+
+		:parent_session, "ged_eo",
+
+		:add_products, { :goa_custom_product },
+
+		:load_modules, { :ged_application },
+		
+		:startup_options, startup_options )
+		
+	magik_session.register_new(
+		"eo_open",
+
+		:parent_session, "eo_closed",
+
+		:startup_proc, :startup,
+
+		:soc_names, { :electric_dm, :design_config },
+		
+		:startup_options, startup_options,
+		
+		:open_database_proc, open_database_proc )
+	
+	magik_session.register_new(
+		"eo_suite_closed",
+
+		:parent_session, "eo_closed",
+
+		:load_modules, { :eo_plotting_sfa_application, 
+				 :eo_pdf_generator_application,
+				 :eo_cbyd_application },
+		
+		:startup_options, startup_options )
+
+	magik_session.register_new(
+		"eo_suite_open",
+
+		:parent_session, "eo_suite_closed",
+
+		:startup_proc, :startup,
+
+		:soc_names, { :electric_dm, :design_config },
+		
+		:startup_options, startup_options,
+		
+		:open_database_proc, open_database_proc )
+	
+	magik_session.register_new(
+		"eo_plotting_closed",
+
+		:parent_session, "sw_core:swift",
+
+		:add_products, { :sw_common_office,
+				 :sw_electric_office },
+
+		:optional_products, { :sw_core_lp, :sw_electric_office_lp },
+		
+		:load_modules, { :dm_stubs, :eo_plotting_sfa_application } )
+
+	magik_session.register_new(
+		"eo_plotting_open",
+
+		:parent_session, "eo_plotting_closed",
+		
+		:startup_proc, start_plotting_application,
+
+		:soc_names, { :electric_dm },
+		
+		:open_database_proc, open_database_proc )
+	
+	magik_session.register_new(
+		"eo_pdf_generator_closed",
+
+		:parent_session, "sw_core:swift",
+
+		:add_products, { :sw_common_office,
+				 :sw_electric_office },
+
+		:optional_products, { :sw_core_lp, :sw_electric_office_lp },
+		
+		
+		:load_modules, { :dm_stubs, :eo_pdf_generator_application } )
+
+	magik_session.register_new(
+		"eo_pdf_generator_open", 
+
+		:parent_session, "eo_pdf_generator_closed",
+		
+		:startup_proc, start_pdf_generator_application,
+		
+		:soc_names, { :electric_dm },
+
+		:open_database_proc, open_database_proc )
+	
+	magik_session.register_new(
+		"eo_cbyd_closed",
+
+		:parent_session, "sw_core:swift",
+
+		:add_products, { :sw_common_office,
+				 :sw_electric_office },
+		
+		:optional_products, { :sw_core_lp, :sw_common_office_lp, :sw_electric_office_lp },
+		
+		:load_modules, { :dm_stubs, :eo_cbyd_application } )
+
+	magik_session.register_new(
+		"eo_cbyd_open",
+
+		:parent_session, "eo_cbyd_closed",
+		
+		:startup_proc, start_cbyd_application,
+		
+		:soc_names, { :electric_dm },
+
+		:open_database_proc, open_database_proc )
+	
+_endblock
+$

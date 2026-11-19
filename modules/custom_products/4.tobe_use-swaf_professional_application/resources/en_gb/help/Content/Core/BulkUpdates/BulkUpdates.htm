@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Editing objects|Bulk updates" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Performing bulk updates</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/gev_BasicTable.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+	<param name="ALink Name" value="Performing bulk updates">
+-->
+                        <h1>Performing bulk updates</h1>
+                        <p class="note-info" data-mc-conditions="Base.CoreUser,Base.DMUser,Base.DMExtUser">The Bulk Update functionality may not be available in all applications. This will depend on how your own application has been configured.</p>
+                        <p>You can use the <b>Bulk Update</b> tool in the Smallworld Explorer when you need to update a number of database records in the same way, for example if changing the status of equipment from <i>Existing</i> to <i>Abandoned</i>. You can use  the <b>Bulk Update</b> tool to:</p>
+                        <ul>
+                            <li data-mc-conditions="swPrimaryUser.swCommsUser,Base.CoreUser,Base.DMUser,Base.DMExtUser">Modify common physical attributes of a selected group of objects across a single dataset.</li>
+                            <li>Update the values of an attribute that shares an enumerated list across multiple collections.</li>
+                        </ul>
+                        <p>Bulk update is used to modify alphanumeric attributes. You <i>cannot</i> modify the following types of attribute in a bulk update (although you can modify the attributes by editing an individual record):</p>
+                        <ul>
+                            <li>Logical attributes </li>
+                            <li>Geometry attributes </li>
+                            <li>Read-only attributes</li>
+                            <li>Key attributes</li>
+                        </ul>
+                        <h2>Performing a bulk update</h2>
+                        <p>To perform a bulk update:</p>
+                        <ol>
+                            <li value="1">Ensure that the datasets that you want to update are writable.</li>
+                            <li value="2">Open the Explorer, for example click <img src="../../Icons/browse.gif" class="icon" /> in the object editor.</li>
+                            <li class="continuation" data-mc-conditions="Base.CoreUser,Base.DMExtUser,Base.DMUser,swPrimaryUser.swOfficeUserAll">You can also click <b>Explorer</b> on the task bar or in the <b>Tools</b> menu.</li>
+                            <li value="3">Click <b>Folders</b><img src="../../Icons/buttonExplorerFolders.gif" class="icon" /> to display the Explorer Folders pane.</li>
+                            <li value="4">List the required objects in the Explorer Folders list. </li>
+                            <li class="continuation">The available datasets are already in the list under My Datasets, but you may want to add objects from the Scrapbook or trace results for example: see <a href="#Folders" class="MCXref xref">Adding objects to the Folders list</a>.</li>
+                            <li value="5">Add the objects required for bulk update  to the <i>Bulk Update Candidates </i>folder. You can:
+            <ul><li>Drag objects from any node in the Folders pane of the Explorer. (Both the source and target folders must be visible at the same time in the Folders list as the list does not scroll whilst  dragging.)</li><li>Right-click the objects and select <b>Add to Bulk Updates</b> in the shortcut menu.</li></ul></li>
+                            <li class="continuation">If the object class already exists in the <i>Bulk Update Candidates</i> folder, you cannot perform the operation. This prevents you inadvertently adding the same object record twice.</li>
+                            <li value="6">Check the contents of the <i>Bulk Update Candidates</i> folder: the candidate collections are listed in the Collection list in the right pane (see <a href="BulkCandidateObjects.htm" class="MCXref xref">Viewing bulk update candidate objects</a>) 
+                    and the attributes of the selected object collection are displayed in the Attributes list: </li>
+                            <li class="continuation" data-mc-conditions="Base.CoreUser,Base.DMExtUser,Base.DMUser">
+                                <img src="images/BulkUpdatesStandard.png" />
+                            </li>
+                            <li value="7">Select one or more collections in the Collection list.</li>
+                            <li class="continuation">The updatable attributes, if any, of the selected collections are listed in the Attributes list. If you select more than one collection, the Attributes list shows the updatable attributes that are common to all selected collections. </li>
+                            <li class="continuation" data-mc-conditions="Base.CoreUser,Base.DMUser,Base.DMExtUser,swPrimaryUser.swCommsUser">
+                                <p class="note-info">Bulk updates cannot be applied across multiple datasets and must be applied to a single dataset.</p>
+                            </li>
+                            <li value="8">Edit the attributes as required by entering or selecting new values.
+            <ul><li>For enumerated attributes, choose a new value from the list. </li><li>For simple and descriptive text attributes (those identified with the <img src="../../Icons/ObjEdFieldTypeAlphanumeric.gif" class="icon" />symbol) you can simply type in a replacement value or you can partially replace the string. See <a href="#Updating" class="MCXref xref">Updating simple and descriptive text attributes</a></li><li>For catalogue attributes, click <b>Select from Catalogue</b><img src="../../Icons/ObjEdFieldTypeCatalogue.gif" class="icon" />. In the catalogue dialog box, click <b>Show All</b> to see the available combinations of values for the current attribute and other attributes in the catalogue. To set values for the attributes, pick the values you want to apply to the catalogue attributes, then click <span class="ui-element">OK</span>.</li><li class="note-info">This sets values for <i>all</i> the catalogue attributes, not just the selected ones. See <a href="../EditingObjects/DBCatalogueMappingEditor.htm" class="MCXref xref">Editing catalogue attribute values</a> for more about using this dialog box.</li></ul></li>
+                            <li value="9">To update, click <b>Update selected records</b><img src="../../Icons/ObjEdButtonUpdate.gif" class="icon" />. The update runs and you will not be able to use the system at all during this process.</li>
+                            <li class="continuation">You can interrupt the bulk update by selecting <b>Stop</b> on the Bulk Update dialog. The <b>Close</b> button on the Bulk Update dialog will only become available after the bulk update has completed or has been stopped.</li>
+                            <li class="continuation">If an error occurs during the bulk update, all error and warning messages are displayed. If the bulk updates cannot complete due to errors, the bulk update rolls back all changes to the original state.
+                    </li>
+                        </ol>
+                        <p>To undo the bulk update, in the main window, on the <b>Edit</b> menu, click <b>Undo</b>. For very large bulk update operations, <b>Undo</b> may not be available, but you can <b>Revert to Last Save</b> or <b>Revert to  Checkpoint</b>. </p>
+                        <h2><a name="Folders"></a>Adding objects to the Folders list</h2>
+                        <p>To add objects to the Folders list in the Smallworld Explorer, so that they are available to be dragged into the <i>Bulk Update Candidates</i> folder, do one of the following:</p>
+                        <ul>
+                            <li>Select objects in the map view. For example, drag in the map view to select all the objects wholly within the box, or hold down the <b>Shift</b> key and click each object that you require. The multiple object classes are listed in the Explorer under <i>Map Selection</i>.</li>
+                            <li>Copy or save objects to the scrapbook. They are listed in the Explorer under <i>Scrapbook</i>, in the <i>Current Set</i> or <i>Saved Sets </i>folders. </li>
+                            <li>In <b>Object Control</b>, select then right-click an object class and click <b>Browse</b> on the shortcut menu. The object class is listed in the Explorer under <i>Browse (Object Control)</i>. Alternatively click <b>Browse</b><img src="../../Icons/ObjEdButtonBrowse.gif" /> on the toolbar.</li>
+                            <li>You can also add objects to the Folders list as query results, analysis results, search results, free text search results and exported geometries.</li>
+                        </ul>
+                        <p>The <i>My Datasets</i> and <i>My Themes </i>folders in the Explorer also contain objects that you can select as Bulk Update Candidates. They are likely to contain large numbers of records, so you might want to select a subset of these records for bulk update:</p>
+                        <ol>
+                            <li value="1">To see the records contained in an object node in the Folders list, select it. The records are listed in the Contents list in the right pane. </li>
+                            <li class="continuation">You can change the format of the columns (see <a href="../FindObjects/Explorer.htm" class="MCXref xref">Using the Explorer</a>). For example, to sort the records, click a column header.</li>
+                            <li value="2">Select a subset of the records, for example by clicking and using the <b>Shift</b> and <b>Ctrl</b> keys.</li>
+                            <li value="3">Copy the selection to the scrapbook: click <b>Copy to Scrapbook <img src="../../Icons/buttonCopyToScrapbook.gif" class="icon" />. </b>Alternatively, right-click the selection and click <b>Copy to Scrapbook</b> on the shortcut menu.</li>
+                            <li class="continuation">The selection is copied to the Current Set in the <i>Scrapbook</i> folder.</li>
+                            <li value="4">To check that it contains the required records, select the <i>Scrapbook</i> folder and view the list in the Contents pane.</li>
+                            <li value="5">Drag the selection from the <i>Scrapbook</i> folder to the <i>Bulk Update Candidates</i> folder.</li>
+                        </ol>
+                        <h2><a name="Updating"></a>Updating simple and descriptive text attributes</h2>
+                        <p>Simple text attributes are attributes like Name or Asset ID. Descriptive attributes are attributes like Comments or Notes, where you can enter a longer amount of text in a separate dialog box, displayed using the <b>Edit text</b> <img src="../../Icons/buttonDotDotDot.gif" class="icon" />button in the relevant field .</p>
+                        <p>For simple and descriptive text attributes, you can:</p>
+                        <ul>
+                            <li>Provide a new value to simply replace the existing value.</li>
+                            <li class="continuation">See <a href="#Replacin" class="MCXref xref">Replacing the existing value</a>.</li>
+                            <li>Use wildcards to find character strings within values and replace them.</li>
+                            <li class="continuation">See <a href="#Using" class="MCXref xref">Using wildcards</a>.</li>
+                            <li>Use pattern matching to replace one sequence of characters with another sequence of the same length.</li>
+                            <li class="continuation">See <a href="#Pattern" class="MCXref xref">Pattern matching</a>.</li>
+                            <li>For descriptive text attributes, append further text to the existing content.</li>
+                            <li class="continuation">See <a href="#Append" class="MCXref xref">Appending text</a>.</li>
+                        </ul>
+                        <h3><a name="Replacin"></a>Replacing the existing value</h3>
+                        <p>When you select a collection in the Collection list, the Attributes list shows the attributes which you can update. Where all of the candidate objects have the same value for a particular attribute, that value is also shown in the Attributes list.</p>
+                        <p>
+                            <img src="images/ReplaceValue.png" />
+                        </p>
+                        <p>To change the value for an attribute, type the new value in the Attributes list. For a descriptive text attribute, click the <b>Edit text</b> <img src="../../Icons/buttonDotDotDot.gif" class="icon" />button and enter the text in the dialog.</p>
+                        <p>If required, you can enter values for more than one attribute.</p>
+                        <p>These values will <i>replace</i> any existing values.</p>
+                        <h3><a name="Using"></a>Using wildcards</h3>
+                        <p>You can replace part of a value by using wildcards to find the sequence of characters you want to replace. </p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>*</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p>Represents any number of characters, including none.</p>
+                                        <p>You can replace characters at the start, at the end, or contained within the string.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>?</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p>Represents any single character.</p>
+                                        <p>The matched character is retained and the remaining characters are replaced.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1"><b>\</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">Forces the next character to be taken literally: use this where values include the wildcard characters, for example <b>\*</b> or <b>\?</b>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>To update a value using wildcards:</p>
+                        <ol>
+                            <li value="1">Select the collection in the Collection list.</li>
+                            <li value="2">On the Bulk update toolbar, click <b>Replace using wildcards</b> <img src="../../Icons/buttonBulkUpdateWildcard.png" class="icon" />.</li>
+                            <li value="3">In the Wildcard replacement list:<ol><li value="1">In the <b>Text field</b> list, choose the attribute you want to change.</li><li value="2">In the <b>Find</b> box, enter the string you want to match: this must include at least one wildcard character and one regular character.</li><li value="3">In the <b>Replace with box</b>, enter the sequence of characters that will replace the matched string.</li><li value="4">Select the <b>Match case</b> check box if you want to restrict matches</li></ol></li>
+                        </ol>
+                        <p>Here are some examples of using wildcard replacement:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" style="width: 140px;" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" style="width: 140px;" />
+                            <thead>
+                                <tr class="TableStyle-gev_BasicTable-Head-Header1">
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Original value</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Update required</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Find</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Replace with</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadD-Column1-Header1">New value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Chesterton Road</p>
+                                        <p>64 Chesterton Road</p>
+                                        <p>Chesterton Street</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Replace characters at the  end of the string</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">*Road</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Lane</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p>Chesterton <i>Lane</i></p>
+                                        <p>64 Chesterton <i>Lane</i></p>
+                                        <p>Chesterton Street</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Chesterton Road</p>
+                                        <p>64 Chesterton Road</p>
+                                        <p>Chesterton Street</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Replace characters at the start of the string</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Chesterton*</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Histon</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><i>Histon</i> Road</p>
+                                        <p>64 Chesterton Road</p>
+                                        <p><i>Histon</i> Street</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Chesterton Road</p>
+                                        <p>64 Chesterton Road</p>
+                                        <p>Chesterton Street</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Replace characters within the string.</p>
+                                        <p>(Remember that the * wildcard can also represent no characters.)</p>
+                                        <p class="note-info"> All instances of the sequence are replaced. So, if your specified sequence appears more than once in a candidate value, multiple replacements are made.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">*Chesterton*</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Histon</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><i>Histon</i> Road</p>
+                                        <p>64 <i>Histon</i> Road</p>
+                                        <p><i>Histon</i> Street</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>AX123</p>
+                                        <p>AX145</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Retain the first character and replace the rest in values that match this format. </p>
+                                        <p>Unless you use the * wildcard as well, you can only match values with the same number of characters.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">?X123</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Z9</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p>A<i>Z9</i></p>
+                                        <p>AX145</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>AX123</p>
+                                        <p>AX145</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Retain more than one character and replace the rest.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">?X1?5</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">p</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p>AX123</p>
+                                        <p>A<i>p</i>4<i>p</i></p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <p>AX123</p>
+                                        <p>AX145</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">Retain the second character and replace everything before the * wildcard.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">A?1*</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">p</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">
+                                        <p><i>p</i>X<i>p</i>23</p>
+                                        <p><i>p</i>X<i>p</i>45</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>If you use more than one wildcard when specifying the string to match, they must have regular characters between them, for example, you can specify <i>?B?</i>, but not <i>A??</i>.</p>
+                        <h3><a name="Pattern"></a>Pattern matching</h3>
+                        <p>In cases where you want to update part of the value, rather than replace it entirely, you can use pattern matching to replace certain characters. This is useful particularly where you follow naming conventions for items of equipment using certain characters and want to change to a different convention; you can do this by pattern matching. For example, if items of equipment are all named in the format <i>MYCO-&lt;number&gt;</i>, you could perform a bulk update to rename the equipment as <i>ACME-&lt;number&gt;</i>.</p>
+                        <p>To use pattern matching:</p>
+                        <ol>
+                            <li value="1">Click <b>Replace characters</b> <img src="../../Icons/buttonBulkUpdateReplaceChars.png" class="icon" />.</li>
+                            <li value="2">In the Attributes list, enter the pattern you want to use.</li>
+                            <li class="continuation">Enter the new characters on either side of the * (asterisk) character:</li>
+                            <ul>
+                                <li>To replace characters at the start of the value, enter <i>ABC</i><b>*</b>; the first three characters will be replaced with <i>ABC</i>.</li>
+                                <li class="continuation">Example: <i>d02-001-hijk</i> becomes <i>ABC-001-hijk</i>.</li>
+                                <li>To replace characters at the end of the value, enter <b>*</b><i>WXYZ</i>; the last four characters will be replaced with <i>WXYZ</i>.</li>
+                                <li class="continuation">Example: <i>d02-001-hijk</i> becomes <i>d02-001-WXYZ</i>.</li>
+                                <li>To replace characters at both ends, enter <i>AB</i><b>*</b><i>YZ</i>; the first two characters will be replaced with <i>AB</i> and the last two characters will be replaced with <i>YZ</i>.</li>
+                                <li class="continuation">Example: <i>d02-001-hijk</i> becomes <i>AB2-001-hiYZ</i>.</li>
+                            </ul>
+                            <li value="3">Click <b>Update</b> <img src="../../Icons/ObjEdButtonUpdate.gif" class="icon" />.</li>
+                        </ol>
+                        <p>Values that match the specified pattern are updated. Note that:</p>
+                        <ul>
+                            <li>If an original value has fewer characters than you have specified in the replacement pattern, that value won't be updated. </li>
+                            <li>Replacements always use the case of the letters as you enter them, rather than matching the original case. </li>
+                            <li>If you specify more than one asterisk in your replacement string, the second asterisk is considered as any other replacement character. So, for example if you start with <i>100_ABCDE</i>, and specify a replacement pattern <i>2</i><b>*</b><i>X*Z</i>, the new value would be <i>200_ABX*Z</i> (the first character is replaced by <i>2</i>, and the last three characters by <i>X*Z</i>).</li>
+                        </ul>
+                        <h3><a name="Append"></a>Appending text</h3>
+                        <p class="note-tip">&#160;This applies to descriptive text attributes only, such as <i>Comments</i>. For simple text attributes, the text is simply replaced.</p>
+                        <p>To append text to the original content:</p>
+                        <ol>
+                            <li value="1">Select the collection in the Collection list.</li>
+                            <li value="2">On the Bulk update toolbar, click <b>Append Text</b> <img src="../../Icons/buttonBulkupdateAppend.png" class="icon" />.</li>
+                            <li value="3">In the Attributes list, click in the Comments field; you can click <b>Edit Text</b> if you want to add a longer piece of text.</li>
+                            <li value="4">Enter the additional text.</li>
+                        </ol>
+                        <p>When you update these records, your new text is <i>added</i> to the original text.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

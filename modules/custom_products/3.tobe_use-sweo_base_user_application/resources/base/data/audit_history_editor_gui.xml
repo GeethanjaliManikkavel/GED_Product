@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+
+<gui base="editor_plugin.gui">
+  <toolbar name="other">
+     <action name="help" />
+  </toolbar>
+  <toolbar name="form">
+    <action name="clear" />
+    <action name="get" />
+    <action name="browse" />
+    <action name="interrupt_work" />
+    <action name="previous" />
+    <action name="next" />
+    <action name="set_defaults" source="field_lister" />
+    <action name="clear_selected_proposed_values" source="field_lister" />
+  </toolbar>
+  <dock name="top">
+    <toolbar name="lock" />
+      <toolbar name="form" /> 
+	     <section />
+      <toolbar name="other"/>
+	<toolbar name="custom"/>
+  </dock>
+<work_area>
+<paned_window side_by_side="no" dynamic="no">
+  <self stretch="0" />
+		   <tab_box stretch="50" >
+		  <paned_window side_by_side="no" tab_label_id="details">
+			<plugin plugin_name="field_lister" gui_type="field_lister" />
+	      <plugin plugin_name="field_lister" gui_type="field_value_editor" />
+	  </paned_window>
+	  <plugin plugin_name="cs_embedded_soft_joins"/>
+	  </tab_box>
+  </paned_window>
+  </work_area>
+</gui>

@@ -1,0 +1,42 @@
+ged_application	1
+
+description
+	This module is to get custom GED application and custom ged modules
+end
+
+requires
+	cu_user_application
+	sweo_base_user_application
+	sweo_dm_administration_application
+	
+	dmo_eo_dlt
+	dlt_eo_api_integration
+	dmo_state_model_glue
+	gens_wizard_manager
+	
+	google_address_search
+	streetview_addon
+	swaf_address_search_gui
+	asset_search_plugin
+	
+	ged_exemplars
+	ged_qm_eo_routines
+	ged_business_rules
+	ged_core_mods
+	ged_eo_adds
+	ged_eo_mods
+	ged_dm_mods
+	ged_dm_adds
+	ged_custom_styles
+	ged_circuit_build
+	ged_bulk_consumer_mapped_data
+
+	#custom tools
+	ged_consumer_mapping_tool
+	eo_shape_export	
+	swo_pole_highlight_plugin
+	shape_file_importer
+	object_history_tool
+	ged_land_activation_tool
+	#ged_load_hotfix_tool
+end

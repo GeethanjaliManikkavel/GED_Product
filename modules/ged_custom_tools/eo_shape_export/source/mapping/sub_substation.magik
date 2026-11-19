@@ -1,0 +1,154 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : sub_substation
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Provides address and status attributes for sub_substation from boundary object.
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.roadname
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.case_address_road_name
+	_else
+		_return 
+	_endif 
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.mohalla
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_address_mohalla
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.village
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_address_village_ward
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.add_dist
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_address_district
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.citytown
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_city_town
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.p_landmark
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_primary_landmark
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.s_landmark
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_secondary_landmark
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.pincode
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_pin_code
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.phoneno
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_telephone_number
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.area_ss
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.cseb_area_of_substation
+	_else
+		_return 
+	_endif
+_endmethod
+$
+_pragma(classify_level=Basic, topic={Office_shape_writer})
+_method sub_substation.ssbstatus
+	## 
+	## 
+	_if (ssb << _self.sub_substation_boundarys.an_element()) _isnt _unset
+	_then
+		_return ssb.status
+	_else
+		_return _self.message(:unknown)
+	_endif
+_endmethod
+$

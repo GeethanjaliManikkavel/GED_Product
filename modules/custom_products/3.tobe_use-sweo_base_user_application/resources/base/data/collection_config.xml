@@ -1,0 +1,423 @@
+<!-- This file is used to defines field grouping, ordering, and visibilty and
+      takes precedence over values stored in the ace or the data dictionary.
+      It can also be used to specify that a non default editor class,
+      configuration, or gui be used for a particular collection.
+
+      It is referred to in the applications config file in the
+      configuration_file_name property of the editor_manager.
+-->
+<editors>
+    <!-- Define the xml files for specific collections -->
+
+    <collection dataset_name = "design_config" 
+		collection_name = "dw!db_cu_reference"                    
+		config_file_name = "sw_dm_cu_dlt.cu_reference_object_editor_config"> 
+    </collection>
+
+    <collection dataset_name = "job_queue" 
+                collection_name = "gd!processed_job"
+                gui_file_name = "cu_admin_application.gd_processed_job_gui" >
+    </collection>
+    
+   <collection collection_name="cs_audit_history" 
+	       gui_file_name="sweo_base_user_application.audit_history_editor_gui">
+    </collection>
+
+<!-- All installation objects require extra actions for managing current and future assets. 
+     These actions are defined in the following separate config and gui files. 
+-->
+    <collection	collection_name="eo_connector_point_inst"
+		config_file_name="eo_installation_asset_gui.wm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+    
+    <collection	collection_name="eo_connector_segment_inst"
+		config_file_name="eo_installation_asset_gui.wm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+	
+    <collection	collection_name="eo_isolating_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_cs_inst_component_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_cable_segment_inst"
+		config_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_fiber_optic"
+		config_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_wire_segment_inst"
+		config_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_cross_section_parent_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_power_xfrmr_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_2w_xfrmr_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_2w_xfrmr_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_3w_power_xfrmr_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_3w_xfrmr_inst_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_3w_xfrmr_inst_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_measuring_eqpt_inst"
+		config_file_name="eo_installation_asset_gui.eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_regulating_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_protective_eqpt_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+	
+    <collection	collection_name="eo_energy_storage_inst"
+		config_file_name="eo_controlling_eqpt_gui.wm_eo_installation_editor_config"
+		gui_file_name="eo_installation_asset_gui.wm_eo_installation_editor_gui">
+    </collection>
+    
+    <collection	collection_name="eo_composite_switch"
+		config_file_name="eo_installation_asset_gui.wm_eo_composite_switch_editor_config"
+	    editor_exemplar_name="eo_composite_switch_editor"
+		gui_file_name="sweo_base_user_application.cu_object_editor_gui">
+    </collection>
+
+    <collection collection_name="eo_equipment_assembly"
+		config_file_name="sweo_base_user_application.eo_equipment_assembly_editor_config.xml">
+    </collection>
+
+    <collection collection_name="eo_dac"
+		config_file_name="sweo_base_user_application.eo_dac_editor_config.xml">
+    </collection>
+	
+    <collection collection_name="eo_light_relay"
+		config_file_name="sweo_base_user_application.eo_light_relay_editor_config.xml">
+    </collection>
+	
+    <collection collection_name="eo_circuit" 
+	       gui_file_name="sweo_base_user_application.eo_circuit_editor_gui">
+    </collection>
+
+    <collection collection_name="eo_circuit_source" 
+		gui_file_name="sweo_base_user_application.eo_circuit_editor_gui">
+    </collection>
+
+    <!-- Define custom editors for specification and catalog collections. -->
+    <collection collection_name="eo_wire_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_cable_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_composite_switch_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_connector_segment_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_isolating_eqpt_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_connector_point_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_power_xfrmr_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_3w_power_xfrmr_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_protective_eqpt_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_regulating_eqpt_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_conduit_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_energy_storage_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_dac_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_dac_control_setting" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_isolating_eqpt_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_regulating_eqpt_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_protective_eqpt_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_energy_storage_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_power_xfrmr_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_3w_power_xfrmr_ctrl_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_current_transformer_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_voltage_transformer_spec" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="et_crossing_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="ed_decorative_pole_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="ed_owner_type_name_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="ed_guy_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="eo_owner_type_name_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="ed_pad_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="ed_pole_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="st_conduit_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="sub_owner_type_name_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection collection_name="et_owner_type_name_catalog" 
+	       editor_exemplar_name="eo_frozen_object_editor">
+    </collection>
+
+    <collection	collection_name="eo_accurate_route"
+		editor_exemplar_name="eo_accurate_route_object_editor"
+		config_file_name="eo_ape_gui.eo_accurate_route_editor_config"
+		gui_file_name="eo_ape_gui.eo_accurate_route_editor_gui">
+    </collection>
+
+    <collection	collection_name="eo_accurate_point"
+		config_file_name="eo_ape_gui.eo_accurate_point_editor_config"
+		gui_file_name="eo_ape_gui.eo_accurate_point_editor_gui">
+    </collection>
+    <collection collection_name="ed_manhole" 
+		editor_exemplar_name="eo_emst_object_editor"
+		config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_vault" 
+	       editor_exemplar_name="eo_emst_object_editor"
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_cabinet" 
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_pad" 
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_switchgear" 
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_junction" 
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_handhole"
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_pit"
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_pullbox"
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="ed_secondary_bus_enclosure"
+	       config_file_name="eo_accurate_point_object_editor_config">
+    </collection>
+    <collection collection_name="eo_conduit" 
+		editor_exemplar_name="eo_cross_section_element_parent_object_editor">
+    </collection>
+    <collection collection_name="eo_cable" 
+		editor_exemplar_name="eo_cross_section_element_parent_object_editor">
+    </collection>
+    <collection collection_name="eo_wire" 
+		editor_exemplar_name="eo_cross_section_element_parent_object_editor">
+    </collection>
+
+    
+    <collection collection_name="et_tower"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_pole"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="et_pole"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_pole_structure"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_customer_station"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_decorative_pole"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_pedestal"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="ed_riser"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="et_structure"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+    <collection collection_name="eo_service_point"
+		config_file_name="sweo_base_user_application.eo_service_point_editor_config.xml">
+    </collection>
+    <collection collection_name="eo_marker"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_energy_consumer"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_crossarm"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="ed_cross_arm"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="ed_insulator"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_building_floor"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_insulator"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_light"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="sub_substation"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_antenna"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="et_crossing"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_composite_switch"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="eo_meter"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				<collection collection_name="ed_pedestal"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+				
+
+		
+				<!--collection collection_name="eo_accurate_route"
+		config_file_name="eo_ape_gui.eo_accurate_point_editor_config"
+		gui_file_name="eo_ape_gui.eo_accurate_point_editor_gui">
+    </collection-->
+				
+				
+				
+    <collection collection_name="co_easement"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+	
+	<collection collection_name="eo_comms_device"
+		config_file_name="sweo_base_user_application.eo_object_editor_config.xml"
+		gui_file_name="sweo_base_user_application.eo_object_editor_gui.xml">
+    </collection>
+
+	<collection collection_name="eo_voltage_catalog"
+		editor_exemplar_name="eo_frozen_object_editor">
+ </collection>
+				
+	<collection collection_name="eo_voltage_catalog_secondary"
+		editor_exemplar_name="eo_frozen_object_editor">
+ </collection>
+				
+	<collection collection_name="eo_voltage_catalog_tertiary"
+		editor_exemplar_name="eo_frozen_object_editor">
+ </collection>
+</editors>

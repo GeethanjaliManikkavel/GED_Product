@@ -1,0 +1,12 @@
+pseudo_field_type_enumerator
+pseudo_field_type
+pseudo_field_descriptor
+rwo_record
+eo_line_segment_inst
+eo_installation
+sub_substation
+eo_power_xfrmr_inst
+eo_regulating_eqpt_inst
+eo_protective_eqpt_inst
+recordset_column
+

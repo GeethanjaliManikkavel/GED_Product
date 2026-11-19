@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+
+<gui base="sweo_dm_user_application.cu_object_editor_gui">
+    <toolbar name="circuit_build">
+	<action name="eo_circuit_editor.activate_circuit_builder"/>
+    </toolbar>
+    
+    <dock name="top">
+	<toolbar name="lock" />
+	<toolbar name="form" />
+	<toolbar name="other" />
+	<toolbar name="circuit_build"/>
+	<toolbar name="help" />
+	<toolbar name="custom" />
+    </dock>
+  
+</gui>

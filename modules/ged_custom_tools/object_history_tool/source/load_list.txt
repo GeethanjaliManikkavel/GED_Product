@@ -1,0 +1,6 @@
+ged_conflict_locator_framework
+object_details_framework
+ged_dsn_n_change_rcd_report_engine
+ged_conflict_locator_gui_plugin
+ged_conflict_locator_activation_plugin
+object_details_gui_plugin

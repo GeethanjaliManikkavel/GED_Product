@@ -1,0 +1,117 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_pragma(classify_level=restricted)
+## Names of actions to be shown on the "specials" control
+## i.e. the gui_element with role "rwo_specials"
+eo_conducting_equipment_editor_plugin.define_shared_constant( :special_action_names,
+	{ :joins_to_explorer,
+	  :show_current_circuit,
+	  :show_all_circuits,
+	  :activate_circuit_viewer,
+	  :status_change},
+	:public )
+$
+
+_pragma(classify_level=restricted)
+_method eo_conducting_equipment_editor_plugin.init_actions()
+	##
+	## Defines self's actions.
+	##
+
+	_super.init_actions()
+	
+	_self.add_action( sw_action.new( :show_current_circuit,
+					 :engine, _self,
+					 :action_message, :|show_current_circuit()|,
+					 :dialog_control, :button_item ) )
+	
+	_self.add_action( sw_action.new( :show_all_circuits,
+					 :engine, _self,
+					 :action_message, :|show_all_circuits()|,
+					 :dialog_control, :button_item ) )
+
+	_self.add_action( sw_action.new( :activate_circuit_viewer,
+					 :engine, _self,
+					 :action_message, :|activate_circuit_viewer()|,
+					 :dialog_control, :button_item ) )
+	
+	_self.add_action( sw_action.new( :status_change,
+					 :engine,_self,
+					 :action_message, :|status_change()|,
+					 :dialog_control, :button_item ) )
+
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_conducting_equipment_editor_plugin.status_change()
+	## 
+	##
+	_if ( obj << _self.current_object ) _isnt _unset 
+	_then	
+		_if obj.responds_to?(:is_installation?)_andif
+		    obj.is_installation? _is _true 
+		_then
+			ast << obj.get_assets()
+			_if obj.status = "Inactive" _andif
+			    ast.size <> 0 
+			_then
+				_try _with a_cond
+					rt << record_transaction.new_update(obj, property_list.new_with(:status, "Existing")).run()	
+					
+					_self.application.show_message("Status of record Updated sucessfully")				
+				_when error
+					_self.application.show_message("ERROR: ", a_cond.report_contents_string)
+				_endtry
+				
+			_elif  obj.status = "Inactive" _andif
+			       ast.size = 0
+			_then 
+				_self.application.show_message("No asset record found for this installation record. Please, insert an assert record")
+			_else
+				_self.application.show_message("This is not an  Inactive record.")
+			_endif 
+		_else
+			_self.application.show_message("This is not a installation record")
+		_endif
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method eo_conducting_equipment_editor_plugin.manage_actions()
+	## 
+	## Manage the actions of _self 
+	## 
+
+	_super.manage_actions()
+
+	circuit_viewer? << ( obj << _self.current_object ) _isnt _unset _andif
+			   obj.responds_to?( :circuit_id ) _andif
+			   obj.circuit_id _isnt _unset _andif
+			   obj.circuit_id <> ""
+
+	show_circuit? << circuit_viewer? _andif
+			 _self.application.get_service_provider( :visibility_override ) _isnt _unset
+	
+	status_change? << ( obj << _self.current_object ) _isnt _unset _andif
+			  obj.responds_to?(:is_installation?)_andif
+			  obj.is_installation? _is _true _andif
+			  obj.status = "Inactive"
+
+
+	status_visble? << ( obj << _self.current_object ) _isnt _unset _andif
+			  obj.responds_to?(:is_installation?) _andif
+			  obj.is_installation? _is _true
+	
+	_self.action( :status_change ).managed? << status_visble?
+	_self.action( :status_change ).enabled? << status_change?
+	_self.action( :show_current_circuit ).enabled? << show_circuit?
+	_self.action( :activate_circuit_viewer ).enabled? << circuit_viewer?
+	
+	
+_endmethod
+$
+

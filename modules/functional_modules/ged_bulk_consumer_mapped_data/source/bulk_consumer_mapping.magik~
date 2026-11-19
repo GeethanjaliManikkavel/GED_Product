@@ -1,0 +1,309 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : bulk_consumer_mapping
+# Date                      : 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Store all the mapped consumer in
+# the GIS table daily.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+_pragma(classify_level=basic, topic={bulk_consumer_mapping})
+def_slotted_exemplar(:bulk_consumer_mapping,
+	{},
+	{}
+)
+$
+
+_pragma(classify_level=basic, topic={bulk_consumer_mapping})
+_method bulk_consumer_mapping.new()
+	## 
+	## 
+
+	_return _self.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={bulk_consumer_mapping})
+_method bulk_consumer_mapping.init()
+	## 
+	## 
+
+	_return _self 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={bulk_consumer_mapping})
+bulk_consumer_mapping.define_shared_variable(:diff_recs, _unset, :public)
+$
+
+_pragma(classify_level=basic, topic={services})
+_method bulk_consumer_mapping.check_consumer_mapped_data()
+	## 
+	## 
+
+	_local e_vw << gis_program_manager.databases[:electric]
+	_local l_sc_coll << e_vw.collections[:eo_service_connection]
+	
+	e_vw.go_to_alternative("|DM Top")
+	
+	_local ev_rep << gis_program_manager.databases[:electric].replicate()
+	ev_rep.go_to_checkpoint("GIS_mapping_index_diff")
+
+	_local diff_set<<rwo_set.new()
+
+	write(%newline, "Checking mapped consumer .....",%newline, %newline, "================================================")
+		
+	_protect 
+		difstr << ds_difference_stream.new_on(e_vw.collection(:eo_service_connection), ev_rep.collection(:eo_service_connection))
+		_loop
+			
+			_local (change_type, base_rec, chkp_rec) << difstr.get()
+			
+			write(change_type, %tab, base_rec, %tab, chkp_rec)
+			
+			_if change_type _is  _unset   
+			_then
+				_leave 
+			_endif
+
+			_if change_type _is :insert _orif
+			    change_type _is :update
+			_then				
+				
+				_local dtrec << base_rec.detached()
+				dtrec.ds!version << 0
+				diff_set.add(dtrec)
+				
+			_endif 	
+		_endloop 
+	_protection
+		difstr.close()
+	_endprotect
+	
+	_self.diff_recs << diff_set
+	write("------------------------------------------------", %newline)
+	write("Total service connection Mapped differences : ", _self.diff_recs.size, %newline)
+_endmethod
+$
+
+_method bulk_consumer_mapping.mapped_consumer_data()
+	##
+	##
+	_self.check_consumer_mapped_data()  
+	
+	_local e_vw     << gis_program_manager.cached_dataset(:electric)
+	_local g_vw     << gis_program_manager.cached_dataset(:gis)
+	_local l_vw     << gis_program_manager.cached_dataset(:land)
+	
+	_local l_map_coll << g_vw.collection(:ged_mapping_table)
+	_local l_bld_coll << l_vw.collection(:building)
+	
+	#transform coordinate
+	_local from_cs << ds_coordinate_system.coordinate_system_collection().select(predicate.eq(:external_cs_name, "Polyconic (mm)")).an_element()
+	_local to_cs << ds_coordinate_system.coordinate_system_collection().select(predicate.eq(:external_cs_name, "Long-Lat WGS84 (degree)")).an_element()
+	_local tr << transform.new_converting_cs_to_cs(from_cs, to_cs)
+	
+	inserted_recs << 0
+	updated_recs << 0
+	
+	_try _with cond
+		
+		g_vw.go_to_alternative("|DM Top")
+		
+		_if g_vw.mode _is :readonly
+		_then
+			g_vw.switch(:write)
+		_endif
+		
+		_protect
+			_if _self.diff_recs.size <> 0
+			_then	
+				_for a_rec _over _self.diff_recs.fast_elements()
+				_loop
+					_try _with loop_cond
+						
+						# check existing mapped record available in GIS-Mapped Table
+						# using the installation no.
+						# if found,then update the record or else insert 
+						map_rslt << l_map_coll.select(predicate.eq(:installation_no, a_rec.premise_id))
+						
+						_if map_rslt.size = 0 
+						_then
+							map_props << property_list.new()  
+							
+							l_loc << a_rec.location
+
+							map_props[:longitude] << "NA"
+							map_props[:latitude] << "NA"
+							map_props[:build_uid] << "NA"
+							
+							_if l_loc _isnt _unset
+							_then
+								new_coord << tr.convert(l_loc.coord)
+								map_props[:longitude] << new_coord.x.write_with_decimals(5)
+								map_props[:latitude]  << new_coord.y.write_with_decimals(5)
+								
+								a_bld << l_bld_coll.select(predicate.contains(:building_area, l_loc))
+								
+								map_props[:build_uid] << _if a_bld.an_element() _isnt _unset
+											 _then
+												 >> a_bld.an_element().gp_source_uid_no
+											 _else
+												 >> "NA"
+											 _endif
+							_endif
+
+							map_props[:feeder_code] << "NA"
+							
+							_if a_rec.service_point.line_segments().an_element() _isnt _unset 
+							_then
+								l_cab << a_rec.service_point.line_segments().an_element()
+								
+								_if l_cab.gp_feeder_code _isnt _unset 
+								_then
+									map_props[:feeder_code] << l_cab.gp_feeder_code
+								_endif
+								
+							_endif
+							
+							
+							map_props[:installation_no] << a_rec.premise_id
+							map_props[:dt_no]           << a_rec.service_point.gp_dt_no
+							map_props[:consumer_mapped] << "yes"     
+							map_props[:inserted_date]   << date_time.now()
+
+							map_props[:pole_no]    << "NA"
+							map_props[:cabinet_no] << "NA"
+							
+							_if l_cab.structures().size <> 0
+							_then
+								_for l_obj _over l_cab.structures().fast_elements()
+								_loop
+									_if l_obj.rwo_type _is :ed_pole
+									_then
+										map_props[:pole_no]    << l_obj.number
+										map_props[:cabinet_no] << "NA"
+									_elif l_obj.rwo_type _is :ed_cabinet
+									_then
+										map_props[:pole_no]    << "NA"
+										map_props[:cabinet_no] << l_obj.gp_cabinet_number
+									_endif
+								_endloop	
+							_endif
+							
+							record_transaction.new_insert(l_map_coll, map_props).run()
+							inserted_recs +<< 1
+							
+						_elif map_rslt.size = 1
+						_then
+							mapped_rec << map_rslt.an_element()
+							write("Already Mapped Record", mapped_rec)
+							
+							map_props << property_list.new()  
+							
+							l_loc << a_rec.location
+
+							map_props[:longitude] << "NA"
+							map_props[:latitude] << "NA"
+							map_props[:build_uid] << "NA"
+							
+							_if l_loc _isnt _unset
+							_then
+								new_coord << tr.convert(l_loc.coord)
+								map_props[:longitude] << new_coord.x.write_with_decimals(5)
+								map_props[:latitude]  << new_coord.y.write_with_decimals(5)
+								
+								a_bld << l_bld_coll.select(predicate.contains(:building_area, l_loc))
+								
+								map_props[:build_uid] << _if a_bld.an_element() _isnt _unset
+											 _then
+												 >> a_bld.an_element().gp_source_uid_no
+											 _else
+												 >> "NA"
+											 _endif
+							_endif
+
+							map_props[:feeder_code]     << "NA"
+							
+							_if a_rec.service_point.line_segments().an_element() _isnt _unset 
+							_then
+								l_cab << a_rec.service_point.line_segments().an_element()
+
+								_if l_cab.gp_feeder_code _isnt _unset 
+								_then
+									map_props[:feeder_code]     << l_cab.gp_feeder_code
+								_endif
+								
+							_endif
+							
+							map_props[:dt_no]           << a_rec.service_point.gp_dt_no
+							map_props[:consumer_mapped] << "yes"     
+							map_props[:inserted_date]   << date_time.now()
+
+							map_props[:pole_no]    << "NA"
+							map_props[:cabinet_no] << "NA"
+							
+							_if l_cab.structures().size <> 0
+							_then
+								_for l_obj _over l_cab.structures().fast_elements()
+								_loop
+									_if l_obj.rwo_type _is :ed_pole
+									_then
+										map_props[:pole_no]    << l_obj.number
+										map_props[:cabinet_no] << "NA"
+									_elif l_obj.rwo_type _is :ed_cabinet
+									_then
+										map_props[:pole_no]    << "NA"
+										map_props[:cabinet_no] << l_obj.gp_cabinet_number
+									_endif
+								_endloop							
+							_endif
+							
+							record_transaction.new_update(mapped_rec, map_props).run()
+							updated_recs +<< 1
+						_endif
+						
+					_when error
+						write("Inside the loop error while processing mapped consumer: ", loop_cond.report_contents_string)
+					_endtry
+					
+				_endloop
+			_endif
+			
+			g_vw.commit()
+			
+		_protection
+			
+			g_vw.switch(:readonly) 
+		_endprotect
+		
+		
+		write("================================================",%newline)
+		write("Newly consumer mapped records : ", inserted_recs, %newline)
+		write("Updated consumer mapped records : ", updated_recs, %newline)
+		write("================================================")
+
+		# checkpoint after all record insert
+		e_vw.go_to_alternative("|DM Top")
+		e_vw.checkpoint("GIS_mapping_index_diff")
+		
+	_when error
+		write("Error while processing the mapped consumer: ", cond.report_contents_string)
+	_endtry
+	
+_endmethod

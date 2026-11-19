@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Layout Designer|Creating a layout series" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Adding an index</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!-- This object holds all the keywords for this topic
+<object type="application/x-oleobject" classid="clsid:1e2a7bd0-dab9-11d0-b93a-00c04fc99f9e">
+	
+	<param name="ALink Name" value="Adding an index">
+	
+	<param name="Keyword" value="indexes for layouts">
+</object> -->
+                        <h1>Adding an index</h1>
+                        <p>An index element is a specialized type of viewport which provides a view showing the location of the views shown in the viewports on the current page (a partial index) or on all the pages in the layout (a full index).</p>
+                        <p>To find out how to insert a layout series index element on the page, see <a href="ElementInsert.htm">Inserting layout elements</a>.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Index properties</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You can change a range of index properties using the index property sheet. To display the property sheet, select the index element then right-click and click <b>Properties</b> on the shortcut menu.</p>
+                                <p>In addition to the index outline, fill and shadow properties, the following data properties can be set in the index property sheet:</p>
+                                <table cellspacing="0" cellpadding="2" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Name</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>A unique name is automatically assigned to an index element when you insert it on a layout page. You can change this. See <a href="#viewportid">Changing the index name</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>View scale</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The view scale of the view shown in the index. See <a href="#viewscale">Setting the view scale used in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>View angle</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The angle of the view shown in the index. See <a href="#viewangle">Setting the angle of the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>View projection</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The map projection used for the view shown in the index. See <a href="#projection">Setting the map projection used in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>ACE</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The ACE which provides the styles and visibilities for objects included in the view shown in the index. See <a href="#changeace">Using a different ACE, display style, or style group in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Display style</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The display style which defines the styles for objects included in the view shown in the index. See <a href="#changeace">Using a different ACE, display style, or style group in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Style group</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>The style group used in the view shown in the index. See <a href="#changeace">Using a different ACE, display style, or style group in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show trail</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Show or hide the trail in the view shown in the viewport. See <a href="#showtrail">Showing or hiding the trail in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show selection</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Show or hide the current selection in the view shown in the viewport. See <a href="#showselection">Showing or hiding the current selection in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show additional data</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Show or hide additional data such as network analysis results in the view shown in the viewport. See <a href="#additionaldata">Showing or hiding additional data</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Include named viewports</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Control which of the viewports on the layout page are included in the index by applying a filter on the viewport name. See <a href="#viewportnames">Including named viewports in the index view</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show viewport name in label</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Include the name of the viewport in the label shown on each frame in the index. See <a href="#showviewportname">Including viewport names in the frame labels</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show page reference in label</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Include the page reference of the viewport in the label shown on each frame in the index. See <a href="#showpageref">Showing or hiding the page reference in the frame labels</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Calculate bounds automatically</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Change the way the view is zoomed in and out for a partial index. See <a href="#calculatebounds">Automatically zoom the index view in or out</a>.</p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Show neighbouring frames only</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Create a full index showing all the frames in the series or partial index showing just the frames corresponding to viewports on the current page. See <a href="#neighbouring">Creating a full index or a partial index</a></p>
+                                        </td>
+                                    </tr>
+                                    <tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Frame border colour</b>
+                                            </p>
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p>Change the colour of the frame borders shown in the index view. See <a href="#bordercolour">Changing the colour of the frame borders</a></p>
+                                        </td>
+                                    </tr>
+
+Change the colour of the frame outlines
+<tr valign="top" class="TableStyle-SimpleNoBorder-Body-Body1"><td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1"><p><b>Frame text colour</b></p></td><td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1"><p>Change the colour of the frame text labels shown in the index view. See <a href="#textcolour">Changing the colour of the frame labels</a></p></td></tr></table>
+                                <p>Additional values for <b>View centre point X</b> and <b>View centre point Y</b> are derived when the index is automatically mapped to an area in the map view. These values should not be changed using the property sheet.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="viewportid"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Changing the index name</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>A unique name is automatically assigned to an index element when you insert it on a layout page. To change this name:</p>
+                                <ol>
+                                    <li value="1">Select the index element.</li>
+                                    <li value="2">Right-click then click <b>Properties</b> on the shortcut menu.</li>
+                                    <li value="3">Click to select <b>Name</b> then enter a new name in the <b>Name</b> box.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="neighbouring"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Creating a full index or a partial index</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Using the one to one correspondence between the viewports in your layout series document and the frames in the frame set, an index element can show either an overview of the entire frame set for a layout series or the relative location of individual frames within the frame set.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><b>Full index</b>
+                                            </p>
+                                            <img src="images/SeriesIndexExample1.gif" />
+                                        </td>
+                                    </tr>
+                                    <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><b>Partial index</b>
+                                            </p>
+                                            <img src="images/SeriesIndexExample2.gif" />
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p>To show the position of the entire frame set in the index view, in the index property sheet, click to select <b>Show neighbouring frames only</b> then in the list click <b>No</b>. This creates an index view suitable for incorporating on a layout series index page, giving an overview of the entire layout series.</p>
+                                <p>To show the location of the view(s) shown only in the viewports on the current page, together with the immediately surrounding frames, in the index property sheet, click to select <b>Show neighbouring frames only</b>, then in the list click <b>Yes</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="viewportnames"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Including named viewports in the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>As well as the viewport or viewports which show the series data, your layout series may also contain other, mapped viewports, for example, showing an overview, detail or internals view of the map. 
+Show example </p>
+                                <div>
+                                    <img src="images/SeriesExamples3.gif" />
+                                </div>
+                                <p>By default, an index element shows the location of the views shown in all the viewports on the page (for a partial index) or in the layout (for a full index). No distinction is made between viewports showing series data and any other types of viewport which may be included on the page.</p>
+                                <p>You can control which viewports are included in the index by applying a filter on the viewport name. All viewports on a layout have a unique name. Viewports on the generated pages of a layout series document are named using the name of their corresponding frame in the frame set. </p>
+                                <p>When the frame labels include a prefix, for example <i>CAM-01</i>, <i>Cambridge 06</i>, <i>MN033.01</i>, the prefix can be used to distinguish between the viewports showing series data and other types of viewport on the page. For example, in a layout series where all the frames are labelled "CAM-&lt;<i>frame_number</i>&gt;", entering the characters "CAM*" in the <b>Include named viewports</b> box will ensure that only viewports with names beginning with the letters "CAM" are included in the index.</p>
+                                <p>Another index page in the same layout document could show an overview of all viewports with the word <i>detail</i> in their name using the filter: Viewport names = *detail*.</p>
+                                <p>See <a href="SeriesGenerateFrames.htm">Defining frames and coverage</a> to find out how to specify a prefix for frame labels when generating the grid. </p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="calculatebounds"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Automatically zoom the index view in or out</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>When you have a partial index, showing only the location of the view(s) shown in the viewports on the current page together with the immediately surrounding frames (<b>Show neighbouring frames only</b> = Yes), the scale of the index view can be calculated in two ways:</p>
+                                <ul>
+                                    <li>The view extent is set to the bounds of the frame set, and the view is zoomed out.</li>
+                                    <li>The view extent is set to the bounds of the frames included in the view, and the view is zoomed in to show just the relevant frames. In this case, the view scale of the index view will vary slightly from page to page, depending on the number and angle of the frames included in the index.</li>
+                                </ul>
+                                <p>To change the way the index view is zoomed in or out, use the <b>Calculate bounds automatically</b> property in the index element property sheet.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                                    <tr align="center" class="TableStyle-SimpleNoBorder-Body-Body1">
+                                        <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                            <p><b>Calculate bounds automatically = No</b>
+                                            </p>
+                                            <img src="images/SeriesIndexExample3.gif" />
+                                        </td>
+                                        <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                            <p><b>Calculate bounds automatically = Yes</b>
+                                            </p>
+                                            <img src="images/SeriesIndexExample4.gif" />
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p>This option only has an effect when <b>Show neighbouring frames only</b> is set to Yes.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="showviewportname"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Including the viewport names in the frame labels</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Each viewport on a generated page of a layout series document is derived from a frame, and has the same name as the frame. For each frame/viewport included in the index, its name can be included in the index using the <b>Show viewport name in label</b> property in the index element property sheet. </p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Show viewport name in label = Yes</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Show viewport name in label = No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr align="center" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <img src="images/SeriesIndexExample5.gif" />
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <img src="images/SeriesIndexExample6.gif" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="showpageref"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Showing or hiding the page reference in the frame labels</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Each frame has an associated viewport in the layout series document. The number of the page on which the viewport appears can be included in the frame label using the <b>Show page reference</b> property.</p>
+                                <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <thead>
+                                        <tr class="TableStyle-GreyBasic-Head-Header1">
+                                            <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Show page reference = Yes</th>
+                                            <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Show page reference = No</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr align="center" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <img src="images/SeriesIndexExample7.gif" />
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <img src="images/SeriesIndexExample6.gif" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="bordercolour"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Changing the colour of the frame borders</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To change the colour of the frame outlines shown in the index view, in the index property sheet, click to select <b>Frame border colour</b> and then do one of the following:</p>
+                                <ul>
+                                    <li>Click the arrow button <img src="../../Icons/buttonDropDownArrow.gif" /> and then click the colour you want.</li>
+                                    <li>Enter red, green and blue colour values in the <b>Frame border colour</b> box.</li>
+                                </ul>
+                                <p>See <a href="ElementFormatting.htm">Formatting layout elements</a> for more information about using the Colour Chooser and about entering RGB colour values.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="textcolour"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Changing the colour of the frame labels</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To change the text label colour of the frames shown in the index view, in the index property sheet, click to select <b>Frame text colour</b> and then do one of the following:</p>
+                                <ul>
+                                    <li>Click the arrow button <img src="../../Icons/buttonDropDownArrow.gif" /> and then click the colour you want.</li>
+                                    <li>Enter red, green and blue colour values in the <b>Frame text colour</b> box.</li>
+                                </ul>
+                                <p>See <a href="ElementFormatting.htm">Formatting layout elements</a> for more information about using the Colour Chooser and about entering RGB colour values.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="viewscale"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Setting the scale of the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To set the view scale used in the index, in the index property sheet, click to select <b>View scale</b>, then enter the scale.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="viewangle"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Setting the angle of the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To change the angle used in the index view, in the index property sheet, click to select <b>Angle</b>, then enter the angle of rotation you require.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="projection"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Setting the map projection of the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To change the map projection used in the index view, in the index property sheet, click to select <b>View projection</b>, then choose a map projection.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="changeace"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Using a different ACE, display style, or style group in the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <h3>Use a different ACE</h3>
+                                <p>The <i>ACE</i> stores the display styles and style groups which have been defined for an application. These control which objects are visible at different view scales and their styles, as well as the active status and drawing priority of objects and their attributes. To change the ACE used in the index view, in the index property sheet, click to select <b>ACE name</b> then from the list, select a different ACE.</p>
+                                <p><b>Note</b> In order to be able to change the ACE, <b>Calculate bounds automatically</b> must be set to No. See <a href="#calculatebounds">Automatically zoom the index view in or out</a>.</p>
+                                <h3>Use a different display style</h3>
+                                <p>At any particular view scale, the <i>display style</i> determines whether object geometry is visible and, if it is drawn, what style it is drawn in. To change the display style used in the index view, in the index property sheet, click to select <b>Display style</b> then from the list, select a different display style.</p>
+                                <p><b>Note</b> In order to be able to change the ACE, <b>Calculate bounds automatically</b> must be set to No. See <a href="#calculatebounds">Automatically zoom the index view in or out</a>.</p>
+                                <h3>Use a different style group</h3>
+                                <p>For each display style used for a view, a <i>style group</i> can provide a set of styles designed for a specific type of output, for example, normal screen display or for output to a particular plotter or printer. If you select a different style group, all the geometry in the index view is drawn with styles from the new style group. </p>
+                                <p>To change the style group used in the index view, in the index property sheet, click to select <b>Style group</b> then from the list, select a different style group.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="showtrail"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Showing or hiding the trail in the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>To include the trail in the index view, in the index property sheet, click to select <b>Trail</b>, then from the list, click <b>Yes</b>. </p>
+                                <p>To prevent the trail from appearing in the index view, in the index property sheet, click to select <b>Trail</b>, then from the list, click <b>No</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="showselection"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Showing or hiding the current selection in the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Objects that are currently selected are shown in a highlight style in the map window to make them easy to see. To highlight the current selection in the same style in the index view, in the index property sheet, click to select <b>Current selection</b>, then from the list, click <b>Yes</b>. </p>
+                                <p>To prevent the current selection from appearing in the index view in a highlight style, in the index property sheet, click to select <b>Show selection</b>, then from the list, click <b>No</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="additionaldata"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">
+Showing additional data in the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Additional data such as the results of a network analysis can be included in the index view. In the index property sheet, click to select <b>Show additional data</b> then from the list, click <b>Yes</b>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />
+Adding scale, angle and projection information for the index view</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Like a standard viewport, an index element can have associated north arrow, scale bar, and view information text elements to show the scale, angle, or projection of the view shown.</p>
+                                <div>
+                                    <img src="images/SeriesExamples8.gif" />
+                                </div>
+                                <p><b>Add a scale bar:</b> Insert a scale bar element on the page and in its property sheet, select the index from the <b>Associated viewport</b> list. </p>
+                                <p><b>Add text showing the index view scale, angle or projection:</b> Insert a view information text element, and in the property sheet:</p>
+                                <ul>
+                                    <li>In the <b>Associated viewport</b> list, select the index name. </li>
+                                    <li>In the <b>View information type</b> list, choose one of Angle, Projection or Scale.  </li>
+                                </ul>
+                                <p><b>Add a north arrow:</b> Insert a north arrow element on the page and in its property sheet, select the index from the <b>Associated viewport</b> list. </p>
+                            </div>
+                        </div>
+                        <!-- Related Topics
+<p><object id="hhctrl" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+	<param name="Command" value="ALink,menu">
+	<param name="Button" value="">
+	<param name="Flags" value="1">
+	<param name="Item1" value="">
+	<param name="Item2" value="Understanding layout series">
+	<param name="Item3" value="Defining frames and coverage">	
+	</object> -->
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

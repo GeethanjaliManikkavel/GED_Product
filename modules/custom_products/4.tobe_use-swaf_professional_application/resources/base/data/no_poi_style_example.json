@@ -1,0 +1,19 @@
+{
+  "roadmap": [
+    {
+      "featureType": "poi",
+      "stylers": [
+        {"visibility": "off"}
+      ]
+    }
+  ],
+  "terrain": [],
+  "hybrid": [
+    {
+      "featureType": "poi",
+      "stylers": [
+        {"visibility": "off"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+﻿/*<meta />*/
+
+/** this is the Smallworld skin style sheet for overrides and additions to the Flare-generated skin styles **/
+
+@import url('gev_base_skin.css');
+
+:root
+{
+	--header-shadow: 0 0 4px rgba(33, 33, 33, 0.5);
+	--header-bgcol: #000000;
+	--search-button-colour: var(--dark-sky);
+	--search-dropdown-colour: var(--evergreen-tint1);
+	--search-input-colour: #121f2b;
+	--search-field-text: #ffffff;
+	--selected_nav_item_bg: #d3e8f5;
+	--maximum-content-width: 1200px;
+}
+
+/**********************************************************************************************************/
+/* HEADER */
+/**********************************************************************************************************/
+
+#header,
+#responsiveHeader
+{
+	box-shadow: var(--header-shadow);
+}
+
+/* Styles for header inserted via JS */
+
+#header-title
+{
+	font-family: Roboto, Arial, sans-serif;
+	color: #ffffff;
+	display: block;
+	position: absolute;
+	left: var(--nav-width);
+	top: 22px;
+	border-left: solid 1px #fff;
+	padding-left: 16px;
+}
+
+/* #header-title #product-header-title
+{
+	margin: 0;
+	font-size: 24px;
+} */
+
+#header-title #product-header-version
+{
+	margin: 0;
+	font-size: 24px;
+}
+
+#header-title #product-header-title
+{
+	margin: 0;
+	font-size: 24px;
+}
+
+#responsive-header-title
+{
+	top: 20px;
+}
+
+#responsive-header-title #product-resp-version
+{
+	margin: 0;
+	font-size: 22px;
+}
+
+
+
+
+/**********************************************************************************************************/
+/* SEARCH */
+/**********************************************************************************************************/
+
+.search-account-container
+{
+	right: 12px;
+	top: 20px;
+}
+
+.search-filter-content
+{
+	border: solid 1px var(--evergreen-tint3);
+}
+
+.search-filter-wrapper
+{
+	display: none !important;
+}
+
+#search-field
+{
+	width: 300px;
+}
+
+#search-field,
+#search-field-sidebar
+{
+	background-image: url('../nav_icons/search_white_24dp.svg');
+}
+
+#search-field::placeholder,
+#search-field-sidebar::placeholder
+{
+	color: var(--vernova-grey2);
+	font-style: italic;
+	opacity: 0.6;
+}
+
+
+
+.search-submit-wrapper
+{
+	border-top: solid 1px var(--header-bgcol);
+	margin-left: 4px;
+}
+
+
+/***********************************************************************************************/
+/*******  NAVIGATION             *****************/
+/***********************************************************************************************/
+
+.tabs-nav	/* we're only using the Contents, so removing the tabs */
+{
+	display: none;
+}
+
+.tree-node.tree-node-expanded > div
+{
+	background-image: url('tab_icons/toc_expanded_dark.svg') !important;
+}
+
+.tree-node.tree-node-collapsed > div
+{
+	background-image: url('tab_icons/toc_collapsed_dark.svg') !important;
+}
+
+.tab-icon #TocTab.tabs-nav-active .tabs-nav-icon
+{
+	background-image: url('tab_icons/contents-tab-active-dark.svg');
+}
+
+.tab-icon #TocTab.tabs-nav-inactive .tabs-nav-icon
+{
+	background-image: url('tab_icons/contents-tab-inactive.svg');
+}
+
+.tab-icon #SearchTab.tabs-nav-active .tabs-nav-icon
+{
+	background-image: url('tab_icons/manage_search_dk.svg');
+}
+
+.tab-icon #SearchTab.tabs-nav-inactive .tabs-nav-icon
+{
+	background-image: url('tab_icons/manage_search_inactive.svg');
+	background-repeat: no-repeat;
+	background-position: 10px center;
+}
+
+/**************************************************************************/
+/* SEARCH RESULTS */
+/**************************************************************************/
+
+#searchPane
+{
+	min-width: var(--minimum-content-width);
+	max-width: var(--maximum-content-width);
+	padding-left: 24px;
+}
+
+#results-heading
+{
+	box-shadow: 0px 2px 0px rgba(67,146,151, 0.5);
+}
+
+#resultList > li
+{
+	margin-bottom: 24px;
+}
+
+/* used when search results go over more than one page */
+
+#pagination
+{
+	box-shadow: 0px -2px 0px rgba(67,146,151, 0.5);
+}
+
+#pagination a#selected
+{
+	background-color: var(--sky);
+}
+
+#pagination a.specificPage:hover
+{
+	border: solid 1px var(--dark-sky);
+}
+
+#pagination a.nextPage:hover,
+#pagination a.previousPage:hover
+{
+	border: none;
+	text-decoration: underline;
+}
+
+
+/************* TABLET MODS ****************/
+
+@media only screen and (max-width: 1339px)
+{
+	/* put the tabs back for tablet mode */
+
+	.tabs-nav	
+	{
+		display: block;
+	}
+
+	#search .tree .tree-node-leaf
+	{
+		margin-top: 8px;
+	}
+	
+	#search .tree .tree-node-leaf:hover
+	{
+		font-weight: bold;
+	}
+	
+	#search-field-sidebar
+	{
+		background-color: var(--search-input-colour);
+		color: var(--search-field-text);
+	}
+	
+		/*change percentage width of nav panel from Flare default of 50% */
+
+	.hide-extras.active #navigation[role="complementary"]
+	{
+		width: 30%;
+		display: block;
+	}
+	
+	html.left-layout #contentBody
+	{
+		left: 0px;
+	}
+	
+		#contentBodyInner
+	{
+		top: var(--resp-header-height);
+	}
+
+	.active #contentBody[role="main"]
+	{
+		margin-right: -30%;
+	}
+
+	/* Hamburger menu icon to show/hide navigation tabs in tablet mode */
+
+	.menu-icon button span
+	{
+		background-image: url('../nav_icons/menu_white_24dp.svg');
+		background-repeat: no-repeat;
+		width: 32px;
+		height: 28px;
+		top: 72px;
+	}
+
+	.tabs-nav-inactive:hover .tabs-nav-text
+	{
+		color: var(--gridos-text);
+		font-weight: bold;
+	}
+
+}

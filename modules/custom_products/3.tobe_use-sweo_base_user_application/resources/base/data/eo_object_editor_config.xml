@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<!-- this file configures the plugins that are available to the object_editor -->
+
+<config base ="sweo_base_user_application.cu_object_editor_config">
+    <plugins>
+	<plugin name="cs_embedded_soft_joins" class_name="eo_embedded_soft_joins_plugin" />
+	<plugin name="emst_appl_framework_databus_bridge" class_name="emst_appl_framework_databus_bridge">
+	    <properties>
+		<property name="application_producer_data_types" value=""/>
+		<property name="application_consumer_data_types" value="interaction_mode"/>
+	    </properties>
+	</plugin>	
+    </plugins>
+</config>

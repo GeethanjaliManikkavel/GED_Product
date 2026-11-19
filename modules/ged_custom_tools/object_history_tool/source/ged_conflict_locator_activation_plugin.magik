@@ -1,0 +1,71 @@
+#% text_encoding = iso8859_1
+
+_package sw
+$
+
+################################################################################
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+def_slotted_exemplar(:ged_conflict_locator_activation_plugin,
+	{},
+	:plugin)
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_activation_plugin.init_actions()
+	##              
+	## DESCRIPTION : This method will initiate actions
+	##
+	## PARAMETER : <None>
+	## 
+	## RETURNS: <None>
+
+	_self.add_action(
+		sw_action.new(
+			:activate_dialog,
+			:caption,         _self.message(:caption),
+			:short_help_text, _self.message(:short_help_text),
+			:engine,          _self,
+			:action_message,  :|activate_dialog()|
+			  ) )
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged_conflict_locator})
+_method ged_conflict_locator_activation_plugin.activate_dialog()
+	##              
+	## DESCRIPTION : This method will activate the framework
+	##
+	## PARAMETER : <None>
+	## 
+	## RETURNS: Framework
+
+	_local l_fw,name,l_top_frame
+
+	name << :ged_conflict_locator
+
+	_if (l_fw << _self.get_dialog(name)) _is _unset
+	_then
+		l_fw << ged_conflict_locator_framework.new( name,_self,
+								  :resource_module_name,_self.module_name,
+								  :config_definition_file_name, "config.xml",
+								  :gui_definition_file_name, "gui.xml",
+								  :title,_self.message(:name),
+								  :height,300,:width,400)
+		_self.cache_dialog(name,l_fw)
+	_endif
+
+	l_fw.maximizable? << _false
+	l_fw.resizable?   << _true 
+
+	_if ( l_top_frame << _self.top_frame ) _is _unset
+	_then
+		l_fw.activate()
+	_else 
+		l_fw.activate_relative_to( _unset, _unset, l_top_frame, 200, 200)
+	_endif
+	
+	>> l_fw
+	
+_endmethod
+$

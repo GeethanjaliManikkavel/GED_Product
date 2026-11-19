@@ -1,0 +1,105 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_package sw
+$
+
+_pragma(classify_level=restricted, usage={redefinable})
+_method swo_qm_state_model_transition_engine.qm_activity_name_for_transition( source_state_name,
+									      target_state_name,
+									      a_scheme)
+	##
+	## Returns a QM activity name (as a symbol) for the state
+	## transition from SOURCE_STATE_NAME to TARGET_STATE_NAME.
+	## A_SCHEME is the scheme being transitioned.
+	##
+	
+	# GED Upgrade- Change for GED to choose the custom activity
+	#>> :eo_qm_design_assurance
+		
+#	_if source_state_name = "Design Approved" _andif
+#	    target_state_name = "Circuit Build"
+#	_then 
+#		_return  :ged_qm_circuit_build
+#	_else
+		_return  :ged_qm_design_assurance
+#	_endif
+	# End Change
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage={redefinable})
+_method swo_qm_state_model_transition_engine.flag_checking_for_transition( source_state_name,
+									   target_state_name,
+									   a_scheme )
+	##
+	## Returns a symbol specifying how flags are checked on a
+	## transition from SOURCE_STATE_NAME to TARGET_STATE_NAME.
+	## A_SCHEME is the scheme being transitioned.
+	##
+	## The following symbols are supported:
+	##
+	## :allow_ignored
+	##       Only allow flags marked as ignored.
+	## :allow_information
+	##       Only allow flags marked as ignored or which have
+	##       severity "information".
+	## :allow_warning
+	##       Only allow flags marked as ignored or which have
+	##       severity "information" or "warning".
+	##
+	## The existence of any disallowed flags blocks the transition.
+	##
+	# GED Upgrade- Change for GED to choose the custom activity
+	#>> :allow_ignored
+	>> :allow_warning
+	# End Change
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage={redefinable})
+_method swo_qm_state_model_transition_engine.source_name_for_transition( source_state_name,
+									 target_state_name,
+									 a_scheme )
+	##
+	## Specifies the QM source that will be used for running QM on
+	## state transitions. The method should return either a symbol
+	## specifying the name of the class to use as the QM source or
+	## _unset.
+	##
+	## The transition is from SOURCE_STATE_NAME to
+	## TARGET_STATE_NAME. A_SCHEME is the scheme being
+	## transitioned.
+	##
+	## The default QM source is dmo_qm_design_source.
+	##
+	# GED Upgrade, Change
+	# FIXME , :eo_qm_design_source
+	#>> :dmo_qm_design_source
+	>> :eo_qm_design_source
+	# End Change
+_endmethod
+$

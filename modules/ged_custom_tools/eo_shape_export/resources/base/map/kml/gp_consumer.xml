@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="Id" out_name="id" type="String"/>
+	<field internal_name="gp_town" external_name="Town" out_name="gp_town" type="String"/>
+	<field internal_name="gp_division_no" external_name="Division No" out_name="gp_division_no" type="String"/>
+	<field internal_name="gp_s_division_no" external_name="Sub Division No" out_name="gp_s_division_no" type="String"/>
+	<field internal_name="gp_sply_volt" external_name="Supply Voltage" out_name="gp_sply_volt" type="String"/>
+	<field internal_name="gp_ca_no" external_name="Contract Account" out_name="gp_ca_no" type="String"/>
+	<field internal_name="gp_circle" external_name="Circle" out_name="gp_circle" type="String"/>
+	<field internal_name="gp_div_name" external_name="Division Name" out_name="gp_div_name" type="String"/>
+	<field internal_name="gp_trif_cat" external_name="Tariff Category" out_name="gp_trif_cat" type="String"/>
+	<field internal_name="gp_sply_type" external_name="Type Of Supply" out_name="gp_sply_type" type="String"/>
+	<field internal_name="gp_cntion_sts" external_name="Connection Status" out_name="gp_cntion_sts" type="String"/>
+	<field internal_name="gp_typ_metering" external_name="Metering" out_name="gp_typ_metering" type="String"/>
+	<field internal_name="gp_cpt_pwr_p" external_name="Captive Power Plant" out_name="gp_cpt_pwr_p" type="String"/>
+	<field internal_name="gp_inst_no" external_name="Installation No" out_name="gp_inst_no" type="String"/>
+</schema>

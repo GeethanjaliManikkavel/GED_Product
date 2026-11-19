@@ -1,0 +1,185 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Name of the object        : ged_qc_pole_and_feeder_pillar_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Runs quality checks on poles and feeder pillars and flags design errors.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+#Removed rules
+#{:check_lt_pole_transformer_for_qc|()|},
+#{:check_lt_pole_fuse_for_qc|()|},
+#{:check_lt_pole_isolator_for_qc|()|},
+#{:check_lt_pole_cut_point_for_qc|()|},
+#{:check_lt_pole_sectionaliser_for_qc|()|},
+#{:check_lt_pole_ct_pt_unit_for_qc|()|},
+#{:check_lt_pole_meter_for_qc|()|},
+#{:check_lt_pole_la_for_qc|()|},
+
+
+_pragma(classify_level=basic , topic={ged})
+##
+## Routine to check the quality of all the poles and feeder pillars
+## in design 
+##
+#FIXME: Need to customize Rule methods called for Pole and
+# Cabinet, to raise routine flags, it requires error code ,
+# error description.
+#
+def_slotted_exemplar(:ged_qc_pole_and_feeder_pillar_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_qc_pole_and_feeder_pillar_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	_local can_run_on? << _false
+	_local l_name << a_record.source_collection.name
+	
+
+	#Check Record is a Circuit object
+	_if l_name = :ed_pole _orif
+	    l_name = :ed_cabinet
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.init(a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.run( a_record   )
+	## 
+	## Args: a_record is Pole or Feeder Pillar 
+	
+	_if a_record.rwo_type _is :ed_pole 
+	_then
+		# Quality Check Rules
+		#	_self.run_quality_check_on_pole(a_record )
+
+	_elif a_record.rwo_type _is :ed_cabinet
+	_then 
+		#	_self.run_quality_check_on_cabinet(a_record)
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.run_quality_check_on_pole( a_record )
+	## 
+	## 
+	error_msgs << rope.new()
+	
+	quality_check_methods << {:check_lt_pole_assembly_for_qc|()|,
+				  :check_lt_pole_status_for_qc|()|,
+				  :check_lt_pole_height_for_qc|()|,
+				  :check_lt_pole_construction_for_qc|()|,
+				  :check_lt_pole_strength_for_qc|()|,
+				  :check_lt_pole_conductor_arrangement_for_qc|()|,
+				  :check_lt_pole_lighting_phase_for_qc|()|,
+				  :check_lt_pole_voltage_level_for_qc|()|,
+				  :check_lt_pole_maintained_by_for_qc|()|,
+				  :check_lt_pole_zone_no|()|,
+				  :check_lt_pole_district|()|,
+				  :check_lt_pole_rising_for_qc|()|,
+				  :check_lt_pole_type_for_qc|()|,
+				  :check_for_multiple_poles|()|,
+				  :check_lt_pole_for_ivrno_qc|()|}
+
+	_for i_method  _over quality_check_methods.fast_elements()
+	_loop
+		r_vals << a_record.perform( i_method )
+		(field ,cond, error_msg ) << a_record.perform( i_method )
+		error_msgs.add( {cond.as_symbol(), _self.message(error_msg.as_symbol()) } )
+	_endloop
+
+	# Raise Flags for error messages
+	_for  e_msg _over error_msgs.fast_elements()
+	_loop
+		_self.create_flag_for({a_record},
+				      e_msg[1], :error, e_msg[2])
+	_endloop
+
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.run_quality_check_on_cabinet( a_record )
+	## 
+	##
+	error_msgs << rope.new()
+	method_list<<{{:check_feeder_pillar_distt_code|()|},
+		      {:check_feeder_pillar_zone_no|()|},
+		      {:check_feeder_pillar_status|()|},
+		      {:check_feeder_pillar_ivr_no|()|}}
+
+	_for i_method  _over method_list.fast_elements()
+	_loop
+		r_vals << a_record.perform( i_method )
+		(field ,cond, error_msg , exis_val,corr_val) << a_record.perform( i_method )
+		error_msgs.add( {cond.as_symbol(), _self.message(error_msg.as_symbol()) } )
+	_endloop
+
+	# Raise Flags for error messages
+	_for  e_msg _over error_msgs.fast_elements()
+	_loop
+		_self.create_flag_for({a_record},
+				      e_msg[1], :error, e_msg[2])
+	_endloop
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_qc_pole_and_feeder_pillar_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

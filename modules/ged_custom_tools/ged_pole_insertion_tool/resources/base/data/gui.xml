@@ -1,0 +1,8 @@
+<gui>
+    <work_area>
+	<paned_window side_by_side="no" dynamic="no">
+	    <self name="ged_pole_insertion_tool" stretch="0"/>
+	</paned_window>
+	
+    </work_area>
+</gui>

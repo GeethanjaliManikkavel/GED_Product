@@ -1,0 +1,153 @@
+#% text_encoding = iso8859_1
+
+_package sw
+$
+#---------------------------------------------------------------------
+#GED. All Rights Reserved. #
+#---------------------------------------------------------------------
+#
+#Created By : RedPlanet Spatial SOlutions
+#Date : 
+#
+# 
+#
+#
+#-------------------------------------------
+# Revision History
+#-----------------------------------------
+#These methods are to meet the phase name translations.
+#
+
+_pragma(classify_level=restricted)
+asset_viewer_plugin.define_shared_constant(:get_translated_phase_name,
+	equality_property_list.new_with(
+		"A","R",
+		"B","Y",
+		"C","B",
+		"AB","RY",
+		"BC","YB",
+		"AC","RB",
+		"CA","BR",
+		"CB","BY",
+		"BA","YR",
+		"ABC","RYB",
+		"CN","BN",
+		"CNE","BNE",
+		"ACN","RBN",
+		"ACNE","RBNE",
+		"AN","RN",
+		"ANE","RNE",
+		"ABCN","RYBN",
+		"ABCNE","RYBNE",
+		"ABN","RYN",
+		"ABNE","RYNE",
+		"BCN","YBN",
+		"BCNE","YBNE",
+		"BN","YN",
+		"BNE","YNE"
+			       ),
+	:public )
+$
+
+_pragma(classify_level=restricted)
+_private _method asset_viewer_plugin.build_phase_tile( border_con, a_phase )
+	##
+	##
+
+	con << sw_container.new( border_con, _unset, 1 )
+	con.outer_spacing << 5
+	con.row_resize_values << {1}
+	con.col_resize_values << {1}
+
+	(phase_name, phase_id) << a_phase.get_phase_name()
+
+	_if phase_id _is _unset
+	_then
+		# This object does not have a phase which is in the list of
+		# available options so it cannot be changed (probably a
+		# transformer with ABC)
+		
+		#untrans_name << _self.get_translated_name(phase_name)
+		_if _self.get_translated_phase_name.includes_key?(phase_name)
+		_then
+			label << _self.get_translated_phase_name[phase_name]
+		_else
+			label << phase_name
+		_endif
+		writable? << _false
+	_else
+		
+		label << _if a_phase.is_proposed_abandoned?
+			 _then
+				 #untrans_name << _self.get_translated_name(_self.message(:proposed_abandon_phase,a_phase.phase_annotation_string(_false)))
+				 _if _self.get_translated_phase_name.includes_key?(_self.message(:proposed_abandon_phase,a_phase.phase_annotation_string(_false)))
+				 _then
+					 untrans_name << _self.get_translated_phase_name[_self.message(:proposed_abandon_phase,a_phase.phase_annotation_string(_false))]
+				 _else
+					 untrans_name << _self.message(:proposed_abandon_phase,a_phase.phase_annotation_string(_false))
+				 _endif
+				 
+				 >> untrans_name
+				 #>> _self.message(:proposed_abandon_phase,a_phase.phase_annotation_string(_false))
+			 _else
+				 _if _self.get_translated_phase_name.includes_key?(a_phase.phase_annotation_string(_true))
+				 _then
+					 untrans_name << _self.get_translated_phase_name[a_phase.phase_annotation_string(_true)]
+				 _else
+					 untrans_name << a_phase.phase_annotation_string(_true)
+				 _endif
+				 #untrans_name << _self.get_translated_name(a_phase.phase_annotation_string(_true))
+				 >> untrans_name
+				 #>> a_phase.phase_annotation_string(_true)
+			 _endif
+
+		writable? << _self.installation_writable? _andif
+			     _not a_phase.is_abandoned?
+	_endif
+
+	phase_style << _self.get_phase_style( label )
+	a_label << sw_label_item.new( con, label )
+	a_label.text_style << phase_style
+	a_label.row_alignment << :centre
+	a_label.col_alignment << :centre
+	a_label.identifier << :phase_label
+
+	_if writable? _andif 
+		a_phase.is_normally_energised?
+	_then
+		con.top_spacing    << 3
+		con.bottom_spacing << 1
+		con.left_spacing   << 0
+		con.right_spacing  << 0
+
+		pd_item << sw_pulldown_menu_item.new( con, :image, {:down_9x8, :eo_asset_viewer} )
+		pd_item.top_spacing << 0
+		pd_item.bottom_spacing << 0
+		pd_item.min_height << _unset
+		pd_item.show_background? << _false
+		pd_item.show_highlight? << _false
+		pd_item.resize_x? << _true
+		pd_item.identifier << :phase_pulldown
+
+		a_menu << pd_item.pulldown_menu
+
+		_for phase_str, id _over _self.valid_phases_for( a_phase )
+		_loop
+			label << _self.message( :phase_ + id + :_label )
+			menu_item << sw_menu_button_item.new( a_menu,
+							      :model, _self,
+							      :selector, { :|set_phase()|, a_phase, phase_str },
+							      :label, label )
+			menu_item.tooltip << _self.message( :phase_ + id + :_tooltip )
+			menu_item.image_alignment? << _false
+			menu_item.left_spacing << 5
+			menu_item.right_spacing << 5
+			menu_item.min_width << _unset
+			menu_item.default_col_alignment << :centre
+		_endloop
+
+		border_con.pre_draw_handler << handler.new( _self, :draw_phase_tile_background|()| )
+	_endif
+
+_endmethod
+$

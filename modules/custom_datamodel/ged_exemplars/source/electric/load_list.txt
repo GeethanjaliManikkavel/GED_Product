@@ -1,0 +1,8 @@
+gp_current_transformer
+gp_potential_transformer
+gp_other_assets
+eo_service_connection
+sub_substation
+
+#for isololator custom style
+#eo_isolating_eqpt_style_draw_code

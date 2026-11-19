@@ -1,0 +1,19 @@
+<gui base="editor_plugin.gui">
+
+  <toolbar name="other">
+    <action name="highlight_on_selection" source="field_lister" />
+    <pulldown mode="simple" execute="yes">
+      <action name="select_geometry" source="field_lister" />
+      <action name="select_geometry" source="field_lister" />
+      <action name="add_geometry_to_selection" source="field_lister" />
+      <action name="remove_geometry_from_selection" source="field_lister" />
+    </pulldown>
+    <pulldown mode="simple" execute="yes">
+      <action name="select_spatial_context_and_goto" />
+      <action name="select_spatial_context_and_goto" />
+      <action name="select_spatial_context_and_goto_new_window" />
+    </pulldown>
+    <action name="help" />
+  </toolbar>
+
+</gui>

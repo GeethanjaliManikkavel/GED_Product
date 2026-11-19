@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Mapping>
+
+	<id>ID,id</id>
+	<number>number,1st Pole No</number>
+	<remarks_id>remarks_id,Remarks ID</remarks_id>
+	<owner_type>owner_type,Owner Type</owner_type>
+    <owner_name>owner_name,Owner Name</owner_name>
+	<status>status,Status</status>
+	<usage>usage,Usage</usage> 
+	<material>material,Material</material>
+	<height>height,Height</height>
+	<strength>strength,Strength</strength>
+	<treatment>treatment,Treatment</treatment>
+	<class>class,Class</class>
+	<location_description_id>loc_des_id,Location Description ID</location_description_id>
+	<gp_town>gp_town,Town</gp_town>
+	<gp_circle>gp_circle,Circle</gp_circle>
+	<gp_division_number>gp_div_num,Division Number</gp_division_number>
+	<gp_sub_division_number>gp_sub_num,Sub Division Number</gp_sub_division_number>
+	<gp_division_name>gp_div_nam,Division Name</gp_division_name>
+	<gp_sub_division_name>gp_sub_nam,Sub Division Name</gp_sub_division_name>
+	<gp_pole_assembly>gp_pole_as,Pole Assembly</gp_pole_assembly>
+	<gp_network_align>gp_network,Network Arrangement</gp_network_align>
+	<gp_voltage_level>gp_volt_lv,Voltage Leve,Voltage Level</gp_voltage_level>
+	<gp_rising>gp_rising,Rising</gp_rising>
+	<gp_cut_point>gp_cut_pt,Cut Point</gp_cut_point>
+	<gp_la_ind>la_inst,LA</gp_la_ind>
+	<gp_insulator_ind>insul_inst,Insulator</gp_insulator_ind>
+	<gp_stay>gp_stay,Stay</gp_stay>
+	<gp_transformer_inst_ind>trans_inst,Transformers Installed?</gp_transformer_inst_ind>
+	<gp_sect>gp_sect,Sectionalizer installed</gp_sect>
+	<gp_street_light_installed>Street_lig,Street Light Installed?</gp_street_light_installed>
+	<gp_st_light_switch_inst_ind>st_lig_swi,Street Light Switch Installed?</gp_st_light_switch_inst_ind>
+	<gp_pole_type>gp_pole_ty,Pole Type</gp_pole_type>
+    <number>1st Pole No</number>
+</Mapping>
+
+

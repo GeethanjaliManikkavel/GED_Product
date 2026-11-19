@@ -1,0 +1,286 @@
+<!-- config.xml for the SWAF Professional Application -->
+
+<config>
+
+  <plugin name="maps" class_name="map_manager">
+    <property name="render_priority" value="-30"/>
+    <property name="initial_interaction_mode" value="select" />
+    <interaction_modes>
+      <mode name="select" />
+      <mode name="geometry" />
+      <mode name="zoom_in" />
+      <mode name="zoom_out" />
+      <mode name="pan" />
+      <cycle_sequence modes="select,geometry"/>
+    </interaction_modes>
+    <keyboard_interaction>
+      <key id="delete_key" modifier="0" mode="select" action="delete_selection_with_confirmation"/>
+      <key id="delete_key" modifier="0" mode="select_pan" action="delete_selection_with_confirmation"/>
+      <key id="delete_key" modifier="0" mode="zoom_in" action="delete_selection_with_confirmation"/>
+      <key id="delete_key" modifier="0" mode="zoom_out" action="delete_selection_with_confirmation"/>
+      <key id="delete_key" modifier="0" mode="pan" action="delete_selection_with_confirmation"/>
+    </keyboard_interaction>
+  </plugin>
+
+  <plugin name="editor_manager" class_name="editor_manager" >
+    <property name="direction_render_priority" value="40"/>
+    <property name="highlight_render_priority" value="85"/>
+    <property name="editor_gui_definition_module_name" value="swaf_professional_application"/>
+    <property name="editor_gui_definition_file_name" value="editor_gui.xml"/>
+  </plugin>
+
+  <plugin name="object_control" class_name="object_control_plugin">
+    <property name = "user_mode" value = "full"/>
+  </plugin>
+
+  <plugin name="query_tool" class_name="query_tool_plugin">
+    <property name = "use_script_designer" value = "yes" />
+    <property name = "use_sql_designer" value = "no" />
+  </plugin>
+
+  <plugin name="explorer" class_name="explorer_plugin">
+    <property name="floating_gui_definition_module_name" value="swaf_professional_application"/>
+    <property name="floating_gui_definition_file_name"   value="floating_explorer_view_gui.xml"/>
+    <property name="embedded_gui_definition_module_name" value="swaf_professional_application"/>
+    <property name="embedded_gui_definition_file_name"   value="embedded_explorer_view_gui.xml"/>
+    <property name="expose_embedded_selection"           value="true"/>
+    <property name="expose_floating_selection"           value="true"/>
+    <export>
+      <toolbar source_name="find"/>
+      <toolbar source_name="advanced_find"/>
+    </export>
+    <find_engine>
+      <categories>
+      </categories>
+      <engine plugin_name="search_engine"/>
+      <default_text id ="find_text"/>
+    </find_engine>
+  </plugin>
+
+  <plugin name="document_manager" class_name="document_manager">
+    <!-- display_mode can be "single" or "multiple_tabbed" -->
+    <property name="display_mode" value="single"/>
+
+    <!-- default document to be displayed at startup -->
+    <document source_plugin_name="maps">
+      <gui_properties>
+	<property name="class_name" value="map_gui_framework"/>
+	<property name="resource_module_name" value="swaf_professional_application"/>
+	<property name="floating_gui_definition_file_name" value="floating_map_gui.xml"/>
+	<property name="embedded_gui_definition_file_name" value="embedded_map_gui.xml"/>
+	<property name="config_definition_file_name" value="map_config.xml"/>
+	<property name="title_message_id" value="main_map_title"/>
+      </gui_properties>
+    </document>
+  </plugin>
+
+  <plugin name="spatial_context_viewer" class_name="spatial_context_viewer_plugin">
+    <property name="initial_interaction_mode" value="select" />
+    <interaction_modes>
+      <mode name="select" />
+      <mode name="geometry" />
+      <mode name="zoom_in" />
+      <mode name="zoom_out" />
+      <mode name="pan" />>
+      <cycle_sequence modes="select,geometry"/>
+    </interaction_modes>
+  </plugin>
+
+  <plugin name="versions" class_name="version_management_plugin">
+    <property name="conflict_viewer_name" value="conflict_viewer_dialog"/>
+  </plugin>
+
+  <plugin name="conflict_config" class_name="conflict_resolution_setup_manager"/>
+
+  <plugin name="overviewer" class_name="overviewer_plugin">
+    <property name="render_priority" value="130"/>
+    <property name="box_colour_name" value="black"/>
+    <property name="box_line_width" value="2"/>
+  </plugin>
+
+  <plugin name="analysis" class_name="network_analysis_plugin">
+    <property name="render_priority" value="0"/>
+  </plugin>
+  
+  <plugin name="panes" class_name="pane_manager">
+    <!-- list of role names which, when assigned to elements of the gui, 
+	 will put them under the control of the pane_manager -->
+    <property name="role_names" value="editor_manager, object_control, themes, viewers"/>
+  </plugin>
+
+  <!-- <plugin name="rwo_actions" class_name="rwo_actions_plugin"/> -->
+  
+  <plugin name="drafting" class_name="drafting_plugin">
+    <export>
+      <toolbar source_name="drafting"/>
+      <property name="editor_toolbar_name" value="drafting"/>
+    </export>
+  </plugin>
+
+  <plugin name="transform" class_name="transform_plugin">
+    <export>
+      <toolbar source_name="transform"/>
+    </export>
+  </plugin>
+
+  <plugin name="dimensioning" class_name="dimension_plugin">
+    <export>
+      <toolbar source_name="dimensioning"/>
+      <property name="editor_toolbar_name" value="dimensioning"/>
+    </export>
+  </plugin>
+
+  <plugin name="plotting" class_name="layout_plugin">
+    <property name="preview_gui_definition_file_name" value="publish_gui.xml"/>
+    <property name="preview_config_definition_file_name" value="publish_config.xml"/>
+  </plugin>
+
+  <plugin name="options" class_name="options_plugin">
+    <panels>
+      <panel name="maps.view_defaults"/>
+      <panel name="maps.view_interaction"/>
+      <panel name="maps.grid_and_snaps"/>
+      <panel name="maps.topology"/>
+      <panel name="maps.trail"/>
+      <panel name="constructions.constructions"/> 
+      <panel name="drafting.drafting"/> 
+      <panel name="dimensioning.dimension"/>
+      <panel name="object_control.object_control"/>
+      <panel name="maps.geometry_calculations"/>
+      <panel name="versions.version_management"/>
+      <panel name="versions.datasets_status"/>
+      <panel name="plotting.layout"/> 
+      <panel name="plotting.pdf"/>
+      <panel name="gui_options.defaults"/>
+    </panels>
+  </plugin>
+
+  <plugin name="scrapbook" class_name="scrapbook_plugin"/>
+
+  <plugin name="map_trail" class_name="map_trail_plugin">
+    <property name="render_priority" value="60"/>
+    <export>
+      <toolbar source_name="trail_measurer"/>
+    </export>
+  </plugin>
+
+  <plugin name="topology" class_name="topology_editor_plugin">
+    <property name="render_priority" value="20"/>
+  </plugin>
+
+  <plugin name="constructions" class_name="constructions_plugin">
+    <property name="render_priority" value="80"/>
+    <export>
+      <toolbar source_name="constructions"/>
+      <property name="editor_toolbar_name" value="constructions"/>
+    </export>
+  </plugin>
+
+  <plugin name="reference_origin" class_name="reference_origin_plugin">
+    <property name="render_priority" value="70"/>
+    <export>
+      <toolbar source_name="reference_origin"/>
+    </export>
+  </plugin>
+
+  <plugin name="map_tooltip" class_name="map_tooltip_plugin">
+    <property name="render_priority" value="150"/>
+  </plugin>
+
+  <plugin name="point_set_analysis" class_name="point_set_analysis_plugin">
+    <property name="drafting_plugin_name" value="drafting"/>
+    <property name="render_priority" value="50"/>
+  </plugin>
+
+  <plugin name="geometry_manipulation" class_name="geometry_manipulation_plugin">
+    <export>
+      <toolbar source_name="extend_and_trim"/>
+    </export>
+    <property name="render_priority" value="90"/>
+  </plugin>
+
+  <plugin name="raster_follower" class_name="raster_follower_plugin">
+    <export>
+      <toolbar source_name="raster_follower"/>
+    </export>
+  </plugin>
+
+  <plugin name="quality_management" class_name="qm_plugin">
+  </plugin>
+  
+  <plugin name="map_selection_viewer" class_name="sw_map_selection_viewer_app_plugin"/>
+  
+  <plugin name="coordinate_import_tool" class_name="coordinate_import_tool_plugin"/>
+
+  <plugin name="map_tiles" class_name="map_tile_plugin">
+	<property name="region" value="gb" />
+	<property name="referer" value="" />
+
+	<property name="style_config_module_name" value="swaf_professional_application" />
+	<property name="style_config" value="" />
+  </plugin>
+
+  <plugin name="address_search" class_name="google_address_search_plugin"/>
+  
+  <plugin name="swaf_address_search" class_name="swaf_address_search_plugin"/>
+
+  <plugin name="streetview" class_name="streetview_addon">
+    <!-- Note that the streetview plugin supports the following
+         extra properties. Which may be changed from the defaults
+         if desired. See the documentation for details.
+
+         The client_id property is mandatory, all others are optional
+         
+         <property name="client_id" value="<client_id>" />
+
+         <property name="language" value="en-GB" />
+         <property name="region" value="gb" />
+         <property name="lat" value="52.204284" />
+         <property name="lng" value="0.114325" />
+
+         <property name="address_search_type" value="text" />
+         <property name="address_search_radius" value="40" />
+         <property name="address_box_size_m" value="50" /> -->
+
+  </plugin>
+
+  <plugin name="construction_pack" class_name="construction_pack_plugin"/>
+
+  <plugin name="task_bar" class_name="task_bar_plugin">
+    <actions>
+      <action name="versions.activate_version_management"               label_id="versions"/>
+      <action name="versions.commit"/>
+      <action name="explorer.start_explorer"                            label_id="explorer"/>
+      <action name="quality_management.activate_quality_check_dialog"   label_id="quality_manager"/>
+      <action name="construction_pack.activate_construction_pack"       label_id="construction_pack" />
+    </actions>
+  </plugin>
+
+  <plugin name="gui_options" class_name="gui_options_plugin"/>
+
+<!--
+  <plugin name="asset_search" class_name="asset_search_plugin">
+    <properties>
+      <property name="host_name" value="localhost"/>
+      <property name="username" value="dummy_solr_user"/>    		
+      <property name="password" value="dummy_solr_password"/>    		
+      <property name="port" value="8983"/>
+      <property name="host_directory" value="solr/gis_index/select"/>
+      <property name="search_tags" value=""/>
+      <property name="request_timeout" value="5"/>
+      <property name="add_to_masthead" value="true"/>
+    </properties>
+  </plugin>
+-->  
+
+  <plugin name="gnss" class_name="gnss_plugin">
+    <property name="host" value="${SW_UMF_HOST_NAME}"/>
+    <property name="trust_store" value="${SW_UMF_TRUST_STORE}"/>
+    <property name="trust_store_type" value="${SW_UMF_TRUST_STORE_TYPE}"/>
+    <property name="trust_store_passphrase" value="${SW_UMF_TRUST_STORE_PASSPHRASE}"/>
+    <property name="username" value="${SW_UMF_USERNAME}"/>
+    <property name="password" value="${SW_UMF_PASSWORD}"/>
+    <property name="credential_type" value="${SW_UMF_CREDENTIAL_TYPE}"/>
+  </plugin>
+
+</config>

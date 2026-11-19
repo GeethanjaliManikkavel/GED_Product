@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<gui base="dm!design_tab.project_and_design_gui"> 
+
+  <toolbar name="main_toolbar">
+	<action name="create_project_and_scheme"/>
+	<action name="activate_design_browser"/>
+	<action name="refresh_design"/>
+	<action name="save_design"/>
+	<action name="undo_design"/>
+	<action name="view_project_details"/>
+	<action name="deactivate_scheme"/>
+	<action name="help"/>
+  </toolbar>
+
+  <toolbar name="specials">
+    <pulldown mode="simple" execute="no" caption="specials" style="text" switch="no">
+      <action name="all_objects_in_design"/>
+      <action name="all_selected_objects"/>
+      <action name="mark_as_installed_all_objects_in_design"/>
+      <action name="mark_as_installed_all_selected_objects"/>
+    </pulldown>
+  </toolbar>
+
+  <dock name="top">
+	<toolbar name="main_toolbar"/>
+	<toolbar name="specials"/>
+  </dock>
+
+</gui>

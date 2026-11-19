@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+    <Objects>
+	<Collection name="Meter"/>
+	<Collection name="Isolating Equipment Installation"/>
+	<Collection name="Connector Segment Installation"/>
+	<Collection name="Substation"/>
+	<Collection name="Tower"/>
+	<Collection name="Composite Switch"/>
+	<Collection name="Pole"/>
+	<Collection name="Service Connection"/>
+	<Collection name="Transformer Installation"/>
+	<Collection name="Protective Equipment Installation"/>
+	<Collection name="Wire Segment"/>
+	<Collection name="Cable Segment"/> 
+	<Collection name="Map Grid"/>
+	<Collection name="Service Point"/>
+	<Collection name="Cabinet"/>
+	<Collection name="Building"/>
+	<Collection name="Transportation Facilities"/>
+	<Collection name="Landmark"/>
+	<Collection name="Footpath"/>
+	<Collection name="Rails"/>
+	<Collection name="Road CentreLine"/>
+	<Collection name="Water Bodies"/>
+	<Collection name="Built-Up"/>
+	<Collection name="Forest"/>
+	<Collection name="Non Built-Up"/>
+	<Collection name="GED Property"/>
+	<Collection name="Sub Division Boundary"/>
+	<Collection name="Division Boundary"/>
+	<Collection name="Town Boundary"/>
+	<Collection name="Road Edge"/>
+	<Collection name="Agricultural"/>
+	<Collection name="Green Area"/>
+	<Collection name="Beach"/>
+	<Collection name="Flyover"/>
+    </Objects>

@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="yes"?>
+<gui>
+    <!-- <menu name="menubar" type="menubar"> -->
+	<!-- <submenu name="file" mnemonic_id="file_m"> -->
+	    <!--<action name="tnb_conflict_locator.close_framework"/> -->
+	<!-- </submenu>  -->
+	<!-- <submenu name="actions" mnemonic_id="actions_m"> -->
+	    <!--<action name="tnb_conflict_locator.generate_report"/>
+	    <action name="tnb_conflict_locator.interrupt_process"/> -->
+	<!-- </submenu> -->
+    <!-- </menu> -->
+
+    <!--<toolbar name="incomp_topo">
+	<action name="tnb_conflict_locator.generate_report"/>
+	<action name="tnb_conflict_locator.interrupt_process"/>
+	<action name="tnb_conflict_locator.close_framework"/>
+    </toolbar> -->
+
+    <!--<dock name="top">
+	<toolbar name="incomp_topo"/>
+    </dock>-->
+    
+    <work_area>
+	<paned_window side_by_side="yes">
+	    <plugin plugin_name="ged_conflict_locator" width="600" />
+	</paned_window>
+    </work_area>	
+    
+    <statusbar name="default">
+	<pane id="status" style="innie" width="400" springy="true"/>  
+    </statusbar>
+</gui> 

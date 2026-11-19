@@ -1,0 +1,81 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+_package sw
+$
+ 
+#################################################################################
+#
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : To register the application
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$  
+_package sw
+$
+##
+## A list of application names that should be removed from the
+## registered list of applications when this application is
+## defined. 
+##
+_block 
+	_local remove_applications << equality_set.new_with(
+						  :swaf_professional,
+						  :dm_cu_user_application,
+						  :dm_cu_admin_application,
+						  :office_base_application,
+						  :sweo_dm_user,
+						  :sweo_wm_user)
+
+	_for an_application _over smallworld_product.application_definitions.elements()
+	_loop
+		_if remove_applications.includes?(an_application.application_name)
+		_then
+			smallworld_product.application_definitions.remove(an_application)
+		_endif 
+	_endloop
+
+	smallworld_product.changed(:application_definitions)
+
+_endblock 
+$
+
+# Register the application
+smallworld_product.register_application(:sweo_wm_dm_user,
+					:sweo_base_user_application,
+					:dm_application?, _true,
+					:resource_module_name, :ged_application,
+					:icon_location, "ged_application/electric_activity3",
+					:html_help_file_name, "Default.htm",
+					:product_name,
+					_if !current_module! _isnt _unset _andif
+					    !current_module!.product _isnt _unset
+					_then
+						>> !current_module!.product.name
+					_endif,
+					:copyright_name, :product_name,
+					:copyright_start_date, 2008,
+					:copyright_end_date, smallworld_product.copyright_end_date, 
+					:soc_name, :electric_dm,
+					:ace_name, :|EO|,
+					:default_application_coordinate_system_name, :polyconic_mm)
+$
+
+# Register this as a known office application
+gis_program_manager.known_office_applications[:electric].add(:sweo_wm_dm_user)
+$
+
+

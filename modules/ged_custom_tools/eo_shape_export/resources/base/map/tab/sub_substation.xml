@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="tab">
+	<field internal_name="id" external_name="Id" out_name="Id" type="String"/>
+	<field internal_name="status" external_name="Status" out_name="Status" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="Number" type="String"/>
+	<field internal_name="name" external_name="Name" out_name="Name" type="String"/>
+	<field internal_name="type" external_name="Type" out_name="Type" type="String"/>
+	<field internal_name="class" external_name="Class" out_name="Class" type="String"/>
+	<field internal_name="electric_fence_type" external_name="Electric Fence Type" out_name="Electric Fence Type" type="String"/>
+	<field internal_name="operating_area" external_name="Operating Area" out_name="Operating Area" type="String"/>
+	<field internal_name="scada_type" external_name="Scada Type" out_name="Scada Type" type="String"/>
+	<field internal_name="scada_control_id" external_name="Scada Control ID" out_name="Scada Control ID" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="Date Installed" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="asset_id" external_name="Asset ID" out_name="Asset ID" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+	<field internal_name="design" external_name="Design" out_name="Design" type="String"/>
+	<field internal_name="source_data" external_name="Source Data" out_name="Source Data" type="String"/>
+</schema>

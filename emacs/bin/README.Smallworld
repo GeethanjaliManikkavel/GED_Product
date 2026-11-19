@@ -1,0 +1,30 @@
+In addition to the normal Emacs distrubution, the following GNU
+executables and their libraries are also included:
+	cmp.exe
+	diff.exe
+	diff3.exe
+	sdiff.exe
+	grep.exe
+	libiconv2.dll
+	libintl3.dll
+	pcre.dll
+
+These executables are used in certain very convenient and useful
+Emacs operations, e.g Ediff.
+
+These executables, which are also covered by the same GNU GENERAL
+PUBLIC LICENSE that Emacs itself is, were obtained from a zip file
+that contained these pre-built executables. They were obtained from
+the following Web sites:
+
+	http://gnuwin32.sourceforge.net/packages/diffutils.htm
+	http://gnuwin32.sourceforge.net/packages/grep.htm
+
+Other useful ports are listed here:
+	http://gnuwin32.sourceforge.net/packages.html
+
+The gnuserv Emacs extension package is also included with this release.
+
+In order to comply with the Gnu Public Licence that covers these
+executables, the file distributions are also available on request from
+GE Smallworld.

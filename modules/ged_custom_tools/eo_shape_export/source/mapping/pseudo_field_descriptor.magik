@@ -1,0 +1,304 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : pseudo_field_descriptor
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : to define a class pseudo_field_descriptor
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, usage={redefinable})
+def_slotted_exemplar(:pseudo_field_descriptor,
+		     {
+			     {:owner, _unset, :writable},
+			     {:name, _unset, :writable},
+			     {:type, _unset, :writable},
+			     {:external_name, _unset, :writable}
+		     })
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.new_physical_field(fname, ftype, _optional fsize, external_name)
+	##
+	## Create a new physical PSEUDO field descriptor
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init_physical(fname, ftype, fsize, external_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.new_enumerated_field(fname, enum_db_name, enum_name, external_name)
+	##
+	## Create a new enumerated PSEUDO field descriptor
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init_enumerated(fname, enum_db_name, enum_name, external_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.new_geometry_field(fname, ftype, _optional external_name)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	>> _clone.init_geometry(fname, ftype, external_name)
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.init_physical(fname, ftype, _optional fsize, external_name)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	.name << fname
+	.type << pseudo_field_type.new_physical_type(ftype, fsize)
+
+	.external_name << external_name
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.init_enumerated(fname, enum_db_name, enum_name, _optional external_name)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	.name << fname
+	.type << pseudo_field_type.new_enumerated_type(enum_db_name, enum_name)
+
+	.external_name << external_name
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.init_geometry(fname, ftype, _optional external_name)
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	.name << fname
+	.type << pseudo_field_type.new_geometry_type(ftype)
+
+	.external_name << external_name
+
+	>> _self 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.type_parameters()
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type.type_parameters()
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.is_join?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type.is_join?
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.is_geometry?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type.is_geometry?
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.is_physical?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type.is_physical?
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.is_derived?
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return .type.is_derived?
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:is_readonly?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:is_key?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:mandatory?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:mapped?, _false, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:generator, _unset, :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+pseudo_field_descriptor.define_shared_constant(:domains, property_list.new(), :public)
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.geom_type
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+
+	_return _self.type.type
+	
+_endmethod
+$
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.external_name
+	##
+	## Return a pretty name for self
+	## 
+	## Arguments:
+	## Return Values:
+
+	_if .external_name _isnt _unset
+	_then
+		_return .external_name
+	_endif 
+	
+	>> .name.write_string.make_non_escape_string_pretty()
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.simple_type_and_length
+	##
+	## Return the simplified type for self
+	## 
+	## Arguments:
+	## Return Values:
+
+	_if _self.is_physical? _orif
+	    _self.is_derived?
+	_then
+		(typ, siz) << _self.type_parameters()
+
+		_if dd_basic_field.string_field_types.includes?(typ)
+		_then
+			_return :string, siz.default(1)
+		_endif
+
+		_if (enum << _self.type.enumerator) _isnt _unset 
+		_then
+			max_len << 0
+			vals << enum.sorted_values
+			_for a_val _over vals.fast_elements()
+			_loop
+				max_len << max_len.max(a_val.write_string.size)
+			_endloop
+
+			_return :string, max_len
+		_endif
+
+		_return typ, siz
+	_elif _self.is_geometry?
+	_then
+		_return _self.geom_type
+	_elif _self.is_join?
+	_then
+		_if _self.join_type _is :text
+		_then
+			_return :text_join
+		_endif
+		
+		_return :join
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.has_stored_unit?
+	# -------------------------------------------------------
+	## 
+	## Description: Backstop
+	## 
+	## Arguments:
+	## 
+	## Retour:
+	## 
+	## 
+	_return _false 
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.app_code
+	## 
+	## 
+	## Arguments:
+	## Return Values:
+	>> 0
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={redefinable})
+_method pseudo_field_descriptor.stored_unit
+	## 
+	## 
+	_return _unset 
+_endmethod
+$

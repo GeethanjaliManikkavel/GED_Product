@@ -1,0 +1,13 @@
+
+<config base="cs_component_framework.config">
+    <plugins>
+	<plugin name="colour_by" class_name="colour_by_dialog">
+	    <properties>
+		<!-- File containing colour by object/field/colour definitions -->
+		<property name="config_definition_module_name" value="sweo_wm_user_application"/>
+		<property name="config_definition_file_name" value="colour_by_definitions.xml"/>
+		<property name="engine_exemplar_name" value="eo_colour_by_engine"/>
+	    </properties>
+	</plugin>
+    </plugins>
+</config>

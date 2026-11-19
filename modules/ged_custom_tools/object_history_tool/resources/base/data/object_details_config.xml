@@ -1,0 +1,9 @@
+<!-- this file configures the plugins that are available to the query framework -->
+
+<config>
+  <plugins>
+    
+ <plugin name="detail_gui" class_name="object_details_gui_plugin"/>
+
+  </plugins>
+</config>

@@ -1,0 +1,190 @@
+#% text_encoding = iso8859_1
+
+_package user
+$
+
+remex(:ged_streetlight_pole_mis_engine)
+$
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+def_slotted_exemplar(:ged_streetlight_pole_mis_engine,{
+                        {:ed_view, _unset},
+			{:lb_view, _unset}
+		     },
+		     :engine_model)
+$
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.new()
+	#
+	#
+	_return _self.init()
+_endmethod
+$ 
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.init()
+	#
+	#
+	_super.init()
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+	.lb_view << gis_program_manager.cached_dataset(:land)
+	
+	_return _self
+_endmethod
+$
+
+ged_streetlight_pole_mis_engine.define_shared_constant(:sv_base_dir,
+	"\\gis-dev\Development\GED_Reports\GED_Reports\Street_Pole",
+	:public)
+$
+
+_pragma(classify_level=basic, topic={streetlight_pole_mis})
+ged_streetlight_pole_mis_engine.define_shared_constant(:sv_buffer_dist,
+							 {10,20,50},
+							 :public)
+$
+
+
+
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.execute()
+	##
+	##
+	write("ged_streetlight_pole_mis_engine")
+	write("+++ Start Time +++",date_time.now())
+	
+	sub_div_coll << gis_program_manager.databases[:land].collection(:sub_division_boundary)
+	
+	_if _not system.file_exists?(_self.sv_base_dir)
+	_then
+		system.mkdir(_self.sv_base_dir)
+	_endif
+	
+	s_file_name_con << "\\gis-dev\Development\GED_Reports\GED_Reports\Street_Pole\slp_mis_consolidated.csv"
+	a_file_con << external_text_output_stream.new(s_file_name_con)
+	_protect
+		_try _with cond
+			
+			a_file_con.write("GIS ID",",","POLE NO",",","SUB DIVISION NO",",","MATERIAL",",","TYPE OF STREET LIGHT",",","TOTAL WATTAGE",",","DT Number",",","LOCATION")
+			
+			a_file_con.newline()
+			
+			_for i_sub_div _over sub_div_coll.elements()
+			_loop
+				_self.street_light_pole(i_sub_div.gp_sub_division_no.write_string,a_file_con)
+			_endloop
+		_when error			
+			a_file_con.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		a_file_con.close()
+	_endprotect 
+
+	write("+++ End Time +++",date_time.now())
+
+_endmethod
+
+
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.street_light_pole(sub_div_code,a_file_con)
+	#
+	#
+	pole_col<< gis_program_manager.databases[:electric].collections[:ed_pole] 
+
+	pole_zone << pole_col.select(predicate.eq(:gp_sub_division_number,sub_div_code))
+	slp << pole_zone.select(predicate.eq(:usage,"SL Pole"))
+
+	pred_3 <<predicate.ne(:gp_pole_type, "High mast")
+	slp_col <<slp.select(pred_3)
+
+	all_slp_poles << rope.new()
+	all_slp_poles.add_all_last(slp_col)
+
+	s_file_name << _self.sv_base_dir + "\" + sub_div_code.write_string
+	_if _not system.file_exists?(s_file_name)
+	_then 	
+		system.mkdir(s_file_name)	
+	_endif
+	report << sub_div_code.write_string+ "_" + "Street_Pole" + ".csv"
+	a_file << external_text_output_stream.new(s_file_name+"\"+report)
+
+	_protect
+		
+		a_file.write("GIS ID",",","POLE NO",",","SUB DIVISION NO",",","MATERIAL",",","TYPE OF STREET LIGHT",",","TOTAL WATTAGE",",","DT Number",",","LOCATION")		
+		a_file.newline()
+		_for a_slp _over all_slp_poles.fast_elements()
+		_loop
+			s_house_no << _unset
+			s_sector << _unset
+			s_sub_locality<< _unset
+			s_master_area << _unset
+			s_slp_type << _unset
+			s_wattage << _unset
+			s_2nd_pole_no << _unset
+			s_3rd_pole_no << _unset
+			s_4th_pole_no << _unset
+			a_pole_loc << _unset
+			
+			a_building << _self.get_nearest_building(a_slp)
+		
+			id << a_slp.id
+			dt_no <<a_slp.gp_dt_no.default("--").write_string			
+			num << a_slp.number.default("--").write_string
+			gp_zo << a_slp.gp_sub_division_number.default("--").write_string.substitute_string(",","|")
+			met << a_slp.material.default("--").write_string.substitute_string(",","|")
+			type << a_slp.gp_type_of_streetlight.default("--").write_string.substitute_string(",","|")
+			to_wa << a_slp.gp_total_wattage.default("--").write_string.substitute_string(",","|")
+
+			_if a_slp.location _isnt _unset 
+			_then
+				trans <<  transform.new_converting_cs_to_cs(a_slp.location.world.coordinate_system, gis_program_manager.cached_dataset(:electric).user_visible_coordinate_systems[:|Long-Lat WGS84 (degree)|])
+				secs << trans.convert(a_slp.location.coord)
+				a_pole_loc << secs.y.write_string + "|" + secs.x.write_string
+			_endif
+		
+		 	a_file.write(id,",",num,",",gp_zo,",",met,",",type,",",to_wa,",",dt_no,",",a_pole_loc)
+			a_file.newline()
+
+			a_file_con.write(id,",",num,",",gp_zo,",",met,",",type,",",to_wa,",",dt_no,",",a_pole_loc)
+			a_file_con.newline()
+		_endloop 
+
+	_protection		
+		a_file.close()
+		
+	_endprotect 
+_endmethod
+$
+
+_pragma(classify_level=advanced, topic={streetlight_pole_mis})
+_method ged_streetlight_pole_mis_engine.get_nearest_building(a_slp)
+	#
+	#
+	
+	a_building << _unset
+	
+	_if a_slp.location _is _unset
+	_then
+		_return a_building
+	_endif
+	
+	building_col <<  gis_program_manager.cached_dataset(:land).collection(:building)
+	
+	_for i_dist _over _self.sv_buffer_dist.fast_elements()
+	_loop
+		b_area << a_slp.location.coord.buffer(i_dist * 1000)
+		ps_area << pseudo_area.new_with(b_area)
+		ps_area.world << gis_program_manager.cached_dataset(:land).world
+		pred_1 << predicate.interacts(:building_area, ps_area)
+		a_building << building_col.select(pred_1).an_element()
+		_if a_building _isnt _unset _then
+			_leave
+		_endif
+
+	_endloop
+	
+	_return a_building
+_endmethod
+$
+

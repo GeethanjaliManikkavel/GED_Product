@@ -1,0 +1,339 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Foreign Attachment</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Foreign Attachment</td> </tr>
+	<tr><td> Internal Name </td> <td>ed_pole_foreign_attachment</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a ed_pole_foreign_attachment</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Company Type </td>
+ <td>
+<a href="ed_pole_foreign_attachment_type.html">
+Enumerator: ed_pole_foreign_attachment_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 21<br/>
+Internal Name: company_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Kind </td>
+ <td>
+<a href="ed_pole_foreign_attachment_kind.html">
+Enumerator: ed_pole_foreign_attachment_kind<br/>
+</a>
+Mandatory? False<br/>
+Default Value: <br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 14<br/>
+Internal Name: kind<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Elevation </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Metre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 m<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: elevation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Company Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_owner_name">
+Type: ed_owner_name <br/>
+</a>
+Physical Type: :ds_char16canon(120) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 120<br/>
+Internal Name: company_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Stringing </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: stringing<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> MES </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Metre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 m<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: mes<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Material </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: material<br/>
+ </td>
+	<td>The material from which the asset is made e.g Aluminium, Copper, etc</td> </tr>
+	<tr class="dd_geom_field" > <td> Route </td>
+ <td>
+Manifold name: elec_dist_structure<br/>
+Geometry type: chain<br/>
+Priority: 1<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: route<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_pole.html">
+Pole
+</a>
+</td> <td>
+<a href="ed_pole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_pole.html">
+Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_pole_ed_pole_forei)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_pole.ed_pole_foreign_attachments)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+</td> <td>
+<a href="ed_decorative_pole.html#asset_id">
+Join Aspect: asset_id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!ed_decorative_ed_pole_forei)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_decorative_pole.ed_pole_foreign_attachments)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: ed_decorative_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Location Description
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: location_description<br/>
+ </td>
+	<td>A description of where the asset is located e.g. "In the alleyway behind the Café on the corner of Main Street and Third Avenue" to help field crews locate it</td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Location Description Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: location_description_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#ed_source_data">
+Type: ed_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(6) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_pole_ed_pole_forei.html">
+dd!join5433
+</a>
+</td> <td>
+<a href="int!ed_pole_ed_pole_forei.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_pole_ed_pole_forei.html">
+int!ed_pole_ed_pole_forei
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(int!ed_pole_ed_pole_forei.dd!join5433!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5433<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!ed_decorative_ed_pole_forei.html">
+dd!join5448
+</a>
+</td> <td>
+<a href="int!ed_decorative_ed_pole_forei.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!ed_decorative_ed_pole_forei.html">
+int!ed_decorative_ed_pole_forei
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: super<br/>
+Reverse Field: dd_join_field(int!ed_decorative_ed_pole_forei.dd!join5448!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join5448<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

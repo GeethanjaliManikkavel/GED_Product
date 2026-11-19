@@ -1,0 +1,60 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+  
+#################################################################################
+#
+# Name of the object        : gp_consumer
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Defines gp_consumer record
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=restricted)
+def_slotted_exemplar(:gp_consumer,
+	## 
+	## 
+	## 
+	{
+	},
+	:ds_record)
+
+$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method gp_consumer.max_generation_capacity
+	## 
+	## 
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method gp_consumer.cis_profile_class
+	## 
+	## 
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, usage=redefinable)
+_method gp_consumer.connection_type
+	## 
+	## 
+	
+_endmethod
+$
+
+

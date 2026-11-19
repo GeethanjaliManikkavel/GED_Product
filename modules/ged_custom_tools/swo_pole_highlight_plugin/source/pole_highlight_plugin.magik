@@ -1,0 +1,260 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+#################################################################################
+#
+# Name of the object        : pole_highlight_plugin
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Script for Highlighting pole data which
+# migrated from csv file to Smallworld 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+
+remex(:pole_highlight_plugin)
+$
+## Application gui.xml additions
+## <toolbar name="pole_highlight">
+##	<action name="pole_highlight.toggle_display"/>
+## </toolbar>
+##
+## Application config.xml additions
+## <plugin name="pole_highlight" class_name="pole_highlight_plugin"/>
+
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+def_slotted_exemplar(:pole_highlight_plugin,
+	{
+		{ :display_pole_highlights?,  _false }
+	},
+	{:plugin})
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+##
+##
+pole_highlight_plugin.def_property( :render_priority,
+	:type, :integer,
+	:default_value, 30,
+	:description, "Z priority of rendering" )
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+## the name of the map manager 
+pole_highlight_plugin.def_property(:map_manager_name,
+	:type, :symbol,
+	:default_value, :maps)
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.init( name, a_framework, _optional properties )
+	##
+	##
+	_super.init( name, a_framework, properties )
+
+	>> _self
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.init_actions()
+	## Initialise my actions
+	
+	_super.init_actions()
+	
+	_self.add_action( sw_action.new(:toggle_display,
+					:engine, _self,
+					:value_change_message, :toggle_display|<<|,
+					:toolbar_control, :image_toggle_item,
+					:menubar_control, :toggle_item, 
+					:image, {:pole_highlight, _self.module_name},
+					:external_name, _self.message(:pole_highlight),
+					:caption, _self.message(:pole_highlight),
+					:tooltip, _self.message(:pole_highlight_tltp),
+					:short_help_text, _self.message(:pole_highlight_shlp)))
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.toggle_display << my_value?
+	## Toggle display_pole_highlights 
+	
+	_if my_value? 
+	_then
+		_self.draw_pole_highlights()
+	_else
+		_self.undraw_pole_highlights()
+	_endif
+	
+	.display_pole_highlights? << my_value?
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.draw_pole_highlights(_optional p_geoms)
+	## 
+	## Description    : Highlight poles within the active map view based on spatial criteria.
+	##                  ( Migrated Pole object from CSV )
+	##
+	## Arguments      
+	## <@p_geoms>      : Optional geometries to highlight, if provided.
+	## (Geometries initally none)
+	##
+	## Returns        
+	## <@l_pl_within_bfr> : A collection of poles within the specified area, after applying the filter.
+	## (Pole Collection)
+	##
+
+	gpm << gis_program_manager
+	v << gpm.cached_dataset(:electric)
+	l_pole << v.collection(:ed_pole)
+	pred << predicate.eq(:source_data,"svy_pl")
+	pr << l_pole.select(pred)
+
+	_if smallworld_product.application(:sweo_wm_dm_user) _isnt _unset 
+	_then
+		app << smallworld_product.application(:sweo_wm_dm_user)
+	_elif smallworld_product.application(:ged_tm_integrated_application) _isnt _unset 
+	_then
+		app << smallworld_product.application(:ged_tm_integrated_application)
+	_endif
+	
+	pam << app.plugin(:maps)
+
+	l_bnds << app.databus.request_data(:active_map_view).current_view_bounds
+	l_ps_area << pseudo_area.new_for_world(l_bnds,v.world)
+	l_pl_within_bfr << pr.select(predicate.within(:location,l_ps_area))
+				     
+	pam.add_post_renderer(_self,20,:transient_drawer)
+
+	_for rec _over l_pl_within_bfr.fast_elements()
+	_loop	
+		pa << pseudo_point.new_for_world(rec.location,rec.source_view.world)
+		l_selected_point_obj << pa.buffer(5*1000)
+		pam.current_map_view.draw_geometry( l_selected_point_obj,colour.called(:neon))
+	_endloop
+
+
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.undraw_pole_highlights()
+	## Undraw
+	## refresh the map
+
+	_if smallworld_product.application(:sweo_wm_dm_user) _isnt _unset 
+	_then
+		app << smallworld_product.application(:sweo_wm_dm_user)
+	_elif smallworld_product.application(:ged_tm_integrated_application) _isnt _unset 
+	_then
+		app << smallworld_product.application(:ged_tm_integrated_application)
+	_endif
+	
+	pam << app.plugin(:maps)
+
+	pam.refresh_all()
+_endmethod 
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.on_deactivation()
+	##
+	## Called when the parent framework is closed
+	##
+
+	# remove ourselves as a transient data renderer.
+	_self.map_manager.remove_post_renderer(_self)
+
+	_self.undraw_pole_highlights()
+	
+	_super.on_deactivation()
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.map_manager
+	## 
+	## get the map manager from the framework
+	##
+
+	_return _self.framework.plugin(_self.map_manager_name)
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.map_damage_notify(p_gc,p_map_view )
+	##
+	## Callback called in response to a map damage. Refresh any
+	## transient data
+	##
+	## p_gc - the output device to draw on
+	##
+	## p_map_view - the map view on which damage occurred
+	##
+	
+	gpm << gis_program_manager
+	v << gpm.cached_dataset(:electric)
+	l_pole << v.collection(:ed_pole)
+	pred << predicate.eq(:source_data,"svy_pl")
+	pr << l_pole.select(pred)
+
+	_if smallworld_product.application(:sweo_wm_dm_user) _isnt _unset 
+	_then
+		app << smallworld_product.application(:sweo_wm_dm_user)
+	_elif smallworld_product.application(:ged_tm_integrated_application) _isnt _unset 
+	_then
+		app << smallworld_product.application(:ged_tm_integrated_application)
+	_endif
+	
+	pam << app.plugin(:maps)
+	l_bnds << app.databus.request_data(:active_map_view).current_view_bounds
+	l_ps_area << pseudo_area.new_for_world(l_bnds,v.world)
+	l_pl_within_bfr << pr.select(predicate.within(:location,l_ps_area))
+	
+	_if .display_pole_highlights?
+	_then
+		_for rec _over l_pl_within_bfr.fast_elements()
+		_loop			
+			pa << pseudo_point.new_for_world(rec.location,rec.source_view.world)
+			l_selected_point_obj << pa.buffer(5*1000)
+			pam.current_map_view.draw_geometry( l_selected_point_obj,colour.called(:neon))
+		_endloop
+		
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=restricted, topic={pole_highlight})
+_method pole_highlight_plugin.post_activation()
+	## 
+	## Called after the object is created, which is initiated by
+	## the activation of the parent framework
+	##
+
+	_super.post_activation()
+
+	# register ourselves as a transient data renderer 
+	_self.map_manager.add_post_renderer(_self,
+					    _self.render_priority,
+					    :transient_drawer)
+	
+_endmethod
+$

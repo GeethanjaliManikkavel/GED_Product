@@ -1,0 +1,937 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : eo_shape_export_plugin
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Provides GUI plugin to export selected electric or land datasets to shapefiles with progress, validation, and interruption.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+#================================================================================
+#                              E X E M P L A R
+#================================================================================
+remex(:eo_shape_export_plugin)
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+def_slotted_exemplar(:eo_shape_export_plugin,
+	## 
+	## 
+	{	
+		{:l_list, _unset},
+		{:engine, _unset}
+	},
+	:plugin)
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+##
+## To provide slot access to the slot 'l_list'
+##
+eo_shape_export_plugin.define_slot_access(:l_list,:readable,:public)
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+eo_shape_export_plugin.define_slot_access(:engine,:readable,:public)
+$
+#_pragma(classify_level=basic,  usage={Export_to_shape})
+#eo_shape_export_plugin.define_shared_constant(:dt,date_time.now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_"),:public)
+#$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+eo_shape_export_plugin.define_shared_constant(
+	:action_definitions,
+	keyed_set.new_with(
+		sw_action_def.new(
+			:export_data,
+			:help_id,eo_shape_export_plugin.help_id,
+			:action_message,:|export_shape_format()|,
+			:dialog_control,:button_item) ,
+		sw_action_def.new(
+			:interrupt,
+			:help_id,eo_shape_export_plugin.help_id,
+			:action_message,:|interrupt()|,
+			:dialog_control,:button_item) ,
+		sw_action_def.new(
+			:export_folder_browse,
+			:action_message, :export_folder_browse|()|,
+			:help_id, eo_shape_export_plugin.help_id,
+			:menu_control,:button_item,
+			:dialog_control,:button_item),
+		sw_action_def.new(
+			:set_trace_object,
+			:action_message, :set_trace_object|()|,
+			:help_id, eo_shape_export_plugin.help_id,
+			:menu_control,:button_item,
+			:dialog_control,:button_item),
+		sw_action_def.new(
+			:file_folder, 	
+			:dialog_control, :text_item,
+			:short_help_text, :file_sh,
+			:editable?,_true,
+			:help_id, eo_shape_export_plugin.help_id),
+		sw_action_def.new(
+			:selected_object, 	
+			:dialog_control, :text_item,
+			:short_help_text, :file_sh,
+			:editable?,_true,
+			:help_id, eo_shape_export_plugin.help_id)
+		  ),
+	:public
+		       )
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.init(_gather args)
+	## Description : Intialises the slots
+	## Parameters : Intializing arguments
+	
+	_super.init(_scatter args)
+	.l_list << property_list.new()
+	.engine << eo_shape_export_engine.new()
+	.engine.add_dependent(_self)
+	>>_self 	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.build_gui(a_container)
+	## Description : Builds GUI
+	## Returns : None
+	## Parameters : Container handle where to build GUI
+	.l_list[:paned_window] << a_container
+	a_container.top_frame.height << 80
+	a_container.top_frame.width << 700
+	top_rc << rowcol.new(a_container,
+			     _unset,1,
+			     :pixel,
+			     :style,:top_level,
+			     :resize?,_true,
+			     :col_alignment,:fill,
+			     :row_alignment,:fill,
+			     :row_spacing,15)
+	ch_rc << rowcol.new(top_rc,9,3,
+			    :pixel,
+			    :style,:nested,
+			    :resize?,_true ,
+			    :row_alignment,:fill,
+			    :col_spacing,10,
+			    :row_spacing,15,
+			    :col_alignment,:fill)
+
+	rc1 << rowcol.new( ch_rc, 1, _unset , :pixel, 
+			   :style, :group_box,:row, 1, :col, 1)
+	
+	l_label << label_item.new(rc1,_self.message(:file_folder))
+
+	.l_list[:text_val] << _self.action(:file_folder).place_control_on(rc1, :dialog )
+	
+	browse_btn <<  _self.action(:export_folder_browse).place_control_on( rc1, :dialog )
+
+	rc2 << rowcol.new( ch_rc, 1, _unset  , :pixel,
+			   :style, :group_box,:row, 2, :col, 1)
+
+	label << label_item.new( rc2, _self.message(:mode_select))
+	
+	.l_list[:rgp] << radio_group.new(rc2,:model,_self,
+					 :change_selector,:|action_changed()|)
+	
+	radio_trail << radio_item.new(rc2,_self.message(:by_trail))
+	.l_list[:rgp].manage_child( radio_trail, :trail  )
+	
+	radio_trace << radio_item.new(rc2,_self.message(:by_trace))
+	.l_list[:rgp].manage_child( radio_trace,:trace )
+
+	radio_boundary << radio_item.new(rc2,_self.message(:by_boundary))
+	.l_list[:rgp].manage_child(radio_boundary,:boundary)
+
+
+	rc3 << rowcol.new(ch_rc,1,_unset, :pixel, :style, :group_box, :row, 3, :col, 1)
+	
+	label1 << label_item.new( rc3, _self.message(:selection_boundary))
+
+	.l_list[:select_boundary] << text_choice_item.new(rc3,"" ,
+							  :col_alignment, :left,
+							  :model, _self,
+							  :change_selector, :|action_changed()|,
+							  :row,1,:col,1,
+							  :enabled?,_false )
+	
+	.l_list[:select_boundary].text_items << {{"---Select Boundary---","---Select Boundary---"},
+						 {:division_boundary,"Division Boundary"},
+						 {:circle_boundary,"Circle Boundary"},
+						 {:town_boundary,"Town Boundary"},
+						 {:state_boundary,"State Boundary"},
+						 {:sub_division_boundary,"Sub Division Boundary"},
+						 {:gp_taluka_boundary,"Taluka Boundary"},
+						 {:gp_constituencies_boundary,"Assembly Constituencies Boundary"},
+						 {:gp_village_boundary,"Village Boundary"}}
+	
+	.l_list[:div_num] << text_choice_item.new(rc3,"" ,
+						  :col_alignment, :left,
+						  :model, _self,
+						  :change_selector, :|action_changed()|,
+						  :row,1,:col,2,
+						  :enabled?,_false)
+
+	.l_list[:select_sub_boundary] << text_choice_item.new(rc3,"" ,
+							      :col_alignment, :left,
+							      :model, _self,
+							      :change_selector, :|action_changed()|,
+							      :row,1,:col,2,
+							      :enabled?,_false)
+	
+	rc4 << rowcol.new( ch_rc, 1, _unset  , :pixel, :style, :group_box,:row, 4, :col, 1)
+
+	label << label_item.new( rc4, _self.message(:selection))
+	
+	browse_btn <<  _self.action(:set_trace_object).place_control_on( rc4, :dialog )
+	
+	.l_list[:select_obj] << _self.action(:selected_object).place_control_on(rc4, :dialog )
+	
+	.l_list[:select_stream] << text_choice_item.new(rc4,"" ,
+							:col_alignment, :left,
+							:model, _self,
+							:change_selector, :|action_changed()|,
+							:enabled?,_false )
+	.l_list[:select_stream].text_items << {{"---Select Stream---","---Select Stream---"},
+					       {"Upstream","Upstream"},
+					       {"Downstream","Downstream"}}													 
+	rc5 << rowcol.new( ch_rc, 1, _unset  , :pixel,
+			   :style, :group_box,:row, 5, :col, 1)
+
+	label << label_item.new( rc5, _self.message(:dataset))
+	
+	.l_list[:rg] << radio_group.new(rc5,:model,_self,:change_selector,:|action_changed()|)
+	
+	.l_list[:radio_elec] << radio_item.new(rc5,_self.message(:electric_dataset))
+	.l_list[:rg].manage_child(.l_list[:radio_elec], :electric  )
+	
+	.l_list[:radio_land] << radio_item.new(rc5,_self.message(:land_dataset))
+	.l_list[:rg].manage_child( .l_list[:radio_land],:land )
+	
+	rc6 << rowcol.new( ch_rc, 1, _unset , :pixel, :style, :group_box,:row, 6, :col, 1)
+	
+	label << label_item.new( rc6, _self.message(:select_all))
+	
+	.l_list[:cb] << toggle_item.new( rc6,"", :model,_self,:row_alignment, :fill, :col_alignment, :fill,
+					 :change_selector,:|action_changed()|)
+
+	rc7 << rowcol.new( ch_rc, 1, _unset , :pixel,
+			   :style, :group_box,:row, 7, :col, 1)
+	
+	label2 << label_item.new( rc7, _self.message(:collection))
+	
+	.l_list[:tree_item] << tree_item.new(rc7,
+					     :col_alignment, :fill, :row_alignment, :fill,
+					     :model, _self,
+					     :width,              350,
+					     :column_allow_sort?, _false,
+					     :distribute_spare_width, :always,
+					     :aspect,             :toggle_list,
+					     :mode,               :none,
+					     :grid_lines?,      _false  )
+	rc8 << rowcol.new( ch_rc, 1, _unset  , :pixel,
+			   :style, :group_box,:row, 8, :col, 1)
+	
+	label << label_item.new( rc8, _self.message(:type))
+	
+	.l_list[:typ] << radio_group.new(rc8,:model,_self,:change_selector,:|action_changed()|)
+	
+	.l_list[:radio_shp] << radio_item.new(rc8,_self.message(:shp))
+	.l_list[:typ].manage_child(.l_list[:radio_shp], :shape  )
+	
+	.l_list[:radio_csv] << radio_item.new(rc8,_self.message(:csv))
+	.l_list[:typ].manage_child( .l_list[:radio_csv],:csv )
+
+	.l_list[:radio_kml] << radio_item.new(rc8,_self.message(:kml))
+	.l_list[:typ].manage_child( .l_list[:radio_kml],:kml )
+
+	button_rc << rowcol.new( ch_rc, 1, _unset, :pixel,
+				 :row, 9, :col, 1, :style, :group_box )
+
+	export_btn << _self.action(:export_data).place_control_on( button_rc, :dialog )
+	export_btn.min_width << 75
+	
+	interrupt_btn <<  _self.action(:interrupt).place_control_on( button_rc, :dialog )
+	interrupt_btn.min_width << 75
+
+	help_btn << _self.framework.action(:help).place_control_on( button_rc, :dialog )
+	help_btn.min_width << 75
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.pre_activation()
+	## 
+	## Called before activation of the interface.
+	##
+	## Default = Trail mode
+	.l_list[:rgp].value << :trail
+
+	## Disable trace controls
+	_self.action(:set_trace_object).enabled? << _false
+	.l_list[:select_obj].value << ""							 
+	.l_list[:select_obj].editable? << _false
+	.l_list[:select_stream].enabled? << _false
+	## Enable dataset options
+	.l_list[:radio_land].enabled? << _true
+	.l_list[:radio_elec].enabled? << _true
+	_self.framework.set_status_info(_self.message(:ready))
+	_self.action(:interrupt).enabled? << _false
+	_self.action(:export_data).enabled? << _true
+	_self.action(:export_folder_browse).enabled? << _true
+	_self.action(:file_folder).value << _unset
+
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.export_folder_browse()
+	## 
+	## 
+	_self.activate_directory_selection(:file_folder)
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.activate_directory_selection(input)
+	##
+	##
+
+	_if input _is _unset _then _return _endif
+
+	f_path << system.pathname_up(system.user_application_data_path(),1) + "\temp"
+
+	_if _not system.file_exists?(f_path)
+	_then
+		system.mkdir(f_path)
+	_endif
+
+	_if .l_list[:dir_selector] _is _unset
+	_then
+		
+		.l_list[:dir_selector] << file_dialog.new(_self)
+		.l_list[:dir_selector].ok_message << {:|directory_selected()|, input}
+		.l_list[:dir_selector].title << _self.message(:select_Directory)
+		.l_list[:dir_selector].operation << :select_directory	
+	_endif
+
+	.l_list[:dir_selector].directory << f_path
+	.l_list[:dir_selector].activate()
+
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.directory_selected(input, p_path)
+	##
+	##
+
+	directory_path << system.pathname_for_directory(p_path)
+	_self.action(input).value << directory_path
+
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.object_list()
+	## 
+	## 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.export_shape_format()
+	## 
+	##
+	#Fixme: commented only for debug
+
+	_if .l_list[:text_val].value _is _unset _orif .l_list[:text_val].value.size = 0
+	_then
+		_self.show_message(_self.message(:Path_export))
+		_self.framework.set_status_info(_self.message(:completed))
+		_return 
+	_endif
+
+	_if system.file_exists?(.l_list[:text_val].value) _is _false
+	_then
+		_self.show_message(_self.message(:dir_path))
+		_self.framework.set_status_info(_self.message(:completed))
+		_return	
+	_endif
+	
+	_if _not _self.trail_and_trace()
+	_then
+		_return
+	_endif
+
+	
+	_self.framework.set_status_info(_self.message(:running))
+	req_collections << rope.new()
+	_for req_coll _over .l_list[:tree_item].tree_manager.fast_children()
+	_loop
+		_if req_coll.value[:check] _is _true _then req_collections.add(req_coll.value[:coll]) _endif 
+	_endloop
+	
+	_if req_collections.an_element() _is _unset _then
+		_self.show_message(_self.message(:obj_select))
+		_self.framework.set_status_info(_self.message(:completed))
+		_return
+	_endif
+	coll << rope.new()
+	_for obj _over req_collections.fast_elements()
+	_loop 
+		check_empty_folder << .l_list[:text_val].value + "\" + obj + ".dbf"
+		
+		_if system.file_exists?(check_empty_folder) _is _true   
+		_then
+			question_response? << _self.show_question("Yes","No","In the selected folder ",check_empty_folder," already exists proceed with YES to continue else click No ")
+			_if question_response?
+			_then
+				_self.show_message("You have proceeded with Yes option for ",check_empty_folder,", the data will be overwrited or updated")
+				coll.add(obj)
+			_else
+				_continue 
+			_endif 
+		_else
+			coll.add(obj)
+			
+		_endif 
+	_endloop
+	
+	.l_list[:progress_dialog] << progress_dialog.new("Export in Progress.....")
+	.l_list[:progress_dialog].activate()
+	
+	.engine.export_eo_to_shape(.l_list[:text_val].value,coll,.l_list[:mode],.l_list[:input_obj], .l_list[:typ].value,.l_list[:select_stream].value )#,_self.dt )
+	_self.action(:interrupt).enabled? << _true
+	_self.action(:export_data).enabled? << _false
+
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.interrupt()
+	## 
+	##
+	
+	_protect
+		
+		_if .engine.run_status _is :running
+		_then
+			.engine.interrupt_engine()
+		_endif
+	_protection
+		_if .l_list[:progress_dialog] _isnt _unset
+		_then 
+			.l_list[:progress_dialog].close()
+			.l_list.remove_key(:progress_dialog)
+		_endif
+		_self.framework.set_status_info(_self.message(:interrupted))
+
+		_self.action(:interrupt).enabled? << _false
+		_self.action(:export_data).enabled? << _true
+	_endprotect
+	#_elif .engine.run_status _is :ready
+	#_then
+	#_self.action(:interrupt).enabled? << _false
+	#_self.action(:export_data).enabled? << _true
+	
+	#_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.check_engine_status?
+	## 
+	##
+	_try _with a_cond
+		
+		_if .engine.run_status _is :running
+		_then
+			_self.show_message(_self.message(:export_run))
+		_endif
+
+		_return _true
+
+	_when error
+
+		_self.show_message(a_cond.report_contents_string)
+
+		_return
+	_endtry
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.note_change(who,what,data)
+	## 
+	##
+
+	_if _not (who = .engine)
+	_then
+		_return
+	_endif
+
+	_if what _is :status
+	_then
+		_self.framework.set_status_info(data)
+		
+	_elif what _is :completed
+	_then
+
+		_if .l_list[:progress_dialog] _isnt _unset
+		_then 
+			.l_list[:progress_dialog].close()
+			.l_list.remove_key(:progress_dialog)
+		_endif
+		_self.framework.set_status_info(_self.message(:completed))
+		
+		_self.action(:interrupt).enabled? << _false
+		_self.action(:export_data).enabled? << _true
+		
+	_elif what _is :error
+	_then
+		_self.show_message(data)
+		_self.action(:interrupt).enabled? << _false
+		_self.action(:export_data).enabled? << _true
+		
+	_endif 
+_endmethod
+$
+_method eo_shape_export_plugin.action_changed(val)
+	##
+	## to change the collection set values in the display tree as
+	## we change the dataset selection.
+	
+	mode << .l_list[:rgp].value
+
+	_if mode = :trace
+	_then
+		_self.action(:set_trace_object).enabled? << _true
+		.l_list[:select_boundary].enabled? << _false
+		.l_list[:div_num].enabled? << _false							  
+		.l_list[:select_sub_boundary].enabled? << _false
+		.l_list[:select_obj].editable? << _false
+		.l_list[:rg].value << :electric
+		.l_list[:radio_land].enabled? << _false
+		.l_list[:radio_elec].enabled? << _true
+
+	_elif mode = :boundary
+	_then
+		.l_list[:select_boundary].enabled? << _true
+		.l_list[:select_obj].value << ""						  
+		_self.get_boundary()
+		_self.action(:set_trace_object).enabled? << _false
+		.l_list[:select_stream].enabled? << _false									
+		.l_list[:select_obj].editable? << _false	
+		.l_list[:rg].value << :electric	
+		.l_list[:radio_land].enabled? << _false
+		.l_list[:radio_elec].enabled? << _true
+	_elif mode = :trail _orif mode _is _unset
+	_then
+		.l_list[:select_obj].value << ""						  
+		.l_list[:select_boundary].enabled? << _false
+		.l_list[:div_num].enabled? << _false							  
+		.l_list[:select_sub_boundary].enabled? << _false
+		_self.action(:set_trace_object).enabled? << _false
+		.l_list[:select_stream].enabled? << _false									
+		.l_list[:select_obj].editable? << _false
+		.l_list[:radio_land].enabled? << _true
+		.l_list[:radio_elec].enabled? << _true
+	_endif
+	_self.changed(:toggle_list,:renew)
+
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.get_boundary()
+	## 
+	##
+	l_ds << gis_program_manager.databases[:land]
+	val << .l_list[:select_boundary].value
+	
+	l_col << l_ds.collection(val)
+	l_num << equality_set.new()
+	l_set << equality_set.new()
+
+	_if val _is :division_boundary 
+	_then
+		.l_list[:div_num].enabled? << _true
+
+		## Fill sub division numbers
+		_for col _over l_col.fast_elements()
+		_loop
+			l_num.add(col.gp_division_number.write_string)	
+		_endloop
+
+		.l_list[:div_num].text_items << l_num.as_sorted_collection()
+
+		## Fill names based on selected sub division
+		_for col _over l_col.fast_elements()
+		_loop
+			_if col.gp_division_number = .l_list[:div_num].value
+			_then
+				l_set.add(col.gp_division_name.write_string)
+			_endif
+		_endloop
+		
+		
+		
+	_elif val _is :sub_division_boundary
+	_then
+
+		.l_list[:div_num].enabled? << _true
+
+		## Fill sub division numbers
+		_for col _over l_col.fast_elements()
+		_loop
+			l_num.add(col.gp_sub_division_no.write_string)
+		_endloop
+
+		.l_list[:div_num].text_items << l_num.as_sorted_collection()
+
+		## Fill names based on selected sub division
+		_for col _over l_col.fast_elements()
+		_loop
+			_if col.gp_sub_division_no = .l_list[:div_num].value
+			_then
+				l_set.add(col.gp_name.write_string)
+			_endif
+		_endloop
+		
+		
+		
+	_elif val _is :state_boundary _orif val _is :circle_boundary _orif val _is :town_boundary 
+	_then
+		.l_list[:div_num].enabled? << _false
+		
+		_for col _over l_col.fast_elements()
+		_loop
+			l_set.add(col.gp_name.write_string)
+		_endloop
+	_elif val _is :gp_taluka_boundary
+	_then
+		.l_list[:div_num].enabled? << _false
+		_for col _over l_col.fast_elements()
+		_loop
+			l_set.add(col.gp_taluka_name.write_string)
+		_endloop
+	_elif val _is :gp_constituencies_boundary
+	_then
+		.l_list[:div_num].enabled? << _false
+		_for col _over l_col.fast_elements()
+		_loop
+			l_set.add(col.gp_constituency_name.write_string)
+		_endloop
+	_elif val _is :gp_village_boundary
+	_then
+		.l_list[:div_num].enabled? << _false
+		_for col _over l_col.fast_elements()
+		_loop
+			l_set.add(col.gp_village_name.write_string)
+		_endloop
+		
+	_endif  
+	.l_list[:select_sub_boundary].enabled? << _true
+	.l_list[:select_sub_boundary].text_items << l_set.as_sorted_collection()
+	
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.toggle_list
+	## 
+	## provides the list of values to be displayed in the tree
+	_local list << rope.new()
+	
+	_local l_styled_string << styled_string.new(    
+					  :toggle,:check,
+					  :value,:coll)
+	
+	ev << gis_program_manager.cached_dataset(:electric)
+	
+	_try _with cond
+		str_file << smallworld_product.get_data_file("required_collections.xml",_self.module_name,_true )
+		str      << external_xml_input_stream.new(str_file,:utf8,_true )
+		
+	_when resource_not_found_error
+		_self.show_message(cond.report_contents_string)           
+        _endtry
+	
+	_local xml_data  << property_list.new()
+	
+	_if str _is _unset
+	_then
+		_return xml_data
+	_endif
+	
+	_protect
+		# Read configuration from xml
+		xml_def         << simple_xml.read_element_from( str, sw:editable_xml_thing.new(:|Objects|))
+		object_mappings << xml_def.xml_elements
+		
+		elec_obj_coll << rope.new()
+		land_obj_coll << rope.new()
+		_for a_object_mapping _over object_mappings.fast_elements()
+		_loop  
+			map_coll << a_object_mapping.xml_attributes[:name]
+
+			pred << ev.collections.select(predicate.eq(:external_name,map_coll))
+			elec_check << pred.size
+			
+			_if elec_check <> 0 _andif map_coll <> _self.message(:building)_then
+				elec_obj_coll.add(map_coll.write_string)
+			_else
+				land_obj_coll.add(map_coll.write_string)
+			_endif 
+			
+		_endloop
+	_protection
+		str.close()	
+	_endprotect
+	
+	_if .l_list[:rg].value = _self.message(:electric) _orif .l_list[:rg].value _is _unset _then
+		_for l_check _over elec_obj_coll.fast_elements() 
+		_loop
+			_if .l_list[:cb].value _is _false _then
+				_local l_value << property_list.new_with(:coll, l_check,:check, _false)
+				_local l_display_tree << display_tree.new(l_check, l_value)
+				l_display_tree.styled_string << l_styled_string
+				list.add(l_display_tree)
+			_elif .l_list[:cb].value _isnt _false _then 
+				_local l_value << property_list.new_with(:coll, l_check,:check, _true) 
+				_local l_display_tree << display_tree.new(l_check, l_value)
+				l_display_tree.styled_string << l_styled_string
+				list.add(l_display_tree)
+			_endif
+		_endloop
+	_elif .l_list[:rg].value = _self.message(:land) _then
+		_for l_check _over land_obj_coll.fast_elements() 
+		_loop
+			_if .l_list[:cb].value _is _false _then
+				_local l_value << property_list.new_with(:coll, l_check,:check, _false)
+				_local l_display_tree << display_tree.new(l_check, l_value)
+				l_display_tree.styled_string << l_styled_string
+				list.add(l_display_tree)
+			_elif .l_list[:cb].value _isnt _false _then
+				_local l_value << property_list.new_with(:coll, l_check,:check, _true)
+				_local l_display_tree << display_tree.new(l_check, l_value)
+				l_display_tree.styled_string << l_styled_string
+				list.add(l_display_tree)
+			_endif 
+			
+		_endloop
+	_endif 
+
+	>>  list
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.set_trace_object()
+	## 
+	## 
+
+	l_app << smallworld_product.application(:sweo_wm_dm_user)
+
+	_if l_app _is _unset
+	_then
+		_self.show_message(_self.message(:app_open))
+		_return
+	_endif
+
+	l_map << l_app.plugin(:maps).current_map
+	l_obj << l_map.current_selection.an_rwo()
+
+	_if l_obj _is _unset
+	_then
+		_self.show_message(_self.message(:trace))
+		_return
+	_endif
+
+	_if l_obj.external_name = "Cable Segment"  _orif l_obj.external_name = "Wire Segment" _orif l_obj.external_name = "Transformer Installation"
+	_then
+		.l_list[:input_obj] << l_obj
+		.l_list[:mode] << :trace
+		
+		_if .l_list[:select_obj] _isnt _unset
+		_then
+			.l_list[:select_obj].value << l_obj.device_type + " - " + l_obj.id.write_string
+		_endif
+		.l_list[:select_stream].enabled? << _true
+	_else
+		_self.show_message(
+			"Please select only:" + %newline +
+				"  Cable Segment" + %newline +
+				"  Wire Segment" + %newline +
+				"  Transformer Installation"
+		      )
+		.l_list[:select_stream].enabled? << _false								   
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.trail_and_trace()
+
+	l_app << smallworld_product.application(:sweo_wm_dm_user)
+
+	_if l_app _is _unset
+	_then
+		_self.show_message(_self.show_message(:app_open))
+		_return _false
+	_endif
+
+	l_map << l_app.plugin(:maps).current_map
+	mode  << .l_list[:rgp].value
+
+	# ---------------- TRAIL ----------------
+	_if mode = :trail
+	_then
+		l_bb << l_map.trail.bounds
+
+		_if l_bb _is _unset
+		_then
+			_self.show_message(_self.message(:trail_place))
+			_return _false
+		_endif
+
+		wrld << gis_program_manager.databases[:electric].world
+		.l_list[:input_obj] << pseudo_area.new_for_world(l_bb.as_sector_rope(),wrld)
+		.l_list[:mode] << :trail
+
+		_return _true
+	_endif
+
+
+	# ---------------- TRACE ----------------
+	_if mode = :trace
+	_then
+		#        _if .l_list[:input_obj] _is _unset
+		#        _then
+		#            _self.show_message(_self.show_message(:trace_set))
+		#            _return _false
+		#        _endif
+
+		.l_list[:mode] << :trace
+		_if .l_list[:select_stream].value _is _unset _orif .l_list[:select_stream].value = "---Select Stream---"
+		_then
+			_self.show_message("Please select a valid stream or direction.")
+			_return _false
+		_endif																								 
+		_return _true
+	_endif
+
+	# ---------------- BOUNDARY ----------------
+	_if mode = :boundary
+	_then
+		_self.build_boundary_trail()
+		
+		.l_list[:mode] << :boundary
+		
+		_return _true
+	_endif
+	
+	_return _false
+
+_endmethod
+$
+
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.build_boundary_trail()
+
+	app << smallworld_product.application(:sweo_wm_dm_user)
+
+	l_map << app.plugin(:maps).current_map
+	
+	l_ds << gis_program_manager.databases[:land]
+
+	boundary_type << .l_list[:select_boundary].value
+
+	selected_name << .l_list[:select_sub_boundary].value
+
+	l_col << l_ds.collection(boundary_type)
+
+	match_obj << _unset
+
+	_for obj _over l_col.fast_elements()
+	_loop
+
+		_if boundary_type = :division_boundary
+		_then
+			_if obj.gp_division_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+
+		_elif boundary_type = :sub_division_boundary
+		_then
+			_if obj.gp_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+
+		_elif boundary_type _is :state_boundary _orif boundary_type _is :circle_boundary _orif boundary_type _is :town_boundary 
+		_then
+			_if obj.gp_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+
+		_elif boundary_type _is :gp_taluka_boundary
+		_then
+			_if obj.gp_taluka_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+		_elif boundary_type _is :gp_constituencies_boundary
+		_then
+			_if obj.gp_constituency_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+		_elif boundary_type _is :gp_village_boundary
+		_then
+			_if obj.gp_village_name = selected_name
+			_then
+				match_obj << obj
+				_leave
+			_endif
+		_endif
+
+	_endloop
+
+	_if match_obj _is _unset
+	_then
+		_self.show_message("Boundary object not found")
+		_return _false
+	_endif
+
+	l_select << l_map.set_current_selection(match_obj.geometry_set(l_ds.world))
+
+	l_geom << l_map.current_selection
+	.l_list[:input_obj] <<	pseudo_area.new_for_world(l_geom.bounds.as_sector_rope(),l_ds.world)
+	_return _true
+
+_endmethod

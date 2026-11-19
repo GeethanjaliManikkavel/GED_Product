@@ -1,0 +1,14 @@
+eo_shape_export	2
+
+description
+	Export from EO to Shape Format
+end
+
+requires
+office_shape_writer_engine
+
+end
+
+requires_java
+	interop_demo
+end

@@ -1,0 +1,58 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_DM_DIR\design_manager\modules\dm!gazetteer_glue\source\job_queries.magik
+
+_pragma(classify_level=basic, topic={report}, usage={internal})
+## Define the default search criteria and UPS specific search
+## definitions
+_block
+	dm!gazetteer.define_search(
+		:projects,
+		{:job_scheme_name, :owner},
+		property_list.new_with(
+			:job_scheme_name, 150,
+			:status, 100,
+			:owner, 50),
+    		        #  :set,50), # GED Upgrade 
+		:|design_jobs_search()|,
+		:|activate_scheme()|)
+
+	dm!gazetteer.define_search(
+		:recent_projects,
+		{:job_scheme_name, :owner},
+		property_list.new_with(
+			:job_scheme_name, 150,
+			:status, 100,
+			:owner, 50),
+		      #:set,50), # GED Upgrade 
+		:|recent_design_jobs_search()|,
+		:|activate_scheme()|,
+		_true)
+
+_endblock
+$

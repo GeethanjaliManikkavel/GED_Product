@@ -1,0 +1,79 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+remex(:shape_importer_framework)
+$
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================
+
+_pragma(classify_level=basic, topic={import_tool})
+def_slotted_exemplar(:shape_importer_framework,
+	## 
+	## 
+	## 
+	{
+	},
+	:gui_framework)
+$
+_pragma(classify_level=basic ,usage={Export_to_shape})
+shape_importer_framework.define_shared_constant(:help_id, 399, :public )
+$
+_pragma(classify_level=basic ,usage={Export_to_shape})
+shape_importer_framework.define_shared_constant(
+    :action_definitions,
+    keyed_set.new_with(
+        sw_action_def.new(
+            :help,
+            :help_id, shape_importer_framework.help_id,
+            :action_message, :|help_wanted()|
+        )
+    ),
+    :public
+)
+$
+_pragma(classify_level=restricted, usage={redefinable})
+_method shape_importer_framework.help_wanted()
+	#
+	#
+	#
+	(data_files,data_list) << sw_module_manager.module(_self.module_name).resource_files(:help,_true)
+	
+	mp_path << ""
+	_for pth _over data_files.fast_elements()
+	_loop    
+		(file_name,dir_name) << system.pathname_components(pth)
+		_if file_name = "Data_import_tool.pdf"
+		_then 
+			mp_path << pth
+			
+		_endif 
+	_endloop
+	
+	_try
+		cmd << write_string("cmd /c Start ",mp_path)
+		system.do_command(cmd)	
+	_when error
+		_self.show_message(_self.message(:help_file))
+	_endtry
+_endmethod 	
+$
+
+_pragma(classify_level=basic,usage={Export_to_shape})
+_method shape_importer_framework.close()
+	## 
+	##
+	## Description: Checks if the engine is running or not.
+	## 
+	## Parameters : <none>
+	## 
+	## Returns    : <Nothing> 
+	##
+	
+		_super.close()
+	
+_endmethod
+$
+
+

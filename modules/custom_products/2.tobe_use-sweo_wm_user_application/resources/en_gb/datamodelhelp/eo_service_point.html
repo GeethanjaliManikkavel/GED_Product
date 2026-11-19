@@ -1,0 +1,1065 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Service Point</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Service Point</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_service_point</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_service_point</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Lifecycle Status </td>
+ <td>
+<a href="eo_status.html">
+Enumerator: eo_status<br/>
+</a>
+Domains: 4
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: status<br/>
+ </td>
+	<td>The network lifecycle status of this device<br/>e.g.
+<i>Existing, Proposed, Proposed Remove, Abandoned </i> etc.</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Network Type </td>
+ <td>
+<a href="eo_network_type.html">
+Enumerator: eo_network_type<br/>
+</a>
+Domains: 11
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: network_type<br/>
+ </td>
+	<td>The type of network - LV, MV, HV, EHV etc - which this asset is part of Nominal Voltage (P-P)<br/>
+The nominal phase-to-phase voltage (voltage between any two phases).</td> </tr>
+	<tr class="dd_phys_field" > <td> Nominal Voltage (P-P) </td>
+ <td>
+<a href="eo_line_voltage.html">
+Enumerator: eo_line_voltage<br/>
+</a>
+Domains: 4
+<br/>
+Stored Unit: Kilovolt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kV<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: nominal_voltage_pp<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Phasing </td>
+ <td>
+<a href="eo_phase.html">
+Enumerator: eo_phase<br/>
+</a>
+Domains: 143
+<br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 9<br/>
+Internal Name: phasing<br/>
+ </td>
+	<td>Indicates which phases are carried or controlled by this wire segment, cable segment or device</td> </tr>
+	<tr class="dd_derived_field" > <td> Circuit ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_circuit_id">
+Type: eo_circuit_id <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: circuit_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Alias </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_name">
+Type: eo_name <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: alias<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Owner Type </td>
+ <td>
+<a href="eo_owner.html">
+Enumerator: eo_owner<br/>
+</a>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: owner_type<br/>
+ </td>
+	<td>Broad categorisation of who owns this particular asset</td> </tr>
+	<tr class="dd_phys_field" > <td> Owner Name </td>
+ <td>
+<a href="eo_owner_name_value.html">
+Enumerator: eo_owner_name_value<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: owner_name<br/>
+ </td>
+	<td>The specific name of the organisation which owns this asset</td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Location </td>
+ <td>
+Manifold name: null<br/>
+Geometry type: point<br/>
+Priority: 89<br/>
+Style Category: point<br/>
+Mapped Geom Field: dd_geom_field(eo_service_point.location)<br/>
+Mapped Method: location_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(eo_service_point.location_sub)<br/>
+dd_geom_field(eo_service_point.location_hv)<br/>
+dd_geom_field(eo_service_point.location_other)<br/>
+dd_geom_field(eo_service_point.location_mv)<br/>
+dd_geom_field(eo_service_point.location_lv)<br/>
+dd_geom_field(eo_service_point.location)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Mapped Geom Field: dd_geom_field(eo_service_point.annotation)<br/>
+Mapped Method: annotation_geometry_mapping<br/>
+Mapped geometries:  
+dd_geom_field(eo_service_point.annotation_hv)<br/>
+dd_geom_field(eo_service_point.annotation)<br/>
+dd_geom_field(eo_service_point.annotation_mv)<br/>
+dd_geom_field(eo_service_point.annotation_sub)<br/>
+dd_geom_field(eo_service_point.annotation_lv)<br/>
+dd_geom_field(eo_service_point.annotation_other)<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation<br/>
+ </td>
+	<td>Object which will display on the map the annotation defined via Annotation Manager</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_geom_field" > <td> Leader Line </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_chain<br/>
+Priority: 61<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: leader_line<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Connection Type </td>
+ <td>
+<a href="eo_service_point_connection_type.html">
+Enumerator: eo_service_point_connection_type<br/>
+</a>
+Domains: 1
+<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: Unknown<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: connection_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Expected Count </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: expected_count<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Actual Count </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: actual_count<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Default Class </td>
+ <td>
+<a href="eo_energy_consumer_class.html">
+Enumerator: eo_energy_consumer_class<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: Unknown<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: default_class<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Critical Customers </td>
+ <td>
+<a href="ed_yes_or_no.html">
+Enumerator: ed_yes_or_no<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: critical_customers<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Usage </td>
+ <td>
+<a href="eo_serv_conn_usage_type.html">
+Enumerator: eo_serv_conn_usage_type<br/>
+</a>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: usage<br/>
+ </td>
+	<td>The particular purpose or function that this object performs</td> </tr>
+	<tr class="dd_phys_field" > <td> Generation Capacity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kW<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: gen_capacity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_derived_field" > <td> Max Generation Capacity </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: kilowatt<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: max_gen_capacity<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_service_connection.html">
+Service Connections
+</a>
+</td> <td>
+<a href="eo_service_connection.html#service_point_id">
+Join Aspect: service_point_id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_service_connection.html">
+Service Connection
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: dd_join_field(eo_service_connection.service_point)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: service_connections<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_power_xfrmr_inst.html">
+Transformer
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_power_xfrmr_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero9409)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_power_xfrmr_inst.service_points)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: transformer<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit.html">
+Circuit/Section
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_circuit.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_circuit.html">
+Circuit
+</a>
+,
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4931)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit.equipment)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit.html">
+Circuit/Section Boundary
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_circuit.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_circuit.html">
+Circuit
+</a>
+,
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4929)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit.boundary_assets)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section_boundary<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit_source.html">
+Circuit Source/Stopper
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_circuit_source.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_circuit_source.html">
+Circuit Source
+</a>
+,
+<a href="eo_circuit_stopper.html">
+Circuit Stopper
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4925)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit_source.asset)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_source_stopper<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_marker.html">
+Markers
+</a>
+</td> <td>
+<a href="eo_marker.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_marker.html">
+Marker
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero10146)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_marker.associated_objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: markers<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Nominal Voltage </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(32) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 32<br/>
+Internal Name: nominal_voltage<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Nominal Voltage (P-N) </td>
+ <td>
+<a href="eo_line_voltage.html">
+Enumerator: eo_line_voltage<br/>
+</a>
+Domains: 4
+<br/>
+Stored Unit: Kilovolt<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 kV<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: nominal_voltage_pn<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="schematic_node.html">
+Schematic Nodes
+</a>
+</td> <td>
+<a href="schematic_node.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="schematic_node.html">
+Schematic Node
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero7598)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(schematic_node.network_records)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: schematic_nodes<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_derived_field" > <td> Annotation String </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(1) <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: annotation_string<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_bay.html">
+Bay
+</a>
+</td> <td>
+<a href="eo_bay.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_bay.html">
+Bay
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero7753)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_bay.components)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: bay<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit_section.html">
+Feeding Section
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_circuit_section.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_circuit_section.html">
+Circuit Section
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4927)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit_section.asset_feed)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: feeding_section<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> HV Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation_hv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> HV Location </td>
+ <td>
+Manifold name: elec_trans<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location_hv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_installation_group.html">
+Installation Group
+</a>
+</td> <td>
+<a href="eo_installation_group.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_installation_group.html">
+Installation Group
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero6227)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_installation_group.installations)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: installation_group<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> LV Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation_lv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> LV Location </td>
+ <td>
+Manifold name: elec_dist_secondary<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location_lv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> MV Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation_mv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> MV Location </td>
+ <td>
+Manifold name: elec_dist_primary<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location_mv<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Other Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation_other<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Other Location </td>
+ <td>
+Manifold name: null<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location_other<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Phase Context </td>
+ <td>
+<a href="eo_phase_context.html">
+Enumerator: eo_phase_context<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: phase_context<br/>
+ </td>
+	<td>Future field for support of multiple phase conventions.</td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks Annotation Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_annotation_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks Id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Style Subcode </td>
+ <td>
+<a href="eo_service_point_style_subcode.html">
+Enumerator: eo_service_point_style_subcode<br/>
+</a>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: style_subcode<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Sub Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 89<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation_sub<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_geom_field" > <td> Sub Location </td>
+ <td>
+Manifold name: elec_sub<br/>
+Geometry type: point<br/>
+Priority: 84<br/>
+Style Category: point<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: location_sub<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero7753.html">
+bay!int
+</a>
+</td> <td>
+<a href="int!hetero7753.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero7753.html">
+int!hetero7753
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero7753.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: bay!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4931.html">
+circuit_and_section!int
+</a>
+</td> <td>
+<a href="int!hetero4931.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4931.html">
+int!hetero4931
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4931.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4929.html">
+circuit_and_section_boundary!int
+</a>
+</td> <td>
+<a href="int!hetero4929.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4929.html">
+int!hetero4929
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4929.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_and_section_boundary!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4925.html">
+circuit_source_stopper!int
+</a>
+</td> <td>
+<a href="int!hetero4925.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4925.html">
+int!hetero4925
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4925.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_source_stopper!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4927.html">
+feeding_section!int
+</a>
+</td> <td>
+<a href="int!hetero4927.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4927.html">
+int!hetero4927
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4927.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: feeding_section!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero6227.html">
+installation_group!int
+</a>
+</td> <td>
+<a href="int!hetero6227.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero6227.html">
+int!hetero6227
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero6227.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: installation_group!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero10146.html">
+markers!int
+</a>
+</td> <td>
+<a href="int!hetero10146.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero10146.html">
+int!hetero10146
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero10146.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: markers!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero7598.html">
+schematic_nodes!int
+</a>
+</td> <td>
+<a href="int!hetero7598.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero7598.html">
+int!hetero7598
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero7598.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: schematic_nodes!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero9409.html">
+transformer!int
+</a>
+</td> <td>
+<a href="int!hetero9409.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero9409.html">
+int!hetero9409
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero9409.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: transformer!int<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

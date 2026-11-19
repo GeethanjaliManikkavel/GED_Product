@@ -1,0 +1,481 @@
+﻿/* MadCap Table Style: */
+
+/*<meta Version="9" />*/
+
+mcTableStyle
+{
+	name: Skeleton;
+	border-collapse: collapse;
+	border-top-style: none;
+	border-top-width: 1px;
+	border-top-color: #000000;
+	border-bottom-style: none;
+	border-bottom-width: 1px;
+	border-bottom-color: #000000;
+	max-id: 5;
+	cell-padding-left: 2px;
+	cell-padding-right: 1rem;
+	cell-padding-top: 0.5rem;
+	cell-padding-bottom: 0.5rem;
+	mc-hide-bottom-ruling: false;
+	margin-left: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	margin-right: 2rem;
+	widows: 2;
+	orphans: 2;
+}
+
+mcTableColumnStyle
+{
+	span: 1;
+	name: Column1;
+	id: 0;
+}
+
+mcTableHeadStyle
+{
+	span: 1;
+	id: 5;
+	name: Header1;
+	text-align: left;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #748b99;
+}
+
+mcTableBodyStyle
+{
+	span: 1;
+	separator-style: solid;
+	separator-width: 1px;
+	separator-color: #dbe2e9;
+	name: Body1;
+	id: 1;
+	vertical-align: top;
+	page-break-inside: avoid;
+}
+
+
+/* Cell Styles: */
+ 
+.TableStyle-Skeleton
+{
+	border-collapse: collapse;
+	mc-hide-bottom-ruling: false;
+	border-top-style: none;
+	border-top-color: #000000;
+	border-top-width: 1px;
+	border-bottom-style: none;
+	border-bottom-color: #000000;
+	border-bottom-width: 1px;
+	margin-left: 2rem;
+	margin-right: 2rem;
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	widows: 2;
+	orphans: 2;
+	border-spacing: 0px 0px;
+}
+
+.TableStyle-Skeleton-Column-Column1
+{
+	
+}
+
+.TableStyle-Skeleton-Head-Header1
+{
+	
+}
+
+.TableStyle-Skeleton-HeadI-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadI-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadE-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+	border-bottom-width: 1px;
+	border-bottom-color: #748b99;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-HeadE-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadF-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+	border-bottom-width: 1px;
+	border-bottom-color: #748b99;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-HeadF-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadH-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadH-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadD-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+	border-bottom-width: 1px;
+	border-bottom-color: #748b99;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-HeadD-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadC-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadC-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadB-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadB-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadA-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadA-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-HeadG-Column1-Header1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	text-align: left;
+}
+
+.TableStyle-Skeleton-HeadG-Column1-Header1 p
+{
+	
+}
+
+.TableStyle-Skeleton-FootI-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootI-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootE-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootE-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootF-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootF-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootH-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootH-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootD-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootD-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootC-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootC-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootB-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootB-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootA-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootA-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-FootG-Column1-
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.TableStyle-Skeleton-FootG-Column1- p
+{
+	
+}
+
+.TableStyle-Skeleton-Body-Body1
+{
+	page-break-inside: avoid;
+}
+
+.TableStyle-Skeleton-BodyI-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyI-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyE-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-BodyE-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyF-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-BodyF-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyH-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyH-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyD-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+	border-bottom-width: 1px;
+	border-bottom-color: #dbe2e9;
+	border-bottom-style: solid;
+}
+
+.TableStyle-Skeleton-BodyD-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyC-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyC-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyB-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyB-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyA-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyA-Column1-Body1 p
+{
+	
+}
+
+.TableStyle-Skeleton-BodyG-Column1-Body1
+{
+	padding-left: 2px;
+	padding-right: 1rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	vertical-align: top;
+}
+
+.TableStyle-Skeleton-BodyG-Column1-Body1 p
+{
+	
+}

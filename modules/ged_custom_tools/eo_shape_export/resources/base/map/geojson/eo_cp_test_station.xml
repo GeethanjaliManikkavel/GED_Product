@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="geojson">
+	<field internal_name="id" external_name="ID" out_name="ID" type="String"/>
+	<field internal_name="number" external_name="Number" out_name="Number" type="String"/>
+	<field internal_name="date_installed" external_name="Date Installed" out_name="Date Installed" type="String"/>
+	<field internal_name="owner_type" external_name="Owner Type" out_name="Owner Type" type="String"/>
+	<field internal_name="owner_name" external_name="Owner Name" out_name="Owner Name" type="String"/>
+	<field internal_name="remarks" external_name="Remarks" out_name="Remarks" type="String"/>
+</schema>

@@ -1,0 +1,1359 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# =========================================================                      
+#              EXEMPLAR   DEFINITION
+# ========================================================= 
+remex(:mapping_gui_plugin)
+$
+_pragma(classify_level=basic, topic={GPS_import_tool})
+def_slotted_exemplar(:mapping_gui_plugin,
+		    {
+			    {:mapping,  " ", :writable},
+			    {:fra ,     " ", :writable},
+			    {:vdb,_unset,:writable},
+			    {:field_map,_unset,:writable},
+			    {:state,_unset},
+			    {:disp_map,_unset},
+			    {:parent, _unset },
+			    {:frame_work, _unset },
+			    {:p_index, _unset, :writable}
+		    },{:plugin})
+$
+# =========================================================
+# 	       DEFINE SLOT ACCESS
+# =========================================================
+
+_pragma(classify_level=basic, topic={GPS_import_tool})
+mapping_gui_plugin.define_slot_access(:field_map,:write,:public)
+$
+
+_pragma(classify_level=basic, topic={GPS_import_tool})
+mapping_gui_plugin.define_shared_constant(:module_path,write_string(system.canonicalise(sw_module_manager.module(:shape_file_importer).safe_full_directory)),:public)
+$
+
+_pragma(classify_level=basic, topic={GPS_import_tool})
+mapping_gui_plugin.define_shared_constant(:field_mapping_folder,write_string(mapping_gui_plugin.module_path + "\resources\base\data\field_mapping"),:public)
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.new(parent,vdb)
+	## 
+	## To Create a new instance for the class mapping_gui_plugin. 
+	##	
+	_return _clone.init(parent,vdb)
+_endmethod
+$
+# ===============================================================
+#               INTIALIZE  SLOT  VARIABLES
+# ===============================================================
+
+_pragma(classify_level= basic, topic={import_tool})
+_method  mapping_gui_plugin.init(name,framework )
+	##
+	## To Initialise the slots used in the class mapping_gui_plugin.
+	##
+	.frame_work << framework
+	.field_map << property_list.new()	
+	_super.init(name,framework)
+	.mapping << hash_table.new()
+	.state << hash_table.new()
+	.disp_map<< hash_table.new()
+	.disp_map[:check_mapped] << rope.new()
+	
+	.state[:in_list3] << 0
+	.state[:in_list4] << 0
+	.state[:on_ok] << 0
+
+	.state[:in_list3_index] << 0
+	.state[:in_list4_index] << 0
+	
+	.mapping[:target_fields]<< rope.new()
+	
+	.disp_map[:mandatory_inputs] << property_list.new()
+	.disp_map[:target_fields] << rope.new()
+
+	.disp_map[:map_done] << rope.new()
+      >>_self
+_endmethod
+$
+# =================================================================
+#                       DEFINE METHODS
+# =================================================================
+
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.init_actions()
+	## 
+	## 
+	##  Define this plugin's actions.
+	## <Parameters>:None
+	## <Returns>: None
+
+	_self.add_action(sw_action.new(:apply,
+				       :engine, _self,
+				       :caption, "Apply",
+				       :action_message, :apply|()|,
+				       :dialog_control, :image_button_item,
+				       :image, {:commit, _self.module_name}))
+	
+	_self.add_action(sw_action.new(:exit,
+				       :engine, _self,
+				       :caption,  "Exit",
+				       :action_message, :quit|()|,
+				       :dialog_control, :image_button_item,
+				       :image, {:exit, _self.module_name}))
+
+	_self.add_action(sw_action.new(:automatic_mapping,
+				       :engine, _self,
+				       :caption,  "Automatic Mapping",
+				       :action_message, :automatic_mapping|()|,
+				       :dialog_control, :image_button_item,
+				       :image, {:exit, _self.module_name}))
+				       
+	_self.add_action(sw_action.new(:remove_map,
+				       :engine,_self,
+				       :caption,"Remove Mapping",
+				       :action_message,:remove|()|,
+				       :menu_control,:button_item,
+				       :enabled?,_false ))
+	
+	_self.add_action(sw_action.new(:set_constant,
+				       :engine,_self,
+				       :caption,"Set Default Value",
+				       :action_message,:set_constant_val|()|,
+				       :menu_control,:button_item,
+				       :enabled?,_false ))
+	
+	_self.add_action(sw_action.new(:remove_constant,
+				       :engine,_self,
+				       :caption,"Remove Default Value",
+				       :action_message,:remove_constant_val|()|,
+				       :menu_control,:button_item,
+				       :enabled?,_false ))
+	
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method   mapping_gui_plugin.build_gui(a_frame)
+	##
+	## Activating and initialsing the frame.
+	##
+
+	.parent     << .frame_work.plugin_handle
+	.mapping[:source_fields] << .frame_work.field_list
+	.vdb << gis_program_manager.cached_dataset(:electric)
+	_local col_name
+	_local found? << _false
+	_for col _over .vdb.user_tables()
+	_loop
+		_if col.external_name = .frame_work.data_object
+		_then
+			col_name << .vdb.table_for_external_name(.frame_work.data_object.write_string).name
+			found? << _true
+			_leave 
+		_endif
+		_if _not found?
+		_then
+			col_name << .frame_work.data_object	
+		_endif
+	_endloop
+	.mapping[:view_coll]    << .vdb.collections[col_name]
+	.mapping[:obj_ext_name] << .mapping[:view_coll].external_name
+	
+	a_frame.top_frame.resizable? << _false
+	a_frame.top_frame.maximizable? << _false 
+
+	a_panel << panel.new( a_frame )
+
+	.fra << a_frame
+	
+	rc_1 << panel.new(.fra)
+
+	rc_1_2 << rowcol.new( rc_1,
+			      2, 1,
+			      :pixel,
+			      :row_spacing, 5,
+			      :col_spacing, 1)
+	
+	rc_2 << rowcol.new( rc_1_2,
+			    2, 2,
+			    :pixel,
+			    :row, 1, :col,1,
+			    :row_spacing, 5,
+			    :col_spacing, 1,
+			    :max_height,500)
+	
+	obj_ext_name << "Selected Table: "+ .mapping[:obj_ext_name]
+
+	.mapping[:lbl_fieldmapping] << label_item.new(rc_2, obj_ext_name, :row, 1, :col, 1)
+	
+	.mapping[:list_mif_fields] << tree_item.new(rc_2,
+						    :row, 2,
+						    :col, 1,
+						    :model,_self,
+						    :resize_x?,        _true,
+						    :resize_y?,        _true,
+						    :min_height, 300,
+						    :height,300,
+						    :width,200,
+						    :grid_lines?,_true,
+						    :aspect,:refresh_source_field,
+						    :data_selector,{:get_source_fields|()|},
+						    :select_notifier,{:selected_source_item|()|},
+						    :column_heading_ids, {:|objects3|},
+						    :column_headings, {"Shape Fields"},
+						    :column_allow_sort?,_false,
+						    :column_headings_styled_strings, {{:brown, "Shape Fields"}},
+						    :column_selectabilities,{_true},
+						    :resize_x?,_true,
+						    :resize_y?,_true,
+						    :mode,:one,
+						    :stripes?, _true)
+
+	l_pop_menu_2 << .mapping[:list_mif_fields].create_default_popup_menu( _false  )
+	_self.action(:remove_map).place_control_on(l_pop_menu_2,:dialog)
+	.mapping[:list_mif_fields].popup_menu << l_pop_menu_2
+	
+	.mapping[:list_sw_fields] << tree_item.new(rc_2,
+						   :row, 2,
+						   :col, 2,
+						   :resize_x?,        _true,
+						   :resize_y?,        _true,
+						   :min_height, 300,
+						   :model,_self,
+						   :height,300,
+						   :width,180,
+						   :grid_lines?,_true,
+						   :aspect,:refresh_target_field,
+						   :data_selector,{:get_target_fields|()|},
+						   :select_notifier,{:selected_target_item|()|},
+						   :column_heading_ids, {:|objects4|},
+						   :column_headings, {"Smallworld Fields"},
+						   :column_allow_sort?,_false,
+						   :column_headings_styled_strings, {{:brown, "Smallworld Fields"}},
+						   :column_selectabilities,{_true},
+						   :resize_x?,_true,
+						   :resize_y?,_true,
+						   :mode,:one,
+						   :stripes?, _true)
+	
+	l_pop_menu_3 << .mapping[:list_sw_fields].create_default_popup_menu( _false  )
+	_self.action(:set_constant).place_control_on(l_pop_menu_3,:dialog)
+	_self.action(:remove_constant).place_control_on(l_pop_menu_3,:dialog)
+	.mapping[:list_sw_fields].popup_menu << l_pop_menu_3
+
+
+
+	gr_box << group_box.new(rc_1_2,
+				"",
+				:row, 2,
+				:col,1 ,
+				:col_alignment, :centre)
+	
+	gr_box.set_size(200, 50)
+	
+	rc_3 << rowcol.new( gr_box,
+			    1, 3,
+			    :pixel,
+			    :row_spacing, 5,
+			    :col_spacing, 15,
+			    :style,
+			    :group_box)
+
+	.mapping[:apply] << button_item.new_safe(rc_3, "Apply",
+						 _self,:apply|()|,
+						 :col_alignment, :fill,
+						 :row_alignment,:centre,
+						 :enabled?, _true,
+						 :row, 1, :col, 2,
+						 :min_width, 100)
+
+	.mapping[:automatic_mapping] << button_item.new_safe(rc_3, "Automatic Mapping",
+						 _self,:automatic_mapping|()|,
+						 :col_alignment, :fill,
+						 :row_alignment,:centre,
+						 :enabled?, _true,
+						 :row, 1, :col, 1,
+						 :min_width, 100)
+	
+	.mapping[:quit] << button_item.new_safe(rc_3, "Exit",
+						_self,:quit|()|,
+						:col_alignment, :fill,
+						:row_alignment,:centre,
+						:enabled?, _true,
+						:row, 1, :col, 3,
+						:min_width, 100)	
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={GPS_import_tool})
+_method mapping_gui_plugin.automatic_mapping()
+	## 
+	## DESCRIPTION : AUTOMATIC MAPPING THE EXCEL FIELDS AND
+	## SMALLWORLD FIELDS
+	## CONDITIONS   : <NOTHING> 
+	## RETURNS     : <NOTHING>
+	##
+	l_sw_shp_fields << _self.fetch_field_map_details()
+	l_tree_disp_shp << _self.get_source_fields()
+	l_tree_disp_sw <<  _self.get_target_fields()
+	
+	_for i_sw,j_shp_rp _over l_sw_shp_fields.fast_keys_and_elements()
+	_loop
+	
+		_local l_target
+		_local found? << _false
+		_for col _over .vdb.user_tables()
+		_loop
+			_if col.external_name = .frame_work.data_object
+			_then
+				l_target << .vdb.table_for_external_name(.frame_work.data_object).name
+				found? << _true
+				_leave
+			_endif 
+			_if _not found?
+			_then 
+				l_target << .frame_work.data_object
+			_endif
+		_endloop
+		
+		#l_target << .frame_work.data_object
+		l_target_coll << gis_program_manager.cached_dataset(:electric).collection(l_target.as_symbol())
+		l_shp_fld_name << l_target_coll.field(i_sw).external_name
+	
+		_for i_tree_sw _over l_tree_disp_sw.fast_elements()
+		_loop
+			l_tree_val << i_tree_sw.key.substitute_string("( ** )","")
+			_if  l_shp_fld_name = l_tree_val 
+			_then
+				## internal name of xml field
+				_self.selected_target_item(i_tree_sw)
+			_endif
+		_endloop
+		
+		_for k_shp _over j_shp_rp.fast_elements()
+		_loop
+			
+			_for i_tree_shp _over l_tree_disp_shp.fast_elements()
+			_loop
+					
+				_if k_shp = i_tree_shp.key
+				_then
+					
+					## the header of shp is going
+					_self.selected_source_item(i_tree_shp)
+				_endif
+			_endloop
+		_endloop
+	_endloop
+
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={GPS_import_tool})
+_method mapping_gui_plugin.fetch_field_map_details()
+	## 
+	## Fetch the Field mapping details from the appropriate
+	## collection xml
+        
+	l_sw_field << equality_property_list.new()
+	l_field_mapping_folder << _self.field_mapping_folder
+
+	_if system.file_exists?(l_field_mapping_folder)
+	_then
+		_local l_data_object
+		_local found? << _false
+		_for col _over .vdb.user_tables()
+		_loop
+			_if col.external_name = .frame_work.data_object
+			_then
+				l_data_object << .vdb.table_for_external_name(.frame_work.data_object).name
+				found? << _true
+				_leave 
+			_endif
+			_if _not found?
+			_then
+				l_data_object << .frame_work.data_object	
+			_endif
+			
+		_endloop
+		#l_data_object << .frame_work.data_object
+		l_mapping_dir << directory_channel.new(l_field_mapping_folder)
+		_loop
+			_if ( a_filename << l_mapping_dir.get()) _is _unset 
+			_then
+				_leave 
+			_endif
+			
+			
+			l_file_name << a_filename.split_by(".xml")[1]
+			_if l_file_name = l_data_object.write_string 
+			_then
+				l_field_map_file << write_string(l_field_mapping_folder,"\",l_file_name,".xml")
+			_endif
+		_endloop
+	_endif
+
+	
+	
+	l_xml_val << simple_xml.read_document_file(l_field_map_file)
+	
+	_for i_sw_field _over  l_xml_val.elements.an_element().elements.fast_elements()
+	_loop
+		_for i_shp_fields _over i_sw_field.elements.fast_elements()
+		_loop
+			_if l_sw_field[i_sw_field.xml_tag] _is _unset 
+			_then
+				l_sw_field[i_sw_field.xml_tag] << rope.new_from(i_shp_fields.split_by(","))
+				
+			_endif
+		_endloop
+	_endloop
+	_return l_sw_field
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.apply()
+	##
+	## To save the mapped fileds and mapped geometry.
+	##
+	
+	t_cnt << 0
+	_for i _over .disp_map[:source_fields].fast_elements()
+	_loop 
+		t_cnt +<< 1
+		_if i.index_of_seq("--->") _isnt _unset 
+		_then
+			i_text << i.split_by("--->")
+			_if i_text.size > 1 _andif i_text[2].index_of_seq("( ** )") _isnt _unset 
+			_then
+				l_text << i_text[1]
+				r_val << .disp_map[:trgt_flds_internal][i_text[2].as_symbol()]
+				r_text << r_val.slice(1,r_val.size-6)
+				.disp_map[:source_fields][t_cnt] << write_string(l_text,"--->",r_text)
+				
+			_elif i_text.size > 1
+			_then
+				
+				l_text << i_text[1]
+				r_val << .disp_map[:trgt_flds_internal][i_text[2].as_symbol()]
+				.disp_map[:source_fields][t_cnt] << write_string(l_text,"--->",r_val)
+			_endif  	
+			    
+		_endif 
+	_endloop 
+	
+	.parent.take_info_of_mapping(.disp_map)
+	.parent.gui_items[:btn_valid].enabled? << _true 
+	.parent.action(:validate).enabled? << _true
+	
+	_self.show_message("Mapping has been done")
+	.parent.framework.changed(:status,:text,"Mapping Done")
+	_self.framework.close()
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.remove_question(p_str)
+	## 
+ 	##  Remove the question from the field
+	## <Parameters>:None
+	## <Returns>: None
+	
+	f << p_str.index_of_seq("( ** )")
+
+	f1 << p_str.index_of_seq("*")
+
+	tmp_state << 0
+	
+	_if f _isnt _unset
+	_then
+		p_key << p_str.slice(1,p_str.size-6)
+		tmp_state << 1
+		
+	_elif f1 _isnt _unset
+	_then
+		p_key     << p_str.slice(1,p_str.size-1)
+		tmp_state << 1
+		
+	_else
+		p_key     << p_str
+		tmp_state << 0
+	_endif
+
+	_return p_key,tmp_state
+_endmethod
+$
+
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.check_mandatory_fields()
+	##
+	## To check whether the mandatory fileds are mapped or not.
+	##	
+	_if .disp_map[:check_mapped].empty?
+	_then
+		str << "Key and Mandatory fields must be mapped"
+		_self.show_message(str)
+
+		_self.update_field_list()
+		_return 0
+	_endif
+
+	_local obj << .mapping[:view_coll]
+
+	_for i _over range(1,.disp_map[:check_mapped].size)
+	_loop
+		
+		_if .disp_map[:check_mapped][i]= 3 _orif 
+			.disp_map[:check_mapped][i]= 2 
+		_then
+			str << .disp_map[:target_fields][i]
+						       
+			.p_index << .disp_map[:trgt_flds_internal].key_of(str)
+			
+			(p_key,l_val) << _self.remove_question(str)
+			p_key << p_key.as_symbol()
+
+			_if .disp_map[:mandatory_inputs][p_key] _is _unset 			    
+			_then
+				_local l_fld << obj.field(p_key)
+				_local l_values << rope.new()
+				
+				_if l_fld.type _isnt _unset _andif l_fld.type.enumerator _isnt _unset 
+				_then					
+					l_values << l_fld.type.enumerator.sorted_values
+					
+				_endif
+				
+				provide_value? << _self.show_alert(write_string("Mandatory Field ' ",l_fld.external_name," ' must be mapped !!",newline_char ,
+										"Do you want to provide a default value for the field?"),"YES","NO")
+				
+				_if provide_value?
+				_then
+					_self.activate_req_gui(l_fld.name,l_fld.external_name,l_values)
+				_endif
+				
+				_return 0
+			_endif
+		_endif
+	_endloop
+
+	_return 1
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.activate_req_gui(p_fld_name,p_ext_fld_name,p_vals)
+	## 
+	##  Activates the mandatory field gui
+	## <Parameters>:None
+	## <Returns>: None
+	
+	frm_name << :mandatory_inputs_frm
+	
+	frm << mandatory_inputs_framework.new(
+		       frm_name,_self,
+		       :resource_module_name,              _self.module_name,
+		       :config_definition_file_name,       "mandatory_inputs_config.xml",
+		       :floating_gui_definition_file_name, "mandatory_inputs_gui.xml",
+		       :title,"Mandatory Fields")
+	
+	
+	frm.minimizable? << _true
+	frm.resizable?   << _true
+	frm.maximizable? << _true
+	frm.plugin(:man_inputs_gui).sys!slot(:fld_name) << p_fld_name
+	frm.plugin(:man_inputs_gui).sys!slot(:ext_fld_name) << p_ext_fld_name
+	frm.plugin(:man_inputs_gui).sys!slot(:values) << rope.new_from(p_vals)
+	frm.plugin(:man_inputs_gui).add_dependent(_self)
+	
+	frm.activate_relative_to(_self.framework.top_frame  ,"Mandatory Fields",_self.framework.top_frame)#,coordinate.new(300,300))
+	_self.add_dependent(frm)
+	_self.update_field_list()
+_endmethod
+$
+
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.remove()
+	## 
+	## Remove the mapped selected field
+	## <Parameters>:None
+	## <Returns>: None
+	_if .state[:in_list3]=1
+	_then
+		_if .state[:in_list3_index] _is _unset 
+		_then
+			_self.show_message("Select a Field from Source Fields list")
+			_return 
+		_endif
+		
+		str     << .disp_map[:source_fields][.state[:in_list3_index]]
+		t_str   << str.copy()
+		
+	        str << _if str.index_of_seq("--->") _isnt _unset
+		       _then
+			       >> str.slice(1, str.index_of_seq("--->")-1)
+		       _else
+			       _self.show_message("Please select any mapped field")
+			       _return 
+		       _endif
+
+		tmp_str << t_str.slice(t_str.index_of_seq("--->") +4 ,t_str.size).as_symbol()
+
+		.disp_map[:source_fields][.state[:in_list3_index]] << str
+		.disp_map[:map_done].remove( tmp_str )
+		
+		_self.update_field_list()
+		.state[:on_ok] << 1
+	_else
+		_self.show_message("Please select a field from 'Source' field list")
+	_endif
+
+	_self.action(:remove_map).enabled? << _false 
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.on_map()
+	##
+	## This method is used to map the fields as well as geometries.
+
+	_if .state[:on_ok]= 1
+	_then			
+		_if .state[:in_list3]=1 _or .state[:in_list4]=1
+		_then
+			
+			ok << 0
+
+			_if .state[:in_list3_index] _is _unset _orif
+			    .state[:in_list4_index]_is _unset
+ 			_then
+				
+				_return 
+			_endif
+			
+			_if .disp_map[:source_fields][.state[:in_list3_index]].index_of_seq("--->") _isnt _unset 
+			_then
+				_self.show_message("Already Mapped")
+				.state[:in_list3] << 0
+				.state[:in_list3_index] << 0
+				.state[:in_list4] << 0
+				.state[:in_list4_index] << 0
+				_self.update_field_list()
+				_return				
+			_endif
+
+			_for i_src_fld _over .disp_map[:source_fields].fast_elements()
+			_loop
+				_if i_src_fld.index_of_seq("--->") _isnt _unset _andif i_src_fld.split_by("--->")[2] = .p_index.write_string
+				_then
+					_self.show_message("Already Mapped")
+					.state[:in_list3] << 0
+					.state[:in_list3_index] << 0
+					.state[:in_list4] << 0
+					.state[:in_list4_index] << 0
+					_self.update_field_list()
+					_return
+				_endif 
+			_endloop
+
+			a_str << .disp_map[:trgt_flds_internal][.p_index]
+			
+			(a_key,l_val) << _self.remove_question(a_str)
+		
+			already_set? << .disp_map[:mandatory_inputs][a_key]
+		
+			_if already_set? _is _unset 
+			_then
+			
+				.disp_map[:source_fields][.state[:in_list3_index]]+<< "--->" + .p_index
+				
+				.disp_map[:check_mapped][.state[:in_list4_index]] << 0
+				
+				.disp_map[:map_done].add(.p_index)
+				
+				_self.update_field_list()
+			_else
+				_if already_set? _isnt _unset 
+				_then
+					_self.show_message("Already Value Provided")
+				_else
+					_self.show_message("Already Mapped")
+				_endif
+				
+				_self.update_field_list()
+			_endif
+		_endif
+
+		.state[:in_list3] << 0
+		.state[:in_list4] << 0
+	_endif
+		
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.update_field_list()
+	##
+	## To update the fields.
+
+	_self.changed(:refresh_source_field, :renew)
+	_self.changed(:refresh_target_field, :renew)
+_endmethod
+
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method  mapping_gui_plugin.quit()
+	##
+	## To quit the window.
+	## 
+
+	map_chk_fld? << _false
+	
+	_if .disp_map[:check_mapped].eq_includes?(2) _orif .disp_map[:check_mapped].eq_includes?(3)
+	_then 
+		
+		_for i_map_fld _over .disp_map[:source_fields].fast_elements()
+		_loop
+			_if i_map_fld.index_of_seq("--->") _isnt _unset 
+			_then
+				map_chk_fld? << _true
+				_leave 
+			_endif 
+		_endloop
+
+		_if map_chk_fld? _is _false  _andif .disp_map[:mandatory_inputs].empty?.not
+		_then
+			map_chk_fld? << _true 
+		_endif
+	_else
+		map_chk_fld? << _true 
+	_endif 
+
+	
+	_if map_chk_fld? _is _false
+	_then
+		str << "Mandatory fields are not mapped !!"
+		user_act? << _self.show_alert(write_string(str,newline_char,"Do you want to quit?"),"YES","NO")
+		_if user_act?
+		_then
+			_self.framework.close()
+			.parent.gui_items[:btn_valid].enabled? << _false 
+			.parent.action(:validate).enabled? << _false 
+		_else 
+			_return 0
+		_endif
+	_else
+		_self.framework.close()
+	_endif
+
+	.disp_map[:map_done].empty()
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.note_change(who,what,data)
+	## 
+	## Update the changes when modified
+	## 
+	_if who.is_kind_of?(.parent) _andif what _is :activate
+	_then
+		.parent.remove_dependent(_self)
+		.fra.deactivate()
+	_elif what _is :value_selected
+	_then
+		.disp_map[:map_done].add(.p_index)
+		.disp_map[:mandatory_inputs][data[1]] << data[2]
+		_self.update_field_list()
+		who.framework.close()
+	_endif
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method  mapping_gui_plugin.get_source_fields()
+	##
+	## Getting the source fields.
+	
+
+	_if .mapping[:source_fields] _is _unset _orif .mapping[:source_fields].empty?
+	_then
+		_return 
+	_endif
+
+	_local l_style_str << styled_string.new( :blue,:value, :|Objects|)
+	_local l_style_str1 << styled_string.new(:background,:green, :value, :|Objects|)
+	
+	_local l_point_disp_tree_objs << rope.new()
+	
+	_local l_point_objs_ext << rope.new()
+	
+	_for i _over .mapping[:source_fields].fast_elements()
+	_loop
+		_if _not l_point_objs_ext.eq_includes?(i)
+		_then
+			l_disp_tree <<	display_tree.new(i, property_list.new_with(:|Objects|,i))
+			
+			_if i.index_of_seq("--->") _isnt _unset 
+			_then
+				l_disp_tree.styled_string << l_style_str1
+			_else
+				l_disp_tree.styled_string << l_style_str
+			_endif
+			
+			l_point_disp_tree_objs.add(l_disp_tree)
+			
+			l_point_objs_ext.add(i)
+		_endif
+	_endloop
+	_return l_point_disp_tree_objs
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method  mapping_gui_plugin.get_target_fields()
+	##
+	## Getting the target fields.
+	## 
+
+       !print_length! << 70
+      
+	_if .mapping[:target_fields] _is _unset 
+	_then
+		
+		_return 
+	_endif
+	
+	_local l_style_str_obj_ext << styled_string.new( :blue,:value, :|Objects1|)
+	
+	_local l_style_str_obj_ext_1 << styled_string.new( :red,:value, :|Objects1|)
+	
+	_local l_style_str << styled_string.new(:background,:green, :value, :|Objects1|)
+	
+	_local l_point_disp_tree_objs << rope.new()
+	
+	_local l_point_objs_ext << rope.new()
+	
+	.disp_map[:target_fields] << rope.new()
+	
+	.disp_map[:trgt_flds_internal] << property_list.new()
+
+
+	_for i _over .mapping[:target_fields].fast_elements()
+	_loop
+		_if i.index_of_seq("( ** )") _isnt _unset
+		_then
+			mand_fld? << _true
+			tmp_i << i.slice(1,i.size-6)
+			i_fld << .mapping[:view_coll].field(tmp_i)
+			
+		_else 	
+			i_fld << .mapping[:view_coll].field(i)
+			mand_fld? << _false 
+		_endif 
+
+		
+		_if i_fld.responds_to?(:external_name)
+		_then
+			_if _not l_point_objs_ext.eq_includes?(i_fld.name)
+			_then
+				.disp_map[:target_fields].add(i)
+
+				_if mand_fld?
+				_then 
+					i_fld_name << i_fld.external_name+"( ** )"
+					
+					.disp_map[:trgt_flds_internal][i_fld_name.as_symbol()] << symbol.concatenation(i_fld.name,"( ** )")
+				_else
+					i_fld_name << i_fld.external_name
+					.disp_map[:trgt_flds_internal][i_fld_name.as_symbol()] << i_fld.name.as_symbol()
+				_endif
+				
+				l_disp_tree <<	display_tree.new(i_fld_name,property_list.new_with(:|Objects1|,i_fld_name ))
+
+				_if .disp_map[:map_done].eq_includes?(i_fld_name.as_symbol())
+				_then
+					l_disp_tree.styled_string << l_style_str
+				_elif i.index_of_seq("( ** )") _isnt _unset
+				_then 
+					l_disp_tree.styled_string << l_style_str_obj_ext_1
+				_else
+					l_disp_tree.styled_string << l_style_str_obj_ext
+				_endif 
+				
+				l_point_disp_tree_objs.add(l_disp_tree)
+				
+				l_point_objs_ext.add(i_fld_name)
+			_endif
+		_endif 
+	_endloop
+	_return l_point_disp_tree_objs
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.on_ok()
+	##
+	## To check whether the mandatory fields and key fields are mapped or not.
+	## 
+	
+	_local obj
+	
+	.state[:on_ok] << 1
+	obj << .mapping[:view_coll]
+
+	_if obj _is _unset
+	_then
+		_self.show_message("Invalid Table Name")
+		.mapping[:target_fields].empty()
+		.disp_map[:map_done].empty()
+	
+		.state[:in_list3] << 0
+		.state[:in_list4] << 0
+		
+		_return
+	_endif
+
+	.mapping[:target_fields].empty()
+	
+	.disp_map[:map_done].empty()
+	
+	.state[:in_list3] << 0
+	.state[:in_list4] << 0
+
+	_self.reset_mapped_fields(_true )
+
+	.disp_map[:source_fields] << .mapping[:source_fields]
+
+	_self.changed(:refresh_source_field, :renew)	 
+	_self.changed(:refresh_target_field, :renew)
+ _endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method  mapping_gui_plugin.table_list()
+
+	##
+	## Displays the all the smallworld objects in a drop down list box.
+	##
+	
+	_self.on_ok()	
+	.state[:on_ok] << 1
+	
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.reset_mapped_fields( _optional flag? )
+	## 
+	## Reset the mapped fields
+	##
+	
+	_local j << 1
+
+	_local obj << .mapping[:view_coll]
+	
+	_if obj _is _unset 
+	_then
+		_return 
+	_endif
+	
+	_local non_geom_flds << _self.get_visible_fields_4m_editor(obj)
+	
+	non_geom_flds << non_geom_flds.as_sorted_collection()
+	
+	.disp_map[:check_mapped].empty()
+	.disp_map[:map_done].empty()
+	.p_index << ""
+	
+        _for i _over non_geom_flds.fast_elements()
+	_loop
+		_if obj.field(i).mandatory?
+		_then
+			_if obj.field(i).is_key?
+			_then
+				#_if i _is :id _then _continue _endif # Added to avoid ID field as mandatory field
+				_if i _is :id
+				_then
+					.disp_map[:check_mapped][j] << 1
+					j + << 1
+					.mapping[:target_fields].add(i)
+					_continue
+				_endif
+				.disp_map[:check_mapped][j] << 3
+				j + << 1
+				_if flag?.default(_false) 
+				_then
+					.mapping[:target_fields].add(i + "*")
+				_endif
+				
+			_else				 
+				.disp_map[:check_mapped][j] << 2
+				j + << 1
+				
+				_if flag?.default(_false)
+				_then
+					.mapping[:target_fields].add(i + "( ** )")
+				_endif 
+				
+			_endif
+		_else
+			.disp_map[:check_mapped][j] << 1
+			j + << 1
+			
+			_if flag?.default(_false)
+			_then
+				.mapping[:target_fields].add(i)
+			_endif		    
+		_endif
+	_endloop
+_endmethod
+$
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.get_ace_visible_field_names(coll)
+	## 
+	##
+
+	l_fields << equality_set.new()
+	meta_ace << mit_manager.metadata_ace()
+	l_ace_view << meta_ace.source_view
+	
+	pred1 << predicate.eq(:table_name,coll.name)
+	pred2 << predicate.eq(:dataset_name,"electric")
+	pred3 << predicate.eq(:tag,"default")
+	a_fields << l_ace_view.collections[:sw_gis!visible_field].select(pred1 _and pred2 _and pred3 )
+	
+	_for i_ace_fld _over a_fields.fast_elements()
+	_loop
+		_if i_ace_fld.field_name = "" _then _continue _endif
+		_if _not (fld << coll.field(i_ace_fld.field_name.as_symbol())).is_geometry? 
+		_then
+			l_fields.add(i_ace_fld.field_name.as_symbol())
+		_elif ( fld.is_join? _andif fld.join_type _is :text)
+		_then
+			l_fields.add(i_ace_fld.field_name.as_symbol())
+		_endif
+	_endloop
+	_return l_fields
+_endmethod
+$
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.get_visible_fields_4m_editor(coll)
+	## 
+	##
+	l_fields << equality_set.new()
+	pni_app << smallworld_product.application(:sweo_wm_dm_user)
+	
+	visible_fields << gis_program_manager.ace(pni_app.ace_name).table_visible_field_names(:electric,coll.name,:default)
+	
+	# Do extract only the non-geometry fields and text join fields
+	# for mapping
+	_for i_fld _over visible_fields.fast_elements()
+	_loop
+		_if _not (fld << coll.field(i_fld)).is_geometry? 
+		_then
+			l_fields.add(i_fld)
+		_elif ( fld.is_join? _andif fld.join_type _is :text)
+		_then
+			l_fields.add(i_fld)
+		_endif
+	_endloop
+	_return l_fields
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.set_constant_val()
+	##
+	## Setting the field values as user wish during mapping
+	##
+	
+	str << .p_index
+
+	_if str.class_name _is :integer
+	_then
+		_return 
+	_endif
+	
+	# Check whether the proposed field is already mapped with
+	# mapinfo field
+
+	_for i_fld _over .disp_map[:source_fields].fast_elements()
+	_loop
+		_if i_fld.index_of_seq("--->") _isnt _unset 
+		_then
+			cmpr_str2 << i_fld.split_by("--->")[2]
+			
+			_if str.write_string = cmpr_str2
+			_then
+				_self.show_message("Already Mapped")
+				_return
+			_endif
+		_endif 
+	_endloop
+	
+	# Remove the "( ** )" symbol from the mandatory field, it should be
+	# match with sw db object field name
+
+	p_key << _self.remove_question(.disp_map[:trgt_flds_internal][str])
+
+	
+	# If the field is enumeratoed type then ask user select one of
+	# the listed values
+	obj << .mapping[:view_coll]
+	l_fld << obj.field(p_key.as_symbol())
+	l_values << rope.new()
+	
+	_if l_fld.type _isnt _unset _andif l_fld.type.enumerator _isnt _unset 
+	_then					
+		l_values << l_fld.type.enumerator.sorted_values
+
+	_elif l_fld.type _isnt _unset _andif l_fld.type.name _is :ds_bool
+	_then
+		l_values << {"True" , "False" }
+	_endif
+
+	_self.activate_req_gui(p_key,l_fld.external_name,l_values)
+
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.remove_constant_val()
+	##
+	##
+	str << .p_index
+	p_key << _self.remove_question(.disp_map[:trgt_flds_internal][str])
+	.disp_map[:mandatory_inputs].remove_key(p_key)
+	.disp_map[:map_done].remove(.p_index)
+	
+	_self.action(:remove_constant).enabled? << _false
+	_self.update_field_list()
+_endmethod
+$
+
+
+_pragma(classify_level= basic, topic={import_tool})
+_method mapping_gui_plugin.post_activation()
+	##
+	##
+	_self.table_list()
+
+	_self.changed(:refresh_target_field, :renew)
+	_self.changed(:refresh_source_field, :renew)
+
+_endmethod
+$
+	
+
+_pragma(classify_level= basic, topic={GPS_import_tool})
+_method mapping_gui_plugin.selected_source_item(  p_sel_disp_tree )
+	## 
+	##
+	
+	_if p_sel_disp_tree.class_name _is :display_tree_selection
+	_then
+		_if  p_sel_disp_tree _is _unset _orif  p_sel_disp_tree.keys.an_element() _is _unset 
+		_then
+			.state[:in_list3] << 0
+			.state[:in_list3_index] << 0
+			_self.action(:remove_map).enabled? << _false 
+			_return
+		_endif
+		
+		_if p_sel_disp_tree.keys.an_element().index_of_seq("--->") _isnt _unset
+		_then
+		
+			_self.action(:remove_map).enabled? << _true
+		_endif
+		
+		_if .state[:on_ok] = 1
+		_then
+			_if .mapping[:source_fields].size > 0 _and .mapping[:target_fields].size >0
+			_then
+				.state[:in_list3] << 1 
+				.state[:in_list3_index] << .mapping[:source_fields].index_equal_of(p_sel_disp_tree.keys.an_element().as_symbol())
+				
+				_if .state[:in_list4]=1
+				_then
+					_self.on_map()
+				_endif
+			_else
+				_self .show_message("No Enough fields to map")
+				_self.changed(:refresh_source_field, :renew)
+			_endif
+		_else
+			_self .show_message("No Smallworld Object Selected")
+			_self.changed(:refresh_source_field, :renew)
+		_endif
+	_else
+			
+		_if  p_sel_disp_tree _is _unset _orif  p_sel_disp_tree.key _is _unset 
+		_then
+				
+			.state[:in_list3] << 0
+			.state[:in_list3_index] << 0
+			_self.action(:remove_map).enabled? << _false 
+			_return
+		_endif
+	
+		_if p_sel_disp_tree.key.index_of_seq("--->") _isnt _unset
+		_then
+		
+			_self.action(:remove_map).enabled? << _true
+		_endif
+		
+		_if .state[:on_ok] = 1
+		_then
+				
+			_if .mapping[:source_fields].size > 0 _and .mapping[:target_fields].size >0
+			_then
+				.state[:in_list3] << 1 
+				
+				.state[:in_list3_index] << .mapping[:source_fields].index_equal_of(p_sel_disp_tree.key.as_symbol())
+
+				
+				_if .state[:in_list4]=1
+				_then
+					
+					_self.on_map()
+				_endif
+			_else
+				_self .show_message("No Enough fields to map")
+				_self.changed(:refresh_source_field, :renew)
+			_endif
+		_else
+			_self .show_message("No Smallworld Object Selected")
+			_self.changed(:refresh_source_field, :renew)
+		_endif
+	_endif
+		
+_endmethod
+$
+
+_pragma(classify_level= basic, topic={GPS_import_tool})
+_method mapping_gui_plugin.selected_target_item(  p_sel_disp_tree )
+	## 
+	##
+	
+	_if p_sel_disp_tree.class_name _is :display_tree_selection
+	_then
+		_if p_sel_disp_tree _is _unset _orif p_sel_disp_tree.keys.an_element() _is _unset 
+		_then
+			_self.action(:set_constant).enabled? << _false
+			.state[:in_list4] << 0
+			.state[:in_list4_index] << 0
+			_return 
+		_endif	
+		
+		_self.action(:set_constant).enabled? << _true
+
+		str << p_sel_disp_tree.keys.an_element().as_symbol()
+
+		p_key << _self.remove_question(.disp_map[:trgt_flds_internal][str])
+		
+		_if .disp_map[:mandatory_inputs][p_key] _isnt _unset
+		_then
+			_self.action(:remove_constant).enabled? << _true
+		_else
+			_self.action(:remove_constant).enabled? << _false 
+		_endif 
+		
+		_if .state[:on_ok] = 1
+		_then
+			
+			_if .mapping[:target_fields].size > 0 _and .mapping[:source_fields].size > 0
+			_then
+							
+				.state[:in_list4] << 1
+				
+				.p_index <<  p_sel_disp_tree.keys.an_element().as_symbol()
+				
+				external_key << .disp_map[:trgt_flds_internal][p_sel_disp_tree.keys.an_element().as_symbol()]
+				
+				
+				.state[:in_list4_index] << .mapping[:target_fields].index_equal_of(external_key)
+				
+				_if .state[:in_list3]=1
+				_then
+					_self.on_map()
+					_self.action(:set_constant).enabled? << _false  
+				_endif			
+			_else	
+				_self .show_message("No Enough fields to map")
+				
+				_self.changed(:refresh_target_field, :renew)
+				_self.action(:set_constant).enabled? << _false 
+			_endif
+		_else
+			
+			_self .show_message("No Smallworld Object Selected")
+			_self.changed(:refresh_source_field, :renew)
+			_self.action(:set_constant).enabled? << _false 
+		_endif	
+	_else
+		_if p_sel_disp_tree _is _unset _orif p_sel_disp_tree.key _is _unset 
+		_then
+			_self.action(:set_constant).enabled? << _false
+			
+			.state[:in_list4] << 0
+			.state[:in_list4_index] << 0
+			
+			_return 
+		_endif
+		
+		_self.action(:set_constant).enabled? << _true
+		
+		str << p_sel_disp_tree.key.as_symbol()
+		
+		p_key << _self.remove_question(.disp_map[:trgt_flds_internal][str])
+		
+		_if .disp_map[:mandatory_inputs][p_key] _isnt _unset
+		_then
+			_self.action(:remove_constant).enabled? << _true
+		_else
+			_self.action(:remove_constant).enabled? << _false 
+		_endif 
+		
+		_if .state[:on_ok] = 1
+		_then
+			
+			_if .mapping[:target_fields].size > 0 _and .mapping[:source_fields].size > 0
+			_then
+				
+				.state[:in_list4] << 1
+				
+				.p_index <<  p_sel_disp_tree.key.as_symbol()
+				
+				external_key << .disp_map[:trgt_flds_internal][p_sel_disp_tree.key.as_symbol()]
+				
+				
+				.state[:in_list4_index] << .mapping[:target_fields].index_equal_of(external_key)
+				
+				_if .state[:in_list3]=1
+				_then
+					_self.on_map()
+					_self.action(:set_constant).enabled? << _false  
+				_endif			
+			_else	
+				_self .show_message("No Enough fields to map")
+				
+				_self.changed(:refresh_target_field, :renew)
+				_self.action(:set_constant).enabled? << _false 
+			_endif
+		_else
+			
+			_self .show_message("No Smallworld Object Selected")
+			_self.changed(:refresh_source_field, :renew)
+			_self.action(:set_constant).enabled? << _false 
+		_endif	
+	_endif
+_endmethod
+$

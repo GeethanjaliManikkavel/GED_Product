@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<gui>
+<work_area>
+	<paned_window side_by_side="no" dynamic="no" >
+	    <plugin plugin_name="export_plugin" />
+	</paned_window>
+    </work_area>
+  <statusbar name="default">
+	<pane id="status_info" 
+	      style="innie" 
+	      width="150" 
+	      springy="true"/>
+    </statusbar>
+</gui>

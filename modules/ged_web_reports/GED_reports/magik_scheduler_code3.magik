@@ -1,0 +1,47 @@
+_block
+
+!global_auto_declare?! << _true
+
+_endblock
+$
+ _block
+ write("enteringblock")
+ load_file_list("\\gis-dev\Development\GED_Product\modules\ged_web_reports\GED_Reports")
+ _local l_elec_view <<   gis_program_manager.cached_dataset(:electric)
+ l_elec_view.go_to_alternative("|DM Top")
+ _local l_land_view <<   gis_program_manager.cached_dataset(:land)
+ l_land_view.go_to_alternative("|DM Top")
+ _local l_cis_view <<   gis_program_manager.cached_dataset(:cis)
+ l_cis_view.go_to_alternative("|DM Top")
+
+ged_tf<<ged_trunk_feeder_report.new().get_segments()
+#
+
+
+
+#
+#
+
+#
+
+#
+
+#
+#ged_lv_connectivity << ged_lv_connectivity_details.new().get_segments()
+#
+ged_lv_network_state << ged_lv_network_state_details.new().get_segments()
+#
+
+#
+
+#
+#ged_hv_connectivity << ged_hv_connectivity_details.new().get_segments()
+#
+#ged_hv_network_state << ged_hv_network_state_details.new().get_segments()
+#
+#ged_lt_feeder<<ged_lt_feeder_report.new().get_segments()
+
+_endblock 
+$
+
+

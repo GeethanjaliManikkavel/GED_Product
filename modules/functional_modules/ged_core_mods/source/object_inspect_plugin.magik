@@ -1,0 +1,58 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+
+_pragma(classify_level=restricted)
+_method object_inspect_plugin.inspect_record(rec)
+	##
+	## Inspect record.
+	##
+	
+	_local primary_sc
+	_local secondary_sc
+
+	(primary_sc, secondary_sc) << _self.get_inspect_spatial_contexts(rec)
+
+	_if primary_sc _is _unset _orif
+	    secondary_sc _is _unset
+	_then
+		condition.raise(:no_inspect_spatial_context_defined,
+				:collection_name, rec.source_collection.external_name)
+
+		_return 
+	_endif 
+
+	_local app << _self.application
+
+	# we have to clear the current selection. If not the spatial object viewer
+	# will be opened for selected object not for inspected one.
+	_local (map, selection) << (_scatter app.databus.request_data(:map_selection))
+	
+	_if selection _isnt _unset _andif
+	    _not selection.rwo_set().includes?(rec)
+	_then
+		map.clear_selection()
+	_endif
+	
+	_local editor_manager << _self.editor_manager
+
+	# Open the embedded editor for record or activate a floating one.
+	editor_manager.edit_object(rec)
+
+	## GED - RPC changes
+	## Not need to open the object_view dialog when select the
+	## record from find just enable goto option.
+#	scv_plugin << _self.spatial_context_viewer
+#
+#	# Open the embedded spatial context viewer for object.
+#	scv_fw << scv_plugin.activate_viewer_for_object( rec )
+#
+#	scv_fw.set_context( primary_sc.name )
+	
+	# Perform a goto and highlight on the map
+	app.get_service_provider(:map_manager).goto_spatial_context( primary_sc,
+								     :highlight?, _true,
+								     :highlight_colour, _self.hgh_colour )
+	
+_endmethod
+$

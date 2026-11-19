@@ -1,0 +1,161 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_update_dt_no_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Updates DT no based on the parent
+# circuit.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+def_slotted_exemplar(:ged_update_dt_no_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_update_dt_no_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_dt_no_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+
+	_if a_record.source_collection.name _is :eo_circuit _orif
+	    a_record.source_collection.name _is :eo_circuit_extent _orif
+	    a_record.source_collection.name _is :eo_circuit_section_extent
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_dt_no_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_dt_no_routine.run( a_record )
+	## a_record - selected circuit
+	## Update the dt no of the connected record of the asset of the
+	## selected circuit.
+	##
+	_local c_rec
+	_if a_record.source_collection.name _is :eo_circuit_extent
+	_then
+		c_rec << a_record.circuit
+	_elif a_record.source_collection.name _is :eo_circuit_section_extent
+	_then
+		c_rec << a_record.circuit_section.parent_circuit
+	_else
+		c_rec << a_record
+	_endif
+	_local transactions_to_process << rope.new()
+	
+	_if c_rec.circuit_sources.an_element() _is _unset 
+	_then
+		write("This circuit record does not have a circuit source record.")
+		_return
+		#_self.create_flag_for({a_record},:no_circuit_source_rec,:error,_self.message(:no_circuit_source,c_rec))
+	_else 
+		_local	asset_rec << c_rec.circuit_sources.an_element().asset
+		_local selected_fields << rope.new_with(:equipment, :structures, :line_segments)
+
+		_if asset_rec _is _unset 
+		_then
+			write("This circuit source record does not have an asset record.")
+			_return
+			#_self.create_flag_for({a_record},:no_asset_rec,:error,_self.message(:no_asset,c_rec.circuit_sources.an_element()))
+		_endif
+		
+		_if asset_rec.external_name = "Transformer Installation" _andif
+		    asset_rec.device_type = "Distribution Transformer" 
+		_then
+			#			_local cir_stopper << asset_rec.circuit_source_stopper
+			#			_if cir_stopper _is _unset
+			#			_then
+			#				_self.create_flag_for({a_record},:circuit_stopper,:error,_self.message(:circuit_stopper_rec,asset_rec))
+			#			_endif
+			#			_local t_rec << cir_stopper.eo_circuit
+			#			_if t_rec _is _unset 
+			#			_then
+			#				_self.create_flag_for({a_record},:cir_rec,:error,_self.message(:circuit_rec,cir_stopper))
+			#			_endif
+			#			_if t_rec.id = c_rec.id
+			#			_then
+			_for field _over selected_fields.fast_elements() 
+			_loop
+				_for rec _over c_rec.perform(field).fast_elements()
+				_loop
+					_if rec _isnt _unset _andif
+					    rec.external_name = "Transformer Installation" 
+					_then
+						#continue
+						_if rec.responds_to?(:gp_dt_no)_andif
+						    rec _isnt _unset 
+						_then
+							_try _with cond 
+								rt << record_transaction.new_update(rec, property_list.new_with(:gp_dt_no, asset_rec.gp_dt_no))
+								rt.run()
+								
+							_when error
+								write("Error: ", cond.report_contents_string)
+								_return
+							#	_self.create_flag_for({rec},:error_record,:error,cond.report_contents_string)
+							_endtry
+						_endif
+					_endif 
+				_endloop
+				
+			_endloop
+			#	_endif
+		_endif
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_update_dt_no_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$
+
+

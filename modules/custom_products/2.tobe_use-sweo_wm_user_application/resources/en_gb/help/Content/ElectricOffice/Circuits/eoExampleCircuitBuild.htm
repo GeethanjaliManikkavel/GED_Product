@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="[%=Electric.electric_short%] examples" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Example: creating and building a simple circuit</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+ 
+	<param name="ALink Name" value="Example: creating and building a simple circuit">
+ -->
+                        <h1><a name="187222"></a>Example: creating and building a simple circuit</h1>
+                        <p>This example describes how to create a simple LV circuit that originates at a circuit breaker inside a substation (the pictures show the <i>Monk Drive</i> substation in the <span class="mc-variable Electric.electric_shorter variable">Smallworld GNM&#160;for Electric</span> Example Database).</p>
+                        <ol>
+                            <li value="1">Create a project and design</li>
+                            <li value="2">Create the circuit breaker inside the substation</li>
+                            <li value="3">Create the new circuit</li>
+                            <li value="4">Create the LV network outside the substation</li>
+                            <li value="5">Connect the LV network to the equipment in the substation</li>
+                            <li value="6">Build the circuit</li>
+                            <li value="7">Visualise the new circuit</li>
+                        </ol>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating the design</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>First, you need to create a writable design in the area around the substation.</p>
+                                <ol>
+                                    <li value="1">Use the <b>Find</b> tool to <a targets="locateSubstation" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="locateSubstation"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />locate the substation</a>: click the hyperlink in the object tile to zoom to the substation in the main view and display the internals in Object View.</li>
+                                    <div class="exp_toggler_white" style="display: none;" data-mc-target-name="locateSubstation">
+                                        <img src="images/ExampleCircuitFindSubstation.gif" />
+                                    </div>
+                                    <li value="2">Click <b>Clear search results</b><img class="icon" src="../../Icons/swift_ClearSearchResultsNoBorder.gif" /> in the <b>Find</b> tab to remove the marker pin from the map. If you need to, pan or zoom out a little to include the area where you will build the LV network</li>
+                                    <li value="3">Click the <b>Project/Design</b> tab then create the new project and design:</li>
+                                    <ol>
+                                        <li class="letter" value="1">On the <b>Project/Design</b> toolbar, click <b>Create Design</b><img class="icon" src="../../Icons/buttonCreateDesign.gif" />.</li>
+                                        <li class="letter" value="2">In the <b>New Project and Design</b> dialog box, enter the project and design details, then click <b>OK</b>.</li>
+                                    </ol>
+                                    <li value="4"><a targets="Writable" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="Writable"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Make your design writable</a>: in the <b>Object List</b>, right-click on the design name then, in the shortcut menu, select <b>Change State of Design</b> and <i>In Design</i>. (The available design states are configured by your administrator, so you may have a differently named writable state.)</li>
+                                    <div class="exp_toggler_white" style="display: none;" data-mc-target-name="Writable">
+                                        <img src="images/MakeDesignWritable.gif" />
+                                    </div>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating the circuit breaker</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Now you will create the circuit breaker inside the substation. This will be the source for your new circuit.</p>
+                                <p>First, create the installation:</p>
+                                <ol>
+                                    <li value="1">In the view, select the substation, then click <b>Go to Internals</b><img class="icon" src="../../Icons/buttonGoToInternals.gif" /> to display the internals in the main view.</li>
+                                    <li value="2">Place a two-point trail on one of the LV busbars inside the substation: this marks the position of the circuit breaker.</li>
+                                    <div>
+                                        <img src="images/ExampleCircuitPlaceCircuitBreaker.gif" />
+                                    </div>
+                                    <li value="3">Display the Isolating Equipment Installation editor, then fill in the required details, including:</li>
+                                    <ul>
+                                        <li><i>Network Type</i> – <i>LV</i></li>
+                                        <li><i>Nominal Voltage</i> – <i>240V</i></li>
+                                        <li class="note_success">This is a catalogue field, so choosing a catalogue entry can set the value for the <i>Nominal Voltage</i> string as well as the <i>Nominal Voltage (P-P)</i> and <i>Nominal Voltage (P-N)</i> fields.</li>
+                                        <li><i>Mounting</i> – <i>Overhead</i></li>
+                                    </ul>
+                                    <li value="4">In the <i>Connector</i> field, click <b>Create Geometry from Trail</b><img class="icon" src="../../Icons/buttonCreateGeomFromTrail.gif" />.</li>
+                                    <li value="5">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" />.</li>
+                                </ol>
+                                <p>Now add the assets:</p>
+                                <ol>
+                                    <li value="1">In the editor, click <b>Select Geometry</b><img class="icon" src="../../Icons/buttonSelectGeometry.gif" />, then display Asset View.</li>
+                                    <li value="2">In the installation tile, click <b>Installation operations</b><img class="icon" src="../../Icons/buttonInstAssetOperations.gif" /> then, under <b>Propose Install</b>, choose <b>Three assets with one phase</b>.</li>
+                                    <li value="3">In the <b>Enter Asset Information</b> dialog box, select the <i>Device Type</i> (in this case, <i>Circuit Breaker</i>), set any other properties, and then click <b>Create</b>.</li>
+                                    <div>
+                                        <img src="images/ExampleCircuitNewCB.gif" />
+                                    </div>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating the circuit</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>In this step, you create the Circuit object and specify the new circuit breaker as the circuit source.</p>
+                                <ol>
+                                    <li value="1">Display the Circuit editor.</li>
+                                    <li value="2">Enter a <i>Circuit ID</i>, for example, <i>Monk Dr LV 01</i>.</li>
+                                    <li value="3">Enter any other values that you want to use, such as <i>Operating Company</i>, or you can choose a <i>Colour</i> for the circuit (this is used by the Colour By tool).</li>
+                                    <li value="4">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" />.</li>
+                                </ol>
+                                <p>Now specify the circuit breaker as the circuit source:</p>
+                                <ol>
+                                    <li value="1">In the view of the substation internals, select the new circuit breaker again, then right-click and select <b>Copy to Scrapbook</b>.</li>
+                                    <li value="2">Go back to the circuit editor and click <b>Create New Object</b><img class="icon" src="../../Icons/JoinFieldEdCreateNewObject.gif" /> in the <i>Circuit Sources</i> field.</li>
+                                    <li value="3">In the Circuit Source editor, click in the <i>Asset</i> field then click <b>Paste Record</b><img class="icon" src="../../Icons/buttonPaste.gif" />.</li>
+                                    <li value="4">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" /> in the Circuit Source editor.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Creating the LV network</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Now you will create a small LV network outside the substation.</p>
+                                <ol>
+                                    <li value="1">If the main view still shows the inside of the substation, click <b>Leave Internals</b><img class="icon" src="../../Icons/buttonLeaveInternals.gif" /> to display the map again.</li>
+                                    <li value="2">Display the Cable Segment editor.</li>
+                                    <li value="3">For the <i>Network Type</i>, choose <i>LV</i>.</li>
+                                    <li value="4">In the view, draw a trail for the Route of the Cable Segment then, in the editor, click <b>Place New Object</b><img class="icon" src="../../Icons/buttonPlaceNewObject.gif" />.</li>
+                                    <li value="5">Add three single-core cables to the cable segment:</li>
+                                    <ol>
+                                        <li class="letter" value="1">Select the new cable segment and display Asset View.</li>
+                                        <li class="letter" value="2">In the installation tile, click <b>Installation operations</b><img class="icon" src="../../Icons/buttonInstAssetOperations.gif" /> then, under <b>Propose Install</b>, choose <b>Three assets with one phase</b>.</li>
+                                        <li class="letter" value="3">In the <b>Enter Asset Information</b> dialog box, enter any required properties, such as a <i>Specification</i>, then click <b>Create</b>.</li>
+                                    </ol>
+                                    <li value="6">Now create some single-phase cable segments in a similar way:</li>
+                                    <ul>
+                                        <li>Make sure that these cable segments connect with the three-phase segment you have just created.</li>
+                                        <li>From the installation operations, you will choose <b>One asset with one phase</b>.</li>
+                                        <li>When the asset is added to the cable segment, update the phase value from <i>Unknown</i> to one of <i>A</i>, <i>B</i> or <i>C</i>.</li>
+                                    </ul>
+                                </ol>
+                                <p>The LV network will look something like this. In the picture, Service Points have been added at the end of the single-phase cables, and annotations have been added to all of the new cables.</p>
+                                <div>
+                                    <img src="images/ExampleCircuitLVOutsideSubstation.gif" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Connecting the LV network and the substation</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>You use a network hypernode to connect from the busbar inside the substation to the new LV cable outside the substation.</p>
+                                <ol>
+                                    <li value="1">Select the substation again, and display the internals in the main view.</li>
+                                    <li value="2">Display the Network Hypernode editor.</li>
+                                    <li value="3">Enter the details for the hypernode:</li>
+                                    <ul>
+                                        <li><i>Network Type</i> – LV</li>
+                                        <li><i>Lifecycle Status</i> – <i>Proposed Install</i></li>
+                                        <li>Choose a <i>Style</i> for the hypernode, for example, <i>Orange Square</i>.</li>
+                                    </ul>
+                                    <li value="4">In the view, place a trail point at the end of the busbar that will be connected to the network outside, then, in the <i>Pin 1</i> field of the editor, click <b>Create Geometry from Trail</b><img class="icon" src="../../Icons/buttonCreateGeomFromTrail.gif" />.</li>
+                                    <li value="5">Click <b>Insert</b><img class="icon" src="../../Icons/ObjEdButtonInsert.gif" />.</li>
+                                    <li value="6">Return to the map: click <b>Leave Internals</b><img class="icon" src="../../Icons/buttonLeaveInternals.gif" />.</li>
+                                    <li value="7">Zoom in to the end of the three-phase cable segment and place a trail point at the vertex.</li>
+                                    <li value="8">In the Network Hypernode editor, set the <i>Pin2</i> location, and click <b>Update</b><img class="icon" src="../../Icons/ObjEdButtonUpdate.gif" />.</li>
+                                </ol>
+                                <div>
+                                    <img src="images/ExampleCircuitHypernodeInSubstation.gif" />
+                                </div>
+                                <p>You can use <a targets="ElectricTrace" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="ElectricTrace"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Electric Trace</a> to verify that the network is correctly connected. Use the circuit breaker inside the substation as the start object for the trace, and remember to trace the <i>Future</i> network.</p>
+                                <div class="exp_toggler_white" style="display: none;" data-mc-target-name="ElectricTrace">
+                                    <img src="images/ExampleCircuitNetworkTrace.gif" />
+                                </div>
+                                <p>For more about electric trace, see <a href="../ElectricTrace/eoNetworkTracing.htm" class="MCXref xref">Electric Trace</a>.</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Building the circuit</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Now you can build your new circuit.</p>
+                                <ol>
+                                    <li value="1">Display the record for your new circuit (<i>Monk Dr LV 01</i>) in the circuit editor.</li>
+                                    <li value="2">On the toolbar, click <b>Circuit Builder</b><img class="icon" src="../../Icons/buttonBuildCircuit.gif" />, then in the <b>Circuit Builder</b> dialog, click <b>Build Circuit</b>.</li>
+                                    <li value="3">Rebuild the upstream MV circuit:</li>
+                                    <ol>
+                                        <li class="letter" value="1">In the substation internals, select the MV busbar upstream of the circuit breaker.</li>
+                                        <li class="letter" value="2">In Asset View, click the circuit hyperlink (<i>MV 003</i> in this example) in the circuit tile.</li>
+                                        <li class="letter" value="3">In the circuit editor, click <b>Circuit Builder</b><img class="icon" src="../../Icons/buttonBuildCircuit.gif" /> and rebuild the circuit.</li>
+                                    </ol>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Visualising the circuit</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>There are a number of different ways to visualise the new circuit.</p>
+                                <ul>
+                                    <li>For a <a targets="schematicView" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="schematicView"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />schematic view of the circuit</a>, you can use the Circuit Viewer. Select any of the installations in the new circuit, such as the three-phase cable segment,then, in Asset View, click <b>Show circuit in Circuit Viewer</b><img class="icon" src="../../Icons/buttonCircuitViewerTraceCircuit.gif" />.</li>
+                                    <div class="exp_toggler_white" style="display: none;" data-mc-target-name="schematicView">
+                                        <img src="images/ExampleCircuitNewCircuitInViewer.gif" />
+                                    </div>
+                                    <li class="continuation">See <a href="eoCircuitViewer.htm">Using the Circuit Viewer</a> for more about using this tool.</li>
+                                    <li>Use the <a targets="colourBy" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="colourBy"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Colour By tool</a> to identify the different circuits in the map or in the substation internals. Click the <b>Object Control</b> tab, then click <b>Colour By</b> and select <i>Circuit</i> in the <b>Colour by Attribute</b> list. If you specified a colour when you created the circuit, this colour is used, otherwise a colour is allocated automatically.</li>
+                                    <div class="exp_toggler_white" style="display: none;" data-mc-target-name="colourBy">
+                                        <img src="images/ExampleCircuitColourByCircuit.gif" />
+                                    </div>
+                                    <li>The <a targets="CircuitExtentGeom" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="CircuitExtentGeom"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Circuit Extent geometry</a> is shown in the view. In this example, the circuit has two extents: one in the map and one inside the substation.</li>
+                                    <div class="exp_toggler_white" style="display: none;" data-mc-target-name="CircuitExtentGeom">
+                                        <img src="images/ExampleCircuitExtents.gif" />
+                                    </div>
+                                </ul>
+                            </div>
+                        </div>
+                        <!--
+<object id="ALink1" width="0" height="0" type="application/x-oleobject" classid="clsid:adb880a6-d8ff-11cf-9377-00aa003b7a11">
+<param name="Command" value="ALink,menu">
+<param name="Item1" value="">
+<param name="Item2" value="Electric Trace">
+</object> --> </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

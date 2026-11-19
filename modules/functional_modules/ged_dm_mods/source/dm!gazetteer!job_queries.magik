@@ -1,0 +1,88 @@
+#% text_encoding = iso8859_1
+_package sw
+$
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : 
+
+_pragma(classify_level=basic, topic={report}, usage={internal})
+## Define the default search criteria and UPS specific search
+## definitions
+_block
+	dm!gazetteer.define_search(
+		:projects,
+		{:job_scheme_name, :owner},
+		property_list.new_with(
+			:job_scheme_name, 150,
+			:status, 100,
+			:owner, 50),
+    		        #  :set,50), # GED Upgrade 
+		:|design_jobs_search()|,
+		:|activate_scheme()|)
+
+	dm!gazetteer.define_search(
+		:recent_projects,
+		{:job_scheme_name, :owner},
+		property_list.new_with(
+			:job_scheme_name, 150,
+			:status, 100,
+			:owner, 50),
+		      #:set,50), # GED Upgrade 
+		:|recent_design_jobs_search()|,
+		:|activate_scheme()|,
+		_true)
+
+_endblock
+$
+
+_pragma(classify_level=advanced, topic={swg_design}, usage={redefinable})
+_method dm!gazetteer.run_initial_query()
+	##
+	## Define an initial activation query to be for jobs owned by
+	## the current user.
+	##
+
+	# 2003/01/23  AMC - Note that you should not be accessing data
+	# from the authorisation record directly as you may not be
+	# authorised to do so.  At 4.0 there seems to be a better
+	# mechanism. 
+	_if (av << gis_program_manager.authorisation_view) _isnt _unset 
+	_then
+		# get data from the smallworld auth system
+		user << av.current_profile.user_name
+	_else
+		# get data from the OS
+		user << system.user_name
+	_endif
+
+	# GED Upgrade - RPS, Setting the default search mode on
+	# navigator
+	_self.search_class << :recent_projects
+	# End Changes
+	
+	.menu_items[:text_2].value << user.write_string
+	_self.run_query()
+_endmethod
+$

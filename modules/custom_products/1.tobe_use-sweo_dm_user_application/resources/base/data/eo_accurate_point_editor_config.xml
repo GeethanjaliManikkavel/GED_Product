@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<config base ="sweo_dm_user_application.eo_object_editor_config">
+    <plugins>
+	<plugin name="eo_accurate_point_plugin" class_name="eo_accurate_point_plugin"/>
+	<plugin name="cs_embedded_soft_joins" class_name="eo_ape_embedded_soft_joins_plugin" />	
+    </plugins>
+</config>

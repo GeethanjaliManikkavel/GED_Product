@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="Windows-1252" ?>
+<config>
+
+  <plugin name="switch_world_map_plugin" class_name="eo_switch_world_map_plugin">
+    <property name="electric_dataset_name" value="electric"/>
+  </plugin>
+
+  <plugin name="spatial_context_chooser" class_name="spatial_context_chooser_plugin">
+    <spatial_contexts>
+      <spatial_context name="geographic"/>
+      <spatial_context name="Geo-schematic"/>
+      <spatial_context name="HV ortho-schematic"/>
+      <spatial_context name="MV ortho-schematic"/>
+      <spatial_context name="MV ortho-schematic (GE North)"/>
+      <spatial_context name="MV ortho-schematic (GE West)"/>
+    </spatial_contexts>
+  </plugin>
+  
+</config>

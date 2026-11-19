@@ -1,0 +1,398 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Transmission Foreign Attachment</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Transmission Foreign Attachment</td> </tr>
+	<tr><td> Internal Name </td> <td>et_foreign_attachment</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a et_foreign_attachment</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field" > <td> Number </td>
+ <td>
+<a href="my_datamodel_documentation.html#et_number">
+Type: et_number <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 15<br/>
+Internal Name: number<br/>
+ </td>
+	<td>An identifier, unique or otherwise (but usually not the Asset ID) by which this asset placed at this location is known</td> </tr>
+	<tr class="dd_phys_field" > <td> Company Type </td>
+ <td>
+<a href="et_foreign_attach_company_type.html">
+Enumerator: et_foreign_attach_company_type<br/>
+</a>
+Mandatory? False<br/>
+Default Value: <br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 24<br/>
+Internal Name: company_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Company Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#et_owner_name">
+Type: et_owner_name <br/>
+</a>
+Physical Type: :ds_char16canon(120) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 120<br/>
+Internal Name: company_name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Kind </td>
+ <td>
+<a href="et_foreign_attachment_kind.html">
+Enumerator: et_foreign_attachment_kind<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Unknown<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 26<br/>
+Internal Name: kind<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Elevation </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_float">
+Type: ds_float <br/>
+</a>
+Physical Type: :ds_float(1) <br/>
+Stored Unit: Metre<br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0.000 m<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: elevation<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Installed </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: date_installed<br/>
+ </td>
+	<td>The date at which this specific asset was installed at this specific location</td> </tr>
+	<tr class="dd_geom_field" > <td> Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 9<br/>
+Text method: annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: annotation<br/>
+ </td>
+	<td>Object which will display on the map the annotation defined via Annotation Manager</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_tower.html">
+Tower
+</a>
+</td> <td>
+<a href="et_tower.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_tower.html">
+Tower
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_tower_et_foreign_at)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_tower.et_foreign_attachments)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_tower<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_pole.html">
+Pole
+</a>
+</td> <td>
+<a href="et_pole.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_pole.html">
+Transmission Pole
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_pole_et_foreign_at)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_pole.et_foreign_attachments)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_pole<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="et_structure.html">
+Structure
+</a>
+</td> <td>
+<a href="et_structure.html#id">
+Join Aspect: id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="et_structure.html">
+Structure
+</a>
+<br/>
+Intermediate Table: dd_table(int!et_structure_et_foreign_at)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(et_structure.et_foreign_attachments)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: et_structure<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_geom_field" > <td> Remarks Annotation </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: text<br/>
+Priority: 9<br/>
+Text method: remarks_annotation_text<br/>
+Style Category: text<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: remarks_annotation<br/>
+ </td>
+	<td>Map annotation displaying the text held in the Remarks field</td> </tr>
+	<tr class="dd_geom_field" > <td> Leader Line </td>
+ <td>
+Manifold name: unset<br/>
+Geometry type: simple_chain<br/>
+Priority: 104<br/>
+Style Category: line<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Trigger methods:  
+geometry_trigger(), 
+<br/>
+Internal Name: leader_line<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Remarks ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source Data </td>
+ <td>
+<a href="my_datamodel_documentation.html#et_source_data">
+Type: et_source_data <br/>
+</a>
+Physical Type: :ds_char16canon(6) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: source_data<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Source ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 0<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: source_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_structure_et_foreign_at.html">
+dd!join6444
+</a>
+</td> <td>
+<a href="int!et_structure_et_foreign_at.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_structure_et_foreign_at.html">
+int!et_structure_et_foreign_at
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_structure_et_foreign_at.dd!join6444!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6444<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_tower_et_foreign_at.html">
+dd!join6459
+</a>
+</td> <td>
+<a href="int!et_tower_et_foreign_at.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_tower_et_foreign_at.html">
+int!et_tower_et_foreign_at
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_tower_et_foreign_at.dd!join6459!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6459<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!et_pole_et_foreign_at.html">
+dd!join6474
+</a>
+</td> <td>
+<a href="int!et_pole_et_foreign_at.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!et_pole_et_foreign_at.html">
+int!et_pole_et_foreign_at
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!et_pole_et_foreign_at.dd!join6474!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6474<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

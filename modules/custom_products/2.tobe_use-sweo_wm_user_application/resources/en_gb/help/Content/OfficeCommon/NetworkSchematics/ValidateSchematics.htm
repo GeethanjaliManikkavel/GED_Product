@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Network schematics" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Updating and validating a schematic</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script language="JavaScript"> /*<![CDATA[*/ /*]]>*/</script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <!--
+	
+	<param name="ALink Name" value="Toolbars">
+	
+	<param name="Keyword" value="toolbars"> -->
+                        <h1>Updating and validating a schematic</h1>
+                        <p>The schematics in your database are defined and initially generated by your administrator. However, when you change the network<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser"> for example by creating a line extension</MadCap:conditionalText>, you may need to update the schematics to reflect your network changes.</p>
+                        <p class="note-important" data-mc-conditions="swPrimaryUser.sweoUser">If your network is not electrically correct, the schematic will not be correct. <i>Before</i> you update a schematic, ensure that you have validated the connectivity of the network by verifying with Electric Trace and Quality Manager and by  rebuilding modified circuits. Because a schematic represents the actual connected network objects, if you validate and modify the schematic layout before the network is finalised, you will probably need to rework the schematic later on.</p>
+                        <p>You use the <b>Validate Schematic</b> tool to update a schematic. The validation tool works on one schematic at a time, so if your changes affect network objects that appear in more than one schematic, you should validate each of these schematics in turn.</p>
+                        <p>In outline, the validation tool first checks the schematic against the network updates to identify the new or changed network objects and the corresponding schematic objects that will be changed. When you proceed with the update, the validation tool then creates or modifies these links and nodes. This 'update' phase of the process includes preparing the updates, making the changes and then checking the updates. Depending on the complexity of the changes, the validator may perform this sequence of 'prepare, update and check' multiple times to ensure that the schematic is correct.</p>
+                        <h5>Validation source</h5>
+                        <p>When you update a schematic, you have a choice of validation sources:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic" cellspacing="0">
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <col class="TableStyle-GreyBasic-Column-Column1" />
+                            <thead>
+                                <tr class="TableStyle-GreyBasic-Head-Header1">
+                                    <th class="TableStyle-GreyBasic-HeadE-Column1-Header1">Source</th>
+                                    <th class="TableStyle-GreyBasic-HeadD-Column1-Header1">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-GreyBasic-Body-Body1" data-mc-conditions="swPrimaryUser.swOfficeUser">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">Design changes</td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                        <p>Processes all of the changes made in the design.</p>
+                                        <p>This is the recommended source to use for full validation of the schematic. Using this source ensures that the schematic validation will consider all changes, including removed network objects.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1" data-mc-conditions="swPrimaryUser.sweoUser">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">Circuit(s)</td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                        <p>Processes changes for network objects belonging to one or more selected circuits.</p>
+                                        <p>Validating against an individual circuit checks the schematic against the latest version of that circuit, but does not include objects that have been removed from the circuit.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">Map selection</td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Processes changes for the currently selected set of network objects.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">Map view</td>
+                                    <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">Processes changes for network objects in the current map view.</td>
+                                </tr>
+                                <tr class="TableStyle-GreyBasic-Body-Body1">
+                                    <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">Schematic information flags</td>
+                                    <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                        <p>If there are any information (Quality Manager) flags related to the current schematic, the validator will process objects associated with those flags.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2>Running the update</h2>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">Suppose you have designed a line extension (similar to the one described in <a href="../../ElectricOffice/Ex_LineExtn/eoLineExtensionExample.htm" class="MCXref xref">Line extension example</a>) and you have validated the connectivity and rebuilt the circuit.</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">The map looks like this:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0" data-mc-conditions="swPrimaryUser.sweoUser">
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                        <p>Before the line extension...</p>
+                                        <p>
+                                            <img src="images/LineExtBefore.png" />
+                                        </p>
+                                    </td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                        <p>After designing the line extension...</p>
+                                        <p>
+                                            <img src="images/LineExtAfter.png" />
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">Before update, the <i>Geo Schematic</i> looks like this. We will use this example to illustrate how to update a schematic.</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/LineExtGeoSchemBeforeUpdate.png" />
+                        </p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">To update the schematic:</p>
+                        <ol>
+                            <li value="1">On the task bar, click <b>Validate Schematic</b>.</li>
+                            <li value="2">In the list of schematics, choose the schematic you want to update.</li>
+                            <li value="3">Choose the validation source for the update. (The sources are described in the table above.)</li>
+                            <li class="continuation" data-mc-conditions="swPrimaryUser.swOfficeUser"> To ensure validation of all design changes, including removal of network objects, choose the <i>Design changes</i> source.</li>
+                            <li class="continuation" data-mc-conditions="swPrimaryUser.sweoUser">To work on specific circuits, choose <i>Select circuits</i>, then use the <b>Select Circuits</b> dialog to find and select individual circuits.</li>
+                            <li value="4">Click <b>Find records to update</b> <img src="../../Icons/buttonRun.gif" class="icon" /> .</li>
+                            <li class="note-tip">You can interrupt this stage, for example if you want to use a different validation source: click <b>Interrupt</b> <img src="../../Icons/buttonInterrupt.gif" class="icon" />.</li>
+                            <li class="continuation">The dialog shows you the changes that will be made.</li>
+                            <li class="continuation">You can use the <b>Highlight</b><img src="../../Icons/buttonHighlight.gif" class="icon" /> , <b>Go to</b> <img src="../../Icons/buttonGoto.gif" class="icon" /> and <b>Inspect</b> <img src="../../Icons/buttonInspect.gif" class="icon" /> actions to investigate the objects listed. If you move the pointer over an item in the list, you'll see a tool tip that explains why that change has been identified.<ul><li><i>Network records to add</i>.</li><li class="continuation" data-mc-conditions="swPrimaryUser.sweoUser"><img src="images/LineExtValidateNetwkObjects.png" /></li><li class="continuation">These are the network objects that are not yet represented in the schematic. Depending on the schematic definition, this might not include all of your new objects<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">: if you were updating the <i>MV Ortho Schematic</i> for example, this list wouldn't include the LV equipment</MadCap:conditionalText>.</li><li><i>Schematic records to update or remove</i></li><li class="continuation" data-mc-conditions="swPrimaryUser.sweoUser"><img src="images/LineExtSchemObjToUpdate.png" /></li><li class="continuation">These are the existing schematic nodes or links that will be modified.<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser"> In this example, the link representing the existing <i>MV Wire Segment</i> will be changed when the schematic is updated.</MadCap:conditionalText></li></ul></li>
+                            <li value="5">Click <b>Update</b> to start the schematic update.</li>
+                            <li class="continuation">Depending on the complexity or volume of changes, the update may take more than one iteration to complete all the necessary changes. Each iteration involves a sequence of preparing updates, updating and then checking the updates. In any iteration, if there are a lot of updates, you may be able to cancel the preparation of the updates (before the engine makes changes) by clicking  <img src="../../Icons/buttonInterrupt.gif" class="icon" /> if required. You can't interrupt the update stage of the iteration, although you can undo successive iterations once the validation tool has finished (in the <b>Edit</b> menu, click <b>Undo</b>).</li>
+                            <li class="continuation">The dialog shows you a list of the changes that have been made in the schematic. It will also report on any errors that were encountered during the update: see <a href="#Managing" class="MCXref xref">Resolving update issues</a>.</li>
+                            <li class="continuation">If required, you can check through these changes, using <b>Highlight</b><img src="../../Icons/buttonHighlight.gif" class="icon" /> , <b>Goto</b> <img src="../../Icons/buttonGoto.gif" class="icon" /> and <b>Inspect</b> <img src="../../Icons/buttonInspect.gif" class="icon" /> to look at new or changed schematic objects and their corresponding network objects. You can use the tick box to record which schematic objects you have checked so that you can easily see which changes you have looked at.</li>
+                            <li class="continuation" data-mc-conditions="swPrimaryUser.sweoUser">
+                                <img src="images/LineExtInspectChanges.png" />
+                            </li>
+                            <li class="note-info">In some cases, the validator may complete its iterations and report that there are still outstanding changes. Any errors encountered during the update are also recorded in the dialog. See <a href="#Managing" class="MCXref xref">Resolving update issues</a> for suggestions of how to address any problems.</li>
+                            <li value="6">When you are happy with the changes, repeat the process for the next schematic you want to update, or click <b>Close</b> to close the <b>Validate Schematic</b> dialog.</li>
+                        </ol>
+                        <p>You can update one schematic at a time, so follow the same procedure to update any other relevant schematics.</p>
+                        <h5 data-mc-conditions="swPrimaryUser.sweoUser">Display of future network in schematics</h5>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">Depending on the schematic definition, future network may be identified by a different style in the schematic. For example, the <i>MV Ortho Schematic</i> looks like this before it is updated:</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/MVOrthoBeforeLineExtn.png" />
+                        </p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">After update, the proposed MV equipment (the Tap, Wire Segment and Power Transformer Installation) are shown in the schematic in a different style to indicate their 'future' status:</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/MVOrthoAfterLineExtn.png" />
+                        </p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">Once the objects become part of the current network, they are shown in the same style as the rest of the existing network (there is no need to update the schematic again):</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/MVOrthoAfterLineExtnCurrent.png" />
+                        </p>
+                        <h5>Updates in ortho-schematics</h5>
+                        <p>If you modify your network by adding a new item of equipment on a linear network object and then you update the schematic, a new schematic node is placed on the associated schematic link. In an ortho-schematic, the route of the schematic link is unchanged and the new schematic node is added to the link at a position proportional to the equipment's location along the length of the linear feature.  In the case where the new equipment splits the underlying feature, <MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">for example if you place a switch on a conductor, </MadCap:conditionalText>the corresponding schematic link is split at the position of the schematic node; the two links together retain the route of the original schematic link. This still applies if you manually modified the original schematic link before you updated the schematic.</p>
+                        <p>For example, suppose the existing network and associated schematic looks like this (the schematic link has already been modified using the schematic operations transform and align tools):</p>
+                        <p>
+                            <img src="images/UpdageSchemLinkBefore.png" />
+                        </p>
+                        <p>Now you add a switch to the conductor about a third of the way along its length (between <i>Broad Street</i>and the connector point). This splits the conductor. When you update the schematic, there is a new schematic node for the switch, the existing schematic link is updated and a new one is created.</p>
+                        <p>
+                            <img src="images/UpdageSchemLinkAfter.png" />
+                        </p>
+                        <h2><a name="Managing"></a>Resolving update issues</h2>
+                        <p>If your network is complex or your design changes affect a lot of existing network, the validator may need more than one iteration of preparing updates, updating and checking to complete the resulting changes to the schematic. The validation tool will usually run up to three iterations (this limit may be configured differently in your application) before it stops and reports the outcome.</p>
+                        <p>In some cases,  the validator may report that it has completed its iterations but there are still outstanding changes. If no errors have been reported, and if the outstanding changes do not include information flags, running the update again should resolve the final changes. </p>
+                        <h5>Information flags</h5>
+                        <p>During the validation and update process, the validator raises and attempts to resolve (auto-fix) information flags. In some cases, for example where there are issues with overlapping schematic links, the validator can't resolve the information flag automatically and it reports these unresolved flags in the validation summary. If this occurs, you can view the information flags in Quality Manager, which will identify the affected schematic records. In the case of overlapping links, you may need to modify one or more of these manually using the schematic operations tools (see <a href="ModifySchematics.htm#Manipula" class="MCXref xref">Manipulating schematic objects</a>).</p>
+                        <p>When you have resolved the issues identified by the information flags, you should run the validation again.</p>
+                        <p class="note-info">If you run the schematics quality checks directly from Quality Manager, or as part of a state transition, Quality Manager raises one information flag (<i>Overlapping links</i>) where schematic links overlap, but the summary report for the run records a warning for each of the links that overlap. So, for example, if three links overlap each other, Quality Manager reports three warnings, but groups these together in a single information flag.</p>
+                        <h5>Errors</h5>
+                        <p>If you validated <MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">and rebuilt </MadCap:conditionalText>your network before updating the schematic, it's unlikely that the validator will encounter any errors. But if this does happen, the errors are reported below the list of changes. Here are some suggestions for resolving update errors:</p>
+                        <p>Review the items in the error list, in the list of network objects to add, or in the list of schematic objects to change. You can:</p>
+                        <ul>
+                            <li>Look at the tooltip for each item in the list; this should explain why the change is required or why the error has been raised.</li>
+                            <li>Use the Highlight, Goto and Inspect tools to examine each item in the map or in the schematic as appropriate.</li>
+                        </ul>
+                        <p>In general, it is best to examine and fix each issue in turn, revalidating after each one. (It's possible that resolving one issue may resolve other related issues.) If you have made a lot of changes<MadCap:conditionalText data-mc-conditions="swPrimaryUser.swOfficeUser"> in your design</MadCap:conditionalText>, remember that you can reduce the set of changes to validate each time by choosing a source such as Map selection or Map view to narrow down any problems.</p>
+                        <p>Errors could be related to:</p>
+                        <ul>
+                            <li>Network objects—examine the objects in the network and check for any inconsistencies that could cause connectivity problems<MadCap:conditionalText data-mc-conditions="swPrimaryUser.sweoUser">: have you set the network type correctly; have you added the correct assets; have you set the phasing correctly?; if your schematic definition is based on voltage, is the voltage set correctly on the changed network objects</MadCap:conditionalText>.</li>
+                            <li>Schematic objects—these may have been generated or modified incorrectly and you may be able to spot this in the schematic. </li>
+                            <li class="continuation">If you cannot resolve issues with schematic objects in any other way, you can delete the schematic objects and then update the schematic again:
+            <ol><li value="1">Select the schematic objects in the error list and click <b>Delete</b> <img src="../../Icons/buttonDeleteFromDatabase.gif" class="icon" />.</li><li class="continuation">— <i>or</i> —</li><li class="continuation">Click <b>Go to</b> <img src="../../Icons/buttonGoto.gif" class="icon" /> to zoom to the schematic objects in the view, select the objects you want to delete, then click <b>Delete</b> <img src="../../Icons/buttonDeleteFromDatabase.gif" class="icon" /> on the toolbar below the map.</li><li value="2">Click <b>Find objects to update</b><img src="../../Icons/buttonRun.gif" class="icon" /> to revalidate the schematic and regenerate the schematic objects.</li></ol></li>
+                            <li class="continuation">Note that, if you delete schematic objects, you will lose any modifications you have made to those objects. If you delete a schematic node, its connected schematic links will also be deleted.</li>
+                            <li class="note-warning">Deleting and recreating parts of the schematic in different <MadCap:conditionalText data-mc-conditions="swPrimaryUser.swOfficeUser">designs </MadCap:conditionalText>may cause conflicts.</li>
+                            <li>Failure to create a schematic object—this means that the validator couldn't create a node or link for the new or changed network objects. In this case, try rerunning the validation with the <i>Map selection</i> or <i>Map view source</i> if you can identify which part of the network is causing the issue.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

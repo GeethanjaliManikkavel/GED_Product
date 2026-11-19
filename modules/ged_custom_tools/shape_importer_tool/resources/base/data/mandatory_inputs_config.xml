@@ -1,0 +1,7 @@
+<config>
+  <plugins>
+    
+ <plugin name="man_inputs_gui" class_name="mandatory_inputs_gui_plugin"/>
+
+  </plugins>
+</config>

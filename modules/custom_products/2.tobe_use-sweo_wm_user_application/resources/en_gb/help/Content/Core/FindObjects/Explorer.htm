@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Finding objects" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Using the Explorer</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/gev_SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/gev_BasicTable.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Using the Explorer</h1>
+                        <p>The Smallworld Explorer lists the collections of objects in datasets, themes and scrapbook sets, and the results of operations such as queries, analyses, searches, free text searches, browsing and map selection.</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser,Base.CoreUser,Base.DMUser,Base.DMExtUser">To display the Smallworld Explorer, click <b>Explorer</b> on the task bar.</p>
+                        <p>The pane on the left displays one of these views:</p>
+                        <ul>
+                            <li><b>Folders</b> <img src="../../Icons/buttonExplorerFolders.gif" /> – see <a href="#Folders">Folders</a></li>
+                            <li><b>Search</b> <img src="../../Icons/buttonExplorerSearch.gif" /> – see <a href="#Search">Search</a></li>
+                            <li data-mc-conditions="swPrimaryUser.sweoUser"><b>Locator</b> <img src="../../Icons/buttonFind.gif" /> – see <a href="../../OfficeCommon/Locator/osUsingTheLocator.htm">Using the Locator</a></li>
+                        </ul>
+                        <p>As well as using the buttons on the Explorer toolbar to display each view, you can also choose the view from the Explorer <b>View</b> menu, or you can press <b>F3</b> to switch between views.</p>
+                        <p>You can hide the current pane by clicking <b>Close</b><img src="../../Icons/buttonClosePane.gif" />.</p>
+                        <p>The pane on the right lists the <a href="#Contents">Contents</a> of the current selection. </p>
+                        <h2><a name="Folders"></a>
+                            <img src="../../Icons/buttonExplorerFolders.gif" /> Folders</h2>
+                        <p>To display your data, click <b>Folders</b><img src="../../Icons/buttonExplorerFolders.gif" class="icon" /> on the Explorer toolbar.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-mapselection.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Map Selection</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the objects selected in any views of the map.</p>
+                                    <p>See <a href="../SelectingObjects/SelectingObjects.htm">Selecting objects in the view</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-dataset.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>My Datasets</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows an index of the contents of the database that you are using in this session: its datasets and their object collections.</p>
+                                    <p>See <a href="../ObjectControl/ObjectControl.htm">Using Object Control</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-theme.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>My Themes</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the <b>Object Control</b> themes that you have created to organise objects.</p>
+                                    <p>See <a href="../Themes/ManageThemes.htm">Using themes</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-scrapbook.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Scrapbook</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections that you have collected in the <b>Scrapbook</b>, for example by selecting objects in the view and copying, or by dragging in the Explorer.</p>
+                                    <p>See <a href="../Scrapbook/Scrapbook.htm">Using the scrapbook</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-BrowseEditor.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Browse (Editor)</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections that you have browsed from an object editor.</p>
+                                    <p>See <a href="GettingInformationAboutObjects.htm">Getting information about objects</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-BrowseOC.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Browse (Object Control)</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections that you have browsed from the Object Control pane. </p>
+                                    <p>See <a href="GettingInformationAboutObjects.htm">Getting information about objects</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1" data-mc-conditions="Base.CoreUser,Base.NRMUserAll,swPrimaryUser.swCommsUser,swPrimaryUser.swdmUser,swPrimaryUser.swOfficeUserAll">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/icon-BulkUpdates.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Bulk Update Candidates</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>If configured in your application, shows the object collections that you have selected for bulk update (you drag objects into this folder from one of the other Explorer folders). </p>
+                                    <p>See <a href="../BulkUpdates/BulkUpdates.htm" class="MCXref xref">Performing bulk updates</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1" data-mc-conditions="swPrimaryUser.swOfficeUserAll">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/icon-queryresult.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Find Query</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the objects resulting from a query in the <b>Find</b> tab.</p>
+                                    <p>See <a href="sw_find_plugin.htm" class="MCXref xref">Finding objects of interest</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1" data-mc-conditions="swPrimaryUser.sweoUser">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/icon-ElectricTrace.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Electric Network Analysis</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections found during an electric trace. The results are shown separately for each phase, and for meshed phases. </p>
+                                    <p>See <a href="../../ElectricOffice/ElectricTrace/eoNetworkTracing.htm" class="MCXref xref">Electric Trace</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1" data-mc-conditions="swPrimaryUser.sweoUser">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/icon-FoundRecords.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Found records from file</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections loaded from an XML or CSV file of previously-exported results. </p>
+                                    <p>See <a href="#FindFromFile">Loading previously-exported records</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-queryresult.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Query Results</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the objects resulting from queries.</p>
+                                    <p>See <a href="../Queries/QueryingData.htm">Querying data</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-AnalysisResults.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Analysis Results</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the objects resulting from network analyses.</p>
+                                    <p>See <a href="../Analysis/Networks.htm">Networks</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-FindTextResults.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Free Text Search Results</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the results of text searches.</p>
+                                    <p>See <a href="../Find/FreeTextSearch.htm">Free Text Search</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-SearchResults.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Search Results</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the results of searches.</p>
+                                    <p>See <a href="#Search">Search</a>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="200" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <p>
+                                        <img src="../../Icons/icon-SearchRestrictions.gif" />
+                                    </p>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Search Restrictions</b>
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Shows the object collections available to spatially restrict searches.</p>
+                                    <p>See <a href="#Search">Search</a>.</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <p>Select a collection in the <b>Folders</b> pane to list its contents in the <b>Contents</b> pane on the right. If you select an object collection, the <b>Contents</b> pane lists the individual objects (or records), their attributes and values.</p>
+                        <p>To interrupt the display of Folder contents, for example, if you have selected a folder with a very large number of objects, on the Explorer Navigation toolbar, click <b>Stop the current operation</b><img src="../../Icons/buttonInterrupt.gif" />. </p>
+                        <p>You can also use the Address box, below the toolbar, to navigate directly to folders:</p>
+                        <ul>
+                            <li>Enter a new pathname in <b>Address</b> and click <img src="../../Icons/ExplorerAddressGobutton.gif" /></li>
+                            <li>Click <img src="../../Icons/buttonDropDownArrow.gif" /> in <b>Address</b> and select from the dropdown list</li>
+                        </ul>
+                        <h3>Removing result sets</h3>
+                        <p>To remove a set of results from the Explorer, such as search results, query results or a scrapbook set, select it in the Folders list then click <b>Clear Selected Results</b><img src="../../Icons/ObjEdButtonClear.gif" />.</p>
+                        <p>Alternatively:</p>
+                        <ul>
+                            <li>Right-click then click <b>Clear Selected Results</b> on the shortcut menu</li>
+                            <li>On the <b>Edit</b> menu in the Explorer, click <b>Clear Selected Results</b></li>
+                        </ul>
+                        <h3>Renaming result sets</h3>
+                        <p>To rename a query result, a free text search result or a search result, select it, click it then edit the name. Alternatively:</p>
+                        <ul>
+                            <li>Right-click then click <b>Rename</b> on the shortcut menu</li>
+                            <li>On the <b>File</b> menu in the Explorer, click <b>Rename</b></li>
+                            <li>Press <b>F2</b></li>
+                        </ul>
+                        <h3>Viewing the properties of a folder or result set</h3>
+                        <p>To see the <b>Properties</b> of the selected folder or result set, on the <b>File</b> menu in the Explorer, click <b>Properties</b>. Alternatively:</p>
+                        <ul>
+                            <li>Right-click the selection, then click <b>Properties</b> on the shortcut menu</li>
+                            <li>If the Explorer can quickly determine the size of the object collection, the number of records (or objects) in the selection is shown in the Explorer status bar</li>
+                        </ul>
+                        <h2><a name="Search"></a>Search</h2>
+                        <p>To search using the Explorer, click <b>Search</b><img src="../../Icons/buttonExplorerSearch.gif" class="icon" /> on the Explorer toolbar.</p>
+                        <p>Explorer searches allow you to find combinations or subsets of your data. For example you can:</p>
+                        <ul>
+                            <li>Find objects that meet specific text conditions, for example all hotels that are guest houses or all hotels whose name begins with A.</li>
+                            <li>Find objects that meet specific geometry conditions, for example all hotels that are located on Chesterton Road.</li>
+                            <li>Find objects that meet a number of conditions, for example all hotels that are guest houses and that are located on Chesterton Road.</li>
+                        </ul>
+                        <p>Explorer searches are like temporary queries: you cannot save Explorer search definitions. However, you can export Explorer search results (see <a href="#Export">Exporting data</a>), or you can save them as a scrapbook set.</p>
+                        <h3>Running a search</h3>
+                        <p>In outline you do the following to run a search:</p>
+                        <ol>
+                            <li value="1">Choose which object type to search: in the Look in list, choose a folder in the Explorer and then expand the folder so that you can select the object type.</li>
+                            <li value="2">If required, refine the search by defining search criteria. </li>
+                            <ol>
+                                <li class="letter" value="1">In the <b>Attribute</b> list, select the attribute by which you want to filter the data.</li>
+                                <li class="letter" value="2">In the <b>Condition</b> list, select the condition which applies to the attribute. The conditions available depend on the type of attribute: for example, <i>is like</i> applies only to strings; <i>is within</i> applies only to geometry.</li>
+                                <li class="continuation">For more information about conditions, see <a href="Conditions.htm">Explorer search criteria</a>.</li>
+                                <li class="letter" value="3">In the <b>Value</b> box, enter or select the value which the attribute must have in order to satisfy the condition.</li>
+                                <li value="4">Click <b>Add to List</b>. If required, you can define more criteria—see <a href="#More" class="MCXref xref">More about search criteria</a>.</li>
+                            </ol>
+                            <li value="3">When you have defined your list of search criteria, click <b>Search Now</b>.</li>
+                        </ol>
+                        <p>If you want to stop a query that is in progress, on the Explorer Navigation toolbar, click <b>Stop the current operation</b><img src="../../Icons/buttonInterrupt.gif" />. </p>
+                        <h3><a name="More"></a>More about search criteria</h3>
+                        <h5>Using wildcards</h5>
+                        <p>For alphanumeric values, you can use <b>?</b> and <b>*</b> as wildcards in the value of <i>is like</i> and <i>is not like</i> alphanumeric criteria. Text values do not need quotes.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_SimpleNoBorder.css');" class="TableStyle-gev_SimpleNoBorder" cellspacing="0">
+                            <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                            <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                            <col class="TableStyle-gev_SimpleNoBorder-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                <td width="30" class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><b>?</b>
+                                </td>
+                                <td width="200" class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1">represents any single character</td>
+                                <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">For example, <i>?5th Street</i> finds <i>85th Street</i> and <i>95th Street</i></td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_SimpleNoBorder-Body-Body1">
+                                <td width="30" class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1"><b>*</b>
+                                </td>
+                                <td width="200" class="TableStyle-gev_SimpleNoBorder-BodyE-Column1-Body1">represents any number of characters, including none</td>
+                                <td class="TableStyle-gev_SimpleNoBorder-BodyD-Column1-Body1">For example, <i>wood*</i> finds <i>Woodcliff</i>, <i>Woodbridge</i>, <i>Woodland</i> and <i>Woodstock</i></td>
+                            </tr>
+                        </table>
+                        <h5>Spatial criteria</h5>
+                        <p data-mc-conditions="swPrimaryUser.swOfficeUserAll,Base.CoreUser,Base.DMExtUser,Base.DMUser,Base.NRMUserAll">You can select <b>Trail</b> or <b>Selected Geometry</b> to find geometry in relation to the trail or the selected geometry in the map.</p>
+                        <p>You can use other object collections to spatially or topologically restrict your results. For example, you could find hotels that are in Cambridge, or hotels located on a specific road. In the <b>Folders</b> or <b>Contents</b> panes, select the objects or object collection that you want to use to restrict the search, right-click the selection, then click <b>Add to Search Restrictions</b> on the shortcut menu. The object collections in <b>Search Restrictions</b> are added to the Search criteria <b>Values</b> list. (Alternatively, select an object collection in the <b>Folders</b> pane and drag the selection to <b>Search Restrictions</b><img src="../../Icons/icon-SearchRestrictions.gif" />.)</p>
+                        <h5>Multiple search criteria</h5>
+                        <p>You can build quite complex queries by defining multiple search criteria. These can be combined, so that:</p>
+                        <ul>
+                            <li>The object must satisfy <i>all</i> these criteria</li>
+                            <li class="continuation">For example, to specify that restaurant data is found only if the cuisine is Indian and parking is easy, enter a second criterion with the attribute <i>Parking</i>, the condition <i>is exactly</i>, and the value <i>Easy</i>.</li>
+                            <li class="continuation">
+                                <img src="images/Filter2.gif" />
+                            </li>
+                        </ul>
+                        <p>- Or -</p>
+                        <ul>
+                            <li>It satisfies one (or more) of the criteria:</li>
+                            <li class="continuation">For example, you can specify that restaurant data is shown only if the cuisine is either <i>Thai</i> or <i>Chinese</i>.</li>
+                            <li class="continuation">
+                                <img src="images/FilterOr1.gif" />
+                            </li>
+                            <ol>
+                                <li class="letter" value="1">Define the first criterion (<i>Cuisine is exactly Thai</i>) and click <b>Add To List</b>.</li>
+                                <li class="letter" value="2">Click <b>OR</b>.</li>
+                                <li class="letter" value="3">Define the alternative criterion (<i>Cuisine is exactly Chinese</i>) and click <b>Add To List</b>.</li>
+                            </ol>
+                        </ul>
+                        <p>You can quickly create complex selection criteria by editing existing criteria. For example, you want to specify that restaurant data is shown only if the cuisine is either Italian or French, and parking is easy (<i>Cuisine is exactly Italian</i> and <i>Parking is exactly Easy</i> OR <i>Cuisine is exactly French</i> and <i>Parking is exactly Easy</i>).</p>
+                        <p>
+                            <img src="images/FilterOr2.gif" />
+                        </p>
+                        <ol>
+                            <li value="1">Define the first criterion (<i>Cuisine is exactly Italian</i>) and click <b>Add To List</b>.</li>
+                            <li value="2">Define the second criterion (<i>Parking is exactly Easy</i>) and click <b>Add To List</b>.</li>
+                            <li value="3">Click <b>OR</b>.</li>
+                            <li value="4">To define the third criterion, select the criterion <i>Cuisine is exactly Italian</i>, change the value in the <b>Value</b> box from <i>Italian</i> to <i>French</i>, and click <b>Add To List</b>.</li>
+                            <li value="5">To define the fourth criterion, select the criterion <i>Parking is exactly Easy</i> and click <b>Add To List</b>.</li>
+                        </ol>
+                        <h5>Modifying criteria</h5>
+                        <p>You can edit an existing criterion by selecting it, editing it and clicking <b>Update</b> (instead of clicking <b>Add To List</b>).</p>
+                        <p>To remove a criterion, select it and click <b>Remove</b>.</p>
+                        <p>To clear the entire list of criteria, click <b>Clear</b>.</p>
+                        <h2><a name="Contents"></a>Contents</h2>
+                        <p>If the <b>Contents</b> is a list of objects, each row lists an object, and each column is headed with the name of an attribute, and lists the value for that object. When you select a single object record in the <b>Contents</b> pane, its geometry is displayed in any unlocked object views and its attributes are displayed in any unlocked object editors.</p>
+                        <p>In the Contents pane, you can click to select an item, or use the <b>Ctrl</b> and <b>Shift</b> keys to select a number of items. You can use <b>Ctrl+A</b> to select all the items currently in the list. In the status bar, <i>Number of Records</i> shows the number of objects in the results set, and the number that are selected in the Contents pane. </p>
+                        <h5><a name="Large"></a>Large result sets</h5>
+                        <p>For a large results set, a 'select all' operation can take a long time, so, if the set contains more than 10000 records (the default threshold), you will see a prompt which allows you to either abandon or proceed with the operation.</p>
+                        <p>Where the result set  includes a large number of items, for speed, they are not all listed initially (they are 'streamed'); the <b>Contents</b> pane shows the results that have been retrieved so far. Therefore, if you use <b>Ctrl+A</b> to select all items, only those currently listed are selected; if this is not the complete set, you will be informed if some items have not yet been retrieved.</p>
+                        <p>The following additional actions for working with large result sets are <i>not </i>available in standard applications, but may be available on the <b>Contents</b> pane shortcut menu in some custom applications. </p>
+                        <ul>
+                            <li><b>Get All Records</b> explicitly retrieves all the results in the set. </li>
+                            <li><b>Get and Select All Records</b> retrieves and selects all of the results in the set. </li>
+                        </ul>
+                        <h2>Reorganising the list of Contents</h2>
+                        <p>You can change the format of the columns in the <b>Contents</b> pane.</p>
+                        <h5>Showing, hiding, and reordering columns</h5>
+                        <p>To hide a column, right-click the column header and click <b>Remove This Column</b> on the shortcut menu. </p>
+                        <p>To reorder columns, drag a column header left or right.</p>
+                        <p>You can also use the <b>Manage Columns</b> dialog box to manage the visibility and order of columns: right-click in any header, then click <b>Manage Columns</b> in the shortcut menu.</p>
+                        <p>Changes to the visibility and order of columns persist for the duration of your session.</p>
+                        <h5>Resizing columns</h5>
+                        <p>To resize all of the columns so that you can read the content clearly, right-click in the column header and click <b>Autosize column widths</b> on the shortcut menu. If the table is empty, this resizes the columns according to the column heading; if the table rows have content, the columns are resized to fit that content. The resized columns persist for the duration of your session.</p>
+                        <p>To resize individual columns manually, drag the vertical bar between the column headers.</p>
+                        <h5>Sorting rows</h5>
+                        <p>To sort the objects alphabetically by a column, click the column header. Click again to reverse the order. </p>
+                        <p class="continuation">Alternatively, right-click the heading, then click <b>Sort Ascending</b> or <b>Sort Descending</b> in the shortcut menu.</p>
+                        <h5>Grouping records</h5>
+                        <p>To group the records by a selected attribute, right-click anywhere in the heading, click <b>Group By</b> on the shortcut menu, then select the attribute you want to group the records by. To interrupt a group that is taking a long time, right-click a column header then click <b>Interrupt Sort/Group</b> on the shortcut menu.</p>
+                        <p>To collapse a section of the grouped list, click <img src="../../Icons/iconCollapse.png" />. To expand a section, click <img src="../../Icons/iconExpand.png" />.</p>
+                        <h5>Displaying different units</h5>
+                        <p>To change the units of length and area attributes, right-click anywhere in the heading, click <b>Format</b> on the shortcut menu, click <b>Length</b> or <b>Area</b>, then select the unit to use.</p>
+                        <h5>Filtering the list</h5>
+                        <p>You can filter the list according to the values of any of the attributes, and you can apply more than one filter if required.</p>
+                        <p>
+                            <img src="../../Resources/Snippets/snippet_pix/TableFiltering.png" />
+                        </p>
+                        <p>To filter the list, right-click in the relevant heading, then create a filter by entering a value.</p>
+                        <p>Filtered results are indicated by the filter icon <img src="../../Icons/icon-Filter.gif" class="icon" /><b>Filter</b> in the relevant column heading(s).</p>
+                        <p>To remove a filter, right-click in the column heading again and click  <img src="../../Icons/swift_close.gif" class="icon" />for the filter.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" style="width: 30%;" />
+                            <thead>
+                                <tr class="TableStyle-gev_BasicTable-Head-Header1">
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">Filter on ...</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">How to set the filter</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadD-Column1-Header1">Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>) containing specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the characters you want to filter on. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                        <p class="note-info">In the standard configuration, if you do not explicitly enter the asterisk (*) wildcard, which represents multiple characters, it is assumed at the start and end of the value you enter. Your own application may be configured differently, for example so that no leading wildcard is assumed.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">Dr</b> finds <i>Darwin <b class="bold-italic">Dr</b>ive</i> and <i><b class="bold-italic">Dr</b>ummer Street</i>.</p>
+                                        <p><b class="bold-italic">D?y</b> finds <i>Hoa<b class="bold-italic">dly</b> Road</i> and <i><b class="bold-italic">Dry</b> Drayton Road</i>.</p>
+                                        <p><b class="bold-italic">11</b> finds <b class="bold-italic">11</b>, <i>3<b class="bold-italic">11</b></i>, <i>4<b class="bold-italic">11</b>56</i>.</p>
+                                        <p><b class="bold-italic">2?</b> finds <b class="bold-italic">21</b>, <i><b class="bold-italic">23</b>4</i>, <i>1<b class="bold-italic">23</b>4</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>) <i>starting</i> with specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the characters you want to filter on, followed by the asterisk (<b>*</b>) wildcard. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">Dr*</b> finds <i><b class="bold-italic">Dr</b>ummer Street</i>, but not <i>Darwin Drive</i>.</p>
+                                        <p><b class="bold-italic">D?a*</b> finds <i><b class="bold-italic">Dra</b>yton Road</i> and <i><b class="bold-italic">Dia</b>mond Close</i>.</p>
+                                        <p><b class="bold-italic">11*</b> finds <b class="bold-italic">11</b>, <i><b class="bold-italic">11</b>2</i>, but not <i>311</i>.</p>
+                                        <p><b class="bold-italic">2?*</b> finds <b class="bold-italic">21</b>, <i><b class="bold-italic">23</b>4</i>, but not <i>1234</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Text values (like <i>Name</i>) or numeric values (like <i>Length</i> or <i>Area</i>)  <i>ending</i> with specified letters or numbers.</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Enter the asterisk wildcard, followed by the characters you want to filter on. The text is not case-sensitive.</p>
+                                        <p>You can also use the <b>?</b> wildcard to match a single character.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <p><b class="bold-italic">*ace</b> finds <i>York Terr<b class="bold-italic">ace</b></i> and <i>Granta Pl<b class="bold-italic">ace</b></i>.</p>
+                                        <p><b class="bold-italic">*a?e</b> finds <i>York Terr<b class="bold-italic">ace</b></i>, <i>King's Par<b class="bold-italic">ade</b></i>, <i>Mill L<b class="bold-italic">ane</b></i>, and so on.</p>
+                                        <p><b class="bold-italic">*11</b> finds <b class="bold-italic">11</b>, <i>3<b class="bold-italic">11</b></i>, but not <i>41156</i>.</p>
+                                        <p><b class="bold-italic">*2?</b> finds <b class="bold-italic">21</b>, <i>3<b class="bold-italic">24</b></i>, but not <i>1234</i>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Enumerated list values (like <i>Road Type</i>)</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Click <img src="../../Icons/buttonDropDownArrow.gif" /> and select the filter value from the dropdown list. </p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1"><b class="bold-italic">A-Road</b> finds all roads with <i>Road Type</i> value <i>A-Road</i>.</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">Geometries (like <i>Centreline</i>)</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <p>Click <img src="../../Icons/buttonDropDownArrow.gif" /> and select <i>Has a value</i> or <i>Has no value</i> from the  list.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1"><b class="bold-italic">Has a value</b> finds all objects where a <i>Centreline</i> geometry has been set.</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">Lengths, areas or other numeric values</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <p>Use the operators <b>&lt;</b> (less than), <b>&lt;=</b> (less than or equal to), <b>&gt;</b> (greater than), <b>&gt;=</b> (greater than or equal to), <b>&lt;&gt;</b> (not equal to).</p>
+                                        <p>You can also specify units other than those currently displayed.</p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">
+                                        <p><b class="bold-italic">&gt; 1km</b> finds roads where the Length is greater than <i>1km</i>.</p>
+                                        <p><b class="bold-italic">&lt;=1500m</b> finds roads where the Length is less than or equal to <i>1.5km</i>.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2>Explorer actions</h2>
+                        <p>You can:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonEditObject.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Edit an object: double-click an object record in the <b>Contents</b> pane.
+</p>
+                                    <p>Alternatively, select an object record then:</p>
+                                    <ul>
+                                        <li>Click <b>Edit Object</b><img src="../../Icons/buttonEditObject.gif" /></li>
+                                        <li>Right-click and click <b>Edit Object</b> on the shortcut menu</li>
+                                        <li>On the <b>Object</b> menu in the Explorer, click <b>Edit Object</b></li>
+                                        <li>Press <b>Ctrl+E</b></li>
+                                    </ul>
+                                    <p>To display the editor for an object collection, select an object collection in the <b>Folders</b> or <b>Contents</b> pane, then  click <b>Edit Object</b><img src="../../Icons/buttonEditObject.gif" /> or on the <b>Object</b> menu in the Explorer, click <b>Edit Object</b>.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonHighlight.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Highlight objects in the map: select one or more objects, then click <b>Highlight</b><img src="../../Icons/buttonHighlight.gif" />. 
+	</p>
+                                    <p>Alternatively:</p>
+                                    <ul>
+                                        <li>Right-click and click <b>Highlight</b> on the shortcut menu</li>
+                                        <li>On the <b>Object</b> menu in the Explorer, click <b>Highlight in Map</b></li>
+                                    </ul>
+                                    <p>Highlighting remains enabled, so if you make a new selection then those objects are highlighted. Click <b>Highlight</b><img src="../../Icons/buttonHighlight.gif" /> again to disable highlighting.</p>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1" data-mc-conditions="swPrimaryUser.swOfficeUserAll">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonInspect.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Inspect an object in the map: select an object in the Explorer, then click <b>Inspect</b><img src="../../Icons/buttonInspect.gif" />. 
+				<p>The map zooms to the object, which is highlighted, the object record is displayed in the editor. For an object with an internal, Object View displays the <i>Internals</i> context. </p></td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonSelectGeometry.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Select objects in the map: select an object record in the Explorer, then click <b>Select in Map</b><img src="../../Icons/buttonSelectGeometry.gif" />.
+	</p>
+                                    <p>Alternatively:</p>
+                                    <ul>
+                                        <li>Right-click and click <b>Select in Map</b> on the shortcut menu</li>
+                                        <li>On the <b>Object</b> menu in the Explorer, click <b>Select in Map</b></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonGoto.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Go to objects in the map: select an object or a collection, then click <b>Go To</b><img src="../../Icons/buttonGoto.gif" />. If the object has more than one context (see <a href="../WorkingWith/WindowsAndWorlds.htm">Maps and views</a>), select the context in which to display it from the <b>Select Context</b> dialog box. If you select more than one object, you can go to them only if they all have geometry in the map in the main view.
+	</p>
+                                    <p>Alternatively:</p>
+                                    <ul>
+                                        <li>Right-click and click <b>Go To</b> on the shortcut menu</li>
+                                        <li>On the <b>Object</b> menu in the Explorer, click <b>Go To</b></li>
+                                        <li>Press <b>Ctrl+G</b></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ToolbarObjDelete.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Delete one or more object records from the database: select one or more objects, then click <b>Delete Selected Objects</b><img src="../../Icons/ToolbarObjDelete.gif" />.
+	</p>
+                                    <p>Alternatively:</p>
+                                    <ul>
+                                        <li>Right-click and click <b>Delete Selected Objects</b> on the shortcut menu</li>
+                                        <li>On the <b>Edit</b> menu in the Explorer, click <b>Delete Selected Objects</b></li>
+                                        <li>Press <b>Delete</b></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/buttonCopyToScrapbook.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                    <p>Copy objects to the scrapbook Current Set <img src="../../Icons/icon-scrapbook-current.gif" />: select one or more objects or an object collection, then click <b>Copy to Scrapbook</b><img src="../../Icons/buttonCopyToScrapbook.gif" />—see <a href="../Scrapbook/Scrapbook.htm">Using the scrapbook</a>.
+	</p>
+                                    <p>Alternatively:</p>
+                                    <ul>
+                                        <li>Right-click then click <b>Copy to Scrapbook</b> on the shortcut menu</li>
+                                        <li>On the <b>Edit</b> menu in the Explorer, click <b>Copy to Scrapbook</b></li>
+                                        <li>Press <b>Ctrl+Shift+C</b></li>
+                                        <li>Make a single selection in the <b>Folders</b> pane, then drag those object collections to the scrapbook Current Set <img src="../../Icons/icon-scrapbook-current.gif" /> or Saved Sets <img src="../../Icons/icon-scrapbook-saved.gif" /></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr valign="top" class="TableStyle-gev_BasicTable-Body-Body1">
+                                <td width="30" class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                    <img src="../../Icons/ToolbarExplorerExportToWord.gif" />
+                                    <img src="../../Icons/ToolbarExplorerExportToExcel.gif" />
+                                    <img src="../../Icons/ToolbarExplorerExportToAccess.gif" />
+                                    <img src="../../Icons/ToolbarExplorerExportToXML.gif" />
+                                </td>
+                                <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">Export the selected data: select the data then click <b>Export to Microsoft Word</b>, <b>Export to Microsoft Excel</b>, <b>Export to Microsoft Access 2000/2002</b> or <b>Export to XML</b>—see <a href="#Export">Exporting data</a>.
+</td>
+                            </tr>
+                        </table>
+                        <p>To copy text to the Clipboard, select data in the <b>Folders</b> or <b>Contents</b> pane, then press <b>Ctrl+C</b>. You can then copy the text to the application of your choice.</p>
+                        <h2>Navigation</h2>
+                        <p>The Explorer Navigation toolbar provides actions to change or refresh the result set in the Contents pane, or to stop the current operation.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Icon" data-mc-pattern="5" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="../../Icons/buttonPrevious.gif" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Previous</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1" style="text-align: left;vertical-align: middle;padding-left: 8px;padding-right: 8px;padding-top: 6px;padding-bottom: 8px;border-left-width: 0;border-right-width: 0;border-top-width: 0;">
+                                        <p>Display the previous result set in the Contents pane.</p>
+                                        <p>Alternatively, on the <b>View</b> menu in the Explorer, click <b>Go To</b> then click <b>Previous</b>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="../../Icons/buttonNext.gif" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Next</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1" style="text-align: left;vertical-align: middle;padding-left: 8px;padding-right: 8px;padding-top: 6px;padding-bottom: 8px;border-left-width: 0;border-right-width: 0;border-top-width: 0;">
+                                        <p>Display the next set of results in the Contents pane.</p>
+                                        <p>Alternatively, on the <b>View</b> menu in the Explorer, click <b>Go To</b> then click <b>Next</b>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="../../Icons/ExplorerGoToParentbutton.gif" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Up One Level</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1" style="text-align: left;vertical-align: middle;padding-left: 8px;padding-right: 8px;padding-top: 6px;padding-bottom: 8px;border-left-width: 0;border-right-width: 0;border-top-width: 0;">
+                                        <p>Go up one level (to the parent).</p>
+                                        <p>Alternatively, on the <b>View</b> menu in the Explorer, click <b>Go To</b> then click <b>Up One Level</b>.</p>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Icon-Body1">
+                                        <img src="../../Icons/ToolbarRefreshRefresh.gif" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1"><b>Refresh</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1" style="text-align: left;vertical-align: middle;padding-left: 8px;padding-right: 8px;padding-top: 6px;padding-bottom: 8px;border-left-width: 0;border-right-width: 0;border-top-width: 0;">
+                                        <p>Refresh the Contents pane.</p>
+                                        <p>Alternatively:</p>
+                                        <ul>
+                                            <li>On the <b>View</b> menu in the Explorer, click <b>Refresh</b></li>
+                                            <li>Press <b>Ctrl+R</b></li>
+                                            <li>Press <b>F5</b></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Icon-Body1">
+                                        <img src="../../Icons/buttonInterrupt.gif" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1"><b>Stop the current operation</b>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1" style="text-align: left;vertical-align: middle;padding-left: 8px;padding-right: 8px;padding-top: 6px;padding-bottom: 8px;border-left-width: 0;border-right-width: 0;border-top-width: 0;">Stop the Explorer's current operation, such as a search or results export.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2 data-mc-conditions="swPrimaryUser.sweoUser"><a name="Export"></a>Exporting data</h2>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">You can export data to Microsoft Word, Microsoft Excel, Microsoft Access 2000/2002, XML or CSV (comma-separated values).</p>
+                        <ol data-mc-conditions="swPrimaryUser.sweoUser">
+                            <li value="1">Select the data that you want to export in the <b>Folders</b> or <b>Contents</b> panes.</li>
+                            <li value="2">Click <a targets="exporting" href="javascript:void(0)" class="MCToggler MCTogglerHead MCTogglerHotSpot MCToggler_Open toggler MCTogglerHotSpot_ MCHotSpotImage" data-mc-targets="exporting"><img class="MCToggler_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />the appropriate Export button</a> on the toolbar:</li>
+                            <div style="display: none;" data-mc-target-name="exporting">
+                                <div class="exp_toggler">Alternatively, on the <b>File</b> menu in the Explorer, click <b>Export</b> then click <b>Microsoft Word</b>, <b>Microsoft Excel</b>, <b>Microsoft Access 2000/2002</b>, <b>XML</b> or <b>CSV</b>.</div>
+                            </div>
+                            <ul>
+                                <li class="continuation">
+                                    <img src="../../Icons/ToolbarExplorerExportToWord.gif" /><b>Export to Microsoft Word</b>: a Word document is created on your desktop to contain the data, or you are prompted to create a file for the data.</li>
+                                <li class="continuation">
+                                    <img src="../../Icons/ToolbarExplorerExportToExcel.gif" /><b>Export to Microsoft Excel</b>: an Excel spreadsheet is created on your desktop to contain the data, or you are prompted to create a file for the data.</li>
+                                <li class="continuation">
+                                    <img src="../../Icons/ToolbarExplorerExportToAccess.gif" /><b>Export to Microsoft Access 2000/2002</b>: create or select an Access database to contain the data.</li>
+                                <li class="continuation">
+                                    <img src="../../Icons/ToolbarExplorerExportToXML.gif" /><b>Export to XML</b>: create or select an XML file to contain the data.</li>
+                                <li class="continuation">
+                                    <img src="../../Icons/buttonExplorerExportToCSV.gif" /><b>Export to CSV</b>: create or select a CSV file to contain the data.</li>
+                            </ul>
+                        </ol>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">To interrupt the export operation, on the Explorer Navigation toolbar, click<b> Stop the current operation</b><img src="../../Icons/buttonInterrupt.gif" />. The external application shows any records exported before the interruption.</p>
+                        <h2 data-mc-conditions="swPrimaryUser.sweoUser"><a name="FindFromFile"></a>Loading previously-exported records</h2>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">You can find and retrieve records from CSV or XML files from previous exports. This doesn't create new records: it simply queries the database for those records and displays them in Explorer.</p>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">To import the records:</p>
+                        <ol data-mc-conditions="swPrimaryUser.sweoUser">
+                            <li value="1">On the Explorer <b>File</b> menu, point to <b>Find records from file</b>, then click <b>XML</b> or <b>CSV</b> as appropriate.</li>
+                            <li class="continuation">Alternatively, right-click in the Explorer then use the shortcut menu.</li>
+                            <li value="2">Locate the file you want to use, then click <b>Open</b>.</li>
+                        </ol>
+                        <p data-mc-conditions="swPrimaryUser.sweoUser">The records are listed in the <b>Found records from file</b> folder.</p>
+                        <div data-mc-conditions="swPrimaryUser.sweoUser">
+                            <img src="images/ExplorerRecordsFromFile.gif" />
+                        </div>
+                        <h2><a name="Statusbar"></a>Status bar</h2>
+                        <p>The status bar in the Smallworld Explorer displays:</p>
+                        <ul>
+                            <li>Information about the current selection, and, if appropriate, the number of object records it contains.</li>
+                            <li>Number of records: if a number of records (or objects) are selected in the <b>Contents</b> pane, the number selected is shown. If an object collection is selected, the number of records in the collection is shown if the Explorer can quickly determine the size of the object collection.</li>
+                            <li class="continuation">Alternatively, check the <b>Properties</b>:</li>
+                            <ul>
+                                <li>Right-click the selection, then click <b>Properties</b> on the shortcut menu</li>
+                                <li>On the <b>File</b> menu in the Explorer, click <b>Properties</b></li>
+                            </ul>
+                            <li>Progress bar: this indicates the progress of an operation, for example exporting records. </li>
+                        </ul>
+                        <h2>Interrupting Explorer operations</h2>
+                        <p>As well as searches initiated directly from the Explorer, a number of other tools, such as the object editor Browse action, queries and traces, initiate Explorer operations. Some  Explorer operations can take a long time if you have a very large number of records in the database. If the Explorer is already busy when you try to start another operation, the Explorer is activated and a prompt is displayed:</p>
+                        <ul>
+                            <li>Click <b>Stop</b> if you want to end the original Explorer operation; the new operation proceeds instead.</li>
+                            <li>Click <b>Continue</b> if you want to allow the original Explorer operation to proceed. You could then initiate another operation when the first one has completed.</li>
+                            <li class="note-tip">If you have chosen to let the original Explorer operation proceed, and you then decide that you do want to stop that operation, click <b>Stop current operation</b> <img src="../../Icons/buttonInterrupt.gif" /> on the Explorer toolbar.</li>
+                        </ul>
+                        <div class="note-info">
+                            <p>There are some cases where you can't interrupt the Explorer:</p>
+                            <ul>
+                                <li>Selecting all records. (If this will take a long time, you will see a warning - see <a href="#Large" class="MCXref xref">Large result sets</a> above.
+)</li>
+                                <li>Scrolling through the Contents and the next batch of records is retrieved.</li>
+                                <li>Sorting a column.	</li>
+                                <li>Copying results to the Scrapbook.			
+				</li>
+                            </ul>
+                        </div>
+                        <h2>Displaying another Explorer</h2>
+                        <p>To open another Smallworld Explorer, on the Explorer <b>File</b> menu, click <b>New Explorer</b>. (Alternatively, right-click in the Explorer <b>Folders</b> pane, then click <b>New Explorer</b> on the shortcut menu.)</p>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

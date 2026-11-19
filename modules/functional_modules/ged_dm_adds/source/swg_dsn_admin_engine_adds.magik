@@ -1,0 +1,106 @@
+#% text_encoding = iso8859_1
+_package sw 
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from :
+
+# New GED EO & Land Objects.   Note:  Starting table code from 4000
+# 
+#
+_block 	
+	
+	swg_dsn_admin_engine.define_table_code(4000,:gp_current_transformer)
+	swg_dsn_admin_engine.define_table_code(4001,:gp_potential_transformer)
+	swg_dsn_admin_engine.define_table_code(4002,:gp_other_assets)
+	swg_dsn_admin_engine.define_table_code(4003,:division_boundary)
+	swg_dsn_admin_engine.define_table_code(4004,:map_grid)
+	swg_dsn_admin_engine.define_table_code(4005,:town_boundary)
+	swg_dsn_admin_engine.define_table_code(4006,:footpath)
+	swg_dsn_admin_engine.define_table_code(4007,:forest)
+	swg_dsn_admin_engine.define_table_code(4008,:agricultural)
+	swg_dsn_admin_engine.define_table_code(4009,:road_centreline)
+	swg_dsn_admin_engine.define_table_code(4010,:water_bodies)
+	swg_dsn_admin_engine.define_table_code(4011,:sub_division_boundary)
+	swg_dsn_admin_engine.define_table_code(4012,:road_edge)
+	swg_dsn_admin_engine.define_table_code(4013,:rails)
+	swg_dsn_admin_engine.define_table_code(4014,:non_built_up)
+	swg_dsn_admin_engine.define_table_code(4015,:beach)
+	swg_dsn_admin_engine.define_table_code(4016,:state_boundary)
+	swg_dsn_admin_engine.define_table_code(4017,:circle_boundary)
+	swg_dsn_admin_engine.define_table_code(4018,:road_annotation)
+	swg_dsn_admin_engine.define_table_code(4019,:transportation_facilities)
+	swg_dsn_admin_engine.define_table_code(4020,:flyover)
+	swg_dsn_admin_engine.define_table_code(4021,:rail_annotation)
+	swg_dsn_admin_engine.define_table_code(4022,:building)
+	swg_dsn_admin_engine.define_table_code(4023,:built_up)
+	swg_dsn_admin_engine.define_table_code(4024,:green_area)
+	swg_dsn_admin_engine.define_table_code(4025,:ged_property)
+	swg_dsn_admin_engine.define_table_code(4026,:landmark)
+
+_endblock
+$
+
+_pragma(classify_level=restricted, topic={swg,swg_design,dsn_admin})
+_method swg_dsn_admin_engine.ged!pre_merge_checkpoint_exists?
+	## 
+	## Checks if there is a checkpoint named {pre_merge} (very
+	## recent only) for the scheme associated datasets
+
+	
+	_local l_cur_sch
+	_local  l_checkpoint_present? << _false
+	
+	_if (l_cur_sch << _self.active_scheme)_is _unset _then _return l_checkpoint_present? _endif
+	
+	_local l_ds_list << l_cur_sch.datasets
+	
+	_for a_ds _over l_ds_list.fast_elements()
+	_loop
+
+		_if (a_ds.has_checkpoint?("{pre_merge}") _andif  a_ds.has_checkpoint?("{post_merge}") )
+		_then
+			l_checkpoint_present? << _false
+		_elif a_ds.has_checkpoint?("{pre_merge}") _orif
+		      a_ds.has_checkpoint?("{post_merge}")
+		_then
+			l_checkpoint_present? << _true
+			_leave 
+		_endif 
+	_endloop
+
+	_return l_checkpoint_present?
+_endmethod
+$
+
+## Customization to check any premerge check points present in
+## the design alternative before merge operation starts, Warn
+## and close the design
+
+condition.define_condition(:pre_merge_checkpoint_present,
+	:user_error,
+	{},
+	write_string("Design can't be proceeded for further action!",%newline,"  Please Contact Your System Administrator.")
+	  )
+$
+

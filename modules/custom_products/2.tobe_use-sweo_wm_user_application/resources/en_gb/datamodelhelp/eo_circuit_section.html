@@ -1,0 +1,847 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="data\detail_table_styles.css" />
+	<style type="text/css">
+	table.outer {
+		width: 250;
+		font-size: 12px;
+		}
+	table.inner {
+		font-size: 12px;
+		}
+	</style>
+</head>
+<body>
+<header style='width:101%; background:black; height:80px; position:relative; top:-8px; left:-8px'><div style='padding-top:20px; padding-left:20px;'><span id='logo' style='background:url("data\\GE_white_monogram.png"); display:table-cell; height:45px; width:45px; background-size: 45px 45px; vertical-align:middle; top:25px'></span><span id='documentTitle' style='color:white; font-size:24; position:relative; left:55px; top:-35px'>Datamodel Documentation</span></div></header>
+<a href="my_datamodel_documentation.html">[...show entire data-model]</a>
+<p>
+<table><tr>
+<td>
+
+<h1>Circuit Section</h1>
+
+<h2> Table Definition </h2>
+<table type="collection_dd" class="outer">
+	<tr><th> What </th> <th> Value </th> </tr>
+
+
+
+	<tr><td> External Name </td> <td>Circuit Section</td> </tr>
+	<tr><td> Internal Name </td> <td>eo_circuit_section</td> </tr>
+	<tr><td> Record Exemplar </td> <td>a eo_circuit_section</td> </tr>
+	<tr><td> Collection Exemplar </td> <td>unset</td> </tr>
+</table>
+<h2> Visible fields </h2>In Editor display sequence.
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_phys_field" > <td> Number </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_number">
+Type: eo_number <br/>
+</a>
+Physical Type: :ds_char16canon(40) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 40<br/>
+Internal Name: number<br/>
+ </td>
+	<td>An identifier, unique or otherwise (but usually not the Asset ID) by which this asset placed at this location is known</td> </tr>
+	<tr class="dd_phys_field" > <td> Name </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_name">
+Type: eo_name <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: name<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Alias </td>
+ <td>
+<a href="my_datamodel_documentation.html#eo_name">
+Type: eo_name <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: alias<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Circuit Section ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#unset">
+Type: unset <br/>
+</a>
+Physical Type: :ds_char16canon(64) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: <br/>
+Editor: unset<br/>
+Print Width: 64<br/>
+Internal Name: circuit_section_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="font-weight:bold;" > <td> 
+<a href="eo_circuit.html">
+Parent Circuit
+</a>
+</td> <td>
+<a href="eo_circuit.html#circuit_id">
+Join Aspect: circuit_id<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_circuit.html">
+Circuit
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(eo_circuit.eo_circuit_sections)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: parent_circuit<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Section Type </td>
+ <td>
+<a href="eo_circuit_section_type.html">
+Enumerator: eo_circuit_section_type<br/>
+</a>
+Mandatory? True<br/>
+Default Value: Isolatable Section<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 40<br/>
+Internal Name: section_type<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field" > <td> Date Last Updated </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_date">
+Type: ds_date <br/>
+</a>
+Physical Type: :ds_date(1) <br/>
+Mandatory? False<br/>
+Default Value: unset<br/>
+Unset Value: 01/01/1800<br/>
+Editor: unset<br/>
+Print Width: 19<br/>
+Internal Name: date_last_updated<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field"style="background-color:Plum;" > <td> 
+Remarks
+</td> <td>
+Join Aspect: join_aspect_description()<br/>
+Join Type: text<br/>
+Result Table(s): 
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: sub<br/>
+Reverse Field: unset<br/>
+Editor: unset<br/>
+Print Width: 500<br/>
+Internal Name: remarks<br/>
+ </td>
+	<td>Descriptive text, added for any purpose that the utility requires. Can be displayed on the map via Remarks Annotation</td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit_section_annotation.html">
+Annotations
+</a>
+</td> <td>
+<a href="eo_circuit_section_annotation.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_circuit_section_annotation.html">
+Circuit Section Annotation
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(eo_circuit_section_annotation.circuit_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: annotations<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit_section_extent.html">
+Extents
+</a>
+</td> <td>
+<a href="eo_circuit_section_extent.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="eo_circuit_section_extent.html">
+Circuit Section Extent
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(eo_circuit_section_extent.circuit_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: extents<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_composite_switch.html">
+Equipment
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_composite_switch.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_composite_switch.html">
+Composite Switch
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_comms_device.html">
+Comms Device
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4931)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_composite_switch.circuit_and_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: equipment<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="ed_cross_arm.html">
+Structures
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="ed_cross_arm.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="ed_cross_arm.html">
+Distribution Crossarm
+</a>
+,
+<a href="ed_pedestal.html">
+Pedestal
+</a>
+,
+<a href="ed_pit.html">
+Pit
+</a>
+,
+<a href="ed_pullbox.html">
+Pullbox
+</a>
+,
+<a href="ed_riser.html">
+Riser
+</a>
+,
+<a href="ed_switchgear.html">
+Switchgear
+</a>
+,
+<a href="ed_trench.html">
+Simple Trench
+</a>
+,
+<a href="ed_vault.html">
+Vault
+</a>
+,
+<a href="et_pole.html">
+Transmission Pole
+</a>
+,
+<a href="et_structure.html">
+Structure
+</a>
+,
+<a href="et_tower.html">
+Tower
+</a>
+,
+<a href="ed_cabinet.html">
+Cabinet
+</a>
+,
+<a href="ed_conduit.html">
+Simple Conduit
+</a>
+,
+<a href="ed_customer_station.html">
+Customer Station
+</a>
+,
+<a href="ed_decorative_pole.html">
+Decorative Pole
+</a>
+,
+<a href="ed_duct.html">
+Simple Duct
+</a>
+,
+<a href="ed_guy.html">
+Guy
+</a>
+,
+<a href="ed_handhole.html">
+Handhole
+</a>
+,
+<a href="ed_insulator.html">
+Insulator
+</a>
+,
+<a href="ed_junction.html">
+Junction
+</a>
+,
+<a href="ed_manhole.html">
+Manhole
+</a>
+,
+<a href="ed_pad.html">
+Pad
+</a>
+,
+<a href="ed_pole.html">
+Pole
+</a>
+,
+<a href="et_counterpoise.html">
+Counterpoise
+</a>
+,
+<a href="et_crossarm.html">
+Transmission Crossarm
+</a>
+,
+<a href="et_crossing.html">
+Crossing
+</a>
+,
+<a href="et_foundation.html">
+Foundation
+</a>
+,
+<a href="et_guy.html">
+Transmission Guy
+</a>
+,
+<a href="et_insulator.html">
+Transmission Insulator
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero6866)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(ed_cross_arm.circuit_and_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: structures<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_cable_segment_inst.html">
+Line Segments
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_cable_segment_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4933)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_cable_segment_inst.circuit_and_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: line_segments<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_cable_segment_inst.html">
+Boundary Assets
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_cable_segment_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_composite_switch.html">
+Composite Switch
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4929)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_cable_segment_inst.circuit_and_section_boundary)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: boundary_assets<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_circuit_source.html">
+Circuit Sources
+</a>
+</td> <td>
+<a href="eo_circuit_source.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_circuit_source.html">
+Circuit Source
+</a>
+<br/>
+Intermediate Table: dd_table(int!eo_circuit_se_eo_circuit_so)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_circuit_source.circuit_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: circuit_sources<br/>
+ </td>
+	<td></td> </tr>
+</table>
+<h2> Non Visible fields </h2>
+<table type="field_dd" class="table_fields">
+	<tr><th> Name </th> <th> Info </th> <th> Description </th> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="eo_cable_segment_inst.html">
+Asset Feed
+</a>
+<br/> (Heterogeneous Join)
+</td> <td>
+<a href="eo_cable_segment_inst.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="eo_cable_segment_inst.html">
+Cable Segment
+</a>
+,
+<a href="eo_composite_switch.html">
+Composite Switch
+</a>
+,
+<a href="eo_connector_point_inst.html">
+Connector Point Installation
+</a>
+,
+<a href="eo_connector_segment_inst.html">
+Connector Segment Installation
+</a>
+,
+<a href="eo_energy_consumer.html">
+Energy Consumer
+</a>
+,
+<a href="eo_energy_source.html">
+Energy Source
+</a>
+,
+<a href="eo_isolating_eqpt_inst.html">
+Isolating Equipment Installation
+</a>
+,
+<a href="eo_light.html">
+Light
+</a>
+,
+<a href="eo_meter.html">
+Meter
+</a>
+,
+<a href="eo_power_xfrmr_inst.html">
+Power Transformer Installation
+</a>
+,
+<a href="eo_protective_eqpt_inst.html">
+Protective Equipment Installation
+</a>
+,
+<a href="eo_regulating_eqpt_inst.html">
+Regulating Equipment Installation
+</a>
+,
+<a href="eo_wire_segment_inst.html">
+Wire Segment
+</a>
+,
+<a href="eo_3w_power_xfrmr_inst.html">
+3-Winding Transformer Installation
+</a>
+,
+<a href="eo_energy_storage_inst.html">
+Energy Storage Installation
+</a>
+,
+<a href="eo_service_point.html">
+Service Point
+</a>
+,
+<a href="eo_measuring_eqpt_inst.html">
+Measuring Equipment Installation
+</a>
+<br/>
+Intermediate Table: dd_table(int!hetero4927)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(eo_cable_segment_inst.feeding_section)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: asset_feed<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> Internal Circuit ID </td>
+ <td>
+<a href="my_datamodel_documentation.html#sys_id">
+Type: sys_id <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: unset<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: circuit_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4927.html">
+asset_feed!int
+</a>
+</td> <td>
+<a href="int!hetero4927.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4927.html">
+int!hetero4927
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4927.child)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: asset_feed!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4929.html">
+boundary_assets!int
+</a>
+</td> <td>
+<a href="int!hetero4929.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4929.html">
+int!hetero4929
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4929.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: boundary_assets!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!eo_circuit_se_eo_circuit_so.html">
+dd!join6108
+</a>
+</td> <td>
+<a href="int!eo_circuit_se_eo_circuit_so.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!eo_circuit_se_eo_circuit_so.html">
+int!eo_circuit_se_eo_circuit_so
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: none<br/>
+Reverse Field: dd_join_field(int!eo_circuit_se_eo_circuit_so.dd!join6108!rev)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: dd!join6108<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4931.html">
+equipment!int
+</a>
+</td> <td>
+<a href="int!hetero4931.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4931.html">
+int!hetero4931
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4931.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: equipment!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="swif!info_flag.html">
+int!info_flags
+</a>
+</td> <td>
+<a href="swif!info_flag.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: db_set_join<br/>
+Result Table(s): 
+<a href="swif!info_flag.html">
+Information Flag
+</a>
+<br/>
+Intermediate Table: dd_table(swif!info_flag_to_object1)<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(swif!info_flag.int!objects)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: int!info_flags<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero4933.html">
+line_segments!int
+</a>
+</td> <td>
+<a href="int!hetero4933.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero4933.html">
+int!hetero4933
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero4933.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: line_segments!int<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_phys_field"style="font-weight:bold;" > <td> remarks_id </td>
+ <td>
+<a href="my_datamodel_documentation.html#ds_uint">
+Type: ds_uint <br/>
+</a>
+Physical Type: :ds_uint(1) <br/>
+Mandatory? True<br/>
+Default Value: 0<br/>
+Unset Value: unset<br/>
+Editor: unset<br/>
+Print Width: 10<br/>
+Internal Name: remarks_id<br/>
+ </td>
+	<td></td> </tr>
+	<tr class="dd_join_field" > <td> 
+<a href="int!hetero6866.html">
+structures!int
+</a>
+</td> <td>
+<a href="int!hetero6866.html#join_aspect_description()">
+Join Aspect: join_aspect_description()<br/>
+</a>
+Join Type: follow<br/>
+Result Table(s): 
+<a href="int!hetero6866.html">
+int!hetero6866
+</a>
+<br/>
+Intermediate Table: unset<br/>
+Structure Type: unset<br/>
+Reverse Field: dd_join_field(int!hetero6866.parent)<br/>
+Editor: unset<br/>
+Print Width: 20<br/>
+Internal Name: structures!int<br/>
+ </td>
+	<td></td> </tr>
+
+</table>
+
+
+<br/>
+<h2> Legend </h2>
+<br/>
+<table class="outer">
+    <tr><td  class="dd_phys_field"> Physical Field </td></tr>
+    <tr><td  class=dd_geom_field> Geometry Field </td></tr>
+    <tr><td  class=dd_join_field> Join Field </td></tr>
+    <tr><td  class=dd_derived_field> Logical Field </td></tr>
+    <tr><td  style="font-weight:bold;"> Mandatory Field </td></tr>
+</table>
+</td>
+<td>
+</td>
+</tr></table>
+</body>
+</html>

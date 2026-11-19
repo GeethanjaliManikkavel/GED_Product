@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="[%=Electric.electric_short%] basics" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>Using Microsoft Bing Maps or Azure Maps</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/gev_BasicTable.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link href="../../Resources/TableStyles/SimpleNoBorder.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>Using Microsoft Bing Maps or Azure Maps</h1>
+                        <p>If configured in your application, you can display Microsoft Bing Maps or Azure Maps as background data to your company's own data.</p>
+                        <p>Whether Bing Maps or Azure Maps is available to you depends on the configuration set by your Smallworld administrator. You can identify the active service by the icon displayed in the menu bar:</p>
+                        <ul>
+                            <li>
+                                <img src="../../Icons/buttonBingMaps_20x20.png" class="icon" style="width: 20;height: 20;" /> Bing Maps</li>
+                            <li>
+                                <img src="../../Icons/buttonAzureMaps_20x20.png" class="icon" style="width: 20;height: 20;" /> Azure Maps</li>
+                        </ul>
+                        <p>The operation of Bing Maps and Azure Maps is similar; however, there may be differences in terms of display and language.</p>
+                        <p>To show or hide the Bing Maps or Azure Maps background data, click the respective icon.</p>
+                        <p>
+                            <img src="images/BingMapsBackground.png" />
+                        </p>
+                        <h2>Changing the background map</h2>
+                        <p>You can choose different types of Bing Maps or Azure Maps data to display in the background. To select the type of background data to display, click the <b>Options</b> icon <img src="images/OptionsButton_19x20.png" class="icon" style="width: 19;height: 20;" /> and then choose from the list of map types.</p>
+                        <p>If you want to clear the background map, select <span class="ui-element">(No Background Map)</span>.</p>
+                        <h5>Bing Maps map types</h5>
+                        <p>
+                            <img src="images/ChooseMapOption.png" />
+                        </p>
+                        <p>Examples of map display:</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Subsection_Header" data-mc-pattern="4">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Satellite</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Satellite and Road</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Subsection_Header">Satellite, road and traffic</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/Road.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/Satellite.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/RoadAndSatellite.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <img src="images/SatelliteRoadAndTraffic.png" />
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Subsection_Header" data-mc-pattern="4">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road dark</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road light</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road grayscale</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Subsection_Header">Road background</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/RoadDark.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/RoadLight.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Body1">
+                                        <img src="images/RoadGrayscale.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Body1">
+                                        <img src="images/RoadBackground.png" />
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Subsection_Header" data-mc-pattern="4">
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road foreground</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road and traffic</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyE-Column1-Subsection_Header">Road and buildings</td>
+                                    <td class="TableStyle-gev_BasicTable-BodyD-Column1-Subsection_Header">&#160;</td>
+                                </tr>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <img src="images/RoadForeground.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <img src="images/RoadAndTraffic.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <img src="images/RoadAndBuildings.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">&#160;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h5>Azure Maps map types</h5>
+                        <p>
+                            <img src="images/ChooseMapOption_Azure.png" />
+                        </p>
+                        <h2>Map&#160;intensity</h2>
+                        <p>To improve the legibility of your data when displayed over the background map, you can reduce the map intensity. The map is initially displayed at full intensity (100%), but you can select a lower intensity value from the <span class="ui-element">Map intensity</span> list as required.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/gev_BasicTable.css');" class="TableStyle-gev_BasicTable" cellspacing="0">
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <col class="TableStyle-gev_BasicTable-Column-Column1" />
+                            <thead>
+                                <tr class="TableStyle-gev_BasicTable-Head-Header1">
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">&#160;</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">100%</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadE-Column1-Header1">70%</th>
+                                    <th class="TableStyle-gev_BasicTable-HeadD-Column1-Header1">30%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="TableStyle-gev_BasicTable-Body-Body1">
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <p>
+                                            <img src="images/MapIntensity.png" />
+                                        </p>
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <img src="images/Intensity100.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyB-Column1-Body1">
+                                        <img src="images/Intensity70.png" />
+                                    </td>
+                                    <td class="TableStyle-gev_BasicTable-BodyA-Column1-Body1">
+                                        <img src="images/Intensity30.png" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h2>Address search</h2>
+                        <p>You can search for an address and then centre the map on that location.</p>
+                        <p>
+                            <img src="images/AddressSearch1.png" />
+                        </p>
+                        <p>Type the address you're looking for in the search field, then press <span class="ui-element">Enter</span>.</p>
+                        <ul>
+                            <li>If there is only one address that meets your search criteria, the map is immediately centred on that location.</li>
+                            <li>If there a number of possible matches, you can view the addresses in a drop-down list. Select an address from the list to centre the map on that location.</li>
+                            <li class="continuation">
+                                <img src="images/AddressSearch2.png" />
+                            </li>
+                        </ul>
+                        <p>By default, the addresses are sorted depending on their proximity. The sorting criteria are configurable, so for example in your application, the addresses may be sorted in alphanumerical order instead.</p>
+                        <h5>Searching with coordinates</h5>
+                        <p>If you know the geographical coordinates of the address you are looking for, you can also use them for the search. To do this, enter the latitude and longitude, separated by comma or a blank space, for example:</p>
+                        <p><i>52.244015,0.108288</i>
+                        </p>
+                        <p>Make sure that you:</p>
+                        <ul>
+                            <li>Enter latitude first, then longitude.</li>
+                            <li>Use a period (dot) as the decimal separator.</li>
+                        </ul>
+                        <h2>Using Bing Streetside</h2>
+                        <p>If configured in your application, Bing Streetside data is displayed in the <span class="ui-element">Streetside</span> tab.</p>
+                        <p>
+                            <img src="images/Streetside.png" />
+                        </p>
+                        <p>Initially, Streetside displays an image from the current centre of the view, or, if no Bing Maps data is currently displayed, a default view is displayed.</p>
+                        <p>You can use the standard Streetside actions in this view:</p>
+                        <ul>
+                            <li>Use the arrows to move around.</li>
+                            <li>Hold the left mouse button and drag to rotate the picture.</li>
+                            <li>Click the compass to align the image to the north.</li>
+                            <li>Zoom in or out using the '+' and '-' buttons.</li>
+                        </ul>
+                        <p>In addition, the Streetside tab toolbar provides actions to interact with the main view. You can either set the Streetside view from a position you mark in the map, or if you have moved around in Streetside, you can pan the main view to your latest Streetside location.</p>
+                        <table style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleNoBorder.css');" class="TableStyle-SimpleNoBorder" cellspacing="0">
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <col class="TableStyle-SimpleNoBorder-Column-Column1" />
+                            <tbody>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyE-Column1-Body1">
+                                        <img src="../../Icons/buttonBingPanToTrail_20x20.png" class="icon" style="width: 20;height: 20;" />
+                                    </td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyD-Column1-Body1">
+                                        <p><span class="ui-element">Set Streetside view to current trail point</span>
+                                        </p>
+                                        <p>Place a trail point in the map and then click <img src="../../Icons/buttonBingPanToTrail_20x20.png" class="icon" style="width: 20;height: 20;" /> to display the Streetside view for that location. While this is active, Streetside is updated as you place new trail points.</p>
+                                        <p>If you place the trail point at a location for which there is no Bing Maps data:</p>
+                                        <ul>
+                                            <li>If the trail point is less than 50m from the nearest Bing Maps location, the nearest Streetside image is displayed. (This tolerance may be set to a different distance in your own application.)</li>
+                                            <li>If there is no Bing Maps data within range of the trail point, the Streetside image is not updated and an error message is displayed.</li>
+                                            <li class="continuation">
+                                                <img src="images/BingNoDataError.png" />
+                                            </li>
+                                            <li class="continuation">The error automatically disappears after 5 seconds, or you can close it yourself.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="TableStyle-SimpleNoBorder-Body-Body1">
+                                    <td class="TableStyle-SimpleNoBorder-BodyB-Column1-Body1">
+                                        <img src="../../Icons/buttonBingPanToStreetside.png" class="icon" />
+                                    </td>
+                                    <td class="TableStyle-SimpleNoBorder-BodyA-Column1-Body1">
+                                        <p><span class="ui-element">Centre Map on Streetside location</span>
+                                        </p>
+                                        <p>You can use this action to pan the map in the main view to the location currently shown in Streetside.</p>
+                                        <p>The map is centred on the new location. A new trail point is created at the Streetside location or, if you already have a trail, the current point is moved to the Streetside location.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

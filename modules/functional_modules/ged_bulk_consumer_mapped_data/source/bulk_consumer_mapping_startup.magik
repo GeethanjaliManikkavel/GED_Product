@@ -1,0 +1,21 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_block
+	write("============================Started==============================", %newline)
+	# insert all consumer mapped records in to the GIS table 
+	_local  bcm << bulk_consumer_mapping.new()
+	bcm.insert_mapped_consumer_data()
+	bcm.updated_service_records_data()
+	bcm.insert_ckp()
+	write(%newline, "============================Ended==============================")
+	_thisthread.sleep(5000)
+	system.quit()
+_endblock

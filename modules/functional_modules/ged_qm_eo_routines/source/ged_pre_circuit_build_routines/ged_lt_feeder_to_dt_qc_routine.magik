@@ -1,0 +1,139 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : ged_lt_feeder_to_dt_qc_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Performs a QC check to ensure LT feeders are upstream-connected to a distribution transformer and flags errors if not.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+##
+##  Routine to Run the upstream Trace from LT feeder and checks
+## is Feeder connected to DT. If  not flags unconnected feeders.
+##
+def_slotted_exemplar(:ged_lt_feeder_to_dt_qc_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_lt_feeder_to_dt_qc_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_lt_feeder_to_dt_qc_routine.can_run_on?( a_record)
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	_local can_run_on? << _false
+	_local l_name << a_record.source_collection.name
+	
+
+	#Check Record is a Circuit object
+	_if l_name = :eo_cable_segment_inst _orif
+	    l_name = :eo_wire_segment_inst 
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_lt_feeder_to_dt_qc_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_lt_feeder_to_dt_qc_routine.run( a_record )
+	## 
+	## Args: a_record is Cable or Wire
+ 
+ 
+	_local l_name << a_record.name
+	_if a_record.network_type ~= "LV"
+	_then
+		_return 
+	_endif
+
+	start_node << a_record.route.first_node
+	#	write(start_node)
+	#	stop_node << a_record.route.last_node
+	nfw << eo_trace_engine.new()
+	a_state << property_list.new()
+	a_state[:phasing] << "RYB"
+	a_state[:direction] << :upstream
+	a_state[:network_state] << :current
+	nfw.notify_others << _false 
+	nfw.parameters[:mounting] << :all
+	nfw.parameters[:network_state] << :current
+	nfw.parameters[:obey_normal_status?] << _true
+	nfw.parameters[:nominal_voltage_pp] << :all
+	nfw.parameters[:work_order_number] << :all 
+	nfw.parameters[:state] << a_state
+	nfw.parameters[:cost_message] << :|direction_trace_cost()| 
+	nfw.parameters[:via_node_rwo?] << _false
+	nfw.parameters[:phasing] << "RYB"
+	nfw.parameters[:network_id ] << :all
+	nfw.parameters[:manifolds] << {:elec_trans,:elec_dist_secondary,:elec_dist_secondary, :elec_sub }
+	a_state[:manifolds] << {:elec_dist_primary}
+	nfw.parameters[:direction] << :upstream
+	nfw.parameters[:start_node] << {start_node}
+	#	nfw.parameters[:stop_nodes] << {stop_node}
+	nfw.launch_trace()
+ 
+	
+	traced_dt_set << nfw.result_rwo_set().select_collection({:eo_power_xfrmr_inst})
+	#	write("+++ traced_dt_set +++",traced_dt_set)
+	#	traced_lt_set << nfm.result_rwo_set().select_collection({:eo_cable_segment_inst,:eo_wire_segment_inst})
+ 
+ 
+	
+ 
+	_if traced_dt_set.empty?
+	_then
+		write("+++  +++")
+		_self.create_flag_for({a_record},
+				      :no_dt, :error,
+				      _self.message(:feeder_not_connected_dt))
+	_endif
+ 
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_lt_feeder_to_dt_qc_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

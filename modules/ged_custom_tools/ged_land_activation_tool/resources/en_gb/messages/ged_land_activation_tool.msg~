@@ -1,0 +1,13 @@
+#% text_encoding = iso8859_1
+
+:title		      Land Alternative Tool
+:go_to_alt	      Open Land
+:commit_alt	      Save
+:post_alt	      Post
+:ready		      Ready...
+:opened		      Land Alternative Opened
+:saved		      Land Datasets Changes are Saved. Please Post the data..
+:no_changes	      No Changes in Land Dataset
+:mgr_post_started     Merge Post Process Started
+:mgr_post_completed   Data Posted to DM Top Successfully!!!
+:uncommit_changes     Alternative has Changes. Please Save...

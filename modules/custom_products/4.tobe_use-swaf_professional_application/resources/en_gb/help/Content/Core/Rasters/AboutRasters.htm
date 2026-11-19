@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-gb" xml:lang="en-gb" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-toc-path="Raster data" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <meta name="msapplication-config" content="../../../Skins/Favicons/browserconfig.xml" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" /><title>About rasters</title>
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/topic/sw53gevhelp.css" rel="stylesheet" type="text/css" />
+        <link href="../../Resources/Stylesheets/skin/sw53gevhelp_skin.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/navigate-next.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/expand.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.remove-highlight-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/highlight.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: url('../../../Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center, linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/GreyBasic.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <link rel="icon" sizes="32x32" href="../../../Skins/Favicons/favicon.ico" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+        <script type="text/javascript" src="../../../Skins/Default/Scripts/toolbars/sw_topic_toolbar_xnofb.js">
+        </script>
+    </head>
+    <body>
+        <!-- make sure we can find the Roboto fonts -->
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Medium.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-MediumItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/Roboto-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Italic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBold.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-SemiBoldItalic.ttf">(linked document is not in XML format)</a>
+        </p>
+        <p class="hide"><a href="../../Resources/fonts/RobotoMono-Regular.ttf">(linked document is not in XML format)</a>
+        </p>
+        <div id="article-container">
+            <div id="main-content-area">
+                <div id="toolbar-in-topic">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="content">
+                    <div role="main" id="mc-main-content">
+                        <h1>About rasters</h1>
+                        <p>A raster is a rectangular grid of cells. Each cell stores a value.
+The value may represent the colour to be rendered for that cell, or it
+may represent a physical attribute such as terrain height, signal
+strength or some kind of statistical or demographic data.</p>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Types of raster data</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>In <span class="mc-variable Platform.Core_short variable">Smallworld Core</span>, raster geometry is used in
+three main ways:</p>
+                                <ul>
+                                    <li>As background data in the geographic world, for
+example satellite images, scanned maps, ortho photos.</li>
+                                    <li class="continuation">If a raster is used as object geometry in the
+geographic world, it must be aligned (or geo-registered) to locate it
+in the coordinate space of the geographic world: the raster’s transform
+defines the scale and position of the cells (see <a href="AligningRasters.htm">Aligning rasters</a>).</li>
+                                    <li class="continuation">To see a monochrome raster used as a backdrop map
+in the Smallworld Cambridge Database, in the <b>Object Control</b>
+pane, in the Mapbase dataset, make <b>Raster Map</b> visible and
+refresh the view.</li>
+                                    <li class="continuation">To see an air photo used as background data in the
+Smallworld Cambridge Database, in the <b>Object Control</b> pane, in
+the Mapbase dataset, make <b>Air Photo</b> visible and refresh the
+view. In this raster, the cell values indicate colours.</li>
+                                    <li>As surfaces, for example terrains.</li>
+                                    <li class="continuation">Rasters are used to represent regular surfaces,
+where data is regularly spaced and represents a rectangular array of
+points. Where data consists of irregularly spaced points, it is
+modelled as a TIN (Triangular Irregular Network). For information about
+TINs, see <a href="../TINs/DisplayingTINs.htm">Displaying TINs</a>.</li>
+                                    <li class="continuation">To see a terrain raster, in the <b>Object Control</b>
+pane, in the Mapbase dataset, make <b>Terrain Raster</b> visible and
+refresh the view. In this raster, the cell values indicate heights.</li>
+                                    <li>As drawings, for example scanned photographs. </li>
+                                    <li class="continuation">If a raster is used as a drawing, it is located in
+the coordinate space of the drawing world.</li>
+                                </ul>
+                                <p>The <b>Full Colour Air Photo</b> object must be
+used when a 24-bit colour image is to be loaded as a raster, and is to be preferred for loading all raster files.</p>
+                                <p class="note-info"> The default ACE (Electricity) used with the
+demonstration Cambridge database does not by default show Air Photo and
+Full Colour Air Photo objects in the Object Editor. To make these and
+other objects visible, hittable or selectable, you must edit the
+Electricity ACE using the Object
+Configuration dialog box in the Administration application.</p>
+                                <p>To see the extent of a single raster geometry, on the main <b>Objects</b>
+toolbar, set <b>Select By Geometry Type</b> to <b>Raster</b>, then
+click in the view to select it.</p>
+                                <p>To see the individual cells in the raster, zoom in very close. You
+may need to use the <b>Object Control</b> pane to make the raster
+visible at the new display scale, and refresh the view.</p>
+                                <p>To see the object which owns the raster, start its object editor by
+double-clicking the raster geometry in the view. There are alternative
+ways to launch the object editor - select the geometry of the object in
+the view, then do one of the following: </p>
+                                <ul>
+                                    <li>Click <b>Edit
+Selected Object</b><img src="../../Icons/buttonEditObject.gif" /></li>
+                                    <li>Right-click <b>Selection information</b> on the
+status bar and click <b>Edit Object</b> on the shortcut menu</li>
+                                    <li>Press <b>Ctrl+E</b></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Formats"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Raster file formats</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>The following formats for rasters are supported in Smallworld
+applications:</p>
+                                <table cellpadding="5" cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <tbody>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>BMP</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>BMP is the native bitmap file format of the Microsoft Windows
+environment. Data may be stored raw or compressed using 4-bit or 8-bit
+RLE data compression.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>TIFF</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Tagged Image File Format. The following types are supported.
+</p>
+                                                <ul>
+                                                    <li>No compression</li>
+                                                    <li>LZW compression</li>
+                                                    <li>Byte-oriented run-length encoding (PackBits) compression</li>
+                                                    <li>JPEG (JPEG-in-TIFF) compression</li>
+                                                    <li>Deflate (Zip-in-TIFF) compression</li>
+                                                    <li>Modified Huffman RLE compression</li>
+                                                    <li>CCITT Group 3 or 4 fax encoding</li>
+                                                </ul>
+                                                <p>The raster loader can also import a TIFF file in conjunction with a world file to provide georeferencing information. World files for TIFF files have the extension <i>TFW</i>, and must reside in the same directory as the corresponding TIFF file.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>GeoTIFF</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Tagged Image File Format containing georeferencing information as embedded tags. The supported types are the same as for regular TIFF described above.</p>
+                                                <p><b>Note:</b> GeoTIFF files must not be edited with conventional image editors as the GeoTIFF tags will be lost.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>JPEG</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Joint Photographic Experts Group. A file format for storing
+up to 24 bit continuous tone grayscale and color images. The following file formats are supported.
+</p>
+                                                <ul>
+                                                    <li>JFIF with encoding types: basleine sequential, and progressive.</li>
+                                                    <li>EXIF with encoding types: basleine sequential, and progressive.</li>
+                                                </ul>
+                                                <p><b>Note:</b> The following file JPEG formats are <i>not</i> supported.
+</p>
+                                                <ul>
+                                                    <li>Lossless encoded JPEG files.</li>
+                                                    <li>JPEG files with the extension .JIF.</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>PNG</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Portable Network Graphics. An image format that employs lossless data compression. PNG improves upon GIF (Graphics Interchange Format) and overcomes GIF licensing issues. The following formats are supported with optional alpha information.
+    </p>
+                                                <ul>
+                                                    <li>truecolor</li>
+                                                    <li>grayscale</li>
+                                                    <li>palette</li>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Geonex&#160;TIFF</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>A largely obsolete format where the georeferences are encoded in the filename.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>NTF</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>National Transfer Format. The grid file format used primarily
+by the UK Ordnance Survey to store gridded elevation data (i.e. DEMs)
+as well as vector data.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>USGS&#160;DEM</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p>A geospatial file format developed by the United States
+Geological Survey for storing a raster-based digital elevation model.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Loaded
+raster properties </a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Raster properties can be viewed in the <b>Properties</b> tab of the
+<b>Raster</b> dialog box.</p>
+                                <table cellpadding="5" cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <tbody>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Pixel Bounds</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>The MinX, MinY, MaxX and MaxY values for the raster,
+indicating the image size.
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Compression</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>The compression type of the stored raster. See <a href="#Loaded_raster_compression">Loaded raster
+compression</a> below. 
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Layers</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>The number of layers. Group4 grids are divided into layers.
+Each layer contains the subset of pixels in the tile that all have the
+same colour, therefore each layer is monochrome.
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Generalisations</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>The generalisations stored for the raster. The purpose being
+to reduce database access requirements during drawing. Increasing the
+number of stored generalisations improves drawing speed at small
+scales, at a cost of increased database size and increased update time.
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Grid Type</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Physical or logical. Logical rasters provide a mechanism for
+creating a virtual gridded dataset, whose values are recomputed each
+time they are required. This provides a saving in disk space at the
+cost of an increased computational overhead at access time. 
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>Data Type</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p>The name of the storage class used for the grid cells, for
+example, <i>ds_float</i>.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p><a name="RasterProperties"></a>To view the properties of a raster:</p>
+                                <ol>
+                                    <li value="1">Select the geometry in the map and open the object
+editor.</li>
+                                    <li value="2">Select the raster field, then click <b>Edit</b><img src="../../Icons/buttonDotDotDot.gif" /> to display the <b>Raster</b>
+dialog box.</li>
+                                    <li value="3">Select the <b>Properties</b> tab.</li>
+                                </ol>
+                                <p>Some rasters require alignment to objects in the
+geographic world, for example aerial photographs. To align your raster,
+use the <b>Align</b> tab (see <a href="AligningRasters.htm">Aligning
+rasters</a>).</p>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" /></a><a name="Loaded_raster_compression"></a><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">Loaded
+raster compression</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p>Depending on the type of data, rasters are often stored in the
+Smallworld application using one of the compression techniques
+described below.</p>
+                                <table cellpadding="5" cellspacing="0" style="margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/GreyBasic.css');" class="TableStyle-GreyBasic">
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <col class="TableStyle-GreyBasic-Column-Column1" />
+                                    <tbody>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Group&#160;4</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Monochrome rasters and simple colour data are usually stored
+with Group4 compression (also known as CCITT compression). Some
+operations, such as trimming, editing, and filtering are only available
+for Group4 compressed rasters.</p>
+                                            </td>
+                                        </tr>
+                                        <tr valign="top" class="TableStyle-GreyBasic-Body-Body1">
+                                            <td class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>RLE</b>
+                                                </p>
+                                            </td>
+                                            <td class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Standard pixel-based run length encoding. A general purpose
+compression
+method suitable for most types
+of data, particularly classified data such as land cover. This gives
+reasonable compression ratios on most cartographic data, although
+performance is significantly worse than Group4 for monochrome images.
+Generally not suitable for 24-bit images
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Byte Plane RLE</b> </p>
+                                            </td>
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Byte-plane run length
+encoding. Suitable for most types of data,
+particularly 24-bit photographs and 32-bit terrain models. Somewhat
+slower than standard RLE.
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>Bit plane RLE</b>
+                                                </p>
+                                            </td>
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>Bit-plane run length
+encoding. Suitable for most types of data, particular 16-bit terrain
+models. Generally gives slightly better compression than Byte plane
+RLE, at the cost of significantly increased processing time. </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyE-Column1-Body1">
+                                                <p><b>24bit</b>
+                                                </p>
+                                            </td>
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyD-Column1-Body1">
+                                                <p>No compression. A special option
+in which only the bottom 24 bits of an unsigned integer are stored
+for 24-bit images only. Gives maximum drawing speed but may use more
+disk space than Byte plane RLE. Only available for data type <i>integer</i>.
+      </p>
+                                            </td>
+                                        </tr>
+                                        <tr class="TableStyle-GreyBasic-Body-Body1">
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyB-Column1-Body1">
+                                                <p><b>None</b>
+                                                </p>
+                                            </td>
+                                            <td style="vertical-align: top;" class="TableStyle-GreyBasic-BodyA-Column1-Body1">
+                                                <p>No compression. Some rasters,
+such as DEMs and air photo
+JPEGs, do not benefit from an
+extra compression.</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <p>To view the compression format of a raster that has been loaded:
+</p>
+                                <ol>
+                                    <li value="1">In the <b>Object Editor</b> select the raster
+field, then click <b>Edit</b><img src="../../Icons/buttonDotDotDot.gif" /> to display the <b>Raster</b> dialog box.</li>
+                                    <li value="2">Select the <b>Properties</b> tab.</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="javascript:void(0)" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open" />Raster
+file header information</a></span>
+                            <div class="MCDropDownBody dropDownBody">
+                                <p class="note-info"> This section is relevant when loading raster geometry
+into an object that has <i>not</i> been specified as Group4.
+Relevant examples in the Smallworld Cambridge database being the Air
+Photo and Full Colour Air Photo objects.</p>
+                                <p>Additional information about a raster file can be viewed from the <b>Raster
+Loader</b> dialog box during the load process.</p>
+                                <p>To read information from the raster file header:</p>
+                                <ol>
+                                    <li value="1">In the <b>Raster Loader</b> dialog box, click <b>Filename
+?</b> and navigate to the file.</li>
+                                    <li value="2">Select the raster file format from the <b>Input
+format</b> list. This must match the format of the selected file.</li>
+                                    <li value="3">Click <b>Read file header</b> the Raster Loader
+dialog box is populated with data from the file header. </li>
+                                    <li value="4">Click <b>More</b> to open the <b>Additional File
+Information </b>dialog box.</li>
+                                </ol>
+                                <p>The information available depends on the raster format.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="right-pane">
+                <div id="toolbar-in-rhpane">
+                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_toolbars_sw_topic_toolbar_xnofb mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                        <div class="button-group-container-left">
+                            <button class="button needs-pie previous-topic-button" title="Previous article">
+                                <img alt="Previous article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie next-topic-button" title="Next article">
+                                <img alt="Next article" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <div class="button-separator">
+                            </div>
+                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all sections" data-state1-title="Expand all sections">
+                                <img alt="Expand all sections" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie remove-highlight-button" title="Clear search highlights">
+                                <img src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                            <button class="button needs-pie print-button" title="Print">
+                                <img alt="Print" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" class="invisible-label" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="right-pane-content">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

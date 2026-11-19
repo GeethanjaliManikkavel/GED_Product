@@ -1,0 +1,196 @@
+#% text_encoding = iso8859_1
+_package user
+$
+
+_pragma(classify_level=basic, topic={tpddl_report_engine})
+##
+##
+## This class is user to generate Report 
+##
+##
+def_slotted_exemplar(:tpddl_street_pole_fitting_report,{
+                        {:ed_view, _unset}
+		     },
+		     :engine_model)
+$
+
+
+_pragma(classify_level=basic, topic={tpddl_report_engine})
+_method tpddl_street_pole_fitting_report.new()
+	#
+	#
+	>> _self.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={tpddl_report_engine})
+_method tpddl_street_pole_fitting_report.init()
+	#
+	#
+	_super.init()
+	.ed_view << gis_program_manager.cached_dataset(:electric)
+
+	>> _self 
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={tpddl_report_engine})
+_method tpddl_street_pole_fitting_report.generate_report()
+
+
+	write("tpddl_street_pole_fitting_report")
+	write("+++ Start Time +++",date_time.now())
+		district_coll << gis_program_manager.databases[:land].collection(:division_boundary)
+	_for i_dis _over district_coll.elements()
+	_loop
+			
+		_self.generate_fuse_pole_slp_report_sias(i_dis.gp_division_number.write_string)
+	_endloop
+
+write("+++ End Time +++",date_time.now())
+
+_endmethod
+
+$
+
+_method tpddl_street_pole_fitting_report.generate_fuse_pole_slp_report_sias(a_district)
+	#
+	#
+
+	_protect 
+		_try _with cond	
+			pole_coll << .ed_view.collections[:ed_pole]
+			
+
+			pred_1 << predicate.eq(:gp_subtype,"SL")
+			pred_dist<<predicate.eq(:gp_division_number,a_district)
+			
+			_if a_district<>"All" _then
+				sl_fuse_coll << gis_program_manager.databases[:electric].collections[:eo_isolating_eqpt_inst].select(pred_1 _and pred_dist)
+				
+			_else
+				sl_fuse_coll <<  gis_program_manager.databases[:electric].collections[:eo_isolating_eqpt_inst].select(pred_1)
+			_endif
+
+
+			write("sl_fuse_coll",sl_fuse_coll.size)
+			
+			_if _not system.file_exists?("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_fitting_report")
+			_then
+				system.mkdir("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_fitting_report")
+			_endif
+			
+			a_file << external_text_output_stream.new("\\gis-dev\Development\GED_Reports\GED_Web_Reports\Street_light_fitting_report\"+a_district+".csv")
+			a_file.write("DISTICT CODE",",","ZONE NO",",","WARD NO",",","CA NUMBER",",","SWITCH GIS ID",",","SUBSTATION NAME",",","POLE GIS ID",",","POLE NO",",","SECOND POLE NO",",","THIRD POLE NO",",","FOURTH POLE NO",",","MAINTAINED BY",",","STREET LIGHT INSTALLED",",","TOTAL WATTAGE")
+
+			
+			
+			a_file.newline()
+			
+			_for a_sl_fuse _over sl_fuse_coll.fast_elements()
+			_loop
+				_if a_sl_fuse.connector _is _unset _then _continue _endif
+
+				eq_pole_check << equality_set.new()
+				traced_lt_feeders << rwo_set.new()
+				
+
+			        _for geo _over a_sl_fuse.connector.last_node.top_level_geoms()
+				_loop
+					_if geo.rwo.source_collection.name = :eo_cable_segment_inst _orif geo.rwo.source_collection.name = :eo_wire_segment_inst
+					_then
+						
+					    	traced_lt_feeders.add(geo.rwo)
+						
+					_endif
+					
+				_endloop
+
+
+				write("trace",traced_lt_feeders)
+				_if a_sl_fuse.name="NO LOAD" _then
+					a_file.write( a_sl_fuse.tp_dist_code.default("--"),",",
+						      a_sl_fuse.tp_zone_no.default("--"),",",
+						      "--",",",
+						      a_sl_fuse.tp_number.default("--"),",",
+						      a_sl_fuse.source_id.default("--"),",",
+						      a_sl_fuse.alias.default("--"),",",          
+						      "--",",",
+						      "--",",","--",",","--",",","--",",","--",",","--",",","--",",")
+					a_file.newline()
+					_continue 
+				_endif	
+
+				##########END CHANGE##################################################
+				_for a_lt_feeder _over traced_lt_feeders.fast_elements()
+				_loop
+					buffer_area_for_line << a_lt_feeder.route.buffer(2100)
+					_if buffer_area_for_line _is _unset
+					_then
+						_continue
+					_endif
+					
+					buffer_area_for_line.world << .ed_view.world
+					
+					pred_2 << predicate.interacts(:location, {buffer_area_for_line})
+					
+					sel_pole << pole_coll.select(pred_2)
+					
+					temp_structures << rope.new()
+					temp_structures.add_all_last(sel_pole)
+					
+					_for a_pole _over temp_structures.fast_elements()
+					_loop
+						_if eq_pole_check.includes?(a_pole) _then
+							_continue
+						_endif
+
+						
+						
+						_if a_pole.tp_fitting_details _is _unset  _orif a_pole.tp_fitting_details="Not Available" _then
+							_continue 
+						_endif
+						
+						
+						eq_pole_check.add(a_pole)
+
+						sec_po << a_pole.tp_second_pole_no.default("--").write_string.substitute_string(",","|")
+						thi_pol << a_pole.tp_third_pole_no.default("--").write_string.substitute_string(",","|")
+						fout_pol << a_pole.tp_fourth_pole_no.default("--").write_string.substitute_string(",","|")
+						main_by << a_pole.tp_maintained_by.default("--").write_string.substitute_string(",","|")
+						
+						str_li << a_pole.tp_street_light_installed.default("--").write_string.substitute_string(",","|")
+						
+						watt << a_pole.tp_total_wattage.default("--").write_string.substitute_string(",","|")
+						
+						##LT_feeder_name and material_serial_number added on
+						## 30-Dec-2014 as per CR request
+						a_file.write(a_sl_fuse.tp_dist_code.default("--"),",",
+							     a_sl_fuse.tp_zone_no.default("--"),",",
+							     a_pole.tp_ward_no.default("--"),",",
+							     a_sl_fuse.tp_number.default("--"),",",
+							     a_sl_fuse.source_id.default("--"),",",
+							     a_sl_fuse.alias.default("--"),",",
+							     a_pole.id.default("--"),",",
+							     a_pole.number.default("--"),",",sec_po,",",
+							     thi_pol,",",fout_pol,",",main_by,",",str_li,",",watt)
+						
+						a_file.newline()
+					_endloop 
+				_endloop 
+			_endloop
+		_when error
+			a_file.write(cond.report_contents_string,%newline)
+		_endtry
+	_protection
+		_if a_file _isnt _unset _then
+			a_file.close()
+		_endif 
+	_endprotect 
+	
+	## 
+	## 
+	
+_endmethod
+

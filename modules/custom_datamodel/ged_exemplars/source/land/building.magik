@@ -1,0 +1,38 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+#################################################################################
+#
+# Name of the object        : building
+# Date                      : September - 2025
+# Developed by              : Hexamap Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Defines building records class.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+def_slotted_exemplar(:building,
+	## 
+	## 
+	## 
+	{},
+	:cs_rwo_record)
+
+$
+_method building.object_trigger()
+	## 
+	## 
+	>> _self 
+_endmethod
+$

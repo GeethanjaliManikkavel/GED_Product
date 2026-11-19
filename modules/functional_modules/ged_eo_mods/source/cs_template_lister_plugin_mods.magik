@@ -1,0 +1,271 @@
+#% text_encoding = iso8859_1
+$
+ 
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+ 
+#################################################################################
+#
+# Name of the object        : 
+# Date                      : 2026
+# Developed by              :  
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+# Source from : c:$SW_COMMON_OFFICE_DIR\modules\ipa\cs_template_gui\source\helper_plugins\cs_template_lister_plugin.magik
+
+_package sw
+$
+cs_template_lister_plugin.define_shared_constant(:ged!authorised_groups, equality_rope.new_with("GED_Datamanager","GED_Admin","system_admin"), :public)
+$
+
+_pragma(classify_level=restricted)
+_method cs_template_lister_plugin.create_new_template()
+	## Prompts the user for a new template of the current
+	## category type.
+
+	_if .current_category _is _unset
+	_then
+		condition.raise(:cs_no_category_type_selected)
+	_endif 
+
+	# GED Upgrade - Start change
+	# Check the valid user to create template
+	l_groups << gis_program_manager.authorisation_view.current_user.groups
+	
+	_if l_groups.select(predicate.in(:name,_self.ged!authorised_groups)).empty?
+	_then
+		_self.show_alert("You are not Authorised to Create the template, Please Contact Administrator!")
+		_return 
+	_endif
+	# End Change
+	
+	_local exemplar << cs_table_code_lookup.table_for(.current_category).record_exemplar
+	
+	_if _self.database_readonly?()
+	_then
+		_return 
+	_endif
+
+	template_name << blocking_prompter.new_string(_self.message(:title_create_new_template,
+								    _self.current_category_string),
+						      _self.message(:question_create_new_template),
+						      _unset)
+	
+	_if template_name _is _unset
+	_then
+		# User pressed cancel
+	_elif template_name.trim_spaces() = ""
+	_then
+		_self.show_alert(_self.message(:name_required))
+		_self.create_new_template()
+	_else
+		ok? << _false
+		_protect
+			_self.validate_template_name(template_name)
+
+			_if _not exemplar.responds_to?(:default_value_for_map_template??) _orif
+			    (map_template?? << exemplar.default_value_for_map_template??) _isnt _maybe 
+			_then
+				map_template?? << .items[:tree_templ].show_alert(
+									     _self.message(:create_map_template?),
+									     _self.message(:map_template),
+									     _self.message(:internals_template))
+			_endif 
+
+			template_transaction <<
+				record_transaction.new_insert(cs_template.cs_template_table,
+							      property_list.new_with(:name, template_name,
+										     :map_template??, map_template??,
+										     :table_number, .current_category))
+			new_template << template_transaction.run()
+
+			_for i_db _over _self.swdp_datasets()
+			_loop
+				_if i_db.mode _isnt :write _orif
+				    _not i_db.has_universe_with_name?(new_template.universe_name.as_symbol())
+				_then
+					_continue 
+				_endif
+				
+				new_template.create_internal_world(_unset, _false, _unset, i_db)
+			_endloop
+			
+			_self.current_template << new_template
+			ok? << _true
+		_protection
+			_if _not ok? _andif
+			    new_template _isnt _unset
+			_then
+				record_transaction.new_delete(new_template).run()
+			_endif
+		_endprotect
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method cs_template_lister_plugin.copy_template()
+	## Creates a copy of the currently-selected template.
+	## Prompts the user for a new template of the current category
+	## type.
+
+	_local template_name
+	_local new_template
+	_local template_transaction
+	_local ok? << _false
+
+	# GED Upgrade - Start change
+	# Check the valid user to create template
+	l_groups << gis_program_manager.authorisation_view.current_user.groups
+	
+	_if l_groups.select(predicate.in(:name,_self.ged!authorised_groups)).empty?
+	_then
+		_self.show_alert("You are not Authorised to Create the template, Please Contact Administrator!")
+		_return 
+	_endif
+	# End Change
+	
+	_if _self.database_readonly?()
+	_then
+		_return 
+	_endif
+
+	_dynamic !notify_database_data_changes?! << _false
+
+	_dynamic !add_audit_history?! << _false
+
+	exemplar << cs_table_code_lookup.table_for(.current_category).record_exemplar
+	template_name <<
+		blocking_prompter.new_string(_self.message(:title_copy_template,
+							   .current_template.name),
+					     _self.message(:question_copy_template),
+					     _unset)
+
+	_if template_name _isnt _unset
+	_then
+		_protect
+			_self.validate_template_name(template_name)
+
+			template_transaction <<
+				record_transaction.new_insert(cs_template.cs_template_table,
+							      property_list.new_with(:name,template_name,
+										     :map_template??, .current_template.map_template??,
+										     :table_number,.current_template.table_number))
+
+			new_template << template_transaction.run()
+			
+			_dynamic !cs_cloned_recs!
+			!cs_cloned_recs! << equality_hash_table.new_with(.current_template, new_template)
+			.current_template.cs_clone_worlds_to(new_template, _true)
+			_self.ensure_join_fields()
+			_self.current_template << new_template
+
+			ok? << _true
+		_protection
+			_if _not ok? _andif
+			    new_template _isnt _unset
+			_then
+				record_transaction.new_delete(new_template).run()
+			_endif
+		_endprotect
+	_endif
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method cs_template_lister_plugin.delete_template()
+	## Signature:
+	##   delete_template() : _unset
+	##
+        #
+	##   Deletes the currently selected template
+
+	# GED Upgrade - Start change
+	# Check the valid user to create template
+	l_groups << gis_program_manager.authorisation_view.current_user.groups
+	
+	_if l_groups.select(predicate.in(:name,_self.ged!authorised_groups)).empty?
+	_then
+		_self.show_alert("You are not Authorised to Create the template, Please Contact Administrator!")
+		_return 
+	_endif
+	# End Change
+	
+	_if _self.database_readonly?()
+	_then
+		_return 
+	_endif
+	
+	_if _not .current_template.has_world? _andif
+	    _not _self.show_alert(_self.message(:delete_template_prompt, .current_template.name),
+				  _self.message(:ok),
+				  _self.message(:cancel))
+	_then 	
+		_return 
+	_endif	
+
+	record_transaction.new_delete(.current_template).run()
+
+	_if _not .current_template.is_valid?
+	_then
+		_self.current_template << _unset
+	_endif
+
+	_self.changed(:current_category)
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method cs_template_lister_plugin.modify_template()
+	## Signature:
+	##   modify_template() : _unset
+	##
+        #
+	##   Provide a dialog that allows the user to create/remove
+	## worlds for self in individual datasets.
+
+	_local frame << _self.top_frame
+	_local dialog_width << 265
+	_local dialog_height << 265
+	_local dialog
+	_local current_template << .current_template
+
+
+	# GED Upgrade - Start change
+	# Check the valid user to create template
+	l_groups << gis_program_manager.authorisation_view.current_user.groups
+	
+	_if l_groups.select(predicate.in(:name,_self.ged!authorised_groups)).empty?
+	_then
+		_self.show_alert("You are not Authorised to Create the template, Please Contact Administrator!")
+		_return 
+	_endif
+	# End Change
+	
+	_if ( dialog << _self.get_dialog( :modify_template ) ) _is _unset
+	_then
+		dialog << cs_template_modify_dialog.new_dialog( _self )
+		dialog.add_dependent(_self,:template_modified)
+
+		_self.cache_dialog( :modify_template, dialog )
+	_endif
+
+	dialog.datasets << current_template.world_owner_datasets()
+	dialog.current_template << current_template
+
+	# Finally, activate the dialog
+	dialog.activate_relative_to(_unset, frame,
+				    (frame.width - dialog_width) _div 2, (frame.height - dialog_height) _div 2)
+_endmethod
+$

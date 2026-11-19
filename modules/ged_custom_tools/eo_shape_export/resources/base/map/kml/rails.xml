@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="windows-1252" standalone="yes"?>
+<schema name="kml">
+	<field internal_name="id" external_name="ID" out_name="id" type="String"/>
+	<field internal_name="source_id" external_name="Source Id" out_name="source_id" type="String"/>
+	<field internal_name="gp_no_of_track" external_name="No Of Track" out_name="gp_no_of_track" type="String"/>
+	<field internal_name="rails_line" external_name="Rails Line" out_name="rails_line" type="String"/>
+</schema>

@@ -1,0 +1,116 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_xfrmr_cable_and_wire_status
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Chcek the tarnsformer status and
+# connected cable/wire status [ We can allow only if the removed/inactive Transformer is end with single cable with existing status]
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, topic={ged})
+def_slotted_exemplar(:ged_xfrmr_cable_and_wire_status,{},{:qm_routine})
+$
+
+_pragma(classify_level=basic, topic={ged})
+## This routine is not re-runnable.
+ged_xfrmr_cable_and_wire_status.define_shared_constant(:re_runnable?, _false, :public)
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_xfrmr_cable_and_wire_status.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	
+	can_run_on? << _false
+	
+	_if a_record _isnt _unset _andif a_record.source_collection.name _is :eo_power_xfrmr_inst 
+ 	_then
+		can_run_on? << _true 
+	_endif
+	
+	 >> can_run_on?
+	 
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_xfrmr_cable_and_wire_status.init( a_manager )
+	## 
+	## Initialize various slots.
+	
+	>> _super.init( a_manager )
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ged})
+_method ged_xfrmr_cable_and_wire_status.run( a_record )
+	## 
+	##
+	
+	_try _with cond
+		_local cbls << a_record.line_segments()
+		_if a_record.status <> "Inactive"
+		_then
+			_if cbls.empty?
+			_then
+				_self.create_flag_for({a_record},:no_seg,:error, write_string(a_record, tab_char, a_record.status, tab_char, _self.message(:no_seg)))
+				
+			_else
+				_for i_cbl _over cbls.fast_elements()
+				_loop
+					_if a_record.status <> i_cbl.status 
+					_then
+						_self.create_flag_for({a_record}, :no_match, :error, write_string(a_record, tab_char, a_record.status, tab_char, i_cbl,tab_char, i_cbl.status,tab_char,_self.message(:no_match)))
+						_leave 
+					_endif
+				_endloop 
+			_endif
+		_else
+			_if cbls.empty?
+			_then
+				_self.create_flag_for({a_record},:inactive_xfrmr,:error, write_string(a_record, tab_char, a_record.status, tab_char, _self.message(:inactive_xfrmr)))
+				
+			_else
+				_if cbls.size > 1
+				_then
+					_self.create_flag_for({a_record},:inactive_multi_segment,:error, write_string(a_record, tab_char, a_record.status, tab_char, _self.message(:inactive_multi_segment)))
+				_endif
+			_endif 
+			
+		_endif 
+	_when error
+		_self.create_flag_for({a_record},:no_xfrmr,:error,cond.report_contents_string)
+	_endtry
+
+
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_xfrmr_cable_and_wire_status.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$

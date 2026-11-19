@@ -1,0 +1,114 @@
+#% text_encoding = iso8859_1
+$
+_package sw
+$
+
+# ************************************************************ 
+#							       
+# (c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+#################################################################################
+#
+# Name of the object        : ged_asset_and_spec_check_routine
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : Check the record have asset or spec
+# selected circuit record.
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+_pragma(classify_level=basic , topic={ged})
+def_slotted_exemplar(:ged_asset_and_spec_check_routine,
+	{
+		
+	},
+	{:qm_routine})
+$
+_pragma(classify_level=basic , topic={ged})
+## This routine is not re-runnable.
+ged_asset_and_spec_check_routine.define_shared_constant(
+	:re_runnable?,
+	_false ,
+	:public)
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_asset_and_spec_check_routine.can_run_on?( a_record )
+	## 
+	## Returns _true if A_RECORD is an .
+	## Otherwise returns _false.
+	can_run_on? << _false
+	
+	l_coll << {:eo_connector_point_inst,:eo_connector_point,:eo_connector_segment_inst,:eo_connector_segment,:ed_structure_node}
+	
+	_if a_record _isnt _unset _andif 
+	_not l_coll.includes?(a_record.source_collection.name)
+	_then
+		can_run_on? << _true
+	_endif
+	
+	>> can_run_on? 
+	
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_asset_and_spec_check_routine.init( a_manager)
+	## 
+	## Initialize various slots.
+	>> _super.init(a_manager)
+_endmethod
+$
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_asset_and_spec_check_routine.run( a_record )
+	## a_record - get the selected record
+	## check whether the a_record have asset and spec
+
+		_if a_record.responds_to?(:existing_assets)
+		_then
+			asset_rec << a_record.existing_assets	
+			_if asset_rec.empty? 
+			_then
+				l_status << {"Inactive","Removed"}
+				_if _not l_status.eq_includes?(a_record.status)
+				_then
+					_self.create_flag_for({a_record},:no_asset_rec,:error,_self.message(:no_asset,a_record))
+				_endif	
+			_else
+				l_asset << asset_rec.an_element()
+#				_for l_asset _over asset_rec.fast_elements()
+#				_loop
+					_if l_asset.responds_to?(:specification)
+					_then
+						_if l_asset.specification _is _unset 
+						_then
+							_self.create_flag_for({a_record},:no_spec_rec,:error,write_string(_self.message(:no_spec,a_record),tab_char,"Asset Record - ",l_asset))
+_endif
+						_endif
+					_endif
+			#	_endloop
+			_endif
+			
+		_endif 	
+	
+_endmethod
+$
+
+
+_pragma(classify_level=basic , topic={ged})
+_method ged_asset_and_spec_check_routine.error_description( error_code )
+	## 
+	## Returns a description of the issue identified by ERROR_CODE.
+	##
+	>> _self.message( error_code.as_symbol() )
+_endmethod
+$
