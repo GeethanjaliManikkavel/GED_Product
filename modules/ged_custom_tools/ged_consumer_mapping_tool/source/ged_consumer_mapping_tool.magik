@@ -466,16 +466,21 @@ _method ged_consumer_mapping_tool.get_customer_info(response_val,plugin_class)
 	_endif
 	
 	## Tariff type
-	_local nm << equality_set.new_with("NDS-III-T", "HTS-II-T", "LTDS-III-T", "LTDS-II-T", "LTPS-II", "NDS-II-T", "NDS-I-T", "NDS-IV-T", "NDS-V-T")
+	#   _local nm << equality_set.new_with("NDS-III-T", "HTS-II-T", "LTDS-III-T", "LTDS-II-T", "LTPS-II", "NDS-II-T", "NDS-I-T", "NDS-IV-T", "NDS-V-T")
 
 	trif_cat << _unset
-	_if l_data[:gp_trif_cat] _isnt _unset 
+    _if _not .cus_coll.field(:gp_trif_cat).type.enumerator.sorted_values.eq_includes?(l_data[:gp_trif_cat].uppercase)
 	_then
-		_if _not l_data[:gp_trif_cat].eq_includes?(nm)
-		_then
-			trif_cat << l_data[:gp_trif_cat]
-		_endif
+		.consumer_err_report.write(l_data[:gp_inst_no].write_string, ",", .cus_coll.field(:gp_trif_cat).external_name.write_string, ",", l_data[:gp_trif_cat])
+		.consumer_err_report.newline()
+		.consumer_err_report.flush()
+		trif_cat << ""
+		#		_if _not l_data[:gp_trif_cat].eq_includes?(nm)
+		#		_then
 		
+		#	_endif
+	_else
+		trif_cat << l_data[:gp_trif_cat].uppercase
 	_endif
 
 	## Moved Out date
