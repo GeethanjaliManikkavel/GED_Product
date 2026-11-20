@@ -1,0 +1,342 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+remex(:ged_task_list_sts_plugin)
+$
+
+#################################################################################
+#
+# Name of the object        : ged_task_list_sts_plugin
+# Date                      : November - 2026
+# Developed by              : Redplanet Spatial Solutions
+# For                       : GED [Goa Electricity Department]
+# Usage                     : Provides GUI plugin to download
+# or export the task list based on type and user.
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  
+# 20-11-2026     Geethanjali M
+#
+#################################################################################
+$
+
+#================================================================================
+#                              E X E M P L A R
+#================================================================================
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+def_slotted_exemplar(:ged_task_list_sts_plugin,
+	## Description :define class & slots
+	## Returns : None
+	## Parameters : None
+	
+	
+	{
+		{:gui_items, _unset, :writable},
+		{:engine, _unset, :writable}
+	},
+	:plugin)
+$
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+_method ged_task_list_sts_plugin.init(_gather args)
+	## 
+	## 
+
+	_super.init(_scatter args)
+	.gui_items << property_list.new()
+	.engine << ged_task_list_sts_engine.new()
+	.engine.add_independent(_self)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+ged_task_list_sts_plugin.define_shared_constant(:action_definitions,
+	keyed_set.new_with(sw_action_def.new(
+				   :download_data,
+				   :action_message,:|download_csv_format()|,
+				   :dialog_control,:button_item),
+			   sw_action_def.new(
+				   :export_folder_browse,
+				   :action_message, :browse|()|,
+				   :help_id, eo_shape_export_plugin.help_id,
+				   :menu_control,:button_item,
+				   :dialog_control,:button_item)
+		  ), :public)
+
+$
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+_method ged_task_list_sts_plugin.build_gui(a_container)
+	## Description : Builds GUI
+	## Returns : None
+	## Parameters : Container handle where to build GUI
+
+#	_if gis_program_manager.databases[:electric].current_username = "ravi" ""  
+#	_then
+		.gui_items[:frame] << a_container
+		a_container.top_frame.height << 100
+		a_container.top_frame.width << 140
+
+		top_rc << rowcol.new(a_container,
+				     _unset,1,
+				     :pixel,
+				     :style,:top_level,
+				     :resize?,_true,
+				     :col_alignment,:fill,
+				     :row_alignment,:fill,
+				     :row_spacing,15)
+		
+		ch_rc << rowcol.new(top_rc,4,1,
+				    :pixel,
+				    :style,:nested,
+				    :resize?,_true ,
+				    :row_alignment,:fill,
+				    :col_spacing,10,
+				    :row_spacing,15,
+				    :col_alignment,:fill)
+
+		rc1 << rowcol.new( ch_rc, 1, _unset , :pixel, 
+				   :style, :group_box,:row, 1, :col, 1)
+		
+		l_label << label_item.new(rc1,_self.message(:file_folder))
+
+		.gui_items[:text_val] << _self.action(:file_folder).place_control_on(rc1, :dialog )
+		
+		browse_btn <<  _self.action(:browse).place_control_on( rc1, :dialog )
+
+		
+		rc2 << rowcol.new( ch_rc, 1, _unset, :pixel,
+				   :style, :group_box,:row, 1, :col, 1)
+		
+		label << label_item.new( rc2, _self.message(:status))
+		
+		.gui_items[:rgp] << radio_group.new(rc2,:model,_self,
+						    :change_selector,:|action_changed()|)
+		
+		radio_all << radio_item.new(rc2,_self.message(:all))
+		.gui_items[:rgp].manage_child( radio_all, :all  )
+		
+		radio_pend << radio_item.new(rc2,_self.message(:pending))
+		.gui_items[:rgp].manage_child( radio_pend, :pending )
+
+		radio_comp << radio_item.new(rc2,_self.message(:completed))
+		.gui_items[:rgp].manage_child(radio_comp, :completed)
+
+		rc3 << rowcol.new( ch_rc, 1, _unset, :pixel, :style, :group_box, :row, 2, :col, 1)
+
+		label1 << label_item.new( rc3, _self.message(:user_selection))
+
+		.gui_items[:user_select] << text_choice_item.new(rc3,"" ,
+								 :col_alignment, :left,
+								 :model, _self,
+								 :change_selector, :|action_changed()|,
+								 :row,1,:col,1,
+								 :enabled?,_false )
+		_if gis_program_manager.databases[:electric].current_username = "ravi"
+		_then
+			.gui_items[:user_select].text_items << {{"---Select User---","---Select User---"},
+								{:all, "All"},
+								{:mapusa_design_approver,"MAPUSA_DESIGN APPROVER"},
+								{:margao_design_approver,"MARGAO_DESIGN APPROVER"},
+								{:marmagao_design_approver,"MARMAGAO_DESIGN APPROVER"},
+								{:panjim_design_approver,"PANJIM_DESIGN APPROVER"}}
+		_elif gis_program_manager.databases[:electric].current_username = "MAPUSA_DESIGN APPROVER"
+		_then
+			.gui_items[:user_select].text_items << {:mapusa_design_approver,"MAPUSA_DESIGN APPROVER"}
+		_elif gis_program_manager.databases[:electric].current_username = "MARGAO_DESIGN APPROVER"
+		_then
+			.gui_items[:user_select].text_items << {:margao_design_approver,"MARGAO_DESIGN APPROVER"}
+		_elif gis_program_manager.databases[:electric].current_username = "MARMAGAO_DESIGN APPROVER"
+		_then
+			.gui_items[:user_select].text_items << {:marmagao_design_approver,"MARMAGAO_DESIGN APPROVER"}
+		_elif gis_program_manager.databases[:electric].current_username = "PANJIM_DESIGN APPROVER"
+		_then
+			.gui_items[:user_select].text_items <<	{:panjim_design_approver,"PANJIM_DESIGN APPROVER"}
+		_endif
+		
+
+		button_rc << rowcol.new( ch_rc, 1, _unset, :pixel,
+					 :row, 4, :col, 1, :style, :group_box )
+
+		download_btn << _self.action(:download).place_control_on( button_rc, :dialog )
+		download_btn.min_width << 75
+		
+#	_elif gis_program_manager.databases[:electric].current_username = "MAPUSA_DESIGN APPROVER" _orif
+#	      gis_program_manager.databases[:electric].current_username = "MARGAO_DESIGN APPROVER" _orif
+#	      gis_program_manager.databases[:electric].current_username = "MARMAGAO_DESIGN APPROVER" _orif
+#	      gis_program_manager.databases[:electric].current_username = "PANJIM_DESIGN APPROVER"
+#	_then
+#		.gui_items[:frame] << a_container
+#		a_container.top_frame.height << 40
+#		a_container.top_frame.width << 140
+#
+#		top_rc << rowcol.new(a_container,
+#				     _unset,1,
+#				     :pixel,
+#				     :style,:top_level,
+#				     :resize?,_true,
+#				     :col_alignment,:fill,
+#				     :row_alignment,:fill,
+#				     :row_spacing,15)
+#		
+#		ch_rc << rowcol.new(top_rc,2,1,
+#				    :pixel,
+#				    :style,:nested,
+#				    :resize?,_true ,
+#				    :row_alignment,:fill,
+#				    :col_spacing,10,
+#				    :row_spacing,15,
+#				    :col_alignment,:fill)
+#		
+#		rc1 << rowcol.new( ch_rc, 1, _unset, :pixel,
+#				   :style, :group_box,:row, 1, :col, 1)
+#		
+#		label << label_item.new( rc2, _self.message(:status))
+#		
+#		.gui_items[:rgp] << radio_group.new(rc1,:model,_self,
+#						    :change_selector,:|action_changed()|)
+#		radio_all << radio_item.new(rc1,_self.message(:all))
+#		.gui_items[:rgp].manage_child( radio_all, :all  )
+#		
+#		radio_pend << radio_item.new(rc1,_self.message(:pending))
+#		.gui_items[:rgp].manage_child( radio_pend, :pending )
+#
+#		radio_comp << radio_item.new(rc1,_self.message(:completed))
+#		.gui_items[:rgp].manage_child(radio_comp, :completed)
+#
+#		download_btn << _self.action(:download).place_control_on( rc1, :dialog )
+#		download_btn.min_width << 75
+#		
+#	_endif
+#	
+	
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+_method ged_task_list_sts_plugin.pre_activation()
+	## 
+	## Called before activation of the interface.
+	##
+	## Default = status mode
+	.gui_items[:rgp].value << :all
+
+	_self.framework.set_status_info(_self.message(:ready))
+	_self.action(:download).enabled? << _false
+
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.export_folder_browse()
+	## 
+	## 
+	_self.activate_directory_selection(:file_folder)
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.activate_directory_selection(input)
+	##
+	##
+
+	_if input _is _unset _then _return _endif
+
+	f_path << system.pathname_up(system.user_application_data_path(),1) + "\temp"
+
+	_if _not system.file_exists?(f_path)
+	_then
+		system.mkdir(f_path)
+	_endif
+
+	_if .[:dir_selector] _is _unset
+	_then
+		
+		.gui_items[:dir_selector] << file_dialog.new(_self)
+		.gui_items[:dir_selector].ok_message << {:|directory_selected()|, input}
+		.gui_items[:dir_selector].title << _self.message(:select_Directory)
+		.gui_items[:dir_selector].operation << :select_directory	
+	_endif
+
+	.gui_items[:dir_selector].directory << f_path
+	.gui_items[:dir_selector].activate()
+
+_endmethod
+$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.directory_selected(input, p_path)
+	##
+	##
+
+	directory_path << system.pathname_for_directory(p_path)
+	_self.action(input).value << directory_path
+
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+_method ged_task_list_sts_plugin.check_engine_status?
+	## 
+	## 
+	_try _with a_cond
+		
+		_if .engine.run_status _is :running
+		_then
+			_self.show_message(_self.message(:data_downloading))
+		_endif
+
+		_return _true
+
+	_when error
+
+		_self.show_message(a_cond.report_contents_string)
+
+		_return
+	_endtry	
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={ui_plugin}, usage={task_list_download})
+_method ged_task_list_sts_plugin.download_csv_format()
+	## 
+	## 
+	write("hello")
+_endmethod
+$
+
+#_pragma(classify_level=basic,  usage={Export_to_shape})
+#_method eo_shape_export_plugin.note_change(who,what,data)
+#	## 
+#	##
+#
+#	_if _not (who = .engine)
+#	_then
+#		_return
+#	_endif
+#
+#	_if what _is :status
+#	_then
+#		_self.framework.set_status_info(data)
+#		
+#	_elif what _is :completed
+#	_then
+#		_self.framework.set_status_info(_self.message(:completed))
+#		_self.action(:download).enabled? << _true
+#		
+#	_elif what _is :error
+#	_then
+#		_self.show_message(data)
+#		_self.action(:download).enabled? << _true
+#		
+#	_endif 
+#_endmethod
+#$

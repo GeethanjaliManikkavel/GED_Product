@@ -117,11 +117,13 @@ $
 
 _pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
 _method ged_consumer_mapping_tool.validate(csv_file_path,log_file_path,plugin_class)
+	##
+	##
 	_local l_done << _false
-
+	_local l_error << _unset
 	dt << date_time_now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
 	
-	.consumer_err_report << external_text_output_stream.new("\\gis-dev\d$\RPS Working\Geethanjali\Consumer_Mapping_Error_log\"+ "Consumer_Mapping_Error_log" + dt.write_string + ".csv")
+	.consumer_err_report << external_text_output_stream.new("\\gis-app\d$\RPS Working\Geethanjali\Consumer_Mapping_Error_log\"+ "Consumer_Mapping_Error_log" + dt.write_string + ".csv")
 	
 	.consumer_err_report.write("Installation Number,Field Name,Error")
 	.consumer_err_report.newline()
@@ -136,13 +138,26 @@ _method ged_consumer_mapping_tool.validate(csv_file_path,log_file_path,plugin_cl
 		.val_report.flush()
 
 		_self.changed(:status,_self.message(:validate))
-		_self.validate_input(plugin_class)
-		l_done << _true
-		_self.changed(:status,_self.message(:validate_com))
+
+		_try _with cond
+			_self.validate_input(plugin_class)
+			l_done << _true
+			_self.changed(:status,_self.message(:validate_com))
+		_when error
+			# real error: save it, don't treat as user interrupt
+			l_error << cond.report_contents_string
+			.valid_flag << _false
+			write("Validation error: ", l_error)
+			_self.changed(:status, "Validation failed: " + l_error)
+		_endtry
 	_protection
 		_if .val_report _isnt _unset
 		_then
-			_if _not l_done
+			_if l_error _isnt _unset
+			_then
+				.val_report.write("Validation stopped due to error at ", date_time.now().write_string, " : ", l_error.substitute_string(%newline, " "))
+				.val_report.newline()
+			_elif _not l_done
 			_then
 				.val_report.write("Validation stopped user interrupted at ", date_time.now().write_string)
 				.val_report.newline()
@@ -157,6 +172,7 @@ _method ged_consumer_mapping_tool.validate(csv_file_path,log_file_path,plugin_cl
 			.consumer_err_report << _unset
 		_endif
 	_endprotect
+
 _endmethod
 $
 
@@ -450,16 +466,21 @@ _method ged_consumer_mapping_tool.get_customer_info(response_val,plugin_class)
 	_endif
 	
 	## Tariff type
-	_local nm << equality_set.new_with("NDS-III-T", "HTS-II-T", "LTDS-III-T", "LTDS-II-T", "LTPS-II", "NDS-II-T", "NDS-I-T", "NDS-IV-T", "NDS-V-T")
+	#   _local nm << equality_set.new_with("NDS-III-T", "HTS-II-T", "LTDS-III-T", "LTDS-II-T", "LTPS-II", "NDS-II-T", "NDS-I-T", "NDS-IV-T", "NDS-V-T")
 
 	trif_cat << _unset
-	_if l_data[:gp_trif_cat] _isnt _unset 
+    _if _not .cus_coll.field(:gp_trif_cat).type.enumerator.sorted_values.eq_includes?(l_data[:gp_trif_cat].uppercase)
 	_then
-		_if _not l_data[:gp_trif_cat].eq_includes?(nm)
-		_then
-			trif_cat << l_data[:gp_trif_cat]
-		_endif
+		.consumer_err_report.write(l_data[:gp_inst_no].write_string, ",", .cus_coll.field(:gp_trif_cat).external_name.write_string, ",", l_data[:gp_trif_cat])
+		.consumer_err_report.newline()
+		.consumer_err_report.flush()
+		trif_cat << ""
+		#		_if _not l_data[:gp_trif_cat].eq_includes?(nm)
+		#		_then
 		
+		#	_endif
+	_else
+		trif_cat << l_data[:gp_trif_cat].uppercase
 	_endif
 
 	## Moved Out date
@@ -602,6 +623,7 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 
 		_if l_res _isnt _unset 
 		_then
+			val_rec.add_last(l_status)
 			val_rec.add_last(l_res)
 			validate_rec[l_count] << val_rec
 			.val_report.write(val_rec.join_as_strings(","))
@@ -650,6 +672,7 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 
 		_if l_res _isnt _unset 
 		_then
+			val_rec.add_last(l_status)
 			val_rec.add_last(l_res)
 			validate_rec[l_count] << val_rec
 			.val_report.write(val_rec.join_as_strings(","))
@@ -746,30 +769,122 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 			
 		_endif
 
+#		## Check the record have voltage level
+#
+#		_if l_res = _self.message(:dt_map)
+#		_then
+#			pred << predicate.eq(:gp_dt_no,a_row[2])
+#			xfrmr_rec << .xfrmr_coll.select(pred).an_element()
+#			
+#			cis_pred << predicate.eq(:gp_inst_no,a_row[5])
+#			cis_rec << .cus_coll.select(cis_pred).an_element()
+#			_if xfrmr_rec _isnt _unset _andif cis_rec _isnt _unset 
+#			_then
+#				_if cis_rec.gp_sply_volt.as_number() > xfrmr_rec.load_nominal_voltage_pp.value
+#				_then
+#					l_status << "Failure"	  
+#					l_res << _self.message(:conusmer_volt)
+#					l_has_error << _true 
+#				_endif
+#			_endif
+#			
+#		_elif l_res =  _self.message(:dt_pole)
+#		_then
+#			pred << predicate.eq(:id,a_row[2].as_number())
+#			p_coll << .pole_coll.select(pred).an_element()
+#
+#			
+#			_if (l_kv << p_coll.gp_voltage_level.index_of_seq("KV")) _isnt _unset 
+#			_then
+#				p_volt << p_coll.gp_voltage_level.slice(1,l_kv-1).substitute_string(" ","").as_number()*1000
+#			_else
+#				p_volt << p_coll.gp_voltage_level.as_number()
+#			_endif
+#			
+#			#p_volt << p_coll.gp_voltage_level.as_number()
+#			line_volt << p_coll.line_segments()
+#			
+#			_for line_rec _over line_volt.fast_elements()
+#			_loop
+#				_if line_rec _isnt _unset  _andif
+#				    p_volt _isnt _unset _andif
+#				    line_rec.gp_conductor_type _isnt _unset _andif 
+#				    line_rec.gp_conductor_type ~= "LT Line" _andif
+#				    line_rec.network_type = "LV" 
+#				_then
+#					_if p_volt < line_rec.nominal_voltage_pp.value 
+#					_then
+#						l_status << "Failure"   
+#						l_res << _self.message(:pole_volt)
+#						l_has_error << _true 
+#					_endif
+#				_endif
+#			_endloop
+#		_elif l_res = _self.message(:dt_cabinet)
+#		_then 
+#			pred << predicate.eq(:id,a_row[2].as_number())
+#			cab_coll << .cabinet_coll.select(pred).an_element()
+#			
+#			_if (l_kv << cab_coll.rated_voltage.index_of_seq("KV")) _isnt _unset 
+#			_then
+#				cab_volt << cab_coll.rated_voltage.slice(1,l_kv-1).substitute_string(" ","").as_number()*1000
+#			_else
+#				cab_volt << cab_coll.rated_voltage.as_number()
+#			_endif
+#			#cab_volt << cab_coll.rated_voltage.as_number()
+#			line_volt << cab_coll.line_segments()
+#			
+#			_for line_rec _over line_volt.fast_elements()
+#			_loop
+#				_if line_rec _isnt _unset  _andif
+#				    cab_volt _isnt _unset _andif
+#				    line_rec.gp_conductor_type _isnt _unset _andif 
+#				    line_rec.gp_conductor_type ~= "LT Line" _andif
+#				    line_rec.network_type = "LV" 
+#				
+#				_then
+#					_if cab_volt < line_rec.nominal_voltage_pp.value 
+#					_then
+#						l_status << "Failure"   
+#						l_res << _self.message(:cabinet_volt)
+#						l_has_error << _true 
+#					_endif
+#				_endif
+#			_endloop
+#			
+#		_endif
+		
 		## Check the record have voltage level
-
 		_if l_res = _self.message(:dt_map)
 		_then
 			pred << predicate.eq(:gp_dt_no,a_row[2])
 			xfrmr_rec << .xfrmr_coll.select(pred).an_element()
+			cis_rec << .cus_coll.select(predicate.eq(:gp_inst_no,a_row[5])).an_element()
 			
-			cis_pred << predicate.eq(:gp_inst_no,a_row[5])
-			cis_rec << .cus_coll.select(cis_pred).an_element()
-			_if xfrmr_rec _isnt _unset _andif cis_rec _isnt _unset 
+			_if xfrmr_rec _isnt _unset _andif cis_rec _isnt _unset
 			_then
-				_if cis_rec.gp_sply_volt.as_number() > xfrmr_rec.load_nominal_voltage_pp.value
+				_if xfrmr_rec.load_nominal_voltage_pp _is _unset
 				_then
-					l_status << "Failure"	  
+					l_status << "Failure"
+					l_res << "Secondary Nominal voltage missing on DT and their id is " + xfrmr_rec.id.write_string + ". Please, update the voltage of the record."
+					l_has_error << _true
+				_elif cis_rec.gp_sply_volt _is _unset
+				_then
+					l_status << "Failure"
+					l_res << "Supply voltage missing on consumer and their id is " + cis_rec.id.write_string + ". Please, update the voltage of the record."
+					l_has_error << _true
+				_elif cis_rec.gp_sply_volt.as_number() > xfrmr_rec.load_nominal_voltage_pp.value.as_number()
+				_then
+					l_status << "Failure"
 					l_res << _self.message(:conusmer_volt)
-					l_has_error << _true 
+					l_has_error << _true
 				_endif
 			_endif
 			
-		_elif l_res =  _self.message(:dt_pole)
+		_elif l_res = _self.message(:dt_pole)
 		_then
 			pred << predicate.eq(:id,a_row[2].as_number())
 			p_coll << .pole_coll.select(pred).an_element()
-
 			
 			_if (l_kv << p_coll.gp_voltage_level.index_of_seq("KV")) _isnt _unset 
 			_then
@@ -778,10 +893,7 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 				p_volt << p_coll.gp_voltage_level.as_number()
 			_endif
 			
-			#p_volt << p_coll.gp_voltage_level.as_number()
-			line_volt << p_coll.line_segments()
-			
-			_for line_rec _over line_volt.fast_elements()
+			_for line_rec _over p_coll.line_segments().fast_elements()
 			_loop
 				_if line_rec _isnt _unset  _andif
 				    p_volt _isnt _unset _andif
@@ -789,14 +901,22 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 				    line_rec.gp_conductor_type ~= "LT Line" _andif
 				    line_rec.network_type = "LV" 
 				_then
-					_if p_volt < line_rec.nominal_voltage_pp.value 
+					_if line_rec.nominal_voltage_pp _is _unset
+					_then
+						l_status << "Failure"
+						l_res << "Nominal voltage missing on line segment and their id is " + line_rec.id.write_string + ". Please, update the voltage of the record."
+						l_has_error << _true
+						_leave
+					_elif p_volt < line_rec.nominal_voltage_pp.value 
 					_then
 						l_status << "Failure"   
 						l_res << _self.message(:pole_volt)
 						l_has_error << _true 
+						_leave
 					_endif
 				_endif
 			_endloop
+			
 		_elif l_res = _self.message(:dt_cabinet)
 		_then 
 			pred << predicate.eq(:id,a_row[2].as_number())
@@ -808,29 +928,31 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 			_else
 				cab_volt << cab_coll.rated_voltage.as_number()
 			_endif
-			#cab_volt << cab_coll.rated_voltage.as_number()
-			line_volt << cab_coll.line_segments()
 			
-			_for line_rec _over line_volt.fast_elements()
+			_for line_rec _over cab_coll.line_segments().fast_elements()
 			_loop
 				_if line_rec _isnt _unset  _andif
 				    cab_volt _isnt _unset _andif
 				    line_rec.gp_conductor_type _isnt _unset _andif 
 				    line_rec.gp_conductor_type ~= "LT Line" _andif
 				    line_rec.network_type = "LV" 
-				
 				_then
-					_if cab_volt < line_rec.nominal_voltage_pp.value 
+					_if line_rec.nominal_voltage_pp _is _unset
+					_then
+						l_status << "Failure"
+						l_res << "Nominal voltage missing on line segment and their id is " + line_rec.id.write_string + ". Please, update the voltage of the record."
+						l_has_error << _true
+						_leave
+					_elif cab_volt < line_rec.nominal_voltage_pp.value 
 					_then
 						l_status << "Failure"   
 						l_res << _self.message(:cabinet_volt)
 						l_has_error << _true 
+						_leave
 					_endif
 				_endif
 			_endloop
-			
 		_endif
-		
 		val_rec.add_last(l_status)
 		val_rec.add_last(l_res)
 		validate_rec[l_count] << val_rec
@@ -2471,108 +2593,213 @@ _method ged_consumer_mapping_tool.fetch_pole_or_cabinet_rec()
 	_endloop 	
 _endmethod
 $
+#_pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
+#_method ged_consumer_mapping_tool.delete_data(excel_file_path,log_file_path,l_toggle_value)
+#	## 
+#	##
+#	
+#	_protect
+#		_self.changed(:status,_self.message(:running))
+#		output_dir << log_file_path
+#		l_date << date_time.now().ymd_hms_string
+#		l_xcel_split << excel_file_path.split_by("\")
+#		l_file_name << l_xcel_split.last.split_by(_self.message(:csv_type))[1]
+#		log_file_name << output_dir + "\" + l_file_name.write_string + _self.message(:log_report) + l_date + _self.message(:csv_type)
+#		log_report << external_text_output_stream.new(log_file_name)
+#		log_report.write(_self.message(:msg10))
+#		log_report.newline()
+#		_if  _not system.file_exists?(excel_file_path)
+#		_then	
+#			write(excel_file_path,%tab,_self.message(:file_not_exist))
+#			_return
+#		_endif
+#		
+#		_if l_toggle_value _is _true _then
+#		
+#			_if _not .cis_view.writable? _then
+#				condition.raise(:map_tool_view_read,:view_dataset,.cis_view.name.write_string)
+#			_endif 
+#		_endif
+#		
+#		input_csv_cvrt_rp << _self.read_csv_file(excel_file_path)
+#		.row_count << .csv_values.size
+#		
+#		.service_conn_coll.descriptor.record_exemplar << _unset
+#		.service_conn_coll.descriptor.record_exemplar << eo_service_connection
+#		
+#		l_count << 0
+#		_for a_rwo _over .csv_values.fast_elements()
+#		_loop
+#			_try _with cond 
+#				l_count << l_count+1
+#				_self.changed(:status,_self.message(:process)+l_count.write_string+" of "+.row_count.write_string)
+#				l_inst_no  << a_rwo[1]
+#				.pole_no << a_rwo[2] 
+#				pred << predicate.eq(:premise_id,l_inst_no)
+#				
+#				l_req_pred << .service_conn_coll.select(pred)	
+#
+#				_if  (l_srv_cnnt_rec << l_req_pred.an_element()) _is _unset
+#				_then
+#					log_report.write(l_inst_no.write_string+","+","+","+_self.message(:no_record))
+#					
+#					log_report.newline()
+#					_continue 
+#				_endif
+#				
+#				l_srv_pnt << l_srv_cnnt_rec.service_point
+#				_if l_srv_pnt _isnt _unset _then 
+#					l_srvc_line << l_srv_pnt.line_segments().an_element()
+#				_endif
+#				
+#				l_srvc_customers << l_srv_cnnt_rec.customers()
+#				_if l_srv_pnt _is _unset _then 			
+#					l_srv_cnnt_rec.delete()
+#					log_report.write(l_inst_no.write_string+","+","+","+_self.message(:msg11)) 
+#					log_report.newline()
+#					_continue
+#					
+#				_endif
+#				l_no  << l_srv_pnt.gp_dt_no
+#				l_p_no << l_srv_pnt.gp_spare_field1
+#				l_dt_no << l_no.write_string
+#				l_pole_no << l_p_no.write_string
+#				_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+#				
+#				
+#				_if l_toggle_value _is _true _then					
+#					_for l_cust _over l_srvc_customers.fast_elements()
+#					_loop
+#						write(_self.message(:toggle))
+#						
+#						l_cust.delete()
+#					_endloop 
+#				_endif
+#				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:consumer_deleted))
+#				log_report.write(l_inst_no.write_string+","+","+","+_self.message(:consumer_deleted))
+#				log_report.newline()
+#
+#			_when error		
+#				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:traceback)+cond.report_contents_string)
+#				log_report.newline()
+#			_endtry 
+#		_endloop 		
+#		_self.changed(:completed,"")
+#		
+#	_protection
+#		_if log_report _isnt _unset _then			
+#			log_report.close()
+#		_endif 
+#	_endprotect 
+#	
+#_endmethod
+#$
+
+
 _pragma(classify_level=basic, usage={GED,consumer_mapping_tool})
 _method ged_consumer_mapping_tool.delete_data(excel_file_path,log_file_path,l_toggle_value)
-	## 
 	##
+	##
+	_local log_report
 
-	
 	_protect
-		self.changed(:status,_self.message(:running))
-		output_dir << log_file_path
+		_self.changed(:status,_self.message(:running))
 		l_date << date_time.now().ymd_hms_string
-		l_xcel_split << excel_file_path.split_by("/")
-		l_split_sze << l_xcel_split.size
-		l_file_name << l_xcel_split[l_split_sze].split_by(_self.message(:csv_type))[1]
-		log_file_name << l_file_name.write_string+_self.message(:log_report)+l_date+_self.message(:csv_type)
+		l_xcel_split << excel_file_path.split_by("\")
+		l_file_name << l_xcel_split.last.split_by(_self.message(:csv_type))[1]
+		log_file_name << log_file_path + "\" + l_file_name.write_string + _self.message(:log_report) + l_date + _self.message(:csv_type)
 		log_report << external_text_output_stream.new(log_file_name)
 		log_report.write(_self.message(:msg10))
 		log_report.newline()
-		_if  _not system.file_exists?(excel_file_path)
-		_then	
+
+		_if _not system.file_exists?(excel_file_path)
+		_then
 			write(excel_file_path,%tab,_self.message(:file_not_exist))
 			_return
-		_endif		
-		_if l_toggle_value _is _true _then
-		
-			_if _not .cis_view.writable? _then
+		_endif
+
+		_if l_toggle_value _is _true
+		_then
+			_if _not .cis_view.writable?
+			_then
 				condition.raise(:map_tool_view_read,:view_dataset,.cis_view.name.write_string)
-			_endif 
-		_endif 
-		input_csv_cvrt_rp << _self.read_csv_file(excel_file_path)
-		.row_count << .csv_values.size		
-		.service_conn_coll.descriptor.record_exemplar << _unset
-		.service_conn_coll.descriptor.record_exemplar << eo_service_connection
+			_endif
+		_endif
+
+		_self.read_csv_file(excel_file_path)
+		.row_count << .csv_values.size
+
 		l_count << 0
 		_for a_rwo _over .csv_values.fast_elements()
 		_loop
-			_try _with cond 
-			l_count << l_count+1
-			_self.changed(:status,_self.message(:process)+l_count.write_string+" of "+.row_count.write_string)
-			l_inst_no  << a_rwo[1]
-			.pole_no << a_rwo[2] 
-			pred << predicate.eq(:premise_id,l_inst_no) 			
-			l_req_pred << .service_conn_coll.select(pred)			
+			l_dt_no << ""
+			l_pole_no << ""
+			l_inst_no << a_rwo[1]
+			_try _with cond
+				l_count << l_count+1
+				_self.changed(:status,_self.message(:process)+l_count.write_string+" of "+.row_count.write_string)
+				.pole_no << a_rwo[2]
+				pred << predicate.eq(:premise_id,l_inst_no)
 
-			_if  (l_srv_cnnt_rec << l_req_pred.an_element()) _is _unset
-			_then
-				log_report.write(l_inst_no.write_string+","+","+","+_self.message(:no_record))
-			
-				
-				log_report.newline()
-				_continue 
-			_endif
-			l_srv_pnt << l_srv_cnnt_rec.service_point
-			_if l_srv_pnt _isnt _unset _then 
-				l_srvc_line << l_srv_pnt.line_segments().an_element()
-			_endif
-			
-			l_srvc_customers << l_srv_cnnt_rec.customers()
-			_if l_srv_pnt _is _unset _then 			
-				l_srv_cnnt_rec.delete()
-				log_report.write(l_inst_no.write_string+","+","+","+_self.message(:msg11)) 
-				log_report.newline()
-				_continue
-				
-			_endif
-			l_no  << l_srv_pnt.gp_dt_no
-			l_p_no << l_srv_pnt.gp_spare_field1
-			l_dt_no << l_no.write_string
-			l_pole_no << l_p_no.write_string
-			_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
-		
-			
-			_if l_toggle_value _is _true _then					
-				_for l_cust _over l_srvc_customers.fast_elements()
-				_loop
-					write(_self.message(:toggle))
-					
-					l_cust.delete()
-				_endloop 
-			_endif
-			log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:consumer_deleted))
-			log_report.write(l_inst_no.write_string+","+","+","+_self.message(:consumer_deleted))
-			log_report.newline()
+				l_req_pred << .service_conn_coll.select(pred)
 
-			_when error		
-				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:traceback)+cond.report_contents_string)
+				_if (l_srv_cnnt_rec << l_req_pred.an_element()) _is _unset
+				_then
+					log_report.write(l_inst_no.write_string+","+","+","+_self.message(:no_record))
 					log_report.newline()
-			_endtry 
-				_endloop 		
-				_self.changed(:completed,"")
-				
+					_continue
+				_endif
+
+				l_srv_pnt << l_srv_cnnt_rec.service_point
+				l_srvc_line << _unset
+				_if l_srv_pnt _isnt _unset
+				_then
+					l_srvc_line << l_srv_pnt.line_segments().an_element()
+				_endif
+
+				l_srvc_customers << l_srv_cnnt_rec.customers()
+				_if l_srv_pnt _is _unset
+				_then
+					l_srv_cnnt_rec.delete()
+					log_report.write(l_inst_no.write_string+","+","+","+_self.message(:msg11))
+					log_report.newline()
+					_continue
+				_endif
+
+				l_dt_no << l_srv_pnt.gp_dt_no.write_string
+				l_pole_no << l_srv_pnt.gp_spare_field1.write_string
+				_self.delete_service_network(l_srv_pnt,l_srvc_line,l_srv_cnnt_rec)
+
+				_if l_toggle_value _is _true
+				_then
+					_for l_cust _over l_srvc_customers.fast_elements()
+					_loop
+						l_cust.delete()
+					_endloop
+				_endif
+				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:consumer_deleted))
+				log_report.newline()
+
+			_when error
+				log_report.write(l_inst_no.write_string+","+l_dt_no+","+l_pole_no+","+_self.message(:traceback)+cond.report_contents_string.substitute_string(%newline," "))
+				log_report.newline()
+			_endtry
+		_endloop
+		_self.changed(:completed,"")
+
 	_protection
-		_if log_report _isnt _unset _then			
+		_if log_report _isnt _unset
+		_then
 			log_report.close()
-		_endif 
-	_endprotect 
-	
+		_endif
+	_endprotect
 _endmethod
 $
+
 consumer_mapping << _proc @consumer_mapping(csv_file_path)
 
-	    _local consumer_mapping_inst <<  ged_consumer_mapping_tool.new()
-	    consumer_mapping_inst.run(csv_file_path)
+			    _local consumer_mapping_inst <<  ged_consumer_mapping_tool.new()
+			    consumer_mapping_inst.run(csv_file_path)
 		    _endproc
 
 

@@ -9,4 +9,5 @@ requires
 	eo_web_tm_int
 	geojson_task_management_engine_extras
 	ged_eo_tm
+	#ged_task_list_sts
 end

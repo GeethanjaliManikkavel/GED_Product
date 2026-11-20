@@ -1,0 +1,54 @@
+#% text_encoding = iso8859_1
+$
+# ************************************************************ 
+#							       
+# copyright (c) 2005-2025 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+_package sw
+$
+
+remex(:ged_task_list_sts_engine)
+$
+
+#################################################################################
+#
+# Name of the object        : ged_task_list_sts_engine
+# Date                      : November - 2026
+# Developed by              : Redplanet Spatial Solutions 
+# For                       : GED [Goa Electricity Department]
+# Usage                     : 
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  
+# 20-11-2026     Geethanjali M
+#
+#################################################################################
+$
+
+
+
+#================================================================================
+#                             E X E M P L A R 
+#================================================================================
+
+_pragma(classify_level=basic, topic={ui_engine}, usage={task_list_download})
+def_slotted_exemplar(:ged_task_list_sts_engine,
+	## 
+	## 
+	## 
+	{
+		{:items,_unset}
+	},
+	:engine_model)
+$
+
+_pragma(classify_level=basic, topic={ui_engine}, usage={task_list_download})
+_method ged_task_list_sts_engine.new()
+	## 
+	##
+	_super.init()
+	.items << property_list.new()
+	_return _self 
+_endmethod
+$
