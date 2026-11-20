@@ -559,8 +559,10 @@ _method ged_consumer_mapping_tool.get_customer_info(response_val,plugin_class)
 				.cis_view.commit()
 				
 			_else
-				plugin_class.show_message("Found existing record with installation no: " + l_data[:gp_inst_no].write_string)
-				_return "Found existing record with installation no: " + l_data[:gp_inst_no].write_string
+#				plugin_class.show_message("Found existing record with installation no: " + l_data[:gp_inst_no].write_string)
+#				_return "Found existing record with installation no: " + l_data[:gp_inst_no].write_string
+				rc << record_transaction.new_update(l_existing_rec,l_props).run()
+				.cis_view.commit()
 			_endif
 			
 			
