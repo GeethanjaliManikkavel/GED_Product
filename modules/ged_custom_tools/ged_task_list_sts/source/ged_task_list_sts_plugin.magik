@@ -54,7 +54,8 @@ _method ged_task_list_sts_plugin.init(_gather args)
 	_super.init(_scatter args)
 	.gui_items << property_list.new()
 	.engine << ged_task_list_sts_engine.new()
-	.engine.add_independent(_self)
+	.engine.add_dependent(_self)
+	>> _self 
 _endmethod
 $
 
@@ -82,7 +83,7 @@ _method ged_task_list_sts_plugin.build_gui(a_container)
 
 #	_if gis_program_manager.databases[:electric].current_username = "ravi" ""  
 #	_then
-		.gui_items[:frame] << a_container
+		.gui_items[:paned_window] << a_container
 		a_container.top_frame.height << 100
 		a_container.top_frame.width << 140
 
@@ -313,30 +314,30 @@ _method ged_task_list_sts_plugin.download_csv_format()
 _endmethod
 $
 
-#_pragma(classify_level=basic,  usage={Export_to_shape})
-#_method eo_shape_export_plugin.note_change(who,what,data)
-#	## 
-#	##
-#
-#	_if _not (who = .engine)
-#	_then
-#		_return
-#	_endif
-#
-#	_if what _is :status
-#	_then
-#		_self.framework.set_status_info(data)
-#		
-#	_elif what _is :completed
-#	_then
-#		_self.framework.set_status_info(_self.message(:completed))
-#		_self.action(:download).enabled? << _true
-#		
-#	_elif what _is :error
-#	_then
-#		_self.show_message(data)
-#		_self.action(:download).enabled? << _true
-#		
-#	_endif 
-#_endmethod
-#$
+_pragma(classify_level=basic,  usage={Export_to_shape})
+_method eo_shape_export_plugin.note_change(who,what,data)
+	## 
+	##
+
+	_if _not (who = .engine)
+	_then
+		_return
+	_endif
+
+	_if what _is :status
+	_then
+		_self.framework.set_status_info(data)
+		
+	_elif what _is :completed
+	_then
+		_self.framework.set_status_info(_self.message(:completed))
+		_self.action(:download).enabled? << _true
+		
+	_elif what _is :error
+	_then
+		_self.show_message(data)
+		_self.action(:download).enabled? << _true
+		
+	_endif 
+_endmethod
+$

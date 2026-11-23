@@ -1,0 +1,54 @@
+#% text_encoding = iso8859_1
+$
+
+# ************************************************************ 
+#							       
+# copyright(c) 2005-2026 General Electric Company. All Rights Reserved. 
+#							       
+# ************************************************************
+
+_package sw
+$
+
+remex(:user_task_assign)
+$
+
+#################################################################################
+#
+# Name of the object        : user_task_assign
+# Date                      : 2026
+# Developed by              : Hexamap Solutions 
+# For                       : Goa Electric Department
+# Usage                     : 
+#
+# Major changes ( Update here if any future changes made )
+# ======================================
+# Date            Name                  Change description
+# 
+#
+#################################################################################
+$
+
+_pragma(classify_level=basic, usage={GED,task_assign_tool})
+def_slotted_exemplar(:user_task_assign,
+	{}
+	,:engine_model)
+$
+
+_pragma(classify_level=basic, usage={GED,task_assign_tool})
+_method user_task_assign.new()
+	##  Description : Creation of object
+	##
+	_return _clone.init()
+	
+_endmethod
+$
+_pragma(classify_level=basic, usage={GED,task_assign_tool})
+_method user_task_assign.init()
+	## Description : Initialization of slots
+	##
+	_super.init()
+	_return _self 	
+_endmethod
+$
+
