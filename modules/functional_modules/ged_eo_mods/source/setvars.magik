@@ -27,7 +27,7 @@ $
 
 _block
 	setvars << _proc @setvars()
-			   _global gpm,v,ev,lv,paf,pam
+			   _global gpm,v,ev,lv,paf,pam,cs
 			   gpm << gis_program_manager
 			   write("gpm = gis_program_manager")
 			 
