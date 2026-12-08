@@ -1,4 +1,0 @@
-ged_task_list_sts_engine
-ged_task_list_sts_framework
-ged_task_list_sts_plugin
-ged_task_list_sts_activation_plugin

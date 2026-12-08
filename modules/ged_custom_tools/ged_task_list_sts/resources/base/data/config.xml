@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
-<config>
-    <plugins>
-	<plugin name="tsk_list_plugin" class_name="ged_task_list_sts_plugin"/>
-    </plugins>
-</config>
-
-
