@@ -9,7 +9,7 @@ call %ENVI_PATH%
 @echo on
 
 set ALIAS_NAME=ged_eo_web_tm_dsst_server
-set STOP_TIME=05:30
+set STOP_TIME=09:55
 
 for /f %%i in ('
     powershell -NoProfile -Command "Get-Date -Format yyyyMMddHHmmss"

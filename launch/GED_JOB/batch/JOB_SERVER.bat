@@ -15,7 +15,7 @@ set APPLICATION_NAME=sweo_wm_dm_user
 :: ---- reach 0) and the bat ends. A new session is started ONLY by Task Scheduler at the
 :: ---- scheduled start time. If the bat starts after this time of day, the closing time
 :: ---- is the NEXT day (e.g. start 08:00, close 07:50 = next morning). ----
-set STOP_TIME=05:30
+set STOP_TIME=09:55
 
 :: ---- Stop-request file watched by the Magik session (path must match the Magik code) ----
 set JOB_STOP_FILE=\\gis-dev\Development\GED_Product\launch\GED_JOB\batch\job_server.stop
