@@ -1,0 +1,1057 @@
+_pragma(classify_level=advanced)
+task_lister.define_shared_variable(:gui_items,property_list.new(),:public)
+$
+_pragma(classify_level=advanced)
+task_lister.define_shared_variable(:l_frame,_unset,:public)
+$
+_pragma(classify_level=restricted)
+_private _method task_lister.init_actions()
+	##
+	## Define my actions
+	##
+
+	## :filter — choose what status of task to display
+	_self.add_action( sw_action.new( :filter,
+					 :engine, _self,
+					 :menubar_control, :choice_item,
+					 :toolbar_control, :choice_item,
+					 :engine, _self,
+					 :items, { { :all,        _self.message(:all) },
+						   { :complete,   _self.message(:complete) },
+						   { :incomplete, _self.message(:incomplete) } },
+					 :value, :incomplete,
+					 :value_change_message, :|filter_changed()| ) )
+
+	## :mark_as_complete — mark selected task complete
+	_self.add_action( sw_action.new( :mark_as_complete,
+					 :image, {:completed, _self.module_name},
+					 :engine, _self,
+					 :action_message, :|mark_as_complete()|,
+					 :enabled?, _false ))
+
+	## :run_state — start the selected task
+	_self.add_action( sw_action.new( :run_state,
+					 :image, {:run_state, _self.module_name},
+					 :caption,"Run State",
+					 :engine, _self,
+					 :action_message, :|run_state()|,
+					 :enabled?, _false ))
+
+	## :tsk_inst — Display the select task inst no from gis table
+	_self.add_action( sw_action.new( :tsk_inst,
+					 :image, {:tsk_inst, _self.module_name},
+					 :caption,"Consumer Inst No's",
+					 :engine, _self,
+					 :action_message, :tsk_inst|()|,
+					 :enabled?, _false ))
+	
+	## :flag — flag the selected task
+	_self.add_action( sw_action.new( :flag,
+					 :image, {:flag, _self.module_name},
+					 :engine, _self,
+					 :action_message, :|tm_toggle_flags()|,
+					 :enabled?, _false ))
+
+	## :refresh — refresh the task list
+	_self.add_action( sw_action.new( :refresh,
+					 :image, {:refresh, :ui_resources},
+					 :engine, _self,
+					 :action_message, :|refresh()| ))
+
+	## :show_bounds_on_selection
+	_self.add_action( sw_action.new( :show_bounds_on_selection,
+					 :image, { :show_bounds, _self.module_name },
+					 :engine, _self,
+					 :menubar_control, :toggle_item,
+					 :toolbar_control, :image_toggle_item,
+					 :engine, _self,
+					 :value_change_message, :|show_bounds_on_selection()|,
+					 :value, _false ) )
+
+	## :show_map_markup_on_selection
+	_self.add_action( sw_action.new( :show_map_markup_on_selection,
+					 :image, { :show_markups, _self.module_name },
+					 :engine, _self,
+					 :menubar_control, :toggle_item,
+					 :toolbar_control, :image_toggle_item,
+					 :engine, _self,
+					 :value_change_message, :|show_map_markup_on_selection()|,
+					 :value, _true ) )
+
+	## :highlight_on_selection
+	_self.add_action( sw_action.new( :highlight_on_selection,
+					 :image, { :highlight, :ui_resources },
+					 :engine, _self,
+					 :menubar_control, :toggle_item,
+					 :toolbar_control, :image_toggle_item,
+					 :engine, _self,
+					 :value_change_message, :|highlight_on_selection()|,
+					 :value, _false ))
+	
+	## :assign_task - Assign the task to the sub users to work for the
+	## same town.
+	_self.add_action( sw_action.new( :assign_task,
+					 :image, {:assign_task, _self.module_name},
+					 :caption,"Assign Task",
+					 :engine, _self,
+					 :action_message, :assign_task|()|,
+					 :enabled?, _false ))
+	
+	## :download_task - to download the task based on town users
+	_self.add_action( sw_action.new( :download_task,
+					 :image, {:download_task, _self.module_name},
+					 :caption,"Download Task",
+					 :engine, _self,
+					 :action_message, :download_task|()|,
+					 :enabled?, _false ))
+
+	## :goto
+	_self.add_action( sw_action.new( :goto,
+					 :image, {:goto_object, :ui_resources},
+					 :engine, _self,
+					 :action_message, :|goto()|,
+					 :enabled?, _false ))
+
+	## :run
+	_self.add_action( sw_action.new( :run,
+					 :image, {:apply, _self.module_name},
+					 :engine, _self,
+					 :action_message, :|run()|,
+					 :enabled?, _false ))
+
+	## :edit_object
+	_self.add_action( sw_action.new( :edit_object,
+					 :image, {:edit_object, :ui_resources},
+					 :engine, _self,
+					 :action_message, :|edit_object()|,
+					 :enabled?, _false ))
+
+	## :set_proposed_values
+	_self.add_action( sw_action.new( :set_proposed_values,
+					 :image, {:transfer_values, _self.module_name},
+					 :engine, _self,
+					 :action_message, :|set_proposed_values()|,
+					 :enabled?, _false ))
+
+	_local l_proxy_actions << {:tm_delete_selected_tasks, :tm_import, :tm_export, :tm_add_note, :tm_delete_note, :tm_help}
+
+	_self.build_named_proxy_actions(_self.framework, l_proxy_actions)
+
+	_for i_action _over l_proxy_actions.fast_elements()
+	_loop
+		_self.action(i_action).caption << _self.message(i_action)
+		_self.action(i_action).tooltip << _self.message(i_action)
+	_endloop
+
+	_self.set_named_proxy_agents(_self.framework, l_proxy_actions)
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method task_lister.run_state()
+	##
+	## Set TM status to "Started" and sync GIS status to "Inprogress".
+	##
+	app << smallworld_product.application(:ged_tm_integrated_application)
+
+	_local tsk << app.plugin(:task_management).selection.an_element()
+	_if tsk _is _unset
+	_then
+		_self.show_message("Please select a task to start")
+		_return
+	_endif
+
+	tsk.task_record.source_view.perform_in_short_transaction(
+		tsk.task_record,
+		:|status<<|, { "Started" } )
+
+	_local tsk_id << tsk.task_record.tm_task_id
+	_if tsk_id _isnt _unset
+	_then
+		_try _with a_cond
+			_local gs << gis_program_manager.databases[:gis]
+			gs.go_to_alternative("|DM Top")
+			gs.rollforward()
+			_if gs.mode _is :readonly
+			_then
+				(a, write?) << gs.switch(:write)
+				_if write?
+				_then
+					_protect
+						_local rdln_rec << gs.collection(:ged_redline_task).select(predicate.eq(:order_number, tsk_id.write_string))
+						_if rdln_rec.size > 0
+						_then
+							
+							_local a_rec << rdln_rec.an_element()
+							record_transaction.new_update(a_rec, property_list.new_with(:status, "Inprogress")).run()
+							gs.commit()
+						_endif
+					_protection
+						gs.rollforward()
+						gs.switch(:readonly)
+					_endprotect
+				_else
+					write("run_state: GIS write lock held by another user")
+				_endif
+			_endif
+		_when error
+			write("run_state GIS ERROR: ", a_cond.report_contents_string)
+		_endtry
+	_endif
+
+	_self.show_message("Started Successfully")
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method task_lister.mark_as_complete()
+	##
+	## Mark selected task as complete: unflag if needed, then complete.
+	##
+	app << smallworld_product.application(:ged_tm_integrated_application)
+	tsk << app.plugin(:task_management).selection.an_element()
+
+	_if tsk _is _unset
+	_then
+		_self.show_message("Please select a task")
+		_return
+	_endif
+
+	tsk_rec << tsk.task_record
+	tsk_ds  << gis_program_manager.databases[:task_management]
+	gs      << gis_program_manager.databases[:gis]
+	users  << {"MAPUSA_DESIGN APPROVER", "MARGAO_DESIGN APPROVER",
+		    "MARMAGAO_DESIGN APPROVER", "PANJIM_DESIGN APPROVER"}
+	ok? << _false
+
+	_protect
+		_try _with a_cond
+			gs.go_to_alternative("|DM Top")
+			gs.rollforward()
+
+			write? << _true
+			_if gs.mode _is :readonly
+			_then
+				(a, write?) << gs.switch(:write)
+			_endif
+			
+			_if _not write?
+			_then
+				_self.show_message("Could not switch the GIS dataset to write mode")
+				_return
+			_endif
+
+			rdln_rec << gs.collection(:ged_redline_task).select(predicate.eq(:order_number, tsk_rec.tm_task_id))
+			a_rec << rdln_rec.an_element()
+
+			_if tsk_rec.flag _is _true
+			_then
+				_self.framework.tm_toggle_flags()
+			_else
+				_if tsk_ds.mode _is :readonly
+				_then
+					tsk_ds.switch(:write)
+				_endif
+
+				assignee << tsk_rec.assigned_to
+				_if assignee _isnt _unset
+				_then
+					_for user _over users.fast_elements()
+					_loop
+						_if assignee <> user _andif assignee.index_of_seq(user) = 1
+						_then
+							record_transaction.new_update(tsk_rec,
+										      property_list.new_with(:assigned_to, user)).run()
+							_leave
+						_endif
+					_endloop
+				_endif
+			_endif
+
+			_if a_rec _is _unset
+			_then
+				_self.show_message("There is no record found with this id on Redline sketching.")
+			_else
+				record_transaction.new_update(a_rec,
+							      property_list.new_with(:status, "Completed",
+										     :mapping_flag_notes, "")).run()
+			_endif
+
+			gs.commit()
+			_if tsk_ds.mode _isnt :readonly
+			_then
+				tsk_ds.commit()
+			_endif
+			ok? << _true
+		_when error
+			_self.show_message("Error: " + a_cond.report_contents_string)
+			gs.rollback()
+			
+			_if tsk_ds.mode _isnt :readonly
+			_then
+				tsk_ds.rollback()
+			_endif
+		_endtry
+	_protection
+		gs.switch(:readonly)
+		tsk_ds.switch(:readonly)
+	_endprotect
+
+	_if _not ok?
+	_then
+		_return
+	_endif
+
+	_self.framework.toggle_complete_state()
+
+	a_rec << gs.collection(:ged_redline_task).select(predicate.eq(:order_number, tsk_rec.tm_task_id)).an_element()
+	_if a_rec _isnt _unset
+	_then
+		_if a_rec.status = "Completed"
+		_then
+			_self.show_message("The Redline sketching record Completed.")
+		_else
+			_self.show_message("The Redline sketching record status update failed.")
+		_endif
+	_endif
+
+	_self.changed(:task_list, :refresh)
+	_self.show_message("Completed Successfully")
+_endmethod
+$
+
+_pragma(classify_level=restricted)
+_method task_lister.tm_toggle_flags()
+	##
+	## Toggle flag on selected task. If flagging: open reason dialog.
+	## If unflagging: clear GIS mapping_flag_notes.
+	##
+	app << smallworld_product.application(:ged_tm_integrated_application)
+
+	_local tsk << app.plugin(:task_management).selection.an_element()
+	_if tsk _is _unset
+	_then
+		_self.show_message("Please select a task")
+		_return
+	_endif
+
+	_local flag_state << tsk.task_record.flag
+
+	_self.framework.tm_toggle_flags()
+
+	_if flag_state _is _false
+	_then
+		## Was unflagged → now flagging: open dialog to enter reason
+		_self.open_flag_reason_dialog()
+	_else
+		## Was flagged → now unflagging: clear GIS flag notes
+		_self.show_message("Flag removed")
+
+		_try _with a_cond
+			_local gs << gis_program_manager.databases[:gis]
+			gs.go_to_alternative("|DM Top")
+			gs.rollforward()
+			_if gs.mode _is :readonly
+			_then
+				(a, write?) << gs.switch(:write)
+				_if write?
+				_then
+					_protect
+						_local rdln_rec << gs.collection(:ged_redline_task).select(predicate.eq(:order_number, tsk.task_record.tm_task_id))
+						_if rdln_rec.size > 0
+						_then
+							_local a_rec << rdln_rec.an_element()
+							record_transaction.new_update(a_rec, property_list.new_with(:mapping_flag_notes, "")).run()
+							gs.commit()
+						_endif
+					_protection
+						gs.switch(:readonly)
+					_endprotect
+				_endif
+			_endif
+		_when error
+			write("tm_toggle_flags unflag GIS ERROR: ", a_cond.report_contents_string)
+		_endtry
+	_endif
+_endmethod
+$
+
+
+_pragma(classify_level=advanced)
+_method task_lister.open_flag_reason_dialog()
+	##
+	## Open the flag reason dialog for the selected task.
+	##
+	_local rc
+
+	l_name << :task_lister
+
+	f << _self.get_dialog(l_name)
+
+	_if f _is _unset
+	_then
+		f << frame.new("Reason for Flag")
+
+		f.width << 250
+		f.height << 180
+
+		_self.cache_dialog(l_name, f)
+
+		f.resizable? << _false
+		f.maximizable? << _false
+
+		rc << rowcol.new(f, 2, 1,
+				 :pixel,
+				 :style, :top_level,
+				 :col_spacing, 10)
+
+		_self.gui_items[:tm_window] <<
+			sw:text_window.new(rc, 6, 40, sw:agent,
+					   :resize_x?, _true,
+					   :resize_y?, _true,
+					   :row, 1, :col, 1,
+					   :identifier, :tm_note_editor_text)
+
+		l_buttons << sw:rowcol.new(rc, 1, _unset,
+					   :pixel,
+					   :style, :button_box,
+					   :row, 2, :col, 1)
+
+		_self.gui_items[:btn_delete] <<
+			button_item.new(l_buttons,
+					"Clear",
+					_self,
+					:tm_delete_note|()|,
+					:row,1,:col,1,
+					:min_width,80)
+
+		_self.gui_items[:btn_finish] <<
+			button_item.new(l_buttons,
+					"Ok",
+					_self,
+					:tm_finish|()|,
+					:row,1,:col,2,
+					:min_width,80)
+	_endif
+
+	_self.l_frame << f
+	_self.gui_items[:tm_window].value << ""
+	f.activate()
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.tm_delete_note()
+	_self.gui_items[:tm_window].value << ""
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.tm_finish()
+	##
+	## Save the flag reason to GIS mapping_flag_notes and set TM status to Pending.
+	##
+
+	_local gs << gis_program_manager.databases[:gis]
+
+	app << smallworld_product.application(:ged_tm_integrated_application)
+	_local tsk << app.plugin(:task_management).selection.an_element()
+
+	_if tsk _is _unset
+	_then
+		_self.show_message("No task selected")
+		_return
+	_endif
+
+	_local tsk_id << tsk.task_record.tm_task_id
+
+	_local val << _self.gui_items[:tm_window].value
+
+	_if val = ""
+	_then
+		_self.show_message("Please give a reason")
+		_return
+	_endif
+
+	tsk.task_record.source_view.perform_in_short_transaction(
+		tsk.task_record,
+		:|status<<|, { "Pending" } )
+
+	_try _with a_cond
+		gs.go_to_alternative("|DM Top")
+		gs.rollforward()
+		_if gs.mode _is :readonly
+		_then
+			(a, write?) << gs.switch(:write)
+
+			_if write?
+			_then
+				_if tsk_id _isnt _unset
+				_then
+					_protect
+						_local rdln_rec << gs.collection(:ged_redline_task).select(predicate.eq(:order_number, tsk_id))
+						_if rdln_rec.size <> 0
+						_then
+							_local a_rec << rdln_rec.an_element()
+							record_transaction.new_update(a_rec, property_list.new_with(:mapping_flag_notes, val)).run()
+							gs.commit()
+						_endif
+					_protection
+						gs.switch(:readonly)
+					_endprotect
+				_else
+					_self.show_message("Task ID not found")
+				_endif
+			_else
+				_self.show_message("Another user is in writable mode")
+			_endif
+		_endif
+	_when error
+		_self.show_message("Could not update GIS record: " + a_cond.report_contents_string)
+	_endtry
+
+	_self.show_message("Updated Successfully")
+
+	_self.l_frame.deactivate()
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.tsk_inst()
+	##
+	## List the installation number
+	##
+	_local rc
+
+	l_name << :task_lister#:tsk_inst_dlg
+
+	f << _self.get_dialog(l_name)
+
+	_if f _is _unset
+	_then
+		f << frame.new("Consumer Inst No's")
+
+		f.width << 240
+		f.height << 250
+
+		_self.cache_dialog(l_name, f)
+
+		f.resizable? << _false
+		f.maximizable? << _false
+
+		rc << rowcol.new(f, 1, 1,
+				 :pixel,
+				 :style, :top_level,
+				 :col_spacing, 10)
+
+		_self.gui_items[:tm_window] <<
+			sw:text_window.new(rc, 6, 40, sw:agent,
+					   :resize_x?, _true,
+					   :resize_y?, _true,
+					   :row, 1, :col, 1,
+					   :identifier, :tm_note_editor_text)
+		
+		
+	_endif
+
+	_self.l_frame << f
+	app << smallworld_product.application(:ged_tm_integrated_application)
+	_local gs << gis_program_manager.databases[:gis]
+	gs.go_to_alternative("|DM Top")
+	gs.rollforward()
+	
+	_local tsk << app.plugin(:task_management).selection.an_element()
+	_if tsk _is _unset
+	_then
+		_self.show_message("Please select a task")
+		_return
+	_endif
+	
+	tsk_id << tsk.task_record.tm_task_id
+	
+	_if tsk_id _isnt _unset 
+	_then
+		pred << gis_program_manager.cached_dataset(:gis).collection(:ged_inst_details)
+		
+		rec << pred.select(predicate.eq(:pri_inst_no,tsk_id)).an_element()
+		
+		_if rec _isnt _unset 
+		_then
+			rec_val << rec.inst_nos.split_by(",")
+			ct << 1
+			tm_rec_val << ""
+			
+			_for val _over rec_val.fast_elements()
+			_loop
+				tm_rec_val << tm_rec_val + val + %newline
+				ct +<< 1
+			_endloop
+			
+			_self.gui_items[:tm_window].value << tm_rec_val
+			f.activate()
+		_else
+			_self.show_message("No installtion record has found for this task record.")
+			_return
+		_endif
+		
+	_else
+		_self.show_message("No task id found for this task record.")
+		_return
+	_endif
+
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.assign_task()
+	##
+	## 
+	##
+	_local rc
+
+	l_name << :assign_task_dlg
+	
+	f << _self.get_dialog(l_name)
+
+	_if f _is _unset
+	_then
+		f << frame.new("Assign Task")
+
+		f.width << 100
+		f.height << 50
+
+		_self.cache_dialog(l_name, f)
+
+		f.resizable? << _false
+		f.maximizable? << _false
+
+		rc << rowcol.new(f, 2, 1,
+				 :pixel,
+				 :style, :top_level,				 
+				 :default_col_alignment, :centre,
+				 :col_resize_values, {1})
+		#:col_spacing, 10)
+
+#		_self.gui_items[:tm_window] <<
+#			sw:text_window.new(rc, 6, 40, sw:agent,
+#					   :resize_x?, _true,
+#					   :resize_y?, _true,
+#					   :row, 1, :col, 1,
+#					   :identifier, :tm_note_editor_text)
+		
+		rc1 << rowcol.new( rc, 1, _unset  , :pixel, :style, :group_box,:row, 1, :col, 1)
+
+		_self.gui_items[:assign_user] << text_choice_item.new(rc1,"User" ,
+								      :col_alignment, :left,
+								      :model, _self,
+								      #:change_selector, :|action_changed()|,
+								      :row,1,:col,1,
+								      :enabled?,_true)
+		
+		_if gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER"
+		_then
+			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
+								     {"MAPUSA_DESIGN APPROVER1", "MAPUSA_DESIGN APPROVER1"},
+								     {"MAPUSA_DESIGN APPROVER2", "MAPUSA_DESIGN APPROVER2"},
+								     {"MAPUSA_DESIGN APPROVER3", "MAPUSA_DESIGN APPROVER3"},
+								     {"MAPUSA_DESIGN APPROVER4", "MAPUSA_DESIGN APPROVER4"}}
+			
+		_elif gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER"
+		_then
+			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
+								     {"MARGAO_DESIGN APPROVER1", "MARGAO_DESIGN APPROVER1"},
+								     {"MARGAO_DESIGN APPROVER2", "MARGAO_DESIGN APPROVER2"},
+								     {"MARGAO_DESIGN APPROVER3", "MARGAO_DESIGN APPROVER3"},
+								     {"MARGAO_DESIGN APPROVER4", "MARGAO_DESIGN APPROVER4"}}
+			
+		_elif gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER"
+		_then
+			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
+								     {"MARMAGAO_DESIGN APPROVER1", "MARMAGAO_DESIGN APPROVER1"},
+								     {"MARMAGAO_DESIGN APPROVER2", "MARMAGAO_DESIGN APPROVER2"},
+								     {"MARMAGAO_DESIGN APPROVER3", "MARMAGAO_DESIGN APPROVER3"},
+								     {"MARMAGAO_DESIGN APPROVER4", "MARMAGAO_DESIGN APPROVER4"}}
+			
+		_elif gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
+		_then
+			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
+								     {"PANJIM_DESIGN APPROVER1", "PANJIM_DESIGN APPROVER1"},
+								     {"PANJIM_DESIGN APPROVER2", "PANJIM_DESIGN APPROVER2"},
+								     {"PANJIM_DESIGN APPROVER3", "PANJIM_DESIGN APPROVER3"},
+								     {"PANJIM_DESIGN APPROVER4", "PANJIM_DESIGN APPROVER4"}}
+		_endif
+		
+
+		
+		rc2 << rowcol.new( rc, 1, 1, :pixel, :style, :group_box,:row, 2, :col, 1, :col_alignment, :centre)						   
+
+		_self.gui_items[:assign_btn] << button_item.new(rc2, "Assign",
+								_self, :tsk_assign|()|,
+								:row,1, :col,1,
+								:min_width, 80,
+								:enabled?, _true)
+		
+		
+	_endif
+
+	_self.l_frame << f
+	f.activate()
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.tsk_assign()
+	## assign the task to the user from the parent user
+	## by switching the tm dataset to writable mode.
+
+	tsk_ds << gis_program_manager.cached_dataset(:task_management)
+	app << smallworld_product.application(:ged_tm_integrated_application)
+	select_tsk << app.plugin(:task_management).selection
+
+	done << 0
+	skipped << 0
+	
+	_if select_tsk.size _is 0
+	_then
+		_self.show_message("No task selected")
+		_return
+	_endif
+
+	new_user << _self.gui_items[:assign_user].value
+	
+	_if new_user _is _unset
+	_then
+		_self.show_message("Please select a user to assign")
+		_return
+	_endif
+
+	_if tsk_ds.mode _is :readonly
+	_then
+		tsk_ds.switch(:write)
+	_endif
+	
+	_protect
+		_for tsk _over select_tsk.fast_elements()
+		_loop
+			tsk_rec << tsk.task_record
+			assignee << tsk_rec.assigned_to
+			_if assignee _isnt _unset _andif
+			    new_user.index_of_seq(assignee) _is 1 _andif
+			    new_user <> assignee
+			_then
+				record_transaction.new_update(tsk_rec,
+							      property_list.new_with(:assigned_to, new_user)).run()
+				done +<< 1
+			_else
+				skipped +<< 1
+			_endif
+		_endloop
+		
+		tsk_ds.commit()
+	_protection
+		tsk_ds.rollback()
+		tsk_ds.switch(:readonly)
+	_endprotect
+
+	_self.changed(:task_list, :refresh)
+
+	_if skipped > 0
+	_then
+		_self.show_message(write_string(done, " task(s) assigned, ", skipped,
+						" skipped (user does not match the task's current group)."))
+	_else
+		_self.show_message("The task assigned successfully.")
+	_endif
+	
+
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.download_task()
+	## 
+	## 
+	_local rc
+
+	l_name << :download_task_dlg
+
+	f << _self.get_dialog(l_name)
+
+	_if f _is _unset
+	_then
+		f << frame.new("Download Task")
+
+		f.width << 100
+		f.height << 50
+
+		_self.cache_dialog(l_name, f)
+
+		f.resizable? << _false
+		f.maximizable? << _false
+
+		rc << rowcol.new(f, 3, 1,
+				 :pixel,
+				 :style, :top_level)
+		
+
+#		_self.gui_items[:tm_window] <<
+#			sw:text_window.new(rc, 6, 40, sw:agent,
+#					   :resize_x?, _true,
+#					   :resize_y?, _true,
+#					   :row, 1, :col, 1,
+#					   :identifier, :tm_note_editor_text)
+
+		rc1 << rowcol.new(rc, 1, _unset , :pixel, :style, :group_box,:row, 1, :col, 1)
+		
+		_self.gui_items[:file_path] << text_item.new(rc1,"Output Path ",
+							     :model,_self,
+							     :enabled?, _true)
+		
+		_self.gui_items[:browse] << button_item.new(rc1,"Browse",_self,
+							    :browse|()|,
+							    :min_width,40,
+							    :enabled?,_true )
+		
+		rc2 << rowcol.new( rc, 1, _unset , :pixel, :style, :group_box,:row, 2, :col, 1)
+
+		_self.gui_items[:dl_user] << text_choice_item.new(rc2,"Select User    " ,
+								      :col_alignment, :left,
+								      :model, _self,
+								      :row,1,:col,1,
+								      :enabled?,_true)
+
+		_if gis_program_manager.authorisation_view.username = "ravi"
+		_then
+			_self.gui_items[:dl_user].text_items << {{"---Select User---", "---Select User---"},
+								     {"All", "All"},
+								     {"MAPUSA_DESIGN APPROVER", "MAPUSA_DESIGN APPROVER"},
+								     {"MARGAO_DESIGN APPROVER", "MARGAO_DESIGN APPROVER"},
+								     {"MARMAGAO_DESIGN APPROVER", "MARMAGAO_DESIGN APPROVER"},
+								     {"PANJIM_DESIGN APPROVER", "PANJIM_DESIGN APPROVER"}}
+			
+		_elif gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER"
+		_then
+			_self.gui_items[:dl_user].text_items << {"MAPUSA_DESIGN APPROVER"}
+			_self.gui_items[:dl_user].enabled? << _false 
+			
+		_elif gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER"
+		_then
+			_self.gui_items[:dl_user].text_items << {"MARGAO_DESIGN APPROVER"}
+			_self.gui_items[:dl_user].enabled? << _false 
+			
+		_elif gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER"
+		_then
+			_self.gui_items[:dl_user].text_items << {"MARMAGAO_DESIGN APPROVER"}
+			_self.gui_items[:dl_user].enabled? << _false 
+			
+		_elif gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
+		_then
+			_self.gui_items[:dl_user].text_items << {"PANJIM_DESIGN APPROVER"}
+			_self.gui_items[:dl_user].enabled? << _false 
+		_endif
+
+		_self.gui_items[:sts] << text_choice_item.new(rc2,"   Status   " ,
+							      :col_alignment, :left,
+							      :model, _self,
+							      :row, 1, :col,2,
+							      :enabled?,_true)
+		
+		_self.gui_items[:sts].text_items << {{"---Select Status---", "---Select Status---"},
+						     {"All", "All"},
+						     {"Completed", "Completed"},
+						     {"Pending", "Pending"}}
+
+		rc3 << rowcol.new( rc, 1, _unset, :pixel, :style, :group_box,:row, 3, :col, 1, :col_alignment, :centre)						   
+
+		_self.gui_items[:dwld_btn] << button_item.new(rc3, "Download",
+							      _self, :dwnld_tsk|()|,
+							      :row,1, :col,1,
+							      :min_width, 80,
+							      :enabled?, _true)
+		
+		
+	_endif
+
+	_self.l_frame << f
+	f.activate()
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.browse()
+	## 
+	##
+	
+	f_path << system.pathname_up(system.user_application_data_path(),1) + "\temp"
+
+	_if _not system.file_exists?(f_path)
+	_then
+		system.mkdir(f_path)
+	_endif
+
+	_if _self.gui_items[:dir_selector] _is _unset
+	_then
+		
+		_self.gui_items[:dir_selector] << file_dialog.new(_self)
+		_self.gui_items[:dir_selector].ok_message << {:|directory_selected()|}
+		_self.gui_items[:dir_selector].title << _self.message(:select_Directory)
+		_self.gui_items[:dir_selector].operation << :select_directory	
+	_endif
+
+	_self.gui_items[:dir_selector].directory << f_path
+	_self.gui_items[:dir_selector].activate()
+_endmethod
+$
+_pragma(classify_level=advanced)
+_method task_lister.directory_selected(p_path)
+	##
+	##
+
+	directory_path << system.pathname_for_directory(p_path)
+	_self.gui_items[:file_path].value << directory_path
+
+_endmethod
+$
+
+_pragma(classify_level=advanced)
+_method task_lister.dwnld_tsk()
+	##
+	##
+	tsk_col << gis_program_manager.databases[:task_management].collection(:task)
+	sts_val << _self.gui_items[:sts].value
+	 
+	all_users << {"MAPUSA_DESIGN APPROVER", "MARGAO_DESIGN APPROVER","MARMAGAO_DESIGN APPROVER", "PANJIM_DESIGN APPROVER"}
+
+	_if _self.gui_items[:dl_user].value = "All"
+	_then
+		users << all_users
+	_elif all_users.eq_includes?(_self.gui_items[:dl_user].value)
+	_then
+		users << {_self.gui_items[:dl_user].value}
+	_else
+		_self.show_message("Please select a valid user")
+		_return
+	_endif
+
+	tsk_recs << rope.new()
+	_for user _over users.fast_elements()
+	_loop
+		pred << predicate.eq(:assigned_to, user)
+
+		_if sts_val <> "All"
+		_then
+			pred << pred _and predicate.eq(:status, sts_val)
+		_endif
+		_for rec _over tsk_col.select(pred).fast_elements()
+		_loop
+			tsk_recs.add_last(rec)
+		_endloop
+	_endloop
+
+	dt << date_time_now().write_string.substitute_string("/","_").substitute_string(" ","_").substitute_string(":","_")
+	path << _self.gui_items[:file_path].value + "\" + _self.gui_items[:dl_user].value + "_" + dt + ".csv"
+	op_file << external_text_output_stream.new(path)
+
+	_protect
+		# header
+		_for field _over tsk_col.visible_fields.fast_elements()
+		_loop
+			op_file.write(field.external_name.titlecase.write_string, ",")
+		_endloop
+		
+		op_file.write(%newline)
+
+		_for rec _over tsk_recs.fast_elements()
+		_loop
+			
+			_for field _over tsk_col.visible_fields.fast_elements()
+			_loop
+				val << rec.perform(field.name).write_string.substitute_string(",", "|")
+				
+				op_file.write(val.write_string, ",")   
+			_endloop
+			op_file.write(%newline)
+		_endloop
+		_self.show_message("Downloaded Successfully...")
+	_protection
+		op_file.close()
+	_endprotect
+_endmethod
+$
+_pragma(classify_level=restricted)
+_private _method task_lister.manage_actions()
+	##
+	## Update the state of my actions based on current selection.
+	##
+	sel << _self.selection
+
+	anything_selected?  << sel.empty?.not
+	single_selection?   << sel.size = 1
+	something_editable? << single_selection? _andif sel.an_element().editable?
+
+	_local l_single_task? << single_selection? _andif
+				 sel.an_element().is_kind_of?(sw:task)
+	_local l_task_selected? << sel.an_element().is_kind_of?(sw:task)
+
+	anything_runnable? << anything_selected?
+	_for an_element _over sel.fast_elements()
+	_loop
+		_if _not an_element.runnable?
+		_then
+			anything_runnable? << _false
+			_leave
+		_endif
+	_endloop
+
+	_if gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
+	_then
+		_self.action(:assign_task).enabled?        << anything_selected?
+	_else
+		_self.action(:assign_task).enabled? << _false
+	_endif
+
+	_if gis_program_manager.authorisation_view.username = "ravi" _orif
+	    gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER" _orif
+	    gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
+	_then
+		_self.action(:download_task).enabled? << _true
+	_else
+		_self.action(:download_task).enabled? << _false
+	_endif
+	
+	_self.action(:goto).enabled?                << single_selection?
+	_self.action(:run_state).enabled?           << anything_selected?
+	_self.action(:tsk_inst).enabled?           << anything_selected?
+	_self.action(:mark_as_complete).enabled?    << anything_selected?
+	_self.action(:flag).enabled?                << anything_selected?
+	_self.action(:run).enabled?                 << anything_runnable?
+	_self.action(:edit_object).enabled?         << something_editable?
+	_self.action(:set_proposed_values).enabled? << something_editable?
+	_self.action(:tm_delete_selected_tasks).enabled? << anything_selected?
+	_self.action(:tm_import).enabled? << _true
+	_self.action(:tm_export).enabled? << single_selection?
+
+	_self.framework.action(:tm_add_note).enabled? << l_single_task?
+
+	notes_enabled? << _false
+	_if l_single_task?
+	_then
+		t << sel.an_element()
+		_if t.notes ~= "" _andif t.notes _isnt _unset
+		_then
+			notes_enabled? << _true
+		_endif
+	_endif
+	_self.framework.action(:tm_delete_note).enabled? << notes_enabled?
+
+	_self.framework.action(:tm_delete_selected_tasks).enabled? << l_task_selected?
+	_self.framework.action(:tm_import).enabled? << _true
+	_self.framework.action(:tm_export).enabled? << single_selection?
+_endmethod
+$

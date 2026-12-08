@@ -86,10 +86,6 @@
 	  <action name="land_alternative.post_alt"/>
 	</toolbar>
 	
-	<toolbar name="task_list">
-		<action name="task_list.activate" image="task_list"/>
-	</toolbar> 
-	
 	<!-- Changes End -->
 	<dock name="top">
 	  <toolbar name="design_manager"/> <!-- GED Upgrade -->
@@ -98,7 +94,6 @@
 	  <!-- <toolbar name="duplicate_selection"/>--> <!-- GED Upgrade -->
 	  <toolbar name="transform"/> <!-- GED Upgrade -->
 	  <toolbar name="land_alternative"/> 
-	  <toolbar name="task_list"/> <!-- GED Upgrade -->
 	  <!-- <toolbar name="swaf_address_search_toolbar" /> -->
 	</dock> 
 	<!-- Added by Hexamap Solutions - Kavin - 11th March 2025  -->

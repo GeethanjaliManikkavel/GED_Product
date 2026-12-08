@@ -145,7 +145,6 @@
 		<plugin name="constructions" class_name="constructions_plugin"/>
 		<plugin name="current_object_notifier" class_name="current_object_notifier_plugin" />
 		<plugin name="land_alternative" class_name="ged_land_activation_tool"/>
-		<plugin name="task_list" class_name="ged_task_list_sts_activation_plugin"/>
 		<!-- Changes End -->
 		
 		<plugin name="wiz_multi_editor_manager" class_name="multi_editor_manager">

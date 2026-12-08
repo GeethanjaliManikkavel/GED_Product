@@ -38,6 +38,5 @@ requires
 	shape_file_importer
 	object_history_tool
 	ged_land_activation_tool
-	ged_task_list_sts
 	#ged_load_hotfix_tool
 end

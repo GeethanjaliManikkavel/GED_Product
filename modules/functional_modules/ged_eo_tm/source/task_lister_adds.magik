@@ -258,7 +258,7 @@ _method task_lister.mark_as_complete()
 				_then
 					_for user _over users.fast_elements()
 					_loop
-						_if assignee <> user _andif assignee.index_of_seq(g) = 1
+						_if assignee <> user _andif assignee.index_of_seq(user) = 1
 						_then
 							record_transaction.new_update(tsk_rec,
 										      property_list.new_with(:assigned_to, user)).run()
@@ -315,7 +315,7 @@ _method task_lister.mark_as_complete()
 		_endif
 	_endif
 
-	#_self.changed(:task_list, :refresh)
+	_self.changed(:task_list, :refresh)
 	_self.show_message("Completed Successfully")
 _endmethod
 $
@@ -523,7 +523,7 @@ _method task_lister.tsk_inst()
 	##
 	_local rc
 
-	l_name << :task_lister
+	l_name << :task_lister#:tsk_inst_dlg
 
 	f << _self.get_dialog(l_name)
 
@@ -609,8 +609,8 @@ _method task_lister.assign_task()
 	##
 	_local rc
 
-	l_name << :task_lister
-
+	l_name << :assign_task_dlg
+	
 	f << _self.get_dialog(l_name)
 
 	_if f _is _unset
@@ -630,14 +630,6 @@ _method task_lister.assign_task()
 				 :style, :top_level,				 
 				 :default_col_alignment, :centre,
 				 :col_resize_values, {1})
-		#:col_spacing, 10)
-
-		_self.gui_items[:tm_window] <<
-			sw:text_window.new(rc, 6, 40, sw:agent,
-					   :resize_x?, _true,
-					   :resize_y?, _true,
-					   :row, 1, :col, 1,
-					   :identifier, :tm_note_editor_text)
 		
 		rc1 << rowcol.new( rc, 1, _unset  , :pixel, :style, :group_box,:row, 1, :col, 1)
 
@@ -651,34 +643,34 @@ _method task_lister.assign_task()
 		_if gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER"
 		_then
 			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
-								     {:mapusa_1, "MAPUSA_DESIGN APPROVER1"},
-								     {:mapusa_2, "MAPUSA_DESIGN APPROVER2"},
-								     {:mapusa_3, "MAPUSA_DESIGN APPROVER3"},
-								     {:mapusa_4, "MAPUSA_DESIGN APPROVER4"}}
+								     {"MAPUSA_DESIGN APPROVER1", "MAPUSA_DESIGN APPROVER1"},
+								     {"MAPUSA_DESIGN APPROVER2", "MAPUSA_DESIGN APPROVER2"},
+								     {"MAPUSA_DESIGN APPROVER3", "MAPUSA_DESIGN APPROVER3"},
+								     {"MAPUSA_DESIGN APPROVER4", "MAPUSA_DESIGN APPROVER4"}}
 			
 		_elif gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER"
 		_then
 			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
-								     {:mapusa_1, "MARGAO_DESIGN APPROVER1"},
-								     {:mapusa_2, "MARGAO_DESIGN APPROVER2"},
-								     {:mapusa_3, "MARGAO_DESIGN APPROVER3"},
-								     {:mapusa_4, "MARGAO_DESIGN APPROVER4"}}
+								     {"MARGAO_DESIGN APPROVER1", "MARGAO_DESIGN APPROVER1"},
+								     {"MARGAO_DESIGN APPROVER2", "MARGAO_DESIGN APPROVER2"},
+								     {"MARGAO_DESIGN APPROVER3", "MARGAO_DESIGN APPROVER3"},
+								     {"MARGAO_DESIGN APPROVER4", "MARGAO_DESIGN APPROVER4"}}
 			
 		_elif gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER"
 		_then
 			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
-								     {:mapusa_1, "MARMAGAO_DESIGN APPROVER1"},
-								     {:mapusa_2, "MARMAGAO_DESIGN APPROVER2"},
-								     {:mapusa_3, "MARMAGAO_DESIGN APPROVER3"},
-								     {:mapusa_4, "MARMAGAO_DESIGN APPROVER4"}}
+								     {"MARMAGAO_DESIGN APPROVER1", "MARMAGAO_DESIGN APPROVER1"},
+								     {"MARMAGAO_DESIGN APPROVER2", "MARMAGAO_DESIGN APPROVER2"},
+								     {"MARMAGAO_DESIGN APPROVER3", "MARMAGAO_DESIGN APPROVER3"},
+								     {"MARMAGAO_DESIGN APPROVER4", "MARMAGAO_DESIGN APPROVER4"}}
 			
 		_elif gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
 		_then
 			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
-								     {:mapusa_1, "PANJIM_DESIGN APPROVER1"},
-								     {:mapusa_2, "PANJIM_DESIGN APPROVER2"},
-								     {:mapusa_3, "PANJIM_DESIGN APPROVER3"},
-								     {:mapusa_4, "PANJIM_DESIGN APPROVER4"}}
+								     {"PANJIM_DESIGN APPROVER1", "PANJIM_DESIGN APPROVER1"},
+								     {"PANJIM_DESIGN APPROVER2", "PANJIM_DESIGN APPROVER2"},
+								     {"PANJIM_DESIGN APPROVER3", "PANJIM_DESIGN APPROVER3"},
+								     {"PANJIM_DESIGN APPROVER4", "PANJIM_DESIGN APPROVER4"}}
 		_endif
 		
 
@@ -709,6 +701,9 @@ _method task_lister.tsk_assign()
 	app << smallworld_product.application(:ged_tm_integrated_application)
 	select_tsk << app.plugin(:task_management).selection
 
+	done << 0
+	skipped << 0
+	
 	_if select_tsk.size _is 0
 	_then
 		_self.show_message("No task selected")
@@ -716,25 +711,25 @@ _method task_lister.tsk_assign()
 	_endif
 
 	new_user << _self.gui_items[:assign_user].value
+	
 	_if new_user _is _unset
 	_then
 		_self.show_message("Please select a user to assign")
 		_return
 	_endif
-	
+
 	_if tsk_ds.mode _is :readonly
 	_then
 		tsk_ds.switch(:write)
 	_endif
-
+	
 	_protect
-		for tsk _over select_tsk.elements()
+		_for tsk _over select_tsk.fast_elements()
 		_loop
 			tsk_rec << tsk.task_record
 			assignee << tsk_rec.assigned_to
-
 			_if assignee _isnt _unset _andif
-			    new_user.index_of_seq(assignee) = 1 _andif
+			    new_user.index_of_seq(assignee) _is 1 _andif
 			    new_user <> assignee
 			_then
 				record_transaction.new_update(tsk_rec,
@@ -744,11 +739,14 @@ _method task_lister.tsk_assign()
 				skipped +<< 1
 			_endif
 		_endloop
+		
 		tsk_ds.commit()
 	_protection
 		tsk_ds.rollback()
 		tsk_ds.switch(:readonly)
 	_endprotect
+
+	_self.changed(:task_list, :refresh)
 
 	_if skipped > 0
 	_then
@@ -768,7 +766,7 @@ _method task_lister.download_task()
 	## 
 	_local rc
 
-	l_name << :task_lister
+	l_name << :download_task_dlg
 
 	f << _self.get_dialog(l_name)
 
@@ -787,14 +785,6 @@ _method task_lister.download_task()
 		rc << rowcol.new(f, 3, 1,
 				 :pixel,
 				 :style, :top_level)
-		
-
-		_self.gui_items[:tm_window] <<
-			sw:text_window.new(rc, 6, 40, sw:agent,
-					   :resize_x?, _true,
-					   :resize_y?, _true,
-					   :row, 1, :col, 1,
-					   :identifier, :tm_note_editor_text)
 
 		rc1 << rowcol.new(rc, 1, _unset , :pixel, :style, :group_box,:row, 1, :col, 1)
 		
@@ -809,15 +799,16 @@ _method task_lister.download_task()
 		
 		rc2 << rowcol.new( rc, 1, _unset , :pixel, :style, :group_box,:row, 2, :col, 1)
 
-		_self.gui_items[:assign_user] << text_choice_item.new(rc2,"Select User    " ,
+		_self.gui_items[:dl_user] << text_choice_item.new(rc2,"Select User    " ,
 								      :col_alignment, :left,
 								      :model, _self,
 								      :row,1,:col,1,
-								      :enabled?,_true)
+								      :change_selector, :|action_changed()|,
+								      :enabled?,_false)
 
 		_if gis_program_manager.authorisation_view.username = "ravi"
 		_then
-			_self.gui_items[:assign_user].text_items << {{"---Select User---", "---Select User---"},
+			_self.gui_items[:dl_user].text_items << {{"---Select User---", "---Select User---"},
 								     {"All", "All"},
 								     {"MAPUSA_DESIGN APPROVER", "MAPUSA_DESIGN APPROVER"},
 								     {"MARGAO_DESIGN APPROVER", "MARGAO_DESIGN APPROVER"},
@@ -826,30 +817,32 @@ _method task_lister.download_task()
 			
 		_elif gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER"
 		_then
-			_self.gui_items[:assign_user].text_items << {"MAPUSA_DESIGN APPROVER"}
-			_self.gui_items[:assign_user].enabled? << _false 
+			_self.gui_items[:dl_user].text_items << {"MAPUSA_DESIGN APPROVER"}
+			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER"
 		_then
-			_self.gui_items[:assign_user].text_items << {"MARGAO_DESIGN APPROVER"}
-			_self.gui_items[:assign_user].enabled? << _false 
+			_self.gui_items[:dl_user].text_items << {"MARGAO_DESIGN APPROVER"}
+			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER"
 		_then
-			_self.gui_items[:assign_user].text_items << {"MARMAGAO_DESIGN APPROVER"}
-			_self.gui_items[:assign_user].enabled? << _false 
+			_self.gui_items[:dl_user].text_items << {"MARMAGAO_DESIGN APPROVER"}
+			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
 		_then
-			_self.gui_items[:assign_user].text_items << {"PANJIM_DESIGN APPROVER"}
-			_self.gui_items[:assign_user].enabled? << _false 
+			_self.gui_items[:dl_user].text_items << {"PANJIM_DESIGN APPROVER"}
+			#_self.gui_items[:dl_user].enabled? << _false 
 		_endif
 
 		_self.gui_items[:sts] << text_choice_item.new(rc2,"   Status   " ,
 							      :col_alignment, :left,
 							      :model, _self,
 							      :row, 1, :col,2,
-							      :enabled?,_true)
+							      :change_selector, :|action_changed()|,
+							      :enabled?,_false
+							  )
 		
 		_self.gui_items[:sts].text_items << {{"---Select Status---", "---Select Status---"},
 						     {"All", "All"},
@@ -862,7 +855,7 @@ _method task_lister.download_task()
 							      _self, :dwnld_tsk|()|,
 							      :row,1, :col,1,
 							      :min_width, 80,
-							      :enabled?, _true)
+							      :enabled?, _false)
 		
 		
 	_endif
@@ -909,21 +902,56 @@ _endmethod
 $
 
 _pragma(classify_level=advanced)
+_method task_lister.action_changed()
+	## 
+	##
+	write("1111111111")
+	_if gis_program_manager.authorisation_view.username = "ravi"
+	_then
+		write("222222222222")
+		_if _self.gui_items[:file_path].value <> ""
+		_then
+			_self.gui_items[:dl_user].enabled? << _true 
+		_endif
+	_endif
+
+	_if _self.gui_items[:file_path].value <> "" _andif
+	    _self.gui_items[:dl_user].value <> "" _orif _self.gui_items[:dl_user].value <> "---Select User---"
+	_then
+		_self.gui_items[:sts].enabled? << _true
+	_else
+		_self.show_message("Please select a valid user")
+		_return 
+	_endif
+
+	_if _self.gui_items[:dl_user].value <> "" _andif
+	    _self.gui_items[:sts].value <> "" _orif
+	    _self.gui_items[:dl_user].value <> "---Select Status---"
+	_then
+		_self.gui_items[:dwld_btn].enabled? << _true
+	_else
+		_self.show_message("Please select a valid status")
+		_return 
+	_endif
+	
+_endmethod
+$
+
+_pragma(classify_level=advanced)
 _method task_lister.dwnld_tsk()
 	##
 	##
 	tsk_col << gis_program_manager.databases[:task_management].collection(:task)
 	sts_val << _self.gui_items[:sts].value
-	user_val << _self.gui_items[:assign_user].value
-
+	 
 	all_users << {"MAPUSA_DESIGN APPROVER", "MARGAO_DESIGN APPROVER","MARMAGAO_DESIGN APPROVER", "PANJIM_DESIGN APPROVER"}
 
-	_if user_val = "All"
+	_if _self.gui_items[:dl_user].value = "All"
 	_then
 		users << all_users
-	_elif all_users.eq_includes?(user_val)
+	_elif all_users.eq_includes?(_self.gui_items[:dl_user].value)
 	_then
-		users << {user_val}
+		users << {_self.gui_items[:dl_user].value}
 	_else
 		_self.show_message("Please select a valid user")
 		_return
@@ -945,11 +973,10 @@ _method task_lister.dwnld_tsk()
 	_endloop
 
 	dt << date_time_now().write_string.substitute_string("/","_").substitute_string(" ","_").substitute_string(":","_")
-	path << _self.gui_items[:file_path].value + "\" + user_val + "_" + dt + ".csv"
+	path << _self.gui_items[:file_path].value + "\" + _self.gui_items[:dl_user].value + "_" + dt + ".csv"
 	op_file << external_text_output_stream.new(path)
 
 	_protect
-		# header
 		_for field _over tsk_col.visible_fields.fast_elements()
 		_loop
 			op_file.write(field.external_name.titlecase.write_string, ",")
