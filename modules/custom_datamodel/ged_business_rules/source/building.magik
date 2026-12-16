@@ -5,53 +5,73 @@ _pragma(classify_level=basic, topic={Business_rule}, usage={buildig_uid})
 _method building.br_update_building_uid_number()
 	## Business Rule to Update the UID Number from Map Grid
 	##
-
-	l_map_grid << gis_program_manager.databases[:land].collection(:map_grid)
-
-	l_ps_pnt << pseudo_point.new_for_world(_self.building_area.bounds.centre,_self.source_view.world)
-	l_pred << l_map_grid.select(predicate.interacts(:gp_grid_boundary_area,l_ps_pnt))
-
-	_local l_map
-	_local l_flag? << _false
 	
-	_if l_pred.size <> 0
+	_local l_map_grid << gis_program_manager.databases[:land].collection(:map_grid)
+	_local l_ps_pnt << pseudo_point.new_for_world(_self.building_area.bounds.centre, _self.source_view.world)
+	_local l_pred << l_map_grid.select(predicate.interacts(:gp_grid_boundary_area,l_ps_pnt))
+
+	_if l_pred.size = 0
 	_then
-		l_bld << _self.source_collection.select(predicate.interacts(:building_area,l_pred.an_element().gp_grid_boundary_area))
+		_return
+	_endif
 
-		_if _self.gp_source_uid_no _is _unset 
-		_then
-			_self.gp_source_uid_no << write_string(l_pred.an_element().gp_sub_grid_no,"-",l_bld.size)
-		_else 
-			l_map << l_pred.an_element().gp_sub_grid_no
-			l_bld_pred << _self.gp_source_uid_no.index_of_seq(l_map.write_string)
+	_local l_map_rec << l_pred.an_element()
+	_local sub_grid_no << l_map_rec.gp_sub_grid_no
 
-			_if l_bld_pred _is _unset 
-			_then
-				l_flag? <<_true 
-				#_self.gp_source_uid_no << write_string(l_pred.an_element().gp_sub_grid_no,"-",l_bld.size)
-			_else
-				_if _self.gp_source_uid_no.slice_to_end(l_map.size+2).as_number() > l_bld.size
-				_then
-					l_flag? <<_true 
-					#_self.gp_source_uid_no << write_string(l_pred.an_element().gp_sub_grid_no,"-",l_bld.size)
-				_endif
-			_endif		
-		_endif
+	_local l_bld << _self.source_collection.select(predicate.interacts(:building_area,l_map_rec.gp_grid_boundary_area))
 
-		_local l_cnt << 1
-		_local l_uid_no 
+	# Existing UID
+	_local l_char << ""
+	_local l_cnt << 1
+	_local l_uid_val
+	_local l_num
+	
+	_local l_num_found? << _false
+
+	_if _self.gp_source_uid_no _isnt _unset
+	_then
+		l_uid_val << _self.gp_source_uid_no.slice_to_end(sub_grid_no.size+2)
+
+		_for val _over l_uid_val.numbers_and_strings.fast_elements()
 		_loop
-			l_uid_no << write_string(l_map,"-",l_cnt)
-			_local l_bld_rec << l_bld.select(predicate.eq(:gp_source_uid_no,l_uid_no) _and predicate.ne(:id,_self.id)).an_element()
-			
-			_if l_bld_rec _is _unset 
+			_local l_n << val.as_number()
+
+			_if l_n _isnt _unset
 			_then
-				_self.gp_source_uid_no << l_uid_no#write_string(l_pred.an_element().gp_sub_grid_no,"-",l_bld.size)
-				_leave 
+				l_num_found? << _true
+				l_num << l_n
 			_else
-				l_cnt +<< 1
+				l_char << write_string(l_char,val)
 			_endif
 		_endloop
+
+		_if l_num_found?
+		_then
+			l_cnt << l_num + 1
+		_endif
+		
+		_local l_existing << l_bld.select(predicate.eq(:gp_source_uid_no,_self.gp_source_uid_no)_and predicate.ne(:id,_self.id)).an_element()
+
+		_if l_existing _is _unset
+		_then
+			_return
+		_endif
 	_endif
+
+	_loop
+		l_uid_no << write_string(sub_grid_no,"-",l_char,l_cnt)
+
+		l_bld_rec << l_bld.select(predicate.eq(:gp_source_uid_no,l_uid_no)_and predicate.ne(:id,_self.id)).an_element()
+
+		_if l_bld_rec _is _unset
+		_then
+			_self.gp_source_uid_no << l_uid_no
+			_leave
+		_else
+			l_cnt +<< 1
+		_endif
+	_endloop
+
+
 _endmethod
 $

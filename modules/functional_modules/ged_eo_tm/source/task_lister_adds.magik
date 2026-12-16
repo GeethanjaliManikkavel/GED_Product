@@ -152,6 +152,7 @@ _method task_lister.run_state()
 	##
 	## Set TM status to "Started" and sync GIS status to "Inprogress".
 	##
+	
 	app << smallworld_product.application(:ged_tm_integrated_application)
 
 	_local tsk << app.plugin(:task_management).selection.an_element()
@@ -341,10 +342,8 @@ _method task_lister.tm_toggle_flags()
 
 	_if flag_state _is _false
 	_then
-		## Was unflagged → now flagging: open dialog to enter reason
 		_self.open_flag_reason_dialog()
 	_else
-		## Was flagged → now unflagging: clear GIS flag notes
 		_self.show_message("Flag removed")
 
 		_try _with a_cond
@@ -370,7 +369,7 @@ _method task_lister.tm_toggle_flags()
 				_endif
 			_endif
 		_when error
-			write("tm_toggle_flags unflag GIS ERROR: ", a_cond.report_contents_string)
+			_self.show_message("tm_toggle_flags unflag GIS ERROR: ", a_cond.report_contents_string)
 		_endtry
 	_endif
 _endmethod
@@ -442,6 +441,9 @@ $
 
 _pragma(classify_level=advanced)
 _method task_lister.tm_delete_note()
+	##
+	## Flag window needs to be clear.
+	
 	_self.gui_items[:tm_window].value << ""
 _endmethod
 $
@@ -523,7 +525,7 @@ _method task_lister.tsk_inst()
 	##
 	_local rc
 
-	l_name << :task_lister#:tsk_inst_dlg
+	l_name << :task_lister
 
 	f << _self.get_dialog(l_name)
 
@@ -555,8 +557,10 @@ _method task_lister.tsk_inst()
 	_endif
 
 	_self.l_frame << f
+	
 	app << smallworld_product.application(:ged_tm_integrated_application)
 	_local gs << gis_program_manager.databases[:gis]
+	
 	gs.go_to_alternative("|DM Top")
 	gs.rollforward()
 	
@@ -605,8 +609,9 @@ $
 _pragma(classify_level=advanced)
 _method task_lister.assign_task()
 	##
-	## 
+	## GUI to assign the task to the sub users.
 	##
+	
 	_local rc
 
 	l_name << :assign_task_dlg
@@ -636,7 +641,7 @@ _method task_lister.assign_task()
 		_self.gui_items[:assign_user] << text_choice_item.new(rc1,"User" ,
 								      :col_alignment, :left,
 								      :model, _self,
-								      #:change_selector, :|action_changed()|,
+								      :change_selector, :|object_list()|,
 								      :row,1,:col,1,
 								      :enabled?,_true)
 		
@@ -681,7 +686,7 @@ _method task_lister.assign_task()
 								_self, :tsk_assign|()|,
 								:row,1, :col,1,
 								:min_width, 80,
-								:enabled?, _true)
+								:enabled?, _false)
 		
 		
 	_endif
@@ -691,12 +696,29 @@ _method task_lister.assign_task()
 	
 _endmethod
 $
+_pragma(classify_level=advanced)
+_method task_lister.object_list()
+	## 
+	## Control the visibility of Assign button based on the user value.
+	##
+	
+	_local assign_user << _self.gui_items[:assign_user].value
+
+	_local user_ok? << assign_user _isnt _unset _andif
+			    assign_user  <> "" _andif
+			    assign_user  <> "---Select User---"
+
+	_self.gui_items[:assign_btn].enabled? <<  user_ok?
+_endmethod
+$
+
 
 _pragma(classify_level=advanced)
 _method task_lister.tsk_assign()
-	## assign the task to the user from the parent user
+	## Assign the task to the user from the parent user
 	## by switching the tm dataset to writable mode.
-
+	##
+	
 	tsk_ds << gis_program_manager.cached_dataset(:task_management)
 	app << smallworld_product.application(:ged_tm_integrated_application)
 	select_tsk << app.plugin(:task_management).selection
@@ -763,7 +785,9 @@ $
 _pragma(classify_level=advanced)
 _method task_lister.download_task()
 	## 
-	## 
+	## GUI to download the task based on the status and the town user.
+	##
+	
 	_local rc
 
 	l_name << :download_task_dlg
@@ -818,22 +842,18 @@ _method task_lister.download_task()
 		_elif gis_program_manager.authorisation_view.username = "MAPUSA_DESIGN APPROVER"
 		_then
 			_self.gui_items[:dl_user].text_items << {"MAPUSA_DESIGN APPROVER"}
-			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "MARGAO_DESIGN APPROVER"
 		_then
 			_self.gui_items[:dl_user].text_items << {"MARGAO_DESIGN APPROVER"}
-			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "MARMAGAO_DESIGN APPROVER"
 		_then
 			_self.gui_items[:dl_user].text_items << {"MARMAGAO_DESIGN APPROVER"}
-			#_self.gui_items[:dl_user].enabled? << _false 
 			
 		_elif gis_program_manager.authorisation_view.username = "PANJIM_DESIGN APPROVER"
 		_then
 			_self.gui_items[:dl_user].text_items << {"PANJIM_DESIGN APPROVER"}
-			#_self.gui_items[:dl_user].enabled? << _false 
 		_endif
 
 		_self.gui_items[:sts] << text_choice_item.new(rc2,"   Status   " ,
@@ -868,7 +888,7 @@ $
 _pragma(classify_level=advanced)
 _method task_lister.browse()
 	## 
-	##
+	## Open the file manager window to add the output directory path.
 	
 	f_path << system.pathname_up(system.user_application_data_path(),1) + "\temp"
 
@@ -876,15 +896,12 @@ _method task_lister.browse()
 	_then
 		system.mkdir(f_path)
 	_endif
+	
+	_self.gui_items[:dir_selector] << file_dialog.new(_self)
+	_self.gui_items[:dir_selector].ok_message << {:|directory_selected()|}
+	_self.gui_items[:dir_selector].title << _self.message(:select_Directory)
+	_self.gui_items[:dir_selector].operation << :select_directory	
 
-	_if _self.gui_items[:dir_selector] _is _unset
-	_then
-		
-		_self.gui_items[:dir_selector] << file_dialog.new(_self)
-		_self.gui_items[:dir_selector].ok_message << {:|directory_selected()|}
-		_self.gui_items[:dir_selector].title << _self.message(:select_Directory)
-		_self.gui_items[:dir_selector].operation << :select_directory	
-	_endif
 
 	_self.gui_items[:dir_selector].directory << f_path
 	_self.gui_items[:dir_selector].activate()
@@ -893,54 +910,44 @@ $
 _pragma(classify_level=advanced)
 _method task_lister.directory_selected(p_path)
 	##
-	##
+	## Add the output directory path in the text box.
+	
 
 	directory_path << system.pathname_for_directory(p_path)
 	_self.gui_items[:file_path].value << directory_path
-
+	_self.action_changed()
 _endmethod
 $
 
 _pragma(classify_level=advanced)
 _method task_lister.action_changed()
-	## 
+	## Enable user/status once an output path is given, and enable
+	## Download only when path, user and status are all valid.
 	##
-	write("1111111111")
-	_if gis_program_manager.authorisation_view.username = "ravi"
-	_then
-		write("222222222222")
-		_if _self.gui_items[:file_path].value <> ""
-		_then
-			_self.gui_items[:dl_user].enabled? << _true 
-		_endif
-	_endif
-
-	_if _self.gui_items[:file_path].value <> "" _andif
-	    _self.gui_items[:dl_user].value <> "" _orif _self.gui_items[:dl_user].value <> "---Select User---"
-	_then
-		_self.gui_items[:sts].enabled? << _true
-	_else
-		_self.show_message("Please select a valid user")
-		_return 
-	_endif
-
-	_if _self.gui_items[:dl_user].value <> "" _andif
-	    _self.gui_items[:sts].value <> "" _orif
-	    _self.gui_items[:dl_user].value <> "---Select Status---"
-	_then
-		_self.gui_items[:dwld_btn].enabled? << _true
-	_else
-		_self.show_message("Please select a valid status")
-		_return 
-	_endif
 	
+	_local path   << _self.gui_items[:file_path].value
+	_local user   << _self.gui_items[:dl_user].value
+	_local status << _self.gui_items[:sts].value
+
+	_local path_ok?   << path _isnt _unset _andif path <> ""
+	_local user_ok?   << user _isnt _unset _andif
+			     user <> "" _andif
+			     user <> "---Select User---"
+	_local status_ok? << status _isnt _unset _andif
+			     status <> "" _andif
+			     status <> "---Select Status---"
+
+	_self.gui_items[:dl_user].enabled? << path_ok?
+	_self.gui_items[:sts].enabled?     << path_ok?
+	_self.gui_items[:dwld_btn].enabled? << path_ok? _andif user_ok? _andif status_ok?	
 _endmethod
 $
 
 _pragma(classify_level=advanced)
 _method task_lister.dwnld_tsk()
 	##
-	##
+	## Download the task based on the status and town user in csv format.
+	
 	tsk_col << gis_program_manager.databases[:task_management].collection(:task)
 	sts_val << _self.gui_items[:sts].value
 	 
