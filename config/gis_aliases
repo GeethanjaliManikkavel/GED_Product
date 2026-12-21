@@ -44,7 +44,7 @@ ged_eo_open:
 ged_eo_open_dev:
 	title                   = Start GED Smallworld Electric Office Application(GED GIS)
 	session                 = goa_custom_product:ged_eo_open
-	SW_ACE_DB_DIR           = 10.154.2.6:/ged_home/GIS/Smallworld/GED_DS/ds_admin
+	SW_ACE_DB_DIR           = \\gis-dev\Development\GED_DS\ds_admin
 	JAVA_HOME				= \\gis-dev\Development\GED_Product\jdk-17
 	#SW_DB_CONTEXT_DIR		= \\gis-dev\Development\GED_Product\launch\db_context
 	SW_CONSTRUCTION_PACK_DIR= \\gis-dev\Development\GED_Logs\Construction_Packs
