@@ -93,7 +93,7 @@
 	  <toolbar name="view" />
 	  <!-- <toolbar name="duplicate_selection"/>--> <!-- GED Upgrade -->
 	  <toolbar name="transform"/> <!-- GED Upgrade -->
-	  <toolbar name="land_alternative"/> <!-- GED Upgrade -->
+	  <toolbar name="land_alternative"/> 
 	  <!-- <toolbar name="swaf_address_search_toolbar" /> -->
 	</dock> 
 	<!-- Added by Hexamap Solutions - Kavin - 11th March 2025  -->

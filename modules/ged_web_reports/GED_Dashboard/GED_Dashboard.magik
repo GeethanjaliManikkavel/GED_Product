@@ -1,0 +1,486 @@
+
+#				ver_vals.add_last(ver_val)
+#			_endloop
+#			print(_self.vertical_output)
+#			.items[:file].write("Total,",ver_vals.join_as_strings(","),%newline)
+
+#		_then
+#			l_div_num << _self.get_div_num["12"]
+#		_elif a_sub_div = "Div XIII"
+#		_then	
+#			l_div_num << _self.get_div_num["13"]
+#		_endif
+#
+#		_if a_coll _is :eo_service_connection
+#		_then
+#			l_pred << predicate.eq(:gp_division_no,l_div_num)
+#		_else
+#			l_pred << predicate.eq(:gp_division_number,l_div_num) _and  predicate.eq(:status,"Existing")
+#		_endif		
+
+#	_for a_wire _over wire_11KV.fast_elements()
+#	_loop
+#		wire_11KV_len +<< a_wire.length.value_in(:km)
+#	_endloop
+#% text_encoding = iso8859_1
+_package user
+$
+
+## =============================================================================
+## GED GIS Monthly Dashboard
+##
+## Usage:
+##   d << ged_gis_monthly_dashboard.new()
+##   d.run_report()
+## =============================================================================
+
+#-------------------------------------------------------------------------------
+# Class definition
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+def_slotted_exemplar(:ged_gis_monthly_dashboard,
+	{
+		{:items,_unset}
+	},{})
+$
+
+#-------------------------------------------------------------------------------
+# Constants and shared data
+#-------------------------------------------------------------------------------
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+ged_gis_monthly_dashboard.define_shared_constant(:get_div_num,
+	equality_property_list.new_with("01","I","02","II",
+					"03","III","04","IV",
+					"05","V","06","VI",
+					"07","VII","08","VIII",
+					"09","IX","10","X",
+					"11","XI","12","XII",
+					"13","XIII","14","XIV",
+					"15","XV","16","XVI",
+					"17","XVII","18","XVIII",
+					"","",
+					"Unknown", "Unknown",
+					"No Record Available","No Record Available"),
+	:public)
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+ged_gis_monthly_dashboard.define_shared_constant(:get_sub_div_num,
+	equality_property_list.new_with("1","I","2","II",
+					"3","III","4","IV",
+					"5","V","6","VI",
+					"","",
+					"Unknown", "Unknown",
+					"No Record Available","No Record Available"),
+	:public)
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+ged_gis_monthly_dashboard.define_shared_constant(:get_circle_name,
+	equality_property_list.new_with("1","SOUTH",
+					"2","NORTH",
+					"","",
+					"No Record Available","No Record Available"),
+	:public)
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+ged_gis_monthly_dashboard.define_shared_constant(:output_columns,
+	{
+		:sub_station, :unmapped, :mapped,
+		:pole_11KV, :pole_33KV, :pole_LT, :pole_SL,
+		:dist_xfrmr, :HTC_xfrmr, :power_xfrmr, :power_xfrmr_capcity,
+		:wire_11KV, :wire_33KV, :wire_LV,
+		:cable_AB, :cable_11KV, :cable_33KV, :cable_LV,
+		:MV_feeders
+	},
+	:public)
+$
+
+# Running totals (reset at the start of every run)
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+ged_gis_monthly_dashboard.define_shared_variable(:vertical_output,
+	property_list.new(),
+	:public)
+$
+
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.new()
+	>> _clone.init()
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.init()
+
+	.items << property_list.new()
+	.items[:elec_view] << gis_program_manager.databases[:electric]
+	.items[:cis_view] << gis_program_manager.databases[:cis]
+	.items[:output_value] << equality_hash_table.new()
+	.items[:file] << _unset
+
+	>> _self
+_endmethod
+$
+
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.run_report()
+
+	_local l_st << date_time.now()
+	write("Dashboard Export Process Started : ", l_st)
+
+	_local l_sub_divs << {
+		"2011","2012","2013","2014",
+		"2031","1041","1042","1043","1044",
+		"2051","2052","2053",
+		"2061","2062","2063","2064",
+		"1071","1072","1073","1074",
+		"Div IX","2101","2102","2103",
+		"1111","1112","1113",
+		"Div XII","Div XIII",
+		"1141","1142","1143",
+		"1161","1162","1163","1164",
+		"2171","2172","2173"
+	}
+
+	_local l_colls << {:sub_substation,:eo_service_connection,:ed_pole,:eo_power_xfrmr_inst,:eo_wire_segment_inst,:eo_cable_segment_inst}
+
+	.items[:file] << _unset
+	.items[:output_value] << equality_hash_table.new()
+	_for a_col _over _self.output_columns.fast_elements()
+	_loop
+		_self.vertical_output[a_col] << 0
+	_endloop
+
+	_protect
+		_try _with cond
+
+			write("Creating CSV file...")
+			_self.create_csv_and_headers()
+
+			_for a_sub_div _over l_sub_divs.fast_elements()
+			_loop
+				write("Processing subdivision: ", a_sub_div)
+
+				.items[:output_value][a_sub_div] << rope.new()
+				.items[:file].write(a_sub_div)
+				_local l_sub << _unset
+
+				_for a_coll _over l_colls.fast_elements()
+				_loop
+					write("Processing collection: ", a_coll)
+
+					_local l_pred << _self.find_pred(a_sub_div, a_coll)
+
+					_if a_coll _is :sub_substation
+					_then
+						l_sub << .items[:elec_view].collection(a_coll).select(l_pred)
+						_self.add_value(a_sub_div, :sub_station, l_sub.size)
+
+					_elif a_coll _is :eo_service_connection
+					_then
+						_self.find_consumer_count(a_coll, l_pred, a_sub_div)
+
+					_elif a_coll _is :ed_pole
+					_then
+						_self.find_pole_count(a_coll, l_pred, a_sub_div)
+
+					_elif a_coll _is :eo_power_xfrmr_inst
+					_then
+						_self.find_xfrmr_count(a_coll, l_pred, a_sub_div)
+
+					_elif a_coll _is :eo_wire_segment_inst
+					_then
+						_self.find_wire_count(a_coll, l_pred, a_sub_div)
+
+					_elif a_coll _is :eo_cable_segment_inst
+					_then
+						_self.find_cable_count(a_coll, l_pred, a_sub_div)
+						_self.find_sub_feeder_count(l_sub, a_sub_div)
+					_endif
+				_endloop
+				.items[:file].write(%newline)
+			_endloop
+
+			.items[:file].write("Total")
+			_for a_col _over _self.output_columns.fast_elements()
+			_loop
+				#l_totals.add_last(_self.vertical_output[a_col])
+				.items[:file].write(",", _self.vertical_output[a_col])
+			_endloop
+
+			.items[:file].write(%newline)
+
+			write("Dashboard report generated successfully.")
+
+		_when error
+			write("ERROR OCCURRED IN DASHBOARD REPORT")
+			write(cond.report_contents_string)
+
+			_if .items[:file] _isnt _unset
+			_then
+				.items[:file].write(cond.report_contents_string, %newline)
+			_endif
+		_endtry
+
+	_protection
+		_if .items[:file] _isnt _unset
+		_then
+			.items[:file].close()
+		_endif
+	_endprotect
+
+	_local l_et << date_time.now()
+	write("Dashboard Export Process Ended : ", l_et)
+	write("Dashboard Export Process Duration : ", l_et - l_st)
+
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.add_value(a_sub_div, a_key, a_value)
+	## Adds a value to the subdivision row and to the column total
+
+	.items[:file].write(",", a_value)
+	_self.vertical_output[a_key] << _self.vertical_output[a_key] + a_value
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.create_csv_and_headers()
+
+	_local l_path << "\\gis-dev\Development\GED_Product\modules\ged_web_reports\GED_Dashboard"
+	.items[:file] << external_text_output_stream.new(l_path + "\GIS_Monthly_Dashboard_Report.csv")
+
+	_local l_month << sw:date_time_environ.full_month_names[date_time.now().month_number]
+	_local l_year << date_time.now().year
+
+	.items[:file].write(",,Monthly GIS Dashboard,,,,,,,,,,,,,,Month,", l_month, "-", l_year, ",,", %newline)
+	.items[:file].write("Sub Div,No.of Substations,Unmapped Consumers,Mapped Consumers,Pole(11KV),Pole(33KV),Pole(LT),Tubular SL Poles Count,Distribution Tr,HTC Tr,Power Tr Count,Power Tr Capacity(MVA),Wire Segment(11KV)in Km,Wire Segment(33KV)in Km,Wire Segment(LV)in Km,11KV ABC in Km,Cable Segment(11KV)in Km,Cable Segment(33KV)in Km,Cable Segment(LV)in Km,11KV Feeder Count", %newline)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_pred(a_sub_div, a_coll)
+
+	_local l_pred
+	_local l_div_num
+
+	# Whole-division entries: "2031" and the "Div xx" names
+	_if a_sub_div = "2031" _orif a_sub_div.slice(1,3) = "Div"
+	_then
+		_if a_sub_div = "2031"
+		_then
+			l_div_num << _self.get_div_num["03"]
+		_elif a_sub_div = "Div IX"
+		_then
+			l_div_num << _self.get_div_num["09"]
+		_elif a_sub_div = "Div XII"
+		_then
+			l_div_num << _self.get_div_num["12"]
+		_elif a_sub_div = "Div XIII"
+		_then
+			l_div_num << _self.get_div_num["13"]
+		_endif
+
+		_if a_coll _is :eo_service_connection
+		_then
+			l_pred << predicate.eq(:gp_division_no, l_div_num)
+		_else
+			l_pred << predicate.eq(:gp_division_number, l_div_num) _and
+				  predicate.eq(:status, "Existing")
+		_endif
+	_else
+		_local l_circle << _self.get_circle_name[a_sub_div.slice(1,1)]
+		l_div_num << _self.get_div_num[a_sub_div.slice(2,3)]
+		_local l_sub_div_num << _self.get_sub_div_num[a_sub_div.slice(4,4)]
+
+		_if a_coll _is :eo_service_connection
+		_then
+			l_pred << predicate.eq(:gp_circle, l_circle) _and
+				  predicate.eq(:gp_division_no, l_div_num) _and
+				  predicate.eq(:gp_s_division_no, l_sub_div_num)
+		_else
+			l_pred << predicate.eq(:gp_circle, l_circle) _and
+				  predicate.eq(:gp_division_number, l_div_num) _and
+				  predicate.eq(:gp_sub_division_number, l_sub_div_num) _and
+				  predicate.eq(:status, "Existing")
+		_endif
+	_endif
+
+	>> l_pred
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_consumer_count(a_coll, l_pred, a_sub_div)
+
+	_local l_mapped << 0
+	_local l_unmapped << 0
+	_local l_consumers << .items[:cis_view].collection(:gp_consumer).select(l_pred)
+	_local l_connections << .items[:elec_view].collection(a_coll)
+
+	_for a_rec _over l_consumers.fast_elements()
+	_loop
+		_local l_match << l_connections.select(predicate.eq(:premise_id, a_rec.gp_inst_no))
+
+		_if l_match.an_element() _is _unset
+		_then
+			l_unmapped +<< 1
+		_else
+			l_mapped +<< 1
+		_endif
+	_endloop
+
+	_self.add_value(a_sub_div, :unmapped, l_unmapped)
+	_self.add_value(a_sub_div, :mapped, l_mapped)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_pole_count(a_coll, l_pred, a_sub_div)
+
+	_local l_poles << .items[:elec_view].collection(a_coll).select(l_pred)
+
+	_local pole_11KV << l_poles.select(predicate.eq(:gp_voltage_level, "11KV") _or
+					   predicate.eq(:gp_voltage_level, "11 KV AB Cable Pole"))
+	_local pole_33KV << l_poles.select(predicate.eq(:gp_voltage_level, "33KV"))
+	_local pole_LT << l_poles.select(predicate.eq(:gp_voltage_level, "220V") _or
+					 predicate.eq(:gp_voltage_level, "240V") _or
+					 predicate.eq(:gp_voltage_level, "440V"))
+	_local pole_SL << 0
+
+	_for a_pole _over l_poles.fast_elements()
+	_loop
+		_if a_pole.number _isnt _unset _andif
+		    a_pole.number.index_of_seq("SL") _isnt _unset
+		_then
+			pole_SL +<< 1
+		_endif
+	_endloop
+
+	_self.add_value(a_sub_div, :pole_11KV, pole_11KV.size)
+	_self.add_value(a_sub_div, :pole_33KV, pole_33KV.size)
+	_self.add_value(a_sub_div, :pole_LT, pole_LT.size)
+	_self.add_value(a_sub_div, :pole_SL, pole_SL)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_xfrmr_count(a_coll, l_pred, a_sub_div)
+
+	_local l_xfrmrs << .items[:elec_view].collection(a_coll).select(l_pred)
+
+	_local dist_xfrmr << l_xfrmrs.select(predicate.eq(:gp_usage, "Distribution"))
+	_local HTC_xfrmr << l_xfrmrs.select(predicate.eq(:gp_usage, "HTC"))
+	_local power_xfrmr << l_xfrmrs.select(predicate.eq(:gp_usage, "Power Transformer"))
+	_local capacity << 0.0
+
+	_for a_pr _over power_xfrmr.fast_elements()
+	_loop
+		_if a_pr.total_apparent_power _isnt _unset
+		_then
+			capacity +<< a_pr.total_apparent_power.value_in(:KVA) / 1000
+		_endif
+	_endloop
+
+	_self.add_value(a_sub_div, :dist_xfrmr, dist_xfrmr.size)
+	_self.add_value(a_sub_div, :HTC_xfrmr, HTC_xfrmr.size)
+	_self.add_value(a_sub_div, :power_xfrmr, power_xfrmr.size)
+	_self.add_value(a_sub_div, :power_xfrmr_capcity, capacity)
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.total_length_km(a_set)
+	## Total length of the records in a_set, in km
+
+	_local l_total << 0.0
+
+	_for a_rec _over a_set.fast_elements()
+	_loop
+		_if a_rec.length _isnt _unset
+		_then
+			l_total +<< a_rec.length.value_in(:km)
+		_endif
+	_endloop
+
+	>> l_total
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_wire_count(a_coll, l_pred, a_sub_div)
+
+	_local l_wires << .items[:elec_view].collection(a_coll).select(l_pred)
+
+	_local wire_11KV << l_wires.select(predicate.eq(:nominal_voltage_pp, unit_value.new(11.000, :kV)))
+	_local wire_33KV << l_wires.select(predicate.eq(:nominal_voltage_pp, unit_value.new(33.000, :kV)))
+	_local wire_LV << l_wires.select(predicate.eq(:nominal_voltage_pp, unit_value.new(220.000, :V)) _or
+					 predicate.eq(:nominal_voltage_pp, unit_value.new(240.000, :V)) _or
+					 predicate.eq(:nominal_voltage_pp, unit_value.new(440.000, :V)))
+
+
+	_self.add_value(a_sub_div, :wire_11KV, _self.total_length_km(wire_11KV))
+	_self.add_value(a_sub_div, :wire_33KV, _self.total_length_km(wire_33KV))
+	_self.add_value(a_sub_div, :wire_LV, _self.total_length_km(wire_LV))
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_cable_count(a_coll, l_pred, a_sub_div)
+	
+	_local l_cables << .items[:elec_view].collection(a_coll).select(
+		l_pred _and predicate.ne(:gp_conductor_type, "Service Line"))
+	
+	_local cable_AB << l_cables.select(predicate.eq(:gp_conductor_type, "AB Cable"))
+	_local cable_11KV << l_cables.select(predicate.eq(:nominal_voltage_pp, unit_value.new(11.000, :kV)))
+	_local cable_33KV << l_cables.select(predicate.eq(:nominal_voltage_pp, unit_value.new(33.000, :kV)))
+	_local cable_LV << l_cables.select(predicate.eq(:nominal_voltage_pp, unit_value.new(220.000, :V)) _or
+					   predicate.eq(:nominal_voltage_pp, unit_value.new(240.000, :V)) _or
+					   predicate.eq(:nominal_voltage_pp, unit_value.new(440.000, :V)))
+	
+	_self.add_value(a_sub_div, :cable_AB, _self.total_length_km(cable_AB))
+	_self.add_value(a_sub_div, :cable_11KV, _self.total_length_km(cable_11KV))
+	_self.add_value(a_sub_div, :cable_33KV, _self.total_length_km(cable_33KV))
+	_self.add_value(a_sub_div, :cable_LV, _self.total_length_km(cable_LV))
+_endmethod
+$
+
+_pragma(classify_level=basic, topic={Monthly_Dashboard})
+_method ged_gis_monthly_dashboard.find_sub_feeder_count(l_sub, a_sub_div)
+
+	_local out_feeders << 0
+	
+	_if l_sub _is _unset
+	_then
+		write("WARNING: Substation collection is unset: ", a_sub_div)
+	_else
+		_for a_sub _over l_sub.fast_elements()
+		_loop
+			_local l_geo << a_sub.owned_world_geometries()
+			_if l_geo _is _unset _then _continue _endif
+
+			_local l_rwos << l_geo.rwo_set()
+			_if l_rwos _is _unset _then _continue _endif
+
+			_for a_rec _over l_rwos.fast_elements()
+			_loop
+				_if a_rec.source_collection.name _is :eo_network_hypernode _andif
+				    a_rec.network_type = "MV"
+				_then
+					out_feeders +<< 1
+				_endif
+			_endloop
+		_endloop
+	_endif
+
+	# Always add the column, so the row never shifts
+	_self.add_value(a_sub_div, :MV_feeders, out_feeders)
+
+_endmethod
+$

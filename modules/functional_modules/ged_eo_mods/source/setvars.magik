@@ -27,7 +27,7 @@ $
 
 _block
 	setvars << _proc @setvars()
-			   _global gpm,v,ev,lv,paf,pam
+			   _global gpm,v,ev,lv,paf,pam,cs
 			   gpm << gis_program_manager
 			   write("gpm = gis_program_manager")
 			 
@@ -40,8 +40,8 @@ _block
 			   lv << gis_program_manager.cached_dataset(:land)
 			   write("lv = gis_ds_view(Land)")
 
-			   cs << gis_program_manager.cached_dataset(:cis)
-			   write("cs = gis_ds_view(cis)")
+			   cs << gis_program_manager.cached_dataset(:cis).collection(:gp_consumer)
+			   write("cs = ds_collection(gp_consumer)")
 			   
 			   paf << smallworld_product.application(:sweo_wm_dm_user)
 

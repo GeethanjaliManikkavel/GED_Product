@@ -123,7 +123,7 @@ _method ged_consumer_mapping_tool.validate(csv_file_path,log_file_path,plugin_cl
 	_local l_error << _unset
 	dt << date_time_now().write_string.substitute_string("/","_").substitute_string(":","_").substitute_string(" ","_")
 	
-	.consumer_err_report << external_text_output_stream.new("\\gis-app\d$\RPS Working\Geethanjali\Consumer_Mapping_Error_log\"+ "Consumer_Mapping_Error_log" + dt.write_string + ".csv")
+	.consumer_err_report << external_text_output_stream.new("\\gis-dev\d$\RPS Working\Geethanjali\Consumer_Mapping_Error_log\"+ "Consumer_Mapping_Error_log" + dt.write_string + ".csv")
 	
 	.consumer_err_report.write("Installation Number,Field Name,Error")
 	.consumer_err_report.newline()
@@ -559,8 +559,10 @@ _method ged_consumer_mapping_tool.get_customer_info(response_val,plugin_class)
 				.cis_view.commit()
 				
 			_else
-				plugin_class.show_message("Found existing record with installation no: " + l_data[:gp_inst_no].write_string)
-				_return "Found existing record with installation no: " + l_data[:gp_inst_no].write_string
+#				plugin_class.show_message("Found existing record with installation no: " + l_data[:gp_inst_no].write_string)
+#				_return "Found existing record with installation no: " + l_data[:gp_inst_no].write_string
+				rc << record_transaction.new_update(l_existing_rec,l_props).run()
+				.cis_view.commit()
 			_endif
 			
 			
@@ -682,6 +684,39 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 			l_has_error << _true 
 			_continue 
 		_endif
+		
+		## Check the consumer record based on installation number
+#		cis_pred << predicate.eq(:gp_inst_no,a_row[5])
+#		cis_rec << .cus_coll.select(cis_pred).an_element()
+#		_if cis_rec _is _unset
+#		_then
+		
+		_local inst_no << a_row[5]
+		l_err << _unset
+		l_err << _self.get_installation_no(inst_no,plugin_class)
+		
+		cis_rec << .cus_coll.select(predicate.eq(:gp_inst_no,inst_no)).an_element()
+		
+		_if cis_rec _is _unset
+		_then
+			l_status << "Failure"
+			_if l_err _is _unset
+			_then
+				l_err << "No error raised but record not found after insert"
+			_endif
+			bb << l_err
+			val_rec.add_last(l_status)
+			val_rec.add_last(l_err)
+			validate_rec[l_count] << val_rec
+			.val_report.write(val_rec.join_as_strings(","))
+			.val_report.newline()
+			.val_report.flush()
+			l_count +<< 1
+			l_has_error << _true 
+			_continue
+		_endif
+			
+	#	_endif
 
 		## already mapped? then skip all further checks
 		pred << predicate.eq(:premise_id,a_row[5])
@@ -699,40 +734,6 @@ _method ged_consumer_mapping_tool.validate_input(plugin_class)
 			l_count +<< 1
 			_continue
 		_endif
-		
-		## Check the consumer record based on installation number
-		cis_pred << predicate.eq(:gp_inst_no,a_row[5])
-		cis_rec << .cus_coll.select(cis_pred).an_element()
-		_if cis_rec _is _unset
-		_then
-			_local inst_no << a_row[5]
-			l_err << _unset
-			l_err << _self.get_installation_no(inst_no,plugin_class)
-			#_self.get_installation_no(inst_no,plugin_class)
-			
-			cis_rec << .cus_coll.select(predicate.eq(:gp_inst_no,inst_no)).an_element()
-			
-			_if cis_rec _is _unset
-			_then
-				l_status << "Failure"
-				_if l_err _is _unset
-				_then
-					l_err << "No error raised but record not found after insert"
-				_endif
-				bb << l_err
-				val_rec.add_last(l_status)
-				val_rec.add_last(l_err)
-				validate_rec[l_count] << val_rec
-				.val_report.write(val_rec.join_as_strings(","))
-				.val_report.newline()
-				.val_report.flush()
-				l_count +<< 1
-				l_has_error << _true 
-				_continue
-			_endif
-			
-		_endif
-
 		
 		## check the record we have based on the input pole no in pole
 		## or cabinet collection

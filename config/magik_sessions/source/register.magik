@@ -104,7 +104,7 @@ _block
 			_when error 
 				write("+++ Dataset not found ( Electric/ Land/ Gis/ Cis ) +++")
 			_endtry
-		
+			
 			# HACK to remove authorisation from cs_config partition
 			_if gis_program_manager.cached_dataset(:cs_config) _isnt _unset
 			_then
@@ -139,7 +139,7 @@ _block
  			app << smallworld_product.application_definition( :eo_cbyd ).int!start()
 			app.simple_application_shutdown? << _true 
 		_endproc
-		
+	
 	_local open_database_proc_job_server <<
 		_proc@open_database_proc_job_server(a_session)
 			# Set the unit type for the current locale
@@ -171,9 +171,45 @@ _block
 			smallworld_product.start_application_definition(:sweo_wm_dm_user)
 			write(3*%newline)
 			write("# <<<<<<<<<< Job Server Started in ",l_server," server !!! >>>>>>>>>> ")
+
+			# ---- stop watcher here ----
+			_global stop_file
+			stop_file << "\\gis-dev\Development\GED_Product\launch\GED_JOB\batch\job_server.stop"
+
+			_global stop_watcher
+			stop_watcher << _proc()
+						_loop
+							_thisthread.sleep(10000)
+							_if system.file_exists?(stop_file)
+							_then
+								write("# Stop requested, checking live jobs...")
+								_loop
+									_local count << je.live_job_count()
+									write("# Live job count: ", count)
+									_if count = 0 _then _leave _endif
+									write("# Jobs still live, waiting 20 minutes...")
+									_thisthread.sleep(1200000)
+								_endloop
+								write("# No live jobs, stopping job engine...")
+								_try
+									system.unlink(stop_file)
+									write("# Stop file removed")
+								_when error
+									write("# Could not remove the stop file")
+								_endtry
+								_try
+									je.stop()
+									write("# Job engine stopped")
+								_when error
+									write("# je.stop() failed")
+								_endtry
+								write("# Calling quit()")
+								quit()
+							_endif
+						_endloop
+					_endproc.fork_at(thread.low_background_priority)
 			
 		_endproc
-
 
 	_local open_tm_database_proc <<
 		_proc@open_tm_database_proc(mi)

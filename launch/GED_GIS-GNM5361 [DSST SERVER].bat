@@ -9,6 +9,7 @@ call %ENVI_PATH%
 @echo on
 
 set ALIAS_NAME=ged_eo_web_tm_dsst_server
+set STOP_TIME=09:55
 
 for /f %%i in ('
     powershell -NoProfile -Command "Get-Date -Format yyyyMMddHHmmss"
@@ -31,5 +32,7 @@ set load_file_name=SW_SESSION_%USERNAME_SAFE%_%DATESTAMP%_%TIMESTAMP%.log
 set SW_LOG_DIR=\\gis-dev\Development\GED_Logs\DSST_Server_Logs\%DATESTAMP%
 set SW_LOG=%SW_LOG_DIR%\%load_file_name%
 mkdir "%SW_LOG_DIR%"
+
+start "" /min powershell -NoProfile -WindowStyle Hidden -Command "$null='WATCH_DSST'; $t=[datetime]'!STOP_TIME!'; if($t -le (Get-Date)){$t=$t.AddDays(1)}; Start-Sleep -Seconds ([int][math]::Ceiling(($t-(Get-Date)).TotalSeconds)+5); Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*!ALIAS_NAME!*' -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
 
 runalias -a %ALIAS_PATH% %ALIAS_NAME% -cli -login root/goa_rapdrp >> %SW_LOG%
